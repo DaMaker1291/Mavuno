@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Mavuno — dry, store and share food</title>
+  <meta name="description" content="Free offline guide for drying and storing maize and tomatoes, a local price board, and a surplus food board. For maize and tomato farmers in Kenya.">
+  <meta name="theme-color" content="#14532d">
+  <meta name="color-scheme" content="light">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mavuno">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="32" height="32" focusable="false">
+              <path d="M16 4c4 3 6 7 6 12s-2 9-6 12c-4-3-6-7-6-12s2-9 6-12z" fill="#f3c75c"></path>
+              <path d="M16 7v18M12 11c1.5 2 1.5 4 0 6M20 11c-1.5 2-1.5 4 0 6M12 18c1.5 2 1.5 4 0 5M20 18c-1.5 2-1.5 4 0 5" stroke="#17603a" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">Mavuno</span>
+            <span class="brand-tag" data-i18n="brandTagline">Maize &amp; tomatoes · Kenya</span>
+          </div>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" data-i18n-aria="langGroup" aria-label="Choose language">
+        <button type="button" class="lang-btn" id="langEn" data-lang="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" id="langSw" data-lang="sw" lang="sw" aria-pressed="false">Kiswahili</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="netBanner" class="net-banner" role="status" hidden></div>
+
+  <main id="main" tabindex="-1">
+    <section id="view-guide" class="view" aria-labelledby="guideHeading">
+      <h1 id="guideHeading" tabindex="-1" data-i18n="guide.title">Dry and store food</h1>
+
+      <div id="guideCards"></div>
+
+      <div class="install-card" id="installCard">
+        <div class="install-text">
+          <h2 data-i18n="install.title">Install Mavuno on your phone</h2>
+          <p id="installHint" data-i18n="install.hint">In your browser menu, tap Add to Home screen.</p>
+        </div>
+        <button type="button" class="btn btn-amber" id="installBtn" data-i18n="install.button" hidden>Install app</button>
+      </div>
+
+      <p class="footnote" data-i18n="guide.note">Simple steps for maize and tomatoes. Every number comes from a listed source. Mavuno is free. No login. No tracking. Prices and posts stay on this phone.</p>
+    </section>
+
+    <section id="view-prices" class="view" aria-labelledby="pricesHeading" hidden>
+      <h1 id="pricesHeading" tabindex="-1" data-i18n="prices.title">Market price board</h1>
+      <p class="lead" data-i18n="prices.lead">Record today's price. See how prices change over days.</p>
+
+      <div class="notice" role="note">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+        <p data-i18n="prices.disclaimer">Prices here are entered by people on this phone. They are not official or live market prices.</p>
+      </div>
+
+      <form id="priceForm" class="card form-card" novalidate>
+        <h2 data-i18n="prices.formTitle">Add today's price</h2>
+
+        <fieldset class="field">
+          <legend data-i18n="prices.cropLabel">Choose food</legend>
+          <div class="seg">
+            <button type="button" class="seg-btn" data-price-crop="maize" aria-pressed="true"><span data-i18n="crops.maize">Maize</span></button>
+            <button type="button" class="seg-btn" data-price-crop="tomato" aria-pressed="false"><span data-i18n="crops.tomato">Tomatoes</span></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend data-i18n="prices.unitLabel">Price for what amount?</legend>
+          <div class="seg seg-units">
+            <button type="button" class="seg-btn" data-unit="kg" aria-pressed="false"><span data-i18n="units.kg">1 kg</span></button>
+            <button type="button" class="seg-btn" data-unit="bag90" aria-pressed="true"><span data-i18n="units.bag90">90 kg bag</span></button>
+            <button type="button" class="seg-btn" data-unit="crate" aria-pressed="false"><span data-i18n="units.crate">1 crate</span></button>
+            <button type="button" class="seg-btn" data-unit="bucket" aria-pressed="false"><span data-i18n="units.bucket">1 bucket</span></button>
+          </div>
+          <p class="help unit-help" data-i18n="prices.unitHelp">A crate or bucket can be a different size. Use the same size each time you compare prices.</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="priceMarket" data-i18n="prices.marketLabel">Market name</label>
+          <input id="priceMarket" name="market" type="text" list="marketList" maxlength="60" autocomplete="off" data-i18n-ph="prices.marketPh" placeholder="For example: Nakuru" aria-describedby="priceMarketError">
+          <p class="error" id="priceMarketError" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="priceAmount" data-i18n="prices.priceLabel">Price in KSh</label>
+          <input id="priceAmount" name="price" type="text" inputmode="decimal" maxlength="12" autocomplete="off" data-i18n-ph="prices.pricePh" placeholder="For example: 4500" aria-describedby="priceAmountError">
+          <p class="error" id="priceAmountError" role="alert" hidden></p>
+        </div>
+
+        <details class="more" id="priceDateDetails">
+          <summary data-i18n="prices.dateToggle">Change date (optional)</summary>
+          <div class="field date-field">
+            <label for="priceDate" data-i18n="prices.dateLabel">Date</label>
+            <input id="priceDate" name="date" type="date" aria-describedby="priceDateError">
+            <p class="error" id="priceDateError" role="alert" hidden></p>
+          </div>
+        </details>
+
+        <p class="error" id="priceFormError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="prices.save">Save price</button>
+        <p class="success" id="priceStatus" role="status" hidden></p>
+      </form>
+
+      <datalist id="marketList"></datalist>
+
+      <h2 class="list-title" data-i18n="prices.listTitle">Prices on this phone</h2>
+      <div id="priceList" class="card-list"></div>
+    </section>
+
+    <section id="view-surplus" class="view" aria-labelledby="surplusHeading" hidden>
+      <h1 id="surplusHeading" tabindex="-1" data-i18n="surplus.title">Surplus food board</h1>
+      <p class="lead" data-i18n="surplus.lead">Post spare food so a school, charity or neighbour can call you.</p>
+
+      <div class="notice notice-soft" role="note">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg>
+        <p data-i18n="surplus.note">No account needed. Posts stay on this phone. Share the list so others can see it.</p>
+      </div>
+
+      <div id="sharedBanner" class="notice notice-shared" role="status" hidden>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>
+        <p data-i18n="surplus.sharedBanner">Shared with you. Posts marked “Shared with you” came from someone else.</p>
+      </div>
+
+      <form id="surplusForm" class="card form-card" novalidate>
+        <h2 data-i18n="surplus.formTitle">Post spare food</h2>
+
+        <div class="field">
+          <label for="surplusFood" data-i18n="surplus.foodLabel">What food?</label>
+          <input id="surplusFood" name="food" type="text" maxlength="60" autocomplete="off" data-i18n-ph="surplus.foodPh" placeholder="For example: tomatoes" aria-describedby="surplusFoodError">
+          <p class="error" id="surplusFoodError" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="surplusQty" data-i18n="surplus.qtyLabel">How much?</label>
+          <input id="surplusQty" name="qty" type="text" maxlength="40" autocomplete="off" data-i18n-ph="surplus.qtyPh" placeholder="For example: 3 crates" aria-describedby="surplusQtyError">
+          <p class="error" id="surplusQtyError" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="surplusPlace" data-i18n="surplus.placeLabel">Where?</label>
+          <input id="surplusPlace" name="place" type="text" maxlength="80" autocomplete="off" data-i18n-ph="surplus.placePh" placeholder="For example: Kawangware" aria-describedby="surplusPlaceError">
+          <p class="error" id="surplusPlaceError" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="surplusPhone" data-i18n="surplus.phoneLabel">Phone number</label>
+          <input id="surplusPhone" name="phone" type="tel" inputmode="tel" maxlength="24" autocomplete="off" data-i18n-ph="surplus.phonePh" placeholder="For example: 0712 345 678" aria-describedby="surplusPhoneHelp surplusPhoneError">
+          <p class="help" id="surplusPhoneHelp" data-i18n="surplus.phoneHelp">People will see this number and call or send SMS.</p>
+          <p class="error" id="surplusPhoneError" role="alert" hidden></p>
+        </div>
+
+        <p class="error" id="surplusFormError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="surplus.post">Post food</button>
+        <p class="success" id="surplusStatus" role="status" hidden></p>
+      </form>
+
+      <h2 class="list-title" data-i18n="surplus.listTitle">Food to share</h2>
+      <div id="surplusList" class="card-list"></div>
+
+      <div class="show-form-wrap">
+        <button type="button" id="showFormBtn" class="btn btn-secondary btn-block" data-i18n="surplus.showForm">Post your own spare food</button>
+      </div>
+
+      <div id="surplusActions" class="share-box" hidden>
+        <div class="share-actions">
+          <button type="button" id="shareListBtn" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
+            <span data-i18n="surplus.shareList">Share whole list</span>
+          </button>
+          <a id="smsListLink" class="btn btn-secondary" href="#">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span data-i18n="surplus.smsList">Send whole list by SMS</span>
+          </a>
+        </div>
+        <p class="help share-help" data-i18n="surplus.shareHelp">These buttons share the whole list, not one post. Anyone with the link can see the phone numbers.</p>
+      </div>
+    </section>
+
+    <section id="view-sources" class="view" aria-labelledby="sourcesHeading" hidden>
+      <h1 id="sourcesHeading" tabindex="-1" data-i18n="sources.title">Sources</h1>
+      <p class="lead" data-i18n="sources.lead">Every number in Mavuno comes from these sources. Links open the original documents, mostly in English.</p>
+      <p class="help" data-i18n="sources.note">Titles stay in their original language. Figures marked “about” are rounded or approximate.</p>
+      <ol id="sourcesList" class="sources-list"></ol>
+    </section>
+  </main>
+
+  <nav class="tabbar" data-i18n-aria="navGroup" aria-label="Sections">
+    <div class="tabbar-inner">
+      <button type="button" class="tab" data-tab="guide" aria-controls="view-guide" aria-current="page">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span class="tab-label" data-i18n="nav.guide">Guide</span>
+      </button>
+      <button type="button" class="tab" data-tab="prices" aria-controls="view-prices">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><circle cx="7" cy="7" r="1.5"></circle></svg>
+        <span class="tab-label" data-i18n="nav.prices">Prices</span>
+      </button>
+      <button type="button" class="tab" data-tab="surplus" aria-controls="view-surplus">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="tab-label" data-i18n="nav.surplus">Surplus</span>
+      </button>
+      <button type="button" class="tab" data-tab="sources" aria-controls="view-sources">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+        <span class="tab-label" data-i18n="nav.sources">Sources</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <p class="noscript">Mavuno needs JavaScript to work. / Mavuno inahitaji JavaScript kufanya kazi.</p>
+  </noscript>
+</body>
+</html>

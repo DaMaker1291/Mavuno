@@ -1,0 +1,5 @@
+.test-tools/
+.venv/
+node_modules/
+reports/playtests/shots/
+.vercel

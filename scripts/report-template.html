@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mavuno adoption report and pilot plan</title>
+<style>
+  @page { size: A4; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    color: #1b2a21;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 9.3pt;
+    line-height: 1.45;
+  }
+  h1, h2, h3, h4 { font-family: "DejaVu Serif", Georgia, serif; color: #0f3d24; }
+  h1 { font-size: 27pt; line-height: 1.08; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 15pt; line-height: 1.2; margin: 20px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #e2d8c2; break-after: avoid; }
+  h3 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; margin: 13px 0 4px; break-after: avoid; }
+  h4 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.5pt; margin: 10px 0 3px; break-after: avoid; }
+  p { margin: 0 0 7px; }
+  ul, ol { margin: 0 0 8px 16px; padding: 0; }
+  li { margin-bottom: 3px; }
+  a { color: #0c5a34; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; background: #f1ecdf; padding: 1px 3px; border-radius: 3px; overflow-wrap: anywhere; }
+  .eyebrow { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #1f6a42; margin: 0 0 8px; }
+  .subtitle { font-size: 12.5pt; line-height: 1.35; color: #33463a; margin: 0 0 12px; }
+  .meta { font-size: 8.6pt; color: #43564a; margin: 0 0 14px; }
+  .rule { height: 5px; width: 72px; background: #f3b64c; border-radius: 3px; margin: 12px 0; }
+  .callout { background: #fff4dd; border-left: 5px solid #dfa037; border-radius: 6px; padding: 10px 12px; margin: 10px 0 12px; break-inside: avoid; }
+  .callout p:last-child { margin-bottom: 0; }
+  .key { background: #edf5e9; border: 1px solid #c6dec1; border-radius: 8px; padding: 10px 12px; margin: 8px 0 12px; break-inside: avoid; }
+  .key p:last-child { margin-bottom: 0; }
+  .warn { background: #fdecec; border-left: 5px solid #b04a3a; border-radius: 6px; padding: 9px 12px; margin: 8px 0 12px; break-inside: avoid; }
+  .warn p:last-child { margin-bottom: 0; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 14px; }
+  .metric { background: #f5f1e5; border: 1px solid #e2d8c2; border-radius: 8px; padding: 8px 9px; }
+  .metric b { display: block; font-family: "DejaVu Serif", Georgia, serif; font-size: 16pt; line-height: 1.1; color: #0f3d24; margin-bottom: 3px; }
+  .metric span { display: block; font-size: 7.8pt; line-height: 1.3; color: #3c4e42; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.1pt; line-height: 1.35; }
+  thead { display: table-header-group; }
+  th { background: #e7f1e3; color: #0f3d24; text-align: left; padding: 5px 6px; border: 1px solid #c4d9be; font-weight: 700; }
+  td { padding: 5px 6px; border: 1px solid #d9d0bc; vertical-align: top; }
+  tr { break-inside: avoid; }
+  .num { white-space: nowrap; }
+  .small { font-size: 8pt; line-height: 1.4; color: #43564a; }
+  .fig { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px; align-items: start; break-inside: avoid; }
+  .fig figure { margin: 0; }
+  .fig img { display: block; width: 100%; border: 1px solid #cfc5ad; border-radius: 7px; }
+  .fig figcaption { font-size: 7.2pt; line-height: 1.3; color: #43564a; margin-top: 4px; }
+  .toc { background: #f7f3e8; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; font-size: 8.7pt; }
+  .toc ol { margin: 4px 0 0 16px; }
+  .toc li { margin-bottom: 1px; }
+  .page-break { break-before: page; }
+  .avoid { break-inside: avoid; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .box { border: 1px solid #d9d0bc; border-radius: 8px; padding: 9px 11px; background: #fbf9f2; break-inside: avoid; }
+  .box h4 { margin-top: 0; }
+  .q { margin: 0 0 6px; padding-left: 16px; text-indent: -16px; }
+  .q b { color: #0f3d24; }
+  .footer-note { margin-top: 14px; padding-top: 7px; border-top: 1px solid #e2d8c2; font-size: 7.8pt; color: #43564a; }
+  .tag { display: inline-block; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 7.4pt; font-weight: 700; color: #14385a; background: #e8f1fb; border: 1px solid #bfd6ef; padding: 1px 6px; border-radius: 999px; margin: 0 0 2px; }
+</style>
+</head>
+<body>
+
+<p class="eyebrow">Adoption report · Working prototype · 16 December 2026</p>
+<h1>Mavuno: would farmers use it?</h1>
+<p class="subtitle">Playtest findings, fixes and a pilot plan for maize and tomato farmers in Kenya</p>
+<p class="meta">Prepared for Shaurjesh (“sb”) · App: Mavuno (Swahili for “harvest”) · Pilot crops: maize and tomatoes · Languages: English and Kiswahili · Built only for Kenya</p>
+<div class="rule"></div>
+
+<div class="callout">
+  <p><strong>Read this first: what these tests do and do not prove.</strong></p>
+  <p>Every test in this report was a <strong>playtest by AI agents acting as five different people</strong> in a headless browser with emulated phones. Agent playtests can find unclear words, hidden buttons, dead ends and broken flows. <strong>They cannot prove that real farmers will use Mavuno.</strong></p>
+  <p>No real farmer was interviewed. No farmer feedback, usage numbers or field figures from Kenya are invented or included here. The only Kenya-specific facts in the app come from the published sources listed inside it. Times below are scripted action times, not human reading time. Real voice, dialler, SMS and share-sheet behaviour must be checked on real phones.</p>
+</div>
+
+<div class="metrics">
+  <div class="metric"><b>46.5 KB</b><span>compressed size of the full cached app (9 files, 126.7 KB uncompressed)</span></div>
+  <div class="metric"><b>0</b><span>external requests. No login, no cookies, no analytics, no paid APIs.</span></div>
+  <div class="metric"><b>5 of 5</b><span>core tasks completed in Round 1 and again in Round 2, by each of the 5 personas</span></div>
+  <div class="metric"><b>3 of 5 → 0 of 5</b><span>testers who had to scroll to see the drying answer: Round 1 → Round 2</span></div>
+</div>
+
+<p><strong>Short answer.</strong> Mavuno works as a small, free, offline-first web app. Five agent personas completed all three core tasks in both rounds. Round 1 exposed real friction: the guide started below the fold, the drying answer was hard to read, saved cards were off-screen, market-name variants split price history, and a shared list opened on an empty form instead of the food. These issues were fixed. In Round 2, every persona completed the tasks, the drying answer was visible without scrolling, and saved cards moved into view. The next step is not more polishing. It is a small, supervised pilot with real farmers, run with a local partner, using the questions and adoption thresholds in Section 5.</p>
+
+<div class="toc">
+  <strong>Contents</strong>
+  <ol>
+    <li>What was built</li>
+    <li>How the playtests were run</li>
+    <li>Round 1 results: what broke</li>
+    <li>Fixes and Round 2 retest</li>
+    <li>What a real pilot would need (10 farmers, one market, one local partner, exact questions, adoption thresholds)</li>
+    <li>Existing free projects for Kenyan farmers and what is new here</li>
+    <li>Live link, hosting blocker and technical checks</li>
+  </ol>
+</div>
+
+<h2 class="page-break">1. What was built</h2>
+<p>Mavuno is a static web app that installs to an Android home screen and opens without internet after the first load. It has three tools and a source list. All data stays in the phone’s browser storage. Nothing is sent to a server.</p>
+
+<table>
+  <tr><th style="width:20%">Part of the app</th><th>What a farmer can do</th><th style="width:27%">What is different or limited</th></tr>
+  <tr>
+    <td><strong>Storage and drying guide</strong></td>
+    <td>Read 7 plain steps for maize and 6 for tomatoes in English or Kiswahili. Each card starts with a direct answer: how long maize took to dry in a Kenyan study, and how long tomatoes keep in cool storage. A read-aloud button reads the card where the phone has a suitable voice.</td>
+    <td>Every number is cited. Nine sources are listed in the app: KALRO, IITA/Aflasafe, CIMMYT, three FAO documents, Kenya’s Ministry of Agriculture with SHEP PLUS, and one Research Square preprint (marked as not peer reviewed). No number is invented. Uncertain or conditional figures keep their conditions.</td>
+  </tr>
+  <tr>
+    <td><strong>Market price board</strong></td>
+    <td>Record today’s price for maize or tomatoes, choose the unit (1 kg, 90 kg bag, 1 crate or 1 bucket), type the market and price. The card shows the latest price, the change from the earlier entry (amount and percent), and past prices. A date can be changed for prices written down earlier.</td>
+    <td>Clearly labelled: <em>“Prices here are entered by people on this phone. They are not official or live market prices.”</em> No prices are shipped with the app. Prices stay on that phone and are not shared with other users. Market names are normalised so “Wakulima, Nairobi” and “Wakulima (Nairobi)” are one market. Crate and bucket sizes are not recorded.</td>
+  </tr>
+  <tr>
+    <td><strong>Surplus food board</strong></td>
+    <td>Post spare food: what it is, how much, where and a phone number. No account. Each card has big Call and SMS buttons. “Share whole list” copies a link or opens the phone’s share sheet. “Send whole list by SMS” opens an SMS with the list as plain text.</td>
+    <td>Posts stay on the phone. To let a charity or school on another phone see them, the user shares the list link or sends the list by SMS. A shared link carries the posts in the part of the web address after <code>#</code>; that part is not sent to any server. The receiver sees a “Shared with you” label and banner. Anyone with the link can see the phone numbers, and the app warns the sharer about this.</td>
+  </tr>
+  <tr>
+    <td><strong>Sources</strong></td>
+    <td>Lists all nine sources with title, publisher, year where known, what each source supports, and a link to the original document.</td>
+    <td>Source titles stay in their original language (mainly English). Source notes and interface words are translated into Kiswahili.</td>
+  </tr>
+</table>
+
+<h3>How it meets the “real farmer” constraints</h3>
+<ul>
+  <li><strong>Offline after first load:</strong> a service worker caches all nine app files. In a local test, the browser was switched offline and reloaded. The guide, saved price, saved surplus post and all nine sources still loaded, with the offline banner shown.</li>
+  <li><strong>Small for slow networks:</strong> all nine cached files total 126,684 bytes raw and 47,637 bytes compressed (46.5 KB). The three code files are 3.9 KB (HTML), 4.1 KB (CSS) and 20.3 KB (JavaScript) compressed. There are no web fonts, photos or third-party scripts. This is a size check, not a measurement on a real 2G phone.</li>
+  <li><strong>Cheap Android and 320 px screens:</strong> tested at 320 × 568, 360 × 640, 360 × 740 and 393 × 851 with touch enabled. No page had horizontal overflow. Primary buttons, tabs and inputs are at least 48 px high. Body text is 18 px; bottom tab labels are 14.5 px.</li>
+  <li><strong>Read aloud without paid services:</strong> uses the phone’s built-in browser speech engine and picks an English or Kiswahili voice when one is installed. With no voice, the button is disabled and shows a plain note. A synthetic test with fake English and Kiswahili voices confirmed the wiring: correct text, correct voice, “Stop reading” while active, stop on second press, and a clear note when only an English voice exists on a Kiswahili screen. Real audio quality was not heard in any test.</li>
+  <li><strong>English and Kiswahili:</strong> all interface words, buttons, notices, placeholders, error messages, share text and date labels switch. Brand names, “KSh”, “SMS”, language names and typed user data stay as they are. Two Swahili reviewers found no untranslated interface labels in Round 2.</li>
+  <li><strong>No login, tracking, paid APIs or server cost:</strong> the app is plain HTML, CSS and JavaScript. It sets no cookies, loads nothing from other domains and has no analytics or accounts. The only data is in browser storage on the phone.</li>
+</ul>
+
+<div class="fig">
+  <figure><img src="{{IMG_BEFORE}}" alt="Round 1 Swahili first screen, dominated by the install card"><figcaption><strong>Before:</strong> 320 px, Kiswahili, Round 1. The install card and intro push the maize answer off screen.</figcaption></figure>
+  <figure><img src="{{IMG_AFTER_SW}}" alt="Round 2 Swahili first screen with the maize answer visible"><figcaption><strong>After:</strong> 320 px, Kiswahili, Round 2. The drying answer is fully visible above the tab bar (y = 372–491; tab bar starts at 501).</figcaption></figure>
+  <figure><img src="{{IMG_SHARED}}" alt="Round 2 shared-list arrival screen on a charity worker's phone"><figcaption><strong>After:</strong> shared list opens on the received food, marked “Shared with you”. The posting form is hidden.</figcaption></figure>
+  <figure><img src="{{IMG_CHANGE}}" alt="Round 2 price card showing a two-day price change and history"><figcaption><strong>After:</strong> two days of prices show “Up KSh 300 (7.9%) since 15 Dec 2026” and a history list.</figcaption></figure>
+</div>
+
+<h2>2. How the playtests were run</h2>
+<p>Two rounds were run on 16 December 2026. Each round used five parallel AI agents. Each agent opened the app in a fresh headless Chromium browser, in mobile emulation, and used only the visible interface. No agent called app functions or edited stored data to complete a task.</p>
+
+<table>
+  <tr><th style="width:17%">Persona</th><th style="width:22%">Phone and language</th><th>Why this persona</th></tr>
+  <tr><td><strong>Older farmer</strong></td><td>320 × 568, touch, Kiswahili</td><td>Low reading confidence, basic Android, slow reading, does not know technical words. Tests the hardest accessibility case first.</td></tr>
+  <tr><td><strong>Young farmer</strong></td><td>393 × 851, touch, English</td><td>Comfortable smartphone user, impatient with slow or wordy apps. Tests speed and price-change flow.</td></tr>
+  <tr><td><strong>Market trader</strong></td><td>360 × 640, touch, English then Swahili review</td><td>Knows units and market names. Tests whether price entry is fast, accurate and clear about units.</td></tr>
+  <tr><td><strong>School cook</strong></td><td>320 × 568, touch, English</td><td>Moderate phone skills, basic Android. Tests posting spare food and checking how a charity can make contact.</td></tr>
+  <tr><td><strong>Charity worker</strong></td><td>360 × 740, touch, English then Swahili review</td><td>Receives a shared list link from a farmer. Tests the receiving side: seeing food, calling, messaging and passing the list on.</td></tr>
+</table>
+
+<h3>Core tasks given to every persona</h3>
+<ol>
+  <li>Find how long to dry maize. Report the answer shown.</li>
+  <li>Record today’s maize price for a stated market and 90 kg bag: Wote 3,200; Nakuru 4,100; Wakulima, Nairobi 4,500; Eldoret 3,900; Kisumu 4,000.</li>
+  <li>Post spare tomatoes with a stated amount, place and phone number. The older farmer worked in Kiswahili and switched language first.</li>
+</ol>
+<p>Extra tasks checked the parts each persona cared about: back-dating a price to see the change over days (young farmer, trader); same-day re-entry and market-name variants (trader); Swahili completeness (older farmer, trader, charity worker, young farmer); the read-aloud button state (all); Call and SMS links (school cook, charity worker); sharing the list (school cook, charity worker).</p>
+
+<h3>How time and taps were counted</h3>
+<ul>
+  <li><strong>Time</strong> is wall-clock script time from the first action in a task to the success check. It <strong>excludes human reading and thinking time</strong>. Use it to compare the same persona before and after, not as a forecast of farmer speed.</li>
+  <li><strong>Taps</strong> are clicks or taps on a button, tab, link, summary or input. Typing and scrolling do not count as taps. Agents kept their own counting rule across both rounds; some counted tapping an input field and some did not. Compare taps within a persona, not across personas.</li>
+  <li><strong>What was not available:</strong> headless Chromium exposed zero speech voices and has no dialler, SMS app, Web Share sheet or home-screen install. Read-aloud buttons therefore showed their disabled state and note. Call and SMS controls were checked by reading their links. Native sharing was checked through the copy-link fallback.</li>
+</ul>
+
+<h3>Round 1 personas’ results (before fixes)</h3>
+<table>
+  <tr><th style="width:16%">Persona</th><th>Find how long to dry maize</th><th>Record maize price</th><th>Post spare tomatoes</th><th>Read-aloud state</th></tr>
+  <tr>
+    <td><strong>Older farmer</strong><br><span class="small">Swahili, 320 px</span></td>
+    <td class="num">Done · 0.2 s · 0 taps<br><span class="small">Answer needed a scroll (install card filled first screen)</span></td>
+    <td class="num">Done · 0.9 s · 4 taps<br><span class="small">Saved card below fold</span></td>
+    <td class="num">Done · 1.1 s · 6 taps<br><span class="small">Post below fold</span></td>
+    <td>Disabled · “Sauti ya kusoma haikupatikana kwenye simu hii.”</td>
+  </tr>
+  <tr>
+    <td><strong>Young farmer</strong><br><span class="small">English, 393 px</span></td>
+    <td class="num">Done · 0.0 s · 0 taps<br><span class="small">Visible on first screen</span></td>
+    <td class="num">Done · 0.2 s · 2 taps<br><span class="small">Saved card below fold</span></td>
+    <td class="num">Done · 0.2 s · 2 taps<br><span class="small">Post below fold</span></td>
+    <td>Disabled · “No reading voice found on this phone.”</td>
+  </tr>
+  <tr>
+    <td><strong>Market trader</strong><br><span class="small">English, 360 px</span></td>
+    <td class="num">Done · 0.1 s · 0 taps<br><span class="small">Answer under the fold</span></td>
+    <td class="num">Done · 0.6 s · 4 taps<br><span class="small">Saved card below fold</span></td>
+    <td class="num">Done · 0.9 s · 6 taps<br><span class="small">Post below fold</span></td>
+    <td>Disabled · “No reading voice found on this phone.”</td>
+  </tr>
+  <tr>
+    <td><strong>School cook</strong><br><span class="small">English, 320 px</span></td>
+    <td class="num">Done · 0.3 s · 0 taps<br><span class="small">Answer after one swipe</span></td>
+    <td class="num">Done · 1.0 s · 4 taps<br><span class="small">Saved card below fold</span></td>
+    <td class="num">Done · 1.1 s · 6 taps<br><span class="small">Post below fold</span></td>
+    <td>Disabled · “No reading voice found on this phone.”</td>
+  </tr>
+  <tr>
+    <td><strong>Charity worker</strong><br><span class="small">English, 360 px, shared link</span></td>
+    <td class="num">Done · 0.1 s · 1 tap<br><span class="small">One tap to Guide; answer visible</span></td>
+    <td class="num">Done · 0.4 s · 2 taps</td>
+    <td class="num">Done · 0.3 s · 2 taps</td>
+    <td>Disabled · “No reading voice found on this phone.”</td>
+  </tr>
+</table>
+<p class="small">No agent reported a JavaScript error, a console error, an app external request or horizontal overflow in either round.</p>
+
+<h2>3. Round 1: what broke and what testers misunderstood</h2>
+<p>All three core tasks were completed by all five personas in Round 1. The problems were not dead ends. They were things that would make a real farmer slower, miss a confirmation, trust the wrong number, or give up.</p>
+
+<table>
+  <tr><th style="width:24%">Problem found</th><th>Evidence from Round 1</th><th style="width:31%">Why it matters for adoption</th></tr>
+  <tr>
+    <td><strong>Guide hidden on first screen</strong></td>
+    <td>At 320 × 568 and 360 × 640, the header, title, intro and install card filled the first screen. The maize drying question started at y = 574 on a 640 px screen, under the bottom bar. Older farmer, trader and school cook all had to scroll. The older farmer said a low-confidence reader might think the page is only about installing the app.</td>
+    <td>A farmer who opens the app to check one thing may leave if the answer is not visible. The first screen is the whole product for a first-time user.</td>
+  </tr>
+  <tr>
+    <td><strong>Drying answer was dense and seemed to contradict itself</strong></td>
+    <td>One paragraph said “no fixed number of days” and then “more than 6 days”, followed by 13% and 18% moisture and “Yapime” (measure it). The older farmer was unsure whether 6 days was the rule. The school cook and trader noted that 13% needs a meter most farmers do not have.</td>
+    <td>Low-literacy users need one clear headline and a check they can do with their hands. A confusing answer undermines trust in the whole guide.</td>
+  </tr>
+  <tr>
+    <td><strong>Saved cards below the fold</strong></td>
+    <td>After saving a price and after posting food, the green success message appeared, but the card was off-screen for four of the five personas (older farmer, young farmer, trader and school cook). The page stayed at the form.</td>
+    <td>Users check their result. A confirmation they cannot see leads to double entries or doubt that the data was saved.</td>
+  </tr>
+  <tr>
+    <td><strong>Market names split price history</strong></td>
+    <td>The trader confirmed that “Wakulima, Nairobi” and the suggestion “Wakulima (Nairobi)” created two separate price cards, so a later price would not show a change. Re-entering the same day silently replaced the price and changed the displayed name to lowercase.</td>
+    <td>The main value of the price board is change over days. Split history breaks that value quietly.</td>
+  </tr>
+  <tr>
+    <td><strong>Shared list arrived on an empty form</strong></td>
+    <td>When the charity worker opened a farmer’s shared link, the Surplus tab opened with the empty “Post spare food” form first. The received food began 1,130 px down on a 740 px screen (390 px below the fold). Imported posts looked the same as locally created posts. A toast disappeared after about 5.5 seconds.</td>
+    <td>A charity worker who opens a link expects to see food and a phone number at once. If she sees a form, she may think the link is empty or broken.</td>
+  </tr>
+  <tr>
+    <td><strong>Share buttons were ambiguous</strong></td>
+    <td>“Share the list” and “Send list by SMS” sat above the user’s own post. The older farmer was unsure whether they shared one post or the whole list. The charity worker found the two buttons easy to confuse and saw no warning that anyone with the link can see phone numbers. The copy message said “Send it to a school or charity”, which felt odd to a charity worker.</td>
+    <td>Surplus sharing puts personal phone numbers in a link. Users need to know what they are sharing and with whom before they tap.</td>
+  </tr>
+  <tr>
+    <td><strong>Small or awkward details</strong></td>
+    <td>Citation chips were 34 × 34 px and looked like stray numbers in sentences. Swahili disclaimer and labels sounded literal in places (“bei za moja kwa moja za soko”, “Bei kwa KSh”, “Bei zilizo kwenye simu hii”). Example placeholders were clipped at 320 px. Bottom tab labels were 13.5 px. Changing crop reset a unit the user had chosen. Crate and bucket sizes were undefined. Read-aloud could not be heard because the test browser had no voices.</td>
+    <td>Small friction adds up for a first-time, low-confidence user. Unclear units also weaken price comparisons between people.</td>
+  </tr>
+</table>
+
+<h3>What testers said worked well in Round 1</h3>
+<ul>
+  <li>The Kiswahili switch was instant and complete. Buttons, tabs, placeholders, notices and success messages all changed.</li>
+  <li>Form labels were plain: market name, price, food, amount, place, phone number. The default “Maize” and “90 kg bag” matched how farmers usually record maize.</li>
+  <li>The price notice (“not official or live market prices”) was clear and visible before the form.</li>
+  <li>Call and SMS links were correct and prefilled. The phone number and quantity on the post card were large and readable.</li>
+  <li>Primary controls were easy to hit (48–54 px high) and the bottom tab bar was reachable.</li>
+</ul>
+
+<h2>4. Fixes and Round 2 retest</h2>
+<p>Every blocker from Round 1 was addressed before Round 2. Round 2 used five new agents with the same personas, devices, languages and core tasks, in fresh browsers. They were told not to assume the fixes worked.</p>
+
+<h3>What changed</h3>
+<table>
+  <tr><th style="width:26%">Round 1 problem</th><th>Change made</th><th style="width:27%">Round 2 check</th></tr>
+  <tr>
+    <td>Guide below the fold</td>
+    <td>Removed the intro paragraph above the guide, moved the install card to the bottom of the Guide, removed the wrapping “Offline ready” pill from the header, and moved each crop’s question and short answer above its longer explanation. The bottom bar still has bigger labels (14.5 px).</td>
+    <td>With Guide open, the drying answer was fully visible without scrolling for all five personas, including 320 px in Kiswahili (answer at y = 372–491; tab bar at 501).</td>
+  </tr>
+  <tr>
+    <td>Dense drying answer</td>
+    <td>Added a bold headline that answers the question in one sentence, followed by a short explanation with the 13% target and the bite test for people without a meter. Added a matching headline for tomatoes.</td>
+    <td>Older farmer found it in 0.1 s with no scroll; all five reported the same clear headline: most farmers in the study dried maize in the sun for more than 6 days.</td>
+  </tr>
+  <tr>
+    <td>Saved cards off-screen</td>
+    <td>After saving a price or posting food, the app scrolls the new or updated card into view and focuses its heading. The success message stays as a screen-reader status, and the save/post buttons no longer leave the user staring at the form.</td>
+    <td>All five personas saw the saved price card and the saved post card immediately after saving. In Round 1, four of the five personas reported the saved card below the fold.</td>
+  </tr>
+  <tr>
+    <td>Market variants and silent overwrite</td>
+    <td>Market names are normalised (punctuation ignored, common short names mapped to the suggestion list), so “Wakulima, Nairobi”, “wakulima (nairobi)” and “Wakulima” all become “Wakulima (Nairobi)”. A same-day re-entry replaces the earlier value and says “Today’s price for this market was updated.” A unit chosen by the user now stays selected when the crop changes.</td>
+    <td>Trader: one card, title “Wakulima (Nairobi)”, KSh 4,700, explicit update message, no duplicate. Unit “1 kg” stayed selected after switching to Tomatoes.</td>
+  </tr>
+  <tr>
+    <td>Shared arrival and sharing confusion</td>
+    <td>A shared link now opens a received view: the posting form and intro are hidden, the shared food card appears first with a blue “Shared with you” banner and pill, and a “Post your own spare food” button reveals the form. The list now sits above the share box. Buttons say “Share whole list” and “Send whole list by SMS”. A warning says anyone with the link can see the phone numbers. The copy message now says “Send it to someone you trust.” Toasts moved to the top.</td>
+    <td>Charity worker: shared card fully visible on arrival (top 351, bottom 659; tab bar 673); form hidden; banner, pill, Call and SMS links correct; share warning and buttons clear. School cook and older farmer also found the share wording clear.</td>
+  </tr>
+  <tr>
+    <td>Small details</td>
+    <td>Citation chips now show brackets and have a 44 × 44 px tap area around a 36 × 36 px visual chip. Swahili wording improved (“hazijasasishwa moja kwa moja kutoka sokoni”, “Bei (KSh)”, “Bei zilizohifadhiwa kwenye simu hii”). Shorter example placeholders fit 320 px. Added a tomato crate/bucket size hint. Edited market and surplus strings to remove “see it below” wording.</td>
+    <td>No unresolved translation keys; no horizontal overflow at 320 px; all primary controls at least 48 px; both Swahili reviewers reported no untranslated interface labels.</td>
+  </tr>
+</table>
+
+<h3>Round 1 → Round 2 results for the three core tasks</h3>
+<table>
+  <tr><th style="width:15%">Persona</th><th>Find how long to dry maize</th><th>Record maize price</th><th>Post spare tomatoes</th><th style="width:22%">Extra Round 2 checks</th></tr>
+  <tr>
+    <td><strong>Older farmer</strong><br><span class="small">Swahili, 320 px</span></td>
+    <td><strong>R1:</strong> 0.2 s / 0 taps, needed scroll<br><strong>R2:</strong> 0.1 s / 0 taps, answer fully above the fold</td>
+    <td><strong>R1:</strong> 0.9 s / 4 taps, card below fold<br><strong>R2:</strong> 0.9 s / 4 taps, auto-scrolled, card fully visible</td>
+    <td><strong>R1:</strong> 1.1 s / 6 taps, post below fold<br><strong>R2:</strong> 1.1 s / 6 taps, auto-scrolled, Piga simu and SMS visible</td>
+    <td>Share controls now clearly mean the whole list. Read-aloud disabled; no voice note shown.</td>
+  </tr>
+  <tr>
+    <td><strong>Young farmer</strong><br><span class="small">English, 393 px</span></td>
+    <td><strong>R1:</strong> 0.0 s / 0 taps, visible<br><strong>R2:</strong> 0.01 s / 0 taps, visible (regression check)</td>
+    <td><strong>R1:</strong> 0.2 s / 2 taps, card below fold<br><strong>R2:</strong> 0.14 s / 2 taps, auto-scrolled</td>
+    <td><strong>R1:</strong> 0.2 s / 2 taps, post below fold<br><strong>R2:</strong> 0.20 s / 2 taps, auto-scrolled</td>
+    <td>Yesterday’s price: 0.18 s / 3 taps to see the change line “Up KSh 300 (7.9%) since 15 Dec 2026”; 4 taps / 0.30 s with history open. Swahili complete. Crate-size hint visible and stays after choosing Tomatoes. Read-aloud disabled.</td>
+  </tr>
+  <tr>
+    <td><strong>Market trader</strong><br><span class="small">English, 360 px</span></td>
+    <td><strong>R1:</strong> 0.1 s / 0 taps, needed scroll<br><strong>R2:</strong> 0.03 s / 0 taps, answer fully visible (y = 340–432; bar at 573)</td>
+    <td><strong>R1:</strong> 0.6 s / 4 taps, card below fold<br><strong>R2:</strong> 0.57 s / 4 taps, auto-scrolled; display “Wakulima (Nairobi)”</td>
+    <td><strong>R1:</strong> 0.9 s / 6 taps, post below fold<br><strong>R2:</strong> 0.80 s / 6 taps, auto-scrolled</td>
+    <td>Re-entry variant at 4,700: 0.72 s / 4 taps, one card, explicit update message. Unit stays after crop change. Swahili review: no missing labels. Read-aloud disabled.</td>
+  </tr>
+  <tr>
+    <td><strong>School cook</strong><br><span class="small">English, 320 px</span></td>
+    <td><strong>R1:</strong> 0.3 s / 0 taps, one swipe<br><strong>R2:</strong> 0.0 s / 0 taps, on first screen</td>
+    <td><strong>R1:</strong> 1.0 s / 4 taps, card below fold<br><strong>R2:</strong> 0.9 s / 4 taps, auto-scrolled</td>
+    <td><strong>R1:</strong> 1.1 s / 6 taps, post below fold<br><strong>R2:</strong> 1.0 s / 6 taps, auto-scrolled</td>
+    <td>Call <code>tel:0721333444</code>; SMS <code>sms:0721333444</code> with prefilled text. Share labels and phone-number warning clear; copy toast appears. Read-aloud disabled.</td>
+  </tr>
+  <tr>
+    <td><strong>Charity worker</strong><br><span class="small">English, 360 px, shared link</span></td>
+    <td><strong>R1:</strong> 0.1 s / 1 tap<br><strong>R2:</strong> 0.3 s / 1 tap, answer visible after tapping Guide</td>
+    <td><strong>R1:</strong> 0.4 s / 2 taps<br><strong>R2:</strong> 0.4 s / 2 taps, auto-scrolled</td>
+    <td><strong>R1:</strong> 0.3 s / 2 taps<br><strong>R2:</strong> 0.8 s / 3 taps: form hidden, needed one scroll to find “Post your own spare food”; new card auto-scrolled</td>
+    <td>Arrival: shared card fully visible on first screen, form hidden, banner and “Shared with you” pill shown. Share whole list copies a 355-character link with 2 posts. Toast at top no longer covers Call/SMS. Swahili received view checked. Read-aloud disabled.</td>
+  </tr>
+</table>
+
+<div class="key">
+  <p><strong>Round 2 outcome.</strong> All 15 core tasks were completed again, with no JavaScript errors, no console errors, no external requests and no horizontal overflow. The earlier blockers were resolved in retest. The main improvements are placement and feedback: the drying answer is on the first screen, saved cards come into view automatically, market history stays in one card, and a shared list opens on the food itself.</p>
+</div>
+
+<h3>Remaining issues after Round 2</h3>
+<ul>
+  <li><strong>Read-aloud is wired but not heard.</strong> Headless browsers had zero voices, so Round 2 only confirmed the disabled state and note. The synthetic voice test confirmed the code path, including a Kiswahili-only voice check. Real speech and pronunciation still need a real Android phone with TTS voices installed.</li>
+  <li><strong>Language switch is at the top only.</strong> From the bottom of the Prices screen, the trader needed about 878 px of upward scrolling to reach it. This is a deliberate trade-off to keep the first screen short, but it slows switching mid-task.</li>
+  <li><strong>“Post your own spare food” is below the shared card on arrival.</strong> The charity worker had to scroll once to find it. The received food is deliberately first.</li>
+  <li><strong>Share help text can be slightly below the buttons.</strong> At 320 px, the phone-number warning sits partly under the bottom bar when the share buttons first fit on screen. One more short scroll shows the whole warning. The buttons already say “whole list”.</li>
+  <li><strong>Surplus cards lack a sender name, pickup time and “still available” status.</strong> Testers suggested these. They were not in the brief and were not added. “Remove” is the only way to mark food as gone.</li>
+  <li><strong>Crate and bucket sizes vary.</strong> The app warns users to keep the same size when comparing, but does not record a weight. Tomato crate prices from different users may not be comparable.</li>
+  <li><strong>After a same-day price update, the card still says “First price for this market…”</strong> when only one date exists. The update message above the card is explicit; this wording is only slightly loose.</li>
+  <li><strong>Citation chips remain visually 36 × 36 px</strong> with a 44 × 44 px tap area, and they open English source documents. A Swahili-only reader cannot read the sources.</li>
+  <li><strong>Real-phone checks still missing:</strong> home-screen install prompt, iOS Safari, real dialler and SMS app, native share sheet, slow 2G network loading, and phones with low memory. These were not tested.</li>
+</ul>
+
+<h2 class="page-break">5. What a real pilot would need</h2>
+<div class="warn">
+  <p><strong>Nothing in this report proves that real farmers will use Mavuno.</strong> The thresholds below are proposed targets for a pilot. They are not results. Do not put them in a pitch as evidence until a real pilot measures them with real farmers, with consent.</p>
+</div>
+
+<h3>Pilot design: 10 farmers in one market, one local partner</h3>
+<table>
+  <tr><th style="width:23%">Piece</th><th>Recommendation</th></tr>
+  <tr><td><strong>Who</strong></td><td>10 farmers who grow or sell maize and tomatoes in <strong>one market area</strong>, recruited by one local partner. Aim for a mix: about half women, about 5 people with low reading confidence or basic/older phones, and 2–3 younger smartphone users. Add one price collector or trader and one school or charity contact on the receiving side so surplus sharing can be observed end to end.</td></tr>
+  <tr><td><strong>Local partner</strong></td><td>One named person or small organisation already trusted in that market: an extension officer, cooperative, market committee, community-based organisation or secondary-school agriculture club with a local host. The partner recruits, speaks the farmers’ language, helps install the app, runs check-ins and keeps the paper or phone records. The partner should be paid or thanked fairly for time and transport; agree this in writing before starting.</td></tr>
+  <tr><td><strong>Length</strong></td><td>6 weeks of use, plus one week for setup and analysis. Week 0: consent, baseline, install. Week 1: 30-minute hands-on session in Kiswahili. Week 2: first check-in. Week 4: short visit. Week 6: follow-up survey and a short interview. Week 7: share results with farmers and decide go / change / stop.</td></tr>
+  <tr><td><strong>Place</strong></td><td>One market town, not several. Choose a maize and tomato growing area where the partner already works. Do not claim results for other counties or crops.</td></tr>
+  <tr><td><strong>Phones and data</strong></td><td>Ask each farmer to bring the phone they use daily. Check that it can open the web app, install to the home screen and store data. Check whether a Kiswahili and English voice is installed for read-aloud. Reimburse a small fixed amount of airtime or data for the pilot; do not pay for answers.</td></tr>
+  <tr><td><strong>What to bring</strong></td><td>One-page printed guide in Swahili and English with the web link and a QR code; a short install script; consent form; baseline and follow-up forms; a simple log sheet for the partner; a charged power bank. All app costs stay at zero: free hosting, no server, no accounts.</td></tr>
+</table>
+
+<h3>Exact questions to ask</h3>
+<p class="small">Ask in the farmer’s preferred language. Read scales aloud. Record answers on paper or a form; do not record names with phone numbers in public lists. These are proposed questions; test them with the partner before the pilot starts.</p>
+
+<div class="two-col">
+  <div class="box">
+    <h4>A. Baseline (before first use)</h4>
+    <p class="q"><b>B1.</b> Do you grow or sell maize or tomatoes? (maize / tomatoes / both / no)</p>
+    <p class="q"><b>B2.</b> Which phone do you use every day? (make, model, Android version if known)</p>
+    <p class="q"><b>B3.</b> How confident do you feel reading instructions on your phone? (1 = not at all confident, 5 = very confident)</p>
+    <p class="q"><b>B4.</b> Before today, how did you decide when maize was dry enough to store? (open; do not read options)</p>
+    <p class="q"><b>B5.</b> Where do you get maize or tomato prices now? (open; mark all: other farmers, broker, radio, SMS, internet, own visit, other)</p>
+    <p class="q"><b>B6.</b> In the last month, did you have surplus food you could not sell or use? What happened to it? (open)</p>
+    <p class="q"><b>B7.</b> Have you used any farming app or SMS service before? Which one? (open)</p>
+  </div>
+  <div class="box">
+    <h4>B. After the first 30-minute session</h4>
+    <p class="q"><b>F1.</b> Did you install Mavuno on your home screen? (yes by myself / yes with help / no; why not)</p>
+    <p class="q"><b>F2.</b> In your own words, what does Mavuno help you do? (open; note exact words)</p>
+    <p class="q"><b>F3.</b> What does Mavuno say about how long maize takes to dry? (open; record answer)</p>
+    <p class="q"><b>F4.</b> How easy was it to find the drying and storage steps? (1 = very hard, 5 = very easy)</p>
+    <p class="q"><b>F5.</b> How easy was it to record a price? (1–5; ask them to show you the saved price)</p>
+    <p class="q"><b>F6.</b> How easy was it to post spare food? (1–5; ask them to show you the post)</p>
+    <p class="q"><b>F7.</b> Which words or steps were confusing? (open; write exact words)</p>
+    <p class="q"><b>F8.</b> Did the read-aloud button work on your phone? In which language? (yes English / yes Kiswahili / no / did not try; note what happened)</p>
+  </div>
+</div>
+
+<div class="box" style="margin-top:10px">
+  <h4>C. Follow-up at Week 2, Week 4 and Week 6</h4>
+  <p class="q"><b>C1.</b> In the last 7 days, how many times did you open Mavuno? (0 / 1 / 2–3 / 4 or more / not sure)</p>
+  <p class="q"><b>C2.</b> Since the last check-in, what did you use Mavuno for? (open; probe: reading the guide, recording prices, checking prices, posting food, sharing a list)</p>
+  <p class="q"><b>C3.</b> Did you change anything in how you dry or store maize or tomatoes because of Mavuno? (yes / no; if yes, what exactly changed; if no, why not)</p>
+  <p class="q"><b>C4.</b> Did you record any prices in the last 7 days? For which crop, market and unit? (check the app with consent; also ask how many days)</p>
+  <p class="q"><b>C5.</b> Did comparing prices help you make a selling or buying decision? (yes / no; what decision; what would you have done without it)</p>
+  <p class="q"><b>C6.</b> Did you post spare food or share a list in the last 7 days? What happened after you shared it? (open: calls, SMS, collection, sale, nothing)</p>
+  <p class="q"><b>C7.</b> Did someone else contact you about food from Mavuno? (yes / no; did they collect it?)</p>
+  <p class="q"><b>C8.</b> Did Mavuno work when you had no internet? (yes / no / did not try; what happened)</p>
+  <p class="q"><b>C9.</b> Which of the three tools (guide, prices, surplus) is most useful to you? Which is least useful? Why? (open)</p>
+  <p class="q"><b>C10.</b> Did you show Mavuno to another farmer or help them install it? (yes / no; how many people)</p>
+  <p class="q"><b>C11.</b> Will you keep using Mavuno after the pilot ends? (1 = definitely not, 5 = definitely yes; why?)</p>
+  <p class="q"><b>C12.</b> Would you recommend Mavuno to a friend? (1 = definitely not, 5 = definitely yes)</p>
+  <p class="q"><b>C13.</b> What would make you stop using Mavuno? (open)</p>
+  <p class="q"><b>C14.</b> If Mavuno cost money, what would you pay per month, if anything? (open; “nothing” is a valid answer)</p>
+  <p class="q"><b>C15.</b> Is there anything you expected Mavuno to do that it does not do? (open)</p>
+</div>
+
+<div class="box" style="margin-top:10px">
+  <h4>D. Partner and receiving-side questions (at Week 6)</h4>
+  <p class="q"><b>P1.</b> How much time did each farmer contact take, on average?</p>
+  <p class="q"><b>P2.</b> Which step caused the most problems during installation or training?</p>
+  <p class="q"><b>P3.</b> How many of the 10 farmers needed help to install? To record a price? To post food?</p>
+  <p class="q"><b>P4.</b> For each farmer, which tools did they use in at least two different weeks? (guide / prices / surplus)</p>
+  <p class="q"><b>P5.</b> Did any farmer stop using it? What reason did they give?</p>
+  <p class="q"><b>P6.</b> For a school or charity: how often did you check the list? Did you call or message a farmer? Did food change hands? What stopped you?</p>
+</div>
+
+<h3>What counts as adoption</h3>
+<p>Agree these definitions with the partner <strong>before</strong> the pilot starts. Adjust the numbers only with a clear reason, and write the reason down before seeing results.</p>
+<table>
+  <tr><th style="width:24%">Level</th><th>Proposed threshold for “adopted”</th><th style="width:27%">How to measure</th></tr>
+  <tr>
+    <td><strong>Primary: a farmer has adopted Mavuno</strong></td>
+    <td>All three must be true at Week 6:<br>(a) uses at least one tool without help by Week 2;<br>(b) uses at least one tool in <strong>at least 2 different weeks</strong> of the 6-week pilot;<br>(c) reports a specific change or decision linked to Mavuno (changed a drying or storage step, compared prices on different days before selling, or posted/shared surplus that led to a call or handover).</td>
+    <td>Partner log + app check with consent + C1–C7 + short interview. “Change” must be described in the farmer’s own words, not just “yes”.</td>
+  </tr>
+  <tr>
+    <td><strong>Pilot-level target</strong></td>
+    <td>At least <strong>6 of 10</strong> farmers meet the primary definition. At least <strong>7 of 10</strong> install and complete the three core tasks with a facilitator in Week 1. At least <strong>6 of 10</strong> record prices on 3 or more different days, or post/share surplus that produces a call or handover, or describe a concrete storage change.</td>
+    <td>Count per farmer, not per tap. Report the denominator (all 10 enrolled), including dropouts.</td>
+  </tr>
+  <tr>
+    <td><strong>Demand-side signal</strong></td>
+    <td>At least 2 of 3 surplus posts or shared lists receive a call, SMS or collection. At least one school or charity checks the list weekly during the pilot. The price collector records prices on at least 4 different weeks if a collector is recruited.</td>
+    <td>Call/SMS log kept by the receiving side; partner check-in; C6, C7, P6.</td>
+  </tr>
+  <tr>
+    <td><strong>Understanding and ease</strong></td>
+    <td>At least 8 of 10 can state the main drying rule in their own words (dry to 13% or less; check with a meter or bite test) without reading it out. Average ease score of 4 or more out of 5 for each tool. At least 6 of 10 say they would recommend Mavuno (4 or 5 out of 5).</td>
+    <td>F3, F4–F6, C12. Record answers before showing the guide again.</td>
+  </tr>
+  <tr>
+    <td><strong>Stop or change signal</strong></td>
+    <td>Fewer than 4 of 10 farmers meet the primary definition at Week 6, or most use happens only on the day of training, or no surplus contact and no price comparison happens. Then do not scale. Interview the dropouts and change the design with the partner before another pilot.</td>
+    <td>Per-farmer table; C11, C13, P5; partner debrief.</td>
+  </tr>
+</table>
+<p class="small">These thresholds are a starting proposal for sb and the partner to agree. They are not evidence. A result of 6 of 10 in one market would still be a small, local signal, not proof for Kenya as a whole.</p>
+
+<h3>Consent, privacy and practical risks</h3>
+<ul>
+  <li><strong>Consent:</strong> explain in plain language what data will be collected, who will see it and how to withdraw. Kenya’s Data Protection Act 2019 applies when personal data (including phone numbers) is collected. Get consent before recording. A parent or guardian should consent for anyone under 18. Ask the partner or a local adviser to check the consent form.</li>
+  <li><strong>Phone numbers are personal data.</strong> Surplus posts are meant to be shared with a receiver, but the list link should not be posted publicly. The app warns the sharer; the pilot should also explain this in the session.</li>
+  <li><strong>Data loss:</strong> prices and posts live in the phone’s browser storage. Clearing browser data, uninstalling or losing the phone removes them. There is no backup and no sync. The app says data stays on this phone; the pilot script should explain this too.</li>
+  <li><strong>No usage analytics:</strong> because Mavuno does not track users, the pilot must measure use with consent through check-ins, farmer-held records, or a partner helping each farmer check the app. Do not add hidden tracking.</li>
+  <li><strong>Hosting lasts only as long as the account:</strong> deploy the app to sb’s Vercel account before the pilot so the link is stable. A free host can change its terms; keep a copy of the static files so the app can be moved.</li>
+  <li><strong>Access gaps:</strong> some phones will not have a Kiswahili voice, enough storage or a modern browser. Record these barriers instead of hiding them. Offer the printed one-page guide as a backup.</li>
+</ul>
+
+<h3>What it would cost</h3>
+<p>The app itself costs nothing to run: static files on free hosting, no server, no database, no paid APIs. The real pilot costs are people and time: the local partner’s fee or stipend, transport, a small airtime/data top-up for 10 farmers, printing for 10–15 one-page guides, and the pilot lead’s time for design, training, follow-up and analysis. Agree these in a simple one-page budget with the partner before starting.</p>
+
+<h2>6. Existing free projects for Kenyan farmers</h2>
+<p>Free tools already exist in Kenya. Mavuno is not the first farming service, the first price service or the first marketplace. The table lists the closest current examples, checked on 16 December 2026.</p>
+
+<table>
+  <tr><th style="width:17%">Service</th><th>What it does</th><th style="width:23%">Cost shown</th><th style="width:19%">Link</th></tr>
+  <tr>
+    <td><strong>KAMIS</strong><br><span class="small">Ministry of Agriculture</span></td>
+    <td>Official Kenya Agricultural Market Information System. Wholesale and retail prices, supply volumes and cross-border trade data for markets across Kenya. The closest official source for market prices.</td>
+    <td>Free, government service</td>
+    <td>kamis.kilimo.go.ke</td>
+  </tr>
+  <tr>
+    <td><strong>KilimoIQ</strong></td>
+    <td>Farm records, daily KAMIS prices from 65+ markets, weather, AI farming advice, a marketplace (“Sokoni”) and crop scanning. Says its farm records work offline and sync later. Buyer browsing needs no account; farm tools need an account.</td>
+    <td>“Free to use · No credit card required”</td>
+    <td>kilimoiq.com</td>
+  </tr>
+  <tr>
+    <td><strong>iShamba</strong></td>
+    <td>Farming and weather advice by SMS, WhatsApp and a call centre with experts. Covers maize, tomatoes and other crops and livestock. Works on basic phones by SMS.</td>
+    <td>Free tier (tips on 1 crop, weather). Premium KSh 100/month or KSh 800/year.</td>
+    <td>ishamba.com</td>
+  </tr>
+  <tr>
+    <td><strong>DigiFarm</strong></td>
+    <td>A registration-based platform that connects smallholder farmers to inputs, finance, insurance, soil testing and markets. Commercial services sit behind the free registration.</td>
+    <td>Registration-based; services such as inputs and credit are paid</td>
+    <td>digifarmkenya.com</td>
+  </tr>
+  <tr>
+    <td><strong>Mkulima Online</strong></td>
+    <td>Online farmers’ marketplace to buy and sell produce directly, with a market price section (“Soko”) and a login for sellers.</td>
+    <td>Public marketplace; sellers log in</td>
+    <td>mkulimaonline.org</td>
+  </tr>
+</table>
+<p class="small">KAMIS, iShamba, KilimoIQ, DigiFarm and Mkulima Online were checked through their public pages or search records. A further Ministry-linked marketplace (“Kilimo Buz”) did not load when checked, so it is not counted here. Prices and features can change; confirm before quoting them.</p>
+
+<h3>So what is new in Mavuno?</h3>
+<ul>
+  <li><strong>Not new:</strong> market prices, farming advice and produce marketplaces already exist, with far more content and reach than a first prototype.</li>
+  <li><strong>The narrow difference is the combination:</strong> a fully offline, installable app of 46.5 KB compressed; no signup; full English/Kiswahili switching; sourced drying and storage steps built in; a simple private price log with visible change over days; and a shareable surplus list that needs no server or account.</li>
+  <li><strong>Do not compete on official data.</strong> KAMIS is the official price source. KilimoIQ and DigiFarm already cover records, advice, inputs and market access. If Mavuno grows, a sensible path is to link to KAMIS when online and to work with an existing local partner, not to rebuild those systems.</li>
+  <li><strong>What remains to be proven:</strong> whether farmers who are not being observed find enough value to keep it on their phones and use it in a second week. That is the question the pilot is for.</li>
+</ul>
+
+<h2>7. Live link, hosting and technical checks</h2>
+<h3>Live link and hosting blocker</h3>
+<div class="callout">
+  <p><strong>Temporary live link:</strong> <a href="{{LIVE_URL}}">{{LIVE_URL}}</a></p>
+  <p><strong>What blocked a permanent deployment on sb’s account:</strong> the Vercel CLI in this workspace is logged out. No <code>VERCEL_TOKEN</code> or other Vercel session was available in the environment, so the workspace could not deploy to user <strong>damaker1291</strong>, team <strong>dat_guy</strong>. No login was attempted because it needs a browser.</p>
+  <p><strong>What happened instead:</strong> Vercel CLI’s anonymous temporary deployment was used. It loads the real app on Vercel’s network, but it <strong>expires 60 minutes after the final deploy</strong> and is not on sb’s account.</p>
+  <p><strong>What is needed from sb to keep it live:</strong> add a Vercel token for the account as a project secret named <code>VERCEL_TOKEN</code> in Freebuff (Settings → Project settings → Secrets), or log in with <code>npx vercel login</code> and choose team <code>dat_guy</code>. Then deploy with <code>npx vercel deploy --prod --yes</code>. Never paste the token into chat or a file.</p>
+</div>
+
+<h3>Technical checks run on the final build</h3>
+<table>
+  <tr><th style="width:34%">Check</th><th>Result</th></tr>
+  <tr><td>Offline reload after first load</td><td>Passed. With the browser offline, the app reloaded in Kiswahili with the offline banner, saved price card, saved surplus post and nine sources. Cache held nine files under <code>mavuno-v3</code>.</td></tr>
+  <tr><td>Saved data after reload</td><td>Passed. Language choice, prices and surplus posts survived a reload in the same browser.</td></tr>
+  <tr><td>Shared list link</td><td>Passed. A shared link imported the post into a fresh browser, cleared the address fragment, opened the Surplus tab in received mode, and showed the food with Call and SMS links. An invalid link shows an error message.</td></tr>
+  <tr><td>External requests</td><td>The app loaded no external resources in any test run: no third-party fonts, analytics, images or scripts. The only outside link tried was a <code>tel:</code> link in the charity test; headless Chromium has no dialler.</td></tr>
+  <tr><td>Layout at 320 px</td><td>0 px horizontal overflow on Guide, Prices, Surplus and Sources. Primary controls at least 48 px high; citation chips have a 44 px tap area.</td></tr>
+  <tr><td>Translation keys</td><td>No unresolved or empty translated elements. All 9 sources listed with links; all nine links returned HTTP 200 when checked.</td></tr>
+  <tr><td>Read-aloud code path</td><td>Passed with synthetic English and Kiswahili voices: correct voice choice, full text, active state, stop on second press, disabled state with a clear note when no matching voice exists. Real voice output not heard.</td></tr>
+  <tr><td>App files and tests</td><td>Static HTML, CSS and JavaScript; no build step or runtime dependencies. Playwright tests and round reports are kept in the project folder and excluded from the deployed site.</td></tr>
+</table>
+
+<p class="footer-note">Mavuno adoption report · 16 December 2026 · Prepared for Shaurjesh (“sb”). Agent playtests show interface clarity only. Real farmer adoption is unproven until a supervised pilot with real farmers measures it.</p>
+
+</body>
+</html>

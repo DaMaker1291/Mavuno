@@ -1,0 +1,7 @@
+.test-tools
+.venv
+.vercel
+reports
+scripts
+.git
+.gitignore
