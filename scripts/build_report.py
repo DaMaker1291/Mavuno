@@ -15,6 +15,13 @@ IMAGES = {
     "{{IMG_AFTER_SW}}": "r2-older-farmer-01-first-screen-kiswahili.png",
     "{{IMG_SHARED}}": "r2-charity-worker-01-arrival.png",
     "{{IMG_CHANGE}}": "r2-young-farmer-04-price-change-history.png",
+    "{{IMG_R6_HOME}}": "r6-home-320-en.png",
+    "{{IMG_R6_HOME_SW}}": "r6-home-360-sw.png",
+    "{{IMG_R6_PRICES}}": "r6-prices-reference-360-sw.png",
+    "{{IMG_R6_ENTRY}}": "r6-price-entry-360-sw.png",
+    "{{IMG_R6_HISTORY}}": "r6-price-history-360-sw.png",
+    "{{IMG_R6_ABOUT}}": "r6-about-360-ki.png",
+    "{{IMG_R6_MODAL}}": "r6-language-modal-360-en.png",
 }
 
 def main() -> None:

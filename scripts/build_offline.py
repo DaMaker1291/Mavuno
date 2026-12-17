@@ -19,10 +19,11 @@ def data_uri(path: Path, mime: str) -> str:
 def main() -> None:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    snapshot = (ROOT / "prices-snapshot.js").read_text(encoding="utf-8")
     js = (ROOT / "app.js").read_text(encoding="utf-8")
 
-    if "</script" in js.lower():
-        raise SystemExit("app.js contains a closing script tag and cannot be inlined safely")
+    if "</script" in js.lower() or "</script" in snapshot.lower():
+        raise SystemExit("app script contains a closing script tag and cannot be inlined safely")
 
     offline_csp = (
         "default-src 'self' data:; img-src 'self' data:; "
@@ -46,7 +47,7 @@ def main() -> None:
         flags=re.M,
     )
     html = re.sub(
-        r'^\s*<script src="\./app\.js" defer></script>\s*\n',
+        r'^\s*<script src="\./(?:prices-snapshot\.js|app\.js)" defer></script>\s*\n',
         "",
         html,
         flags=re.M,
@@ -65,7 +66,7 @@ def main() -> None:
     )
     html = html.replace(
         "</body>",
-        "  <script>\n" + js + "\n  </script>\n</body>",
+        "  <script>\n" + snapshot + "\n" + js + "\n  </script>\n</body>",
         1,
     )
     html = (
@@ -74,7 +75,7 @@ def main() -> None:
     )
 
     # Sanity checks: no local file dependencies for the app shell remain.
-    for needle in ('href="./styles.css"', 'src="./app.js"', 'href="./manifest.webmanifest"', 'href="./icons/'):
+    for needle in ('href="./styles.css"', 'src="./app.js"', 'src="./prices-snapshot.js"', 'href="./manifest.webmanifest"', 'href="./icons/'):
         if needle in html:
             raise SystemExit(f"External app-shell reference still present: {needle}")
 

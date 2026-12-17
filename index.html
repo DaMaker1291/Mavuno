@@ -14,6 +14,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Mavuno">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./prices-snapshot.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -53,7 +54,10 @@
       </ul>
       <p class="welcome-choose" data-i18n="welcome.choose">Choose your language</p>
       <div id="welcomeLangs" class="lang-grid" role="group" data-i18n-aria="langGroup" aria-label="Choose language"></div>
-      <button type="button" id="welcomeStart" class="btn btn-primary btn-block" data-i18n="welcome.start">Start using Mavuno</button>
+      <button type="button" id="welcomeStart" class="btn btn-primary btn-block">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5 10 17.5 19.5 7"></path></svg>
+        <span data-i18n="welcome.start">Start using Mavuno</span>
+      </button>
       <p class="welcome-note" data-i18n="welcome.note">Free. Works offline. No login.</p>
     </div>
   </section>
@@ -85,13 +89,97 @@
   <div id="netBanner" class="net-banner" role="status" hidden></div>
 
   <main id="main" tabindex="-1">
-    <section id="view-guide" class="view" aria-labelledby="guideHeading">
+    <section id="view-home" class="view" aria-labelledby="homeHeading">
+      <h1 id="homeHeading" tabindex="-1">
+        <span class="h1-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>
+        </span>
+        <span data-i18n="home.title">Today</span>
+      </h1>
+      <p class="lead" data-i18n="home.lead">Three things to check today.</p>
+
+      <ol class="home-list">
+        <li class="card home-card home-harvest">
+          <div class="home-card-head">
+            <span class="home-icon home-icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"></path><path d="M5 19c3-4 7-7 11-9"></path></svg>
+            </span>
+            <h2 data-i18n="home.harvestTitle">My harvest: store or sell?</h2>
+          </div>
+          <p class="home-text" data-i18n="home.harvestMaize">Maize: dry to 13% moisture or less. Store it dry and sealed in airtight (hermetic) bags. If you cannot dry or store it safely, sell now.</p>
+          <p class="home-text" data-i18n="home.harvestTomato">Tomatoes: ripe fruit keeps 4 to 7 days at 13–15°C. If you cannot keep them cool, sell or share ripe fruit fast.</p>
+          <div class="home-actions">
+            <button type="button" class="btn btn-primary" data-open-guide-crop="maize">
+              <span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26" focusable="false"><path d="M20 5c5 4 7 9 7 15s-2 11-7 15c-5-4-7-9-7-15s2-11 7-15z" fill="#f3c75c"></path><path d="M20 9v20M15 13c2 2 2 5 0 7M25 13c-2 2-2 5 0 7M15 22c2 2 2 4 0 6M25 22c-2 2-2 4 0 6" fill="none" stroke="#6b4200" stroke-width="1.8" stroke-linecap="round"></path><path d="M13 30c-3-2-5-6-5-10 3 1 5 4 6 7M27 30c3-2 5-6 5-10-3 1-5 4-6 7" fill="#2c7a4b"></path></svg></span>
+              <span data-i18n="home.openMaize">Maize guide</span>
+            </button>
+            <button type="button" class="btn btn-secondary" data-open-guide-crop="tomato">
+              <span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26" focusable="false"><circle cx="20" cy="23" r="12" fill="#d94a32"></circle><path d="M20 12c0-4 2-6 5-7M20 12c-2-4-5-5-8-5M20 12c3-1 6-1 9 1M20 12c-3-1-6 0-8 2" fill="none" stroke="#1f7a4a" stroke-width="2.4" stroke-linecap="round"></path><path d="M14 22c1-3 3-5 6-6" fill="none" stroke="#f59a8a" stroke-width="2" stroke-linecap="round"></path></svg></span>
+              <span data-i18n="home.openTomato">Tomato guide</span>
+            </button>
+          </div>
+          <p class="home-source" data-i18n="home.harvestSource">Advice from KALRO, IITA/Aflasafe, CIMMYT and FAO. See About.</p>
+        </li>
+
+        <li class="card home-card home-price">
+          <div class="home-card-head">
+            <span class="home-icon home-icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M9 8h6M9 12h6M12 8v8"></path></svg>
+            </span>
+            <h2 data-i18n="home.priceTitle">What is the price today?</h2>
+          </div>
+          <p class="home-text" data-i18n="home.priceUnknown">Mavuno does not know today's price at your market. Ask traders, then record what you were offered or paid.</p>
+          <p id="homePriceSummary" class="home-summary"></p>
+          <div class="home-actions">
+            <button type="button" class="btn btn-primary" data-goto="prices" data-goto-form="priceAmount">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M9.5 9.5h5M9.5 14.5h5"></path></svg>
+              <span data-i18n="home.recordPrice">Record a price</span>
+            </button>
+            <button type="button" class="btn btn-secondary" data-goto="prices" data-goto-list="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h12M8 12h12M8 18h12"></path><circle cx="4" cy="6" r="1.2"></circle><circle cx="4" cy="12" r="1.2"></circle><circle cx="4" cy="18" r="1.2"></circle></svg>
+              <span data-i18n="home.priceHistory">My price history</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="card home-card home-share">
+          <div class="home-card-head">
+            <span class="home-icon home-icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
+            </span>
+            <h2 data-i18n="home.shareTitle">Who can use spare food?</h2>
+          </div>
+          <p class="home-text" data-i18n="home.shareBody">Post spare food so a school, charity or neighbour can call you.</p>
+          <p id="homeShareSummary" class="home-summary"></p>
+          <div class="home-actions">
+            <button type="button" class="btn btn-primary" data-goto="surplus" data-goto-form="surplusFood">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"></path></svg>
+              <span data-i18n="home.postFood">Post spare food</span>
+            </button>
+          </div>
+        </li>
+      </ol>
+
+      <p class="home-save">
+        <button type="button" class="btn btn-secondary btn-block" data-open-save>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 20h16"></path></svg>
+          <span data-i18n="save.open">How to save this app</span>
+        </button>
+      </p>
+    </section>
+
+    <section id="view-guide" class="view" aria-labelledby="guideHeading" hidden>
       <h1 id="guideHeading" tabindex="-1">
         <span class="h1-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M9 7h7M9 11h5"></path></svg>
         </span>
         <span data-i18n="guide.title">Dry and store food</span>
       </h1>
+
+      <div class="notice notice-soft notice-weather" role="note">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.5 1.5A3.5 3.5 0 0 1 17 15z"></path><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"></path></svg>
+        <p data-i18n="guide.weather">Mavuno does not know this week's weather. Check the sky, listen to the radio forecast or ask your extension officer. Dry and harvest only when rain is not expected.</p>
+      </div>
 
       <div id="guideCards"></div>
 
@@ -110,7 +198,7 @@
         </button>
       </div>
 
-      <p class="footnote" data-i18n="guide.note">Simple steps for maize and tomatoes. Every number comes from a listed source. Mavuno is free. No login. No tracking. Prices and posts stay on this phone.</p>
+      <p class="footnote" data-i18n="guide.note">Simple steps for maize and tomatoes. Every number comes from a listed source. Mavuno is a guide, not a replacement for advice from your extension officer. Free. No login. No tracking. Prices and posts stay on this phone.</p>
     </section>
 
     <section id="view-prices" class="view" aria-labelledby="pricesHeading" hidden>
@@ -120,19 +208,21 @@
         </span>
         <span data-i18n="prices.title">Market price board</span>
       </h1>
-      <p class="lead" data-i18n="prices.lead">Record today's price. See how prices change over days.</p>
+      <p class="lead" data-i18n="prices.lead">Record the price you were offered or paid. See your own price history.</p>
 
       <div class="notice" role="note">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
-        <p data-i18n="prices.disclaimer">Prices here are entered by people on this phone. They are not official or live market prices.</p>
+        <p data-i18n="prices.disclaimer">Mavuno does not know today's price at your market and has no live price feed. Ask traders, then write down what you were offered or paid. Your entries are not official prices.</p>
       </div>
+
+      <section id="priceReference" class="card ref-card" aria-labelledby="refTitle" hidden></section>
 
       <form id="priceForm" class="card form-card" novalidate>
         <h2>
           <span class="h2-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M9 8h6M9 12h6M12 8v8"></path></svg>
           </span>
-          <span data-i18n="prices.formTitle">Add today's price</span>
+          <span data-i18n="prices.formTitle">Record a price you were offered or paid</span>
         </h2>
 
         <fieldset class="field">
@@ -146,19 +236,12 @@
         <fieldset class="field">
           <legend data-i18n="prices.unitLabel">Price for what amount?</legend>
           <div class="seg seg-units">
-            <button type="button" class="seg-btn" data-unit="kg" aria-pressed="false"><span data-i18n="units.kg">1 kg</span></button>
-            <button type="button" class="seg-btn" data-unit="bag90" aria-pressed="true"><span data-i18n="units.bag90">90 kg bag</span></button>
-            <button type="button" class="seg-btn" data-unit="crate" aria-pressed="false"><span data-i18n="units.crate">1 crate</span></button>
-            <button type="button" class="seg-btn" data-unit="bucket" aria-pressed="false"><span data-i18n="units.bucket">1 bucket</span></button>
+            <button type="button" class="seg-btn" data-unit="kg" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v3"></path><path d="M5 19h14l-2-9H7z"></path><path d="M10 10a2 2 0 0 1 4 0"></path></svg><span data-i18n="units.kg">1 kg</span></button>
+            <button type="button" class="seg-btn" data-unit="bag50" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8l-1 4c2 2 3 5 3 8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2c0-3 1-6 3-8z"></path><path d="M9 4h6"></path></svg><span data-i18n="units.bag50">50 kg bag</span></button>
+            <button type="button" class="seg-btn" data-unit="bag90" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8l-1 4c2 2 3 5 3 8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2c0-3 1-6 3-8z"></path><path d="M9 4h6"></path></svg><span data-i18n="units.bag90">90 kg bag</span></button>
           </div>
-          <p class="help unit-help" data-i18n="prices.unitHelp">A crate or bucket can be a different size. If you know the size, write it below. Use the same size each time you compare prices.</p>
+          <p class="help unit-help" data-i18n="prices.unitHelp">Use the same unit each time. A 90 kg bag and a 50 kg bag are not the same.</p>
         </fieldset>
-
-        <div class="field" id="priceSizeField" hidden>
-          <label for="priceSize" data-i18n="prices.sizeLabel">Crate or bucket size (optional)</label>
-          <input id="priceSize" name="size" type="text" maxlength="40" autocomplete="off" data-i18n-ph="prices.sizePh" placeholder="For example: one crate about 20 kg">
-          <p class="help" data-i18n="prices.sizeHelp">Use your own words. No need to weigh it.</p>
-        </div>
 
         <div class="field">
           <label for="priceMarket" data-i18n="prices.marketLabel">Market name</label>
@@ -191,7 +274,8 @@
 
       <datalist id="marketList"></datalist>
 
-      <h2 class="list-title" data-i18n="prices.listTitle">Prices on this phone</h2>
+      <h2 class="list-title" data-i18n="prices.listTitle">My price history on this phone</h2>
+      <p class="help list-note" data-i18n="prices.listNote">Only prices you recorded on this phone. They are not official prices.</p>
       <div id="priceList" class="card-list"></div>
     </section>
 
@@ -206,7 +290,7 @@
 
       <div class="notice notice-soft" role="note">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg>
-        <p data-i18n="surplus.note">No account needed. Posts stay on this phone. Share the list so others can see it.</p>
+        <p data-i18n="surplus.note">No account needed. Mavuno does not find buyers or check posts. Posts stay on this phone. Share the list yourself.</p>
       </div>
 
       <div id="sharedBanner" class="notice notice-shared" role="status" hidden>
@@ -215,7 +299,10 @@
       </div>
 
       <div class="show-form-wrap">
-        <button type="button" id="showFormBtn" class="btn btn-primary btn-block" data-i18n="surplus.showForm">Post your own spare food</button>
+        <button type="button" id="showFormBtn" class="btn btn-primary btn-block">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"></path></svg>
+          <span data-i18n="surplus.showForm">Post your own spare food</span>
+        </button>
       </div>
 
       <form id="surplusForm" class="card form-card" novalidate>
@@ -336,18 +423,68 @@
       </div>
 
       <div class="save-foot">
-        <button type="button" class="btn btn-secondary btn-block" data-open-guide data-i18n="save.back">Back to the guide</button>
+        <button type="button" class="btn btn-secondary btn-block" data-open-home>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>
+          <span data-i18n="save.back">Back to Mavuno</span>
+        </button>
       </div>
     </section>
 
-    <section id="view-sources" class="view" aria-labelledby="sourcesHeading" hidden>
-      <h1 id="sourcesHeading" tabindex="-1">
+    <section id="view-about" class="view" aria-labelledby="aboutHeading" hidden>
+      <h1 id="aboutHeading" tabindex="-1">
         <span class="h1-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 6h12M8 12h12M8 18h12"></path><circle cx="4" cy="6" r="1.2"></circle><circle cx="4" cy="12" r="1.2"></circle><circle cx="4" cy="18" r="1.2"></circle></svg>
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg>
         </span>
-        <span data-i18n="sources.title">Sources</span>
+        <span data-i18n="about.title">About Mavuno</span>
       </h1>
-      <p class="lead" data-i18n="sources.lead">Every number in Mavuno comes from these sources. Links open the original documents, mostly in English.</p>
+      <p class="lead" data-i18n="about.lead">Mavuno is a free offline guide for maize and tomato farmers. It is a guide, not a replacement for advice from your extension officer.</p>
+
+      <div id="draftNotice" class="notice draft-notice" role="note">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+        <div>
+          <strong class="notice-title" data-i18n="about.draftTitle">Language status</strong>
+          <p id="draftNoticeText" data-i18n="about.draftNoticeStd">English and Kiswahili are complete. Gĩkũyũ, Dholuo, Kikamba, Lubukusu and Soomaali are draft translations awaiting review by a local speaker.</p>
+        </div>
+      </div>
+
+      <div class="card about-card">
+        <h2>
+          <span class="h2-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+          </span>
+          <span data-i18n="about.limitsTitle">What Mavuno cannot know</span>
+        </h2>
+        <ul class="limit-list">
+          <li data-i18n="about.limitPrice">Today's price at your market. Ask traders, then record the price you were offered or paid.</li>
+          <li data-i18n="about.limitWeather">This week's weather. Check the sky, listen to the radio forecast or ask your extension officer before you dry or harvest.</li>
+          <li data-i18n="about.limitAflatoxin">Aflatoxin in grain. Aflatoxin cannot be seen or smelled. Do not eat or sell mouldy grain. Ask your extension officer.</li>
+          <li data-i18n="about.limitPests">Pests and crop diseases. Ask your extension officer for the right treatment and the safe use of chemicals.</li>
+        </ul>
+      </div>
+
+      <div class="card about-card">
+        <h2>
+          <span class="h2-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="6" y="10" width="12" height="10" rx="2"></rect><path d="M9 10V7a3 3 0 0 1 6 0v3"></path></svg>
+          </span>
+          <span data-i18n="about.trustTitle">Your phone and your privacy</span>
+        </h2>
+        <p class="about-text" data-i18n="about.trustBody">Mavuno is free. No login. No ads. No tracking. No internet permission in the Android app. Prices, posts and settings stay on this phone.</p>
+      </div>
+
+      <div class="card about-card">
+        <h2>
+          <span class="h2-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M9 8h6M9 12h6M12 8v8"></path></svg>
+          </span>
+          <span data-i18n="about.pricesTitle">About prices</span>
+        </h2>
+        <p class="about-text" data-i18n="about.pricesBody">WFP reference prices are wholesale prices collected on the date shown. They are not farmgate prices or today's local price. All other prices are entries made on this phone.</p>
+        <p class="about-text" data-i18n="about.noFeed">Mavuno has no live official price feed. Enter the price you were offered or paid.</p>
+      </div>
+
+      <h2 class="list-title" data-i18n="about.sourcesTitle">Where this advice comes from</h2>
+      <p class="help" data-i18n="sources.lead">Every number in Mavuno comes from these sources. Links open the original documents, mostly in English.</p>
       <p class="help" data-i18n="sources.note">Titles stay in their original language. Figures marked “about” are rounded or approximate.</p>
       <ol id="sourcesList" class="sources-list"></ol>
       <p class="save-entry">
@@ -361,9 +498,9 @@
 
   <nav class="tabbar" id="tabbar" data-i18n-aria="navGroup" aria-label="Sections">
     <div class="tabbar-inner">
-      <button type="button" class="tab" data-tab="guide" aria-controls="view-guide" aria-current="page">
-        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M9 7h7M9 11h5"></path></svg>
-        <span class="tab-label" data-i18n="nav.guide">Guide</span>
+      <button type="button" class="tab" data-tab="home" aria-controls="view-home" aria-current="page">
+        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>
+        <span class="tab-label" data-i18n="nav.home">Home</span>
       </button>
       <button type="button" class="tab" data-tab="prices" aria-controls="view-prices">
         <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M9 8h6M9 12h6M12 8v8"></path></svg>
@@ -373,9 +510,9 @@
         <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
         <span class="tab-label" data-i18n="nav.surplus">Surplus</span>
       </button>
-      <button type="button" class="tab" data-tab="sources" aria-controls="view-sources">
-        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h12M8 12h12M8 18h12"></path><circle cx="4" cy="6" r="1.2"></circle><circle cx="4" cy="12" r="1.2"></circle><circle cx="4" cy="18" r="1.2"></circle></svg>
-        <span class="tab-label" data-i18n="nav.sources">Sources</span>
+      <button type="button" class="tab" data-tab="about" aria-controls="view-about">
+        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg>
+        <span class="tab-label" data-i18n="nav.about">About</span>
       </button>
     </div>
   </nav>
@@ -388,7 +525,8 @@
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg>
         </button>
       </div>
-      <div id="langList" class="lang-grid"></div>
+      <div id="langList" class="lang-grid" role="group" data-i18n-aria="langGroup" aria-label="Choose language"></div>
+      <p class="modal-note" data-i18n="langPicker.draftNote">Gĩkũyũ, Dholuo, Kikamba, Lubukusu and Soomaali are draft translations awaiting a local speaker review.</p>
     </div>
   </div>
 
