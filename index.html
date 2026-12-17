@@ -56,6 +56,7 @@
           <p id="installHint" data-i18n="install.hint">In your browser menu, tap Add to Home screen.</p>
         </div>
         <button type="button" class="btn btn-amber" id="installBtn" data-i18n="install.button" hidden>Install app</button>
+        <button type="button" class="btn btn-secondary" data-open-save data-i18n="install.help">Save this app</button>
       </div>
 
       <p class="footnote" data-i18n="guide.note">Simple steps for maize and tomatoes. Every number comes from a listed source. Mavuno is free. No login. No tracking. Prices and posts stay on this phone.</p>
@@ -89,8 +90,14 @@
             <button type="button" class="seg-btn" data-unit="crate" aria-pressed="false"><span data-i18n="units.crate">1 crate</span></button>
             <button type="button" class="seg-btn" data-unit="bucket" aria-pressed="false"><span data-i18n="units.bucket">1 bucket</span></button>
           </div>
-          <p class="help unit-help" data-i18n="prices.unitHelp">A crate or bucket can be a different size. Use the same size each time you compare prices.</p>
+          <p class="help unit-help" data-i18n="prices.unitHelp">A crate or bucket can be a different size. If you know the size, write it below. Use the same size each time you compare prices.</p>
         </fieldset>
+
+        <div class="field" id="priceSizeField" hidden>
+          <label for="priceSize" data-i18n="prices.sizeLabel">Crate or bucket size (optional)</label>
+          <input id="priceSize" name="size" type="text" maxlength="40" autocomplete="off" data-i18n-ph="prices.sizePh" placeholder="For example: one crate about 20 kg">
+          <p class="help" data-i18n="prices.sizeHelp">Use your own words. No need to weigh it.</p>
+        </div>
 
         <div class="field">
           <label for="priceMarket" data-i18n="prices.marketLabel">Market name</label>
@@ -135,7 +142,11 @@
 
       <div id="sharedBanner" class="notice notice-shared" role="status" hidden>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>
-        <p data-i18n="surplus.sharedBanner">Shared with you. Posts marked “Shared with you” came from someone else.</p>
+        <p data-i18n="surplus.sharedBanner">Shared with you. Posts with a blue label came from someone else.</p>
+      </div>
+
+      <div class="show-form-wrap">
+        <button type="button" id="showFormBtn" class="btn btn-primary btn-block" data-i18n="surplus.showForm">Post your own spare food</button>
       </div>
 
       <form id="surplusForm" class="card form-card" novalidate>
@@ -160,6 +171,16 @@
         </div>
 
         <div class="field">
+          <label for="surplusContact" data-i18n="surplus.contactLabel">Contact name (optional)</label>
+          <input id="surplusContact" name="contact" type="text" maxlength="40" autocomplete="off" data-i18n-ph="surplus.contactPh" placeholder="For example: Mary">
+        </div>
+
+        <div class="field">
+          <label for="surplusPickup" data-i18n="surplus.pickupLabel">Pickup time (optional)</label>
+          <input id="surplusPickup" name="pickup" type="text" maxlength="60" autocomplete="off" data-i18n-ph="surplus.pickupPh" placeholder="For example: today before 6 pm">
+        </div>
+
+        <div class="field">
           <label for="surplusPhone" data-i18n="surplus.phoneLabel">Phone number</label>
           <input id="surplusPhone" name="phone" type="tel" inputmode="tel" maxlength="24" autocomplete="off" data-i18n-ph="surplus.phonePh" placeholder="For example: 0712 345 678" aria-describedby="surplusPhoneHelp surplusPhoneError">
           <p class="help" id="surplusPhoneHelp" data-i18n="surplus.phoneHelp">People will see this number and call or send SMS.</p>
@@ -174,11 +195,13 @@
       <h2 class="list-title" data-i18n="surplus.listTitle">Food to share</h2>
       <div id="surplusList" class="card-list"></div>
 
-      <div class="show-form-wrap">
-        <button type="button" id="showFormBtn" class="btn btn-secondary btn-block" data-i18n="surplus.showForm">Post your own spare food</button>
+      <div id="collectedWrap" class="collected-wrap" hidden>
+        <button type="button" id="collectedToggle" class="btn btn-secondary btn-block" aria-expanded="false" aria-controls="collectedList"></button>
+        <div id="collectedList" class="card-list" hidden></div>
       </div>
 
       <div id="surplusActions" class="share-box" hidden>
+        <p class="share-warning" data-i18n="surplus.shareHelp">These buttons share available food only, not collected food or one post. Anyone with the link can see the phone numbers.</p>
         <div class="share-actions">
           <button type="button" id="shareListBtn" class="btn btn-secondary">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
@@ -189,7 +212,43 @@
             <span data-i18n="surplus.smsList">Send whole list by SMS</span>
           </a>
         </div>
-        <p class="help share-help" data-i18n="surplus.shareHelp">These buttons share the whole list, not one post. Anyone with the link can see the phone numbers.</p>
+      </div>
+    </section>
+
+    <section id="view-save" class="view" aria-labelledby="saveHeading" hidden>
+      <h1 id="saveHeading" tabindex="-1" data-i18n="save.title">Save this app</h1>
+      <p class="lead" data-i18n="save.lead">Two ways to keep Mavuno on your phone. Both work without internet after the first load.</p>
+
+      <div class="card save-card">
+        <h2 data-i18n="save.installTitle">1. Put Mavuno on your home screen</h2>
+        <ol class="save-steps">
+          <li data-i18n="save.step1">Open Mavuno in Chrome on your phone.</li>
+          <li data-i18n="save.step2">Tap the three dots at the top right.</li>
+          <li data-i18n="save.step3">Tap “Add to Home screen” or “Install app”.</li>
+          <li data-i18n="save.step4">Tap “Install” or “Add”. The Mavuno icon will show on your home screen.</li>
+          <li data-i18n="save.step5">Open it from the home screen. It works without internet.</li>
+        </ol>
+        <p class="help" data-i18n="save.iphone">On an iPhone: tap Share, then “Add to Home Screen”.</p>
+      </div>
+
+      <div class="card save-card">
+        <h2 data-i18n="save.fileTitle">2. Keep Mavuno as a file on your phone</h2>
+        <ol class="save-steps">
+          <li data-i18n="save.fileStep1">Tap the first download button below for the one-file version. It is one file with the whole app inside.</li>
+          <li data-i18n="save.fileStep2">Save it in Files or Downloads. Do not delete it.</li>
+          <li data-i18n="save.fileStep3">Open the file. If your phone asks, choose Chrome or another browser.</li>
+          <li data-i18n="save.fileStep4">Mavuno opens with no internet. To share it, send the file to someone else by Bluetooth or WhatsApp.</li>
+        </ol>
+        <div class="download-links http-only">
+          <a class="btn btn-primary btn-block" href="./download/mavuno-offline.html" download data-i18n="save.downloadHtml">Download Mavuno offline (one file)</a>
+          <a class="btn btn-amber btn-block" href="./download/Mavuno.apk" download type="application/vnd.android.package-archive" data-i18n="save.downloadApk">Download the Android app (APK)</a>
+          <p class="help" data-i18n="save.apkHelp">The APK is for Android phones. If your phone asks, allow “Install unknown apps” for your browser. The one-file version above works on more phones.</p>
+        </div>
+        <p class="file-note file-only" data-i18n="save.fileNote">You are using the one-file copy of Mavuno. Keep this file in Files. Send the same file to share it with someone else.</p>
+      </div>
+
+      <div class="save-foot">
+        <button type="button" class="btn btn-secondary btn-block" data-open-guide data-i18n="save.back">Back to the guide</button>
       </div>
     </section>
 
@@ -198,6 +257,9 @@
       <p class="lead" data-i18n="sources.lead">Every number in Mavuno comes from these sources. Links open the original documents, mostly in English.</p>
       <p class="help" data-i18n="sources.note">Titles stay in their original language. Figures marked “about” are rounded or approximate.</p>
       <ol id="sourcesList" class="sources-list"></ol>
+      <p class="save-entry">
+        <button type="button" class="btn btn-secondary btn-block" data-open-save data-i18n="save.open">How to save this app</button>
+      </p>
     </section>
   </main>
 

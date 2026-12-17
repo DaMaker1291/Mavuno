@@ -2,4 +2,7 @@
 .venv/
 node_modules/
 reports/playtests/shots/
+reports/shots/
 .vercel
+
+.apk-build/

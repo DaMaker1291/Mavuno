@@ -5,3 +5,5 @@ reports
 scripts
 .git
 .gitignore
+android
+.apk-build

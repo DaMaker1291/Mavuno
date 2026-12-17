@@ -309,7 +309,10 @@ var STRINGS = {
     install: {
       title: 'Install Mavuno on your phone',
       hint: 'In your browser menu, tap Add to Home screen.',
-      button: 'Install app'
+      button: 'Install app',
+      help: 'Save this app',
+      installedTitle: 'Mavuno is ready on your phone',
+      installedHint: 'Open Mavuno from your home screen. It works without internet.'
     },
     guide: {
       title: 'Dry and store food',
@@ -342,7 +345,11 @@ var STRINGS = {
       marketPh: 'For example: Nakuru',
       priceLabel: 'Price in KSh',
       pricePh: 'For example: 4500',
-      unitHelp: 'A crate or bucket can be a different size. Use the same size each time you compare prices.',
+      unitHelp: 'A crate or bucket can be a different size. If you know the size, write it below. Use the same size each time you compare prices.',
+      sizeLabel: 'Crate or bucket size (optional)',
+      sizePh: 'For example: one crate about 20 kg',
+      sizeHelp: 'Use your own words. No need to weigh it.',
+      sizeShown: 'Size: {size}',
       dateToggle: 'Change date (optional)',
       dateLabel: 'Date',
       save: 'Save price',
@@ -351,7 +358,7 @@ var STRINGS = {
       listTitle: 'Prices on this phone',
       emptyTitle: 'No prices yet.',
       emptyBody: 'Add the first price above. It stays on this phone.',
-      first: 'First price for this market. Add a price on another day to see the change.',
+      first: 'Only price so far for this market. Add a price on another day to see the change.',
       up: 'Up {amount} since {date}',
       down: 'Down {amount} since {date}',
       same: 'No change since {date}',
@@ -383,11 +390,17 @@ var STRINGS = {
       phoneLabel: 'Phone number',
       phonePh: 'For example: 0712 345 678',
       phoneHelp: 'People will see this number and call or send SMS.',
+      contactLabel: 'Contact name (optional)',
+      contactPh: 'For example: Mary',
+      pickupLabel: 'Pickup time (optional)',
+      pickupPh: 'For example: today before 6 pm',
       post: 'Post food',
       postedStatus: 'Food posted on this phone.',
       listTitle: 'Food to share',
       emptyTitle: 'No food posted yet.',
-      emptyBody: 'When you post food, it shows here until you remove it.',
+      emptyBody: 'When you post food, it shows here until you mark it collected or remove it.',
+      emptyAvailableTitle: 'No food available now.',
+      emptyAvailableBody: 'Collected food is hidden. Tap “Show collected” to see it.',
       call: 'Call',
       sms: 'SMS',
       callAria: 'Call {phone}',
@@ -396,15 +409,27 @@ var STRINGS = {
       confirmRemove: 'Remove this post?',
       removed: 'Post removed.',
       postedOn: 'Posted {date}',
+      contactLine: 'Ask for: {name}',
+      pickupLine: 'Pickup: {time}',
+      stillAvailable: 'Still available',
+      collectedBadge: 'Collected',
+      markCollected: 'Mark as collected',
+      markAvailable: 'Mark as still available',
+      markedCollected: 'Marked as collected. It is hidden now.',
+      markedAvailable: 'Marked as still available.',
+      showCollected: 'Show collected ({n})',
+      hideCollected: 'Hide collected ({n})',
       sharedTag: 'Shared with you',
-      sharedBanner: 'Shared with you. Posts marked “Shared with you” came from someone else.',
+      sharedBanner: 'Shared with you. Posts with a blue label came from someone else.',
       showForm: 'Post your own spare food',
       shareList: 'Share whole list',
       smsList: 'Send whole list by SMS',
-      shareHelp: 'These buttons share the whole list, not one post. Anyone with the link can see the phone numbers.',
+      shareHelp: 'These buttons share available food only, not collected food or one post. Anyone with the link can see the phone numbers.',
       shareCopied: 'List link copied. Send it to someone you trust.',
+      listTextCopied: 'Food list copied. Send it to someone you trust.',
       shareFailed: 'Could not share. Try again.',
       nothingToShare: 'Post food first.',
+      nothingAvailable: 'No available food to share.',
       imported: 'Food posts added from a shared list: {n}',
       importInvalid: 'This shared list link is not valid.',
       shareTitle: 'Mavuno — food to share',
@@ -416,6 +441,28 @@ var STRINGS = {
       errPlace: 'Enter the place.',
       errPhone: 'Enter a phone number with 7 to 15 digits.',
       savedFail: 'Could not save on this phone. Check your browser storage settings.'
+    },
+    save: {
+      title: 'Save this app',
+      lead: 'Two ways to keep Mavuno on your phone. Both work without internet after the first load.',
+      installTitle: '1. Put Mavuno on your home screen',
+      step1: 'Open Mavuno in Chrome on your phone.',
+      step2: 'Tap the three dots at the top right.',
+      step3: 'Tap “Add to Home screen” or “Install app”.',
+      step4: 'Tap “Install” or “Add”. The Mavuno icon will show on your home screen.',
+      step5: 'Open it from the home screen. It works without internet.',
+      iphone: 'On an iPhone: tap Share, then “Add to Home Screen”.',
+      fileTitle: '2. Keep Mavuno as a file on your phone',
+      fileStep1: 'Tap the first download button below for the one-file version. It is one file with the whole app inside.',
+      fileStep2: 'Save it in Files or Downloads. Do not delete it.',
+      fileStep3: 'Open the file. If your phone asks, choose Chrome or another browser.',
+      fileStep4: 'Mavuno opens with no internet. To share it, send the file to someone else by Bluetooth or WhatsApp.',
+      downloadHtml: 'Download Mavuno offline (one file)',
+      downloadApk: 'Download the Android app (APK)',
+      apkHelp: 'The APK is for Android phones. If your phone asks, allow “Install unknown apps” for your browser. The one-file version above works on more phones.',
+      fileNote: 'You are using the one-file copy of Mavuno. Keep this file in Files. Send this same file to share it with someone else.',
+      back: 'Back to the guide',
+      open: 'How to save this app'
     },
     common: { storageError: 'Could not save on this phone. Check that private browsing is off and storage is not full.' }
   },
@@ -435,7 +482,10 @@ var STRINGS = {
     install: {
       title: 'Sakinisha Mavuno kwenye simu yako',
       hint: 'Kwenye menyu ya kivinjari, gusa Ongeza kwenye skrini ya kwanza.',
-      button: 'Sakinisha programu'
+      button: 'Sakinisha programu',
+      help: 'Hifadhi programu hii',
+      installedTitle: 'Mavuno iko tayari kwenye simu yako',
+      installedHint: 'Ifungue Mavuno kutoka skrini ya kwanza. Inafanya kazi bila mtandao.'
     },
     guide: {
       title: 'Kausha na kuhifadhi chakula',
@@ -468,7 +518,11 @@ var STRINGS = {
       marketPh: 'Kwa mfano: Nakuru',
       priceLabel: 'Bei (KSh)',
       pricePh: 'Kwa mfano: 4500',
-      unitHelp: 'Kreti au ndoo inaweza kuwa na ukubwa tofauti. Tumia ukubwa huo huo kila unapolinganisha bei.',
+      unitHelp: 'Kreti au ndoo inaweza kuwa na ukubwa tofauti. Ukiujua ukubwa, uandike hapa chini. Tumia ukubwa huo huo kila unapolinganisha bei.',
+      sizeLabel: 'Ukubwa wa kreti au ndoo (si lazima)',
+      sizePh: 'Kwa mfano: kreti moja takriban kilo 20',
+      sizeHelp: 'Tumia maneno yako mwenyewe. Hakuna haja ya kupima.',
+      sizeShown: 'Ukubwa: {size}',
       dateToggle: 'Badilisha tarehe (si lazima)',
       dateLabel: 'Tarehe',
       save: 'Hifadhi bei',
@@ -477,7 +531,7 @@ var STRINGS = {
       listTitle: 'Bei zilizohifadhiwa kwenye simu hii',
       emptyTitle: 'Hakuna bei bado.',
       emptyBody: 'Ongeza bei ya kwanza hapo juu. Inabaki kwenye simu hii.',
-      first: 'Bei ya kwanza kwa soko hili. Ongeza bei ya siku nyingine kuona mabadiliko.',
+      first: 'Bei pekee kwa soko hili hadi sasa. Ongeza bei ya siku nyingine kuona mabadiliko.',
       up: 'Imepanda {amount} tangu {date}',
       down: 'Imeshuka {amount} tangu {date}',
       same: 'Hakuna mabadiliko tangu {date}',
@@ -509,11 +563,17 @@ var STRINGS = {
       phoneLabel: 'Namba ya simu',
       phonePh: 'Kwa mfano: 0712 345 678',
       phoneHelp: 'Watu wataona namba hii na kupiga simu au kutuma SMS.',
+      contactLabel: 'Jina la mtu (si lazima)',
+      contactPh: 'Kwa mfano: Mary',
+      pickupLabel: 'Muda wa kuchukua (si lazima)',
+      pickupPh: 'Kwa mfano: leo kabla ya saa 12 jioni',
       post: 'Tangaza chakula',
       postedStatus: 'Chakula kimetangazwa kwenye simu hii.',
       listTitle: 'Chakula cha kushiriki',
       emptyTitle: 'Hakuna chakula kilichotangazwa bado.',
-      emptyBody: 'Ukitangaza chakula, kitaonekana hapa hadi ukiondoe.',
+      emptyBody: 'Ukitangaza chakula, kitaonekana hapa hadi ukiweka kama imechukuliwa au ukiondoe.',
+      emptyAvailableTitle: 'Hakuna chakula kinachopatikana sasa.',
+      emptyAvailableBody: 'Chakula kilichochukuliwa kimefichwa. Gusa “Onyesha zilizochukuliwa” ili kukiona.',
       call: 'Piga simu',
       sms: 'SMS',
       callAria: 'Piga simu kwa {phone}',
@@ -522,15 +582,27 @@ var STRINGS = {
       confirmRemove: 'Ondoa chapisho hili?',
       removed: 'Chapisho limeondolewa.',
       postedOn: 'Imetangazwa {date}',
+      contactLine: 'Muulize: {name}',
+      pickupLine: 'Kuchukua: {time}',
+      stillAvailable: 'Bado inapatikana',
+      collectedBadge: 'Imechukuliwa',
+      markCollected: 'Weka kama imechukuliwa',
+      markAvailable: 'Weka kama bado inapatikana',
+      markedCollected: 'Imewekwa kama imechukuliwa. Imefichwa sasa.',
+      markedAvailable: 'Imewekwa kama bado inapatikana.',
+      showCollected: 'Onyesha zilizochukuliwa ({n})',
+      hideCollected: 'Ficha zilizochukuliwa ({n})',
       sharedTag: 'Imelekezwa kwako',
-      sharedBanner: 'Imelekezwa kwako. Machapisho yenye alama “Imelekezwa kwako” yalitoka kwa mtu mwingine.',
+      sharedBanner: 'Imelekezwa kwako. Yenye lebo ya bluu ni ya mtu mwingine.',
       showForm: 'Tangaza chakula chako cha ziada',
       shareList: 'Shiriki orodha yote',
       smsList: 'Tuma orodha yote kwa SMS',
-      shareHelp: 'Vifungo hivi vinashiriki orodha yote, si chapisho moja. Yeyote mwenye kiungo anaweza kuona namba za simu.',
+      shareHelp: 'Vifungo hivi vinashiriki chakula kinachopatikana tu, si kilichochukuliwa au chapisho moja. Yeyote mwenye kiungo anaweza kuona namba za simu.',
       shareCopied: 'Kiungo cha orodha kimenakiliwa. Kitumie mtu unayemwamini.',
+      listTextCopied: 'Orodha ya chakula imenakiliwa. Itumie kwa mtu unayemwamini.',
       shareFailed: 'Imeshindikana kushiriki. Jaribu tena.',
       nothingToShare: 'Tangaza chakula kwanza.',
+      nothingAvailable: 'Hakuna chakula kinachopatikana kushiriki.',
       imported: 'Machapisho ya chakula yaliyoongezwa kutoka orodha iliyoshirikiwa: {n}',
       importInvalid: 'Kiungo hiki cha orodha si sahihi.',
       shareTitle: 'Mavuno — chakula cha kushiriki',
@@ -542,6 +614,28 @@ var STRINGS = {
       errPlace: 'Weka mahali.',
       errPhone: 'Weka namba ya simu yenye tarakimu 7 hadi 15.',
       savedFail: 'Imeshindikana kuhifadhi kwenye simu hii. Angalia mipangilio ya kuhifadhi ya kivinjari.'
+    },
+    save: {
+      title: 'Hifadhi programu hii',
+      lead: 'Njia mbili za kuweka Mavuno kwenye simu yako. Zote zinafanya kazi bila mtandao baada ya kufunguliwa mara ya kwanza.',
+      installTitle: '1. Weka Mavuno kwenye skrini ya kwanza',
+      step1: 'Fungua Mavuno kwenye Chrome kwenye simu yako.',
+      step2: 'Gusa nukta tatu juu kulia.',
+      step3: 'Gusa “Ongeza kwenye skrini ya kwanza” au “Sakinisha programu”.',
+      step4: 'Gusa “Sakinisha” au “Ongeza”. Alama ya Mavuno itaonekana kwenye skrini ya kwanza.',
+      step5: 'Ifungue kutoka skrini ya kwanza. Inafanya kazi bila mtandao.',
+      iphone: 'Kwenye iPhone: gusa Shiriki, kisha “Ongeza kwenye skrini ya kwanza”.',
+      fileTitle: '2. Hifadhi Mavuno kama faili kwenye simu yako',
+      fileStep1: 'Gusa kitufe cha kwanza cha kupakua hapa chini kwa faili moja. Ni faili moja yenye programu yote ndani yake.',
+      fileStep2: 'Ihifadhi kwenye Faili au Vipakuliwa (Downloads). Usiifute.',
+      fileStep3: 'Fungua faili. Simu ikiuliza, chagua Chrome au kivinjari kingine.',
+      fileStep4: 'Mavuno hufunguka bila mtandao. Ili kushiriki, tuma faili kwa mtu mwingine kwa Bluetooth au WhatsApp.',
+      downloadHtml: 'Pakua Mavuno bila mtandao (faili moja)',
+      downloadApk: 'Pakua programu ya Android (APK)',
+      apkHelp: 'APK ni kwa simu za Android. Simu ikiuliza, ruhusu “Sakinisha programu zisizojulikana” kwa kivinjari chako. Faili moja hufanya kazi kwenye simu nyingi zaidi.',
+      fileNote: 'Unatumia nakala ya faili moja ya Mavuno. Ihifadhi kwenye Faili. Tuma faili hii hii kushiriki na mtu mwingine.',
+      back: 'Rudi kwenye mwongozo',
+      open: 'Jinsi ya kuhifadhi programu hii'
     },
     common: { storageError: 'Imeshindikana kuhifadhi kwenye simu hii. Angalia kuwa kuvinjari kwa faragha hakijawashwa na kumbukumbu haijajaa.' }
   }
@@ -563,6 +657,7 @@ var state = {
   priceUnit: 'bag90',
   priceUnitTouched: false,
   hideSurplusForm: false,
+  showCollected: false,
   openHistory: new Set(),
   toastTimer: null
 };
@@ -762,6 +857,7 @@ function loadPrices() {
       unit: p.unit,
       market: market,
       price: Math.round(price * 100) / 100,
+      size: cleanText(p.size, 40),
       date: date,
       enteredAt: Number(p.enteredAt) || 0
     });
@@ -779,7 +875,13 @@ function postFromShared(o, isShared) {
   var id = (typeof o.i === 'string' && /^[a-zA-Z0-9_-]{1,48}$/.test(o.i)) ? o.i : makeId('s');
   var ts = (typeof o.t === 'number') ? o.t : Date.parse(o.t);
   if (!isFinite(ts) || ts <= 0) ts = Date.now();
-  return { id: id, food: food, qty: qty, place: place, phone: phone, postedAt: ts, shared: !!isShared };
+  var contact = cleanText(o.a != null ? o.a : o.contact, 40);
+  var pickup = cleanText(o.w != null ? o.w : o.pickup, 60);
+  var collected = o.c === true || o.collected === true;
+  return {
+    id: id, food: food, qty: qty, place: place, phone: phone,
+    contact: contact, pickup: pickup, postedAt: ts, shared: !!isShared, collected: collected
+  };
 }
 
 function loadPosts() {
@@ -788,7 +890,7 @@ function loadPosts() {
   var out = [];
   raw.forEach(function (p) {
     if (!p || typeof p !== 'object') return;
-    var post = postFromShared({ i: p.id, f: p.food, q: p.qty, p: p.place, n: p.phone, t: p.postedAt }, p.shared === true);
+    var post = postFromShared({ i: p.id, f: p.food, q: p.qty, p: p.place, n: p.phone, t: p.postedAt, a: p.contact, w: p.pickup, c: p.collected }, p.shared === true);
     if (post) out.push(post);
   });
   return out.slice(-500);
@@ -855,7 +957,20 @@ function applyLanguage() {
   renderSurplusList();
   renderSources();
   updateNetUI();
+  applyInstalledCopy();
   if (state.tab === 'guide') refreshSpeakButtons();
+}
+
+function applyInstalledCopy() {
+  if (!isStandalone()) return;
+  var card = $('installCard');
+  if (!card) return;
+  var heading = card.querySelector('h2');
+  var hint = $('installHint');
+  var btn = $('installBtn');
+  if (heading) heading.textContent = t('install.installedTitle');
+  if (hint) hint.textContent = t('install.installedHint');
+  if (btn) btn.hidden = true;
 }
 
 function setLanguage(lang) {
@@ -877,7 +992,7 @@ function hidePermanentMessages() {
       el.textContent = '';
     }
   });
-  ['priceMarket', 'priceAmount', 'priceDate', 'surplusFood', 'surplusQty', 'surplusPlace', 'surplusPhone'].forEach(function (id) {
+  ['priceMarket', 'priceAmount', 'priceDate', 'priceSize', 'surplusFood', 'surplusQty', 'surplusPlace', 'surplusContact', 'surplusPickup', 'surplusPhone'].forEach(function (id) {
     var el = $(id);
     if (el) el.removeAttribute('aria-invalid');
   });
@@ -1090,6 +1205,12 @@ function updatePriceChoiceButtons() {
   });
 }
 
+function updatePriceSizeField() {
+  var show = state.priceUnit === 'crate' || state.priceUnit === 'bucket';
+  if (els.priceSizeField) els.priceSizeField.hidden = !show;
+  if (!show && els.priceSize) els.priceSize.value = '';
+}
+
 function renderPriceList() {
   if (!els.priceList) return;
   var groups = groupsForPrices();
@@ -1138,6 +1259,7 @@ function renderPriceList() {
           '<p class="eyebrow">' + esc(t('crops.' + g.crop)) + '</p>' +
           '<h3>' + esc(latest.market) + '</h3>' +
           '<p class="price-unit">' + esc(t('unitPrice.' + g.unit)) + '</p>' +
+          (latest.size ? '<p class="price-size">' + esc(t('prices.sizeShown', { size: latest.size })) + '</p>' : '') +
         '</div>' +
       '</div>' +
       '<p class="price-big">' + esc(money(latest.price)) + '</p>' +
@@ -1221,6 +1343,7 @@ function handlePriceSubmit(event) {
     return;
   }
 
+  var rawSize = (state.priceUnit === 'crate' || state.priceUnit === 'bucket') && els.priceSize ? cleanText(els.priceSize.value, 40) : '';
   var marketKey = normMarket(market);
   var existing = null;
   for (var i = 0; i < state.prices.length; i++) {
@@ -1230,6 +1353,7 @@ function handlePriceSubmit(event) {
       break;
     }
   }
+  var size = rawSize || (existing && existing.size ? existing.size : '');
 
   var entry = {
     id: existing ? existing.id : makeId('pr'),
@@ -1237,6 +1361,7 @@ function handlePriceSubmit(event) {
     unit: state.priceUnit,
     market: market,
     price: Math.round(amount * 100) / 100,
+    size: size,
     date: date,
     enteredAt: Date.now()
   };
@@ -1258,6 +1383,7 @@ function handlePriceSubmit(event) {
 
   state.prices = next;
   els.priceAmount.value = '';
+  if (els.priceSize) els.priceSize.value = '';
   els.priceDate.value = todayISO();
   if (els.priceDateDetails) els.priceDateDetails.open = false;
   els.priceStatus.textContent = existing ? t('prices.updatedToday') : t('prices.saved');
@@ -1275,6 +1401,8 @@ function buildListText(posts) {
     lines.push('');
     lines.push((index + 1) + '. ' + p.food + ' — ' + p.qty);
     lines.push(p.place);
+    if (p.contact) lines.push(t('surplus.contactLine', { name: p.contact }));
+    if (p.pickup) lines.push(t('surplus.pickupLine', { time: p.pickup }));
     lines.push(p.phone);
   });
   return lines.join('\n');
@@ -1288,6 +1416,10 @@ function sortedPosts() {
   return state.posts.slice().sort(function (a, b) {
     return b.postedAt - a.postedAt;
   });
+}
+
+function shareablePosts() {
+  return sortedPosts().filter(function (p) { return p.collected !== true; });
 }
 
 function updateSurplusMode() {
@@ -1308,44 +1440,123 @@ function revealCard(container, attr, key) {
   }
 }
 
+function surplusCardHtml(p) {
+  var isCollected = p.collected === true;
+  var tags = '';
+  if (p.shared) tags += '<span class="shared-pill">' + esc(t('surplus.sharedTag')) + '</span>';
+  tags += '<span class="status-pill' + (isCollected ? ' is-collected' : '') + '">' + esc(isCollected ? t('surplus.collectedBadge') : t('surplus.stillAvailable')) + '</span>';
+  var details = '';
+  if (p.contact) details += '<p class="surplus-detail">' + esc(t('surplus.contactLine', { name: p.contact })) + '</p>';
+  if (p.pickup) details += '<p class="surplus-detail">' + esc(t('surplus.pickupLine', { time: p.pickup })) + '</p>';
+  var actions = '';
+  if (!isCollected) {
+    actions = '<div class="surplus-actions">' +
+      '<a class="btn btn-call" href="' + esc(telHref(p.phone)) + '" aria-label="' + esc(t('surplus.callAria', { phone: p.phone })) + '">' + esc(t('surplus.call')) + '</a>' +
+      '<a class="btn btn-sms" href="' + esc(smsHref(p.phone, buildPostSmsBody(p))) + '" aria-label="' + esc(t('surplus.smsAria', { phone: p.phone })) + '">' + esc(t('surplus.sms')) + '</a>' +
+    '</div>';
+  }
+  return '<article class="card surplus-card' + (isCollected ? ' is-collected' : '') + '" data-post-id="' + esc(p.id) + '">' +
+    '<div class="surplus-head">' +
+      '<h3>' + esc(p.food) + '</h3>' +
+      '<span class="qty-badge">' + esc(p.qty) + '</span>' +
+    '</div>' +
+    '<div class="surplus-tags">' + tags + '</div>' +
+    '<p class="surplus-place">' + esc(p.place) + '</p>' +
+    details +
+    '<p class="meta-line">' + esc(t('surplus.postedOn', { date: fmtDateObj(new Date(p.postedAt)) })) + '</p>' +
+    '<p class="surplus-phone">' + esc(p.phone) + '</p>' +
+    actions +
+    '<div class="surplus-foot">' +
+      '<button type="button" class="btn btn-secondary btn-small btn-toggle" data-toggle-collected="' + esc(p.id) + '" aria-pressed="' + (isCollected ? 'true' : 'false') + '">' + esc(isCollected ? t('surplus.markAvailable') : t('surplus.markCollected')) + '</button>' +
+      '<button type="button" class="btn btn-ghost btn-small" data-remove-post="' + esc(p.id) + '">' + esc(t('surplus.remove')) + '</button>' +
+    '</div>' +
+  '</article>';
+}
+
 function renderSurplusList() {
   if (!els.surplusList) return;
-  var posts = sortedPosts();
-  var sharedCount = posts.filter(function (p) { return p.shared === true; }).length;
+  var allPosts = sortedPosts();
+  var available = allPosts.filter(function (p) { return p.collected !== true; });
+  var collected = allPosts.filter(function (p) { return p.collected === true; });
+  var sharedCount = allPosts.filter(function (p) { return p.shared === true; }).length;
   if (els.sharedBanner) els.sharedBanner.hidden = sharedCount === 0;
 
-  if (!posts.length) {
+  if (!allPosts.length) {
     state.hideSurplusForm = false;
+    state.showCollected = false;
     updateSurplusMode();
     els.surplusActions.hidden = true;
     els.smsListLink.setAttribute('href', '#');
+    if (els.collectedWrap) els.collectedWrap.hidden = true;
     els.surplusList.innerHTML = '<div class="card empty"><p class="empty-title">' + esc(t('surplus.emptyTitle')) + '</p><p>' + esc(t('surplus.emptyBody')) + '</p></div>';
     return;
   }
 
   updateSurplusMode();
-  els.surplusActions.hidden = false;
-  els.smsListLink.setAttribute('href', smsHref('', buildListText(posts)));
 
-  els.surplusList.innerHTML = posts.map(function (p) {
-    return '<article class="card surplus-card" data-post-id="' + esc(p.id) + '">' +
-      '<div class="surplus-head">' +
-        '<h3>' + esc(p.food) + '</h3>' +
-        '<span class="qty-badge">' + esc(p.qty) + '</span>' +
-      '</div>' +
-      (p.shared ? '<p class="shared-pill">' + esc(t('surplus.sharedTag')) + '</p>' : '') +
-      '<p class="surplus-place">' + esc(p.place) + '</p>' +
-      '<p class="meta-line">' + esc(t('surplus.postedOn', { date: fmtDateObj(new Date(p.postedAt)) })) + '</p>' +
-      '<p class="surplus-phone">' + esc(p.phone) + '</p>' +
-      '<div class="surplus-actions">' +
-        '<a class="btn btn-call" href="' + esc(telHref(p.phone)) + '" aria-label="' + esc(t('surplus.callAria', { phone: p.phone })) + '">' + esc(t('surplus.call')) + '</a>' +
-        '<a class="btn btn-sms" href="' + esc(smsHref(p.phone, buildPostSmsBody(p))) + '" aria-label="' + esc(t('surplus.smsAria', { phone: p.phone })) + '">' + esc(t('surplus.sms')) + '</a>' +
-      '</div>' +
-      '<div class="surplus-foot">' +
-        '<button type="button" class="btn btn-ghost btn-small" data-remove-post="' + esc(p.id) + '">' + esc(t('surplus.remove')) + '</button>' +
-      '</div>' +
-    '</article>';
-  }).join('');
+  if (available.length) {
+    els.surplusList.innerHTML = available.map(surplusCardHtml).join('');
+  } else {
+    els.surplusList.innerHTML = '<div class="card empty"><p class="empty-title">' + esc(t('surplus.emptyAvailableTitle')) + '</p><p>' + esc(t('surplus.emptyAvailableBody')) + '</p></div>';
+  }
+
+  if (els.collectedWrap && els.collectedToggle && els.collectedList) {
+    var showCollected = collected.length > 0 && state.showCollected;
+    els.collectedWrap.hidden = collected.length === 0;
+    els.collectedToggle.textContent = t(showCollected ? 'surplus.hideCollected' : 'surplus.showCollected', { n: collected.length });
+    els.collectedToggle.setAttribute('aria-expanded', showCollected ? 'true' : 'false');
+    els.collectedList.hidden = !showCollected;
+    els.collectedList.innerHTML = showCollected ? collected.map(surplusCardHtml).join('') : '';
+    if (!collected.length) state.showCollected = false;
+  }
+
+  els.surplusActions.hidden = available.length === 0;
+  if (available.length) {
+    els.smsListLink.setAttribute('href', smsHref('', buildListText(available)));
+  } else {
+    els.smsListLink.setAttribute('href', '#');
+  }
+}
+
+function handleSurplusCardClick(event) {
+  var toggle = event.target.closest('[data-toggle-collected]');
+  if (toggle) {
+    var toggleId = toggle.getAttribute('data-toggle-collected');
+    var target = null;
+    for (var i = 0; i < state.posts.length; i++) {
+      if (state.posts[i].id === toggleId) { target = state.posts[i]; break; }
+    }
+    if (!target) return;
+    var markCollected = target.collected !== true;
+    var updated = state.posts.map(function (p) {
+      if (p.id !== toggleId) return p;
+      var copy = {};
+      Object.keys(p).forEach(function (k) { copy[k] = p[k]; });
+      copy.collected = markCollected;
+      return copy;
+    });
+    if (!saveJSON(STORE_KEYS.posts, updated)) {
+      showToast(t('common.storageError'), 'error');
+      return;
+    }
+    state.posts = updated;
+    renderSurplusList();
+    if (!markCollected) revealCard(els.surplusList, 'data-post-id', toggleId);
+    showToast(markCollected ? t('surplus.markedCollected') : t('surplus.markedAvailable'), 'ok');
+    return;
+  }
+  var remove = event.target.closest('[data-remove-post]');
+  if (!remove) return;
+  if (!window.confirm(t('surplus.confirmRemove'))) return;
+  var removeId = remove.getAttribute('data-remove-post');
+  var next = state.posts.filter(function (p) { return p.id !== removeId; });
+  if (!saveJSON(STORE_KEYS.posts, next)) {
+    showToast(t('common.storageError'), 'error');
+    return;
+  }
+  state.posts = next;
+  renderSurplusList();
+  showToast(t('surplus.removed'), 'ok');
 }
 
 function handleSurplusSubmit(event) {
@@ -1368,6 +1579,8 @@ function handleSurplusSubmit(event) {
   var food = cleanText(els.surplusFood.value, 60);
   var qty = cleanText(els.surplusQty.value, 40);
   var place = cleanText(els.surplusPlace.value, 80);
+  var contact = cleanText(els.surplusContact ? els.surplusContact.value : '', 40);
+  var pickup = cleanText(els.surplusPickup ? els.surplusPickup.value : '', 60);
   var phone = cleanText(els.surplusPhone.value, 24);
 
   if (!food) fail(els.surplusFood, els.surplusFoodError, t('surplus.errFood'));
@@ -1385,8 +1598,11 @@ function handleSurplusSubmit(event) {
     food: food,
     qty: qty,
     place: place,
+    contact: contact,
+    pickup: pickup,
     phone: phone,
-    postedAt: Date.now()
+    postedAt: Date.now(),
+    collected: false
   };
   var next = [post].concat(state.posts);
   if (!saveJSON(STORE_KEYS.posts, next)) {
@@ -1423,8 +1639,11 @@ function b64urlDecode(text) {
 }
 
 function buildShareUrl() {
-  var payload = sortedPosts().slice(0, MAX_SHARED_POSTS).map(function (p) {
-    return { i: p.id, f: p.food, q: p.qty, p: p.place, n: p.phone, t: p.postedAt };
+  var payload = shareablePosts().slice(0, MAX_SHARED_POSTS).map(function (p) {
+    var item = { i: p.id, f: p.food, q: p.qty, p: p.place, n: p.phone, t: p.postedAt };
+    if (p.contact) item.a = p.contact;
+    if (p.pickup) item.w = p.pickup;
+    return item;
   });
   return window.location.origin + window.location.pathname + SHARE_PREFIX + b64urlEncode(JSON.stringify(payload));
 }
@@ -1460,6 +1679,21 @@ function copyTextFallback(text) {
 function shareList() {
   if (!state.posts.length) {
     showToast(t('surplus.nothingToShare'), 'error');
+    return;
+  }
+  if (!shareablePosts().length) {
+    showToast(t('surplus.nothingAvailable'), 'error');
+    return;
+  }
+  if (window.location.protocol === 'file:') {
+    var listText = buildListText(shareablePosts());
+    if (navigator.share) {
+      navigator.share({ title: t('surplus.shareTitle'), text: listText }).catch(function () {});
+      return;
+    }
+    copyText(listText).then(function (ok) {
+      showToast(ok ? t('surplus.listTextCopied') : t('surplus.shareFailed'), ok ? 'ok' : 'error');
+    });
     return;
   }
   var url;
@@ -1547,9 +1781,10 @@ function renderSources() {
 /* ---------------------------- Tabs, toast, network ---------------------------- */
 
 function setTab(tab, options) {
-  var tabs = ['guide', 'prices', 'surplus', 'sources'];
+  var tabs = ['guide', 'prices', 'surplus', 'save', 'sources'];
   if (tabs.indexOf(tab) === -1) tab = 'guide';
   options = options || {};
+  if (state.tab !== tab) hideToast();
   state.tab = tab;
   tabs.forEach(function (name) {
     var view = $('view-' + name);
@@ -1609,7 +1844,7 @@ function initInstall() {
   var hint = $('installHint');
   if (!card || !button || !hint) return;
   if (isStandalone()) {
-    card.hidden = true;
+    applyInstalledCopy();
     return;
   }
   var deferredPrompt = null;
@@ -1637,9 +1872,7 @@ function initInstall() {
     }
   });
 
-  window.addEventListener('appinstalled', function () {
-    card.hidden = true;
-  });
+  window.addEventListener('appinstalled', applyInstalledCopy);
 }
 
 function populateMarkets() {
@@ -1691,6 +1924,7 @@ function bindEvents() {
       state.priceCrop = crop;
       if (!state.priceUnitTouched) state.priceUnit = DEFAULT_UNIT[crop];
       updatePriceChoiceButtons();
+      updatePriceSizeField();
       clearFieldError(els.priceAmount, els.priceAmountError);
     });
   });
@@ -1702,6 +1936,7 @@ function bindEvents() {
       state.priceUnit = unit;
       state.priceUnitTouched = true;
       updatePriceChoiceButtons();
+      updatePriceSizeField();
       clearFieldError(els.priceAmount, els.priceAmountError);
     });
   });
@@ -1751,20 +1986,23 @@ function bindEvents() {
     }
   });
 
-  els.surplusList.addEventListener('click', function (event) {
-    var remove = event.target.closest('[data-remove-post]');
-    if (!remove) return;
-    if (!window.confirm(t('surplus.confirmRemove'))) return;
-    var removeId = remove.getAttribute('data-remove-post');
-    var next = state.posts.filter(function (p) { return p.id !== removeId; });
-    if (!saveJSON(STORE_KEYS.posts, next)) {
-      showToast(t('common.storageError'), 'error');
-      return;
-    }
-    state.posts = next;
-    renderSurplusList();
-    showToast(t('surplus.removed'), 'ok');
-  });
+  els.surplusList.addEventListener('click', handleSurplusCardClick);
+  if (els.collectedList) els.collectedList.addEventListener('click', handleSurplusCardClick);
+
+  if (els.collectedToggle) {
+    els.collectedToggle.addEventListener('click', function () {
+      state.showCollected = !state.showCollected;
+      renderSurplusList();
+      if (state.showCollected && els.collectedList) {
+        var firstCollected = els.collectedList.querySelector('.surplus-card');
+        if (firstCollected) {
+          revealCard(els.collectedList, 'data-post-id', firstCollected.getAttribute('data-post-id'));
+          return;
+        }
+      }
+      if (els.collectedToggle && els.collectedWrap && !els.collectedWrap.hidden) els.collectedToggle.focus();
+    });
+  }
 
   els.shareListBtn.addEventListener('click', shareList);
 
@@ -1775,6 +2013,17 @@ function bindEvents() {
       els.surplusFood.focus();
     });
   }
+
+  document.querySelectorAll('[data-open-save]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setTab('save');
+    });
+  });
+  document.querySelectorAll('[data-open-guide]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setTab('guide');
+    });
+  });
 
   window.addEventListener('online', updateNetUI);
   window.addEventListener('offline', updateNetUI);
@@ -1793,6 +2042,8 @@ function cacheElements() {
   els.priceDate = $('priceDate');
   els.priceDateError = $('priceDateError');
   els.priceDateDetails = $('priceDateDetails');
+  els.priceSizeField = $('priceSizeField');
+  els.priceSize = $('priceSize');
   els.priceFormError = $('priceFormError');
   els.priceStatus = $('priceStatus');
   els.priceList = $('priceList');
@@ -1803,11 +2054,16 @@ function cacheElements() {
   els.surplusQtyError = $('surplusQtyError');
   els.surplusPlace = $('surplusPlace');
   els.surplusPlaceError = $('surplusPlaceError');
+  els.surplusContact = $('surplusContact');
+  els.surplusPickup = $('surplusPickup');
   els.surplusPhone = $('surplusPhone');
   els.surplusPhoneError = $('surplusPhoneError');
   els.surplusFormError = $('surplusFormError');
   els.surplusStatus = $('surplusStatus');
   els.surplusList = $('surplusList');
+  els.collectedWrap = $('collectedWrap');
+  els.collectedToggle = $('collectedToggle');
+  els.collectedList = $('collectedList');
   els.surplusActions = $('surplusActions');
   els.sharedBanner = $('sharedBanner');
   els.showFormBtn = $('showFormBtn');
@@ -1825,6 +2081,12 @@ function registerServiceWorker() {
   });
 }
 
+function initSavePage() {
+  if (window.location.protocol === 'file:') {
+    document.documentElement.classList.add('is-file');
+  }
+}
+
 function init() {
   var savedLang = null;
   try { savedLang = window.localStorage.getItem(STORE_KEYS.lang); } catch (e) { savedLang = null; }
@@ -1835,6 +2097,8 @@ function init() {
   cacheElements();
   setPriceDefaults();
   populateMarkets();
+  updatePriceSizeField();
+  initSavePage();
   bindEvents();
   initSpeech();
   initInstall();

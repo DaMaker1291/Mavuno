@@ -78,13 +78,13 @@
 </div>
 
 <div class="metrics">
-  <div class="metric"><b>46.5 KB</b><span>compressed size of the full cached app (9 files, 126.7 KB uncompressed)</span></div>
+  <div class="metric"><b>51.1 KB</b><span>compressed size of the full cached app (9 files, 143.8 KB uncompressed)</span></div>
   <div class="metric"><b>0</b><span>external requests. No login, no cookies, no analytics, no paid APIs.</span></div>
-  <div class="metric"><b>5 of 5</b><span>core tasks completed in Round 1 and again in Round 2, by each of the 5 personas</span></div>
+  <div class="metric"><b>5 of 5</b><span>core tasks completed in Rounds 1, 2 and 3, by each of the 5 personas</span></div>
   <div class="metric"><b>3 of 5 → 0 of 5</b><span>testers who had to scroll to see the drying answer: Round 1 → Round 2</span></div>
 </div>
 
-<p><strong>Short answer.</strong> Mavuno works as a small, free, offline-first web app. Five agent personas completed all three core tasks in both rounds. Round 1 exposed real friction: the guide started below the fold, the drying answer was hard to read, saved cards were off-screen, market-name variants split price history, and a shared list opened on an empty form instead of the food. These issues were fixed. In Round 2, every persona completed the tasks, the drying answer was visible without scrolling, and saved cards moved into view. The next step is not more polishing. It is a small, supervised pilot with real farmers, run with a local partner, using the questions and adoption thresholds in Section 5.</p>
+<p><strong>Short answer.</strong> Mavuno works as a small, free, offline-first web app. Five agent personas completed all three core tasks in both rounds. Round 1 exposed real friction: the guide started below the fold, the drying answer was hard to read, saved cards were off-screen, market-name variants split price history, and a shared list opened on an empty form instead of the food. These issues were fixed. In Round 2, every persona completed the tasks, the drying answer was visible without scrolling, and saved cards moved into view. In Round 3, the same five personas completed their tasks again after a requested set of fixes: a sticky language switch on every screen, optional contact name and pickup time, a still-available/collected toggle with collected items hidden by default, “Post your own spare food” above the fold on a shared list, the phone-number privacy warning above the share buttons, optional crate/bucket size in plain words, and a “Save this app” page with two offline downloads. Two offline files are ready: a single-file HTML app and a debug-signed Android APK. Round 3 found no blockers. The next step is not more polishing. It is a small, supervised pilot with real farmers, run with a local partner, using the questions and adoption thresholds in Section 5.</p>
 
 <div class="toc">
   <strong>Contents</strong>
@@ -96,6 +96,7 @@
     <li>What a real pilot would need (10 farmers, one market, one local partner, exact questions, adoption thresholds)</li>
     <li>Existing free projects for Kenyan farmers and what is new here</li>
     <li>Live link, hosting blocker and technical checks</li>
+    <li>Round 3 update: fixes, downloads, small screens and offline checks</li>
   </ol>
 </div>
 
@@ -524,15 +525,15 @@
 <h3>Live link and hosting blocker</h3>
 <div class="callout">
   <p><strong>Temporary live link:</strong> <a href="{{LIVE_URL}}">{{LIVE_URL}}</a></p>
-  <p><strong>What blocked a permanent deployment on sb’s account:</strong> the Vercel CLI in this workspace is logged out. No <code>VERCEL_TOKEN</code> or other Vercel session was available in the environment, so the workspace could not deploy to user <strong>damaker1291</strong>, team <strong>dat_guy</strong>. No login was attempted because it needs a browser.</p>
+  <p><strong>What blocked a permanent deployment on sb’s account:</strong> GitHub auth was not available in this sandbox (<code>gh</code> is not installed, and there is no git remote, credential helper or token), so the app could not be pushed to a public repo under <strong>DaMaker1291</strong> for GitHub Pages. The Vercel CLI was also logged out and no <code>VERCEL_TOKEN</code> was present, so the workspace could not deploy to user <strong>damaker1291</strong>, team <strong>dat_guy</strong>. No login was attempted because it needs a browser.</p>
   <p><strong>What happened instead:</strong> Vercel CLI’s anonymous temporary deployment was used. It loads the real app on Vercel’s network, but it <strong>expires 60 minutes after the final deploy</strong> and is not on sb’s account.</p>
-  <p><strong>What is needed from sb to keep it live:</strong> add a Vercel token for the account as a project secret named <code>VERCEL_TOKEN</code> in Freebuff (Settings → Project settings → Secrets), or log in with <code>npx vercel login</code> and choose team <code>dat_guy</code>. Then deploy with <code>npx vercel deploy --prod --yes</code>. Never paste the token into chat or a file.</p>
+  <p><strong>What is needed from sb to keep it live:</strong> add a Vercel token for the account as a project secret named <code>VERCEL_TOKEN</code> in Freebuff (Settings → Project settings → Secrets), or authenticate GitHub (<code>gh auth login</code> or push credentials) for a public repo under <code>DaMaker1291</code> with Pages switched on. Then deploy with <code>npx vercel deploy --prod --yes</code> or push to the repo. Never paste a token into chat or a file.</p>
 </div>
 
 <h3>Technical checks run on the final build</h3>
 <table>
   <tr><th style="width:34%">Check</th><th>Result</th></tr>
-  <tr><td>Offline reload after first load</td><td>Passed. With the browser offline, the app reloaded in Kiswahili with the offline banner, saved price card, saved surplus post and nine sources. Cache held nine files under <code>mavuno-v3</code>.</td></tr>
+  <tr><td>Offline reload after first load</td><td>Passed. With the browser offline, the app reloaded in Kiswahili with the offline banner, saved prices, saved surplus posts and nine sources. Cache held nine files under <code>mavuno-v4</code>. Round 3 repeated this at 320, 360 and 412 px and on the live temporary link.</td></tr>
   <tr><td>Saved data after reload</td><td>Passed. Language choice, prices and surplus posts survived a reload in the same browser.</td></tr>
   <tr><td>Shared list link</td><td>Passed. A shared link imported the post into a fresh browser, cleared the address fragment, opened the Surplus tab in received mode, and showed the food with Call and SMS links. An invalid link shows an error message.</td></tr>
   <tr><td>External requests</td><td>The app loaded no external resources in any test run: no third-party fonts, analytics, images or scripts. The only outside link tried was a <code>tel:</code> link in the charity test; headless Chromium has no dialler.</td></tr>
@@ -541,6 +542,47 @@
   <tr><td>Read-aloud code path</td><td>Passed with synthetic English and Kiswahili voices: correct voice choice, full text, active state, stop on second press, disabled state with a clear note when no matching voice exists. Real voice output not heard.</td></tr>
   <tr><td>App files and tests</td><td>Static HTML, CSS and JavaScript; no build step or runtime dependencies. Playwright tests and round reports are kept in the project folder and excluded from the deployed site.</td></tr>
 </table>
+
+<h2 class="page-break">8. Round 3 update: fixes, downloads, small screens and offline checks</h2>
+<p>After Round 2, sb asked for a set of specific fixes, real download files, small-screen slow-network checks and one more playtest round. The same five personas ran again in fresh browsers on the updated app: older farmer in Kiswahili at 320×568, young farmer at 393×851, market trader at 360×640, school cook at 320×568, and charity worker opening a shared list at 360×740 plus 320×568 in English and Kiswahili. <strong>All tasks passed and no blocker was found.</strong> Reports: <code>reports/playtests/round3-*.md</code>.</p>
+
+<table>
+  <tr><th style="width:21%">Requested fix</th><th>What changed</th><th style="width:27%">Round 3 check</th></tr>
+  <tr><td>Language switch on every screen</td><td>Single-row sticky top bar with brand on the left and English / Kiswahili on the right (64 px high; brand tag hidden below 520 px to save space).</td><td>Switch visible on Guide, Prices, Surplus, Sources and Save page, including after deep scroll (e.g. Guide bottom at 4,810 px) and while offline. 0 unresolved translation keys in either language.</td></tr>
+  <tr><td>Surplus contact, pickup and availability</td><td>Optional contact name and pickup time fields; green “Still available” badge; “Mark as collected” hides the card from the main list and drops its Call/SMS buttons; “Show collected (N)” starts closed and opens collected cards with “Mark as still available”. Share link and SMS list carry only available posts; link payload carries optional <code>a</code> (contact) and <code>w</code> (pickup) keys; old links still open.</td><td>Older farmer, trader, cook and charity worker all posted with contact/pickup, marked collected, opened the collected list and restored the card. Copied link and SMS text excluded the collected post; warning and share actions hid when nothing was available.</td></tr>
+  <tr><td>“Post your own spare food” above the fold</td><td>In a received shared list, the button now sits directly above the shared food card; the posting form stays hidden until tapped.</td><td>Fully visible without scrolling at 360×740 (y = 151–205; tab bar 673) and 320×568 (y = 147–201; tab bar 501), in English and Kiswahili. Tapping it hides the button, opens the form and focuses “What food?”.</td></tr>
+  <tr><td>Phone-number privacy warning visible</td><td>Warning moved above the share buttons and shortened to: “These buttons share available food only, not collected food or one post. Anyone with the link can see the phone numbers.”</td><td>Fully visible with the share buttons at 320 (warning y = 205–307, button 317), 360 (298–379, button 389) and 412 (573–654, button 664), and on the live link.</td></tr>
+  <tr><td>Optional crate or bucket size</td><td>Free-text field shown only for crate/bucket, plain words, no forced number: “Crate or bucket size (optional)”, example “one crate about 20 kg”, help “Use your own words. No need to weigh it.” Saved as “Size: …” on the card. Blank is allowed; a same-day update with the field left empty keeps the existing size.</td><td>Hidden for the 90 kg bag; shown for crate and bucket; “Size: one crate about 20 kg” displayed; blank bucket saved with no Size line; trader’s same-day crate update to KSh 2,900 kept the size.</td></tr>
+  <tr><td>Save this app page and downloads</td><td>New page reachable from the Guide install card and Sources. Five home-screen steps plus iPhone note; four steps for keeping the one-file copy; download buttons for the HTML file and APK on the web app. In the one-file copy, HTTP-only buttons hide and a keep-this-file note shows.</td><td>Steps and translations checked in both languages; both buttons delivered the exact files from the live link (SHA-256 match); file-only mode shows the note instead of dead links.</td></tr>
+</table>
+
+<h3>Offline downloads</h3>
+<table>
+  <tr><th style="width:23%">File</th><th>Build and size</th><th style="width:30%">Tested</th></tr>
+  <tr><td><code>download/mavuno-offline.html</code></td><td>One self-contained HTML file with CSS, JS and icons inline; 130,932 bytes; SHA-256 <code>74d1cf95…e176038</code>.</td><td>Opened from a <code>file://</code> URL with browser offline and service workers blocked: loads with 0 external requests and 0 errors; prices, surplus posts and language switching work; reload keeps data; share copies a plain-text list; Save page shows the file note.</td></tr>
+  <tr><td><code>download/Mavuno.apk</code></td><td>Debug-signed Android WebView wrapper; package <code>com.mavuno.app</code> 1.0, min API 21, target API 34; 78,729 bytes; SHA-256 <code>9cfd0a8a…a2ada6ac0</code>; <strong>no permissions</strong>; built with JDK 17 and Android SDK 34 (no Gradle).</td><td>Installed on an Android 14 emulator in airplane mode (not a physical phone). WebView test at 412, 360 and 320 dp: 0 failures, 0 px overflow, language switch on every view, all new surplus/price/Save features, shared received view and Save page file note. Asset inside the APK matches the HTML file by SHA-256. Emulator test cannot check real TTS, dialler, SMS send, native share sheet or a real phone’s install prompt.</td></tr>
+</table>
+<p><code>download/README.md</code> lists both files, checksums, install notes and exact rebuild steps (<code>scripts/build_offline.py</code>, <code>scripts/build_apk.sh</code>, source in <code>android/</code>). The APK is debug-signed for sideloading, not a Play Store release; each rebuild creates a fresh debug key, so uninstall an older debug copy before installing a rebuild.</p>
+
+<h3>Small screens, slow 3G and offline</h3>
+<p>Headless Chromium at 320×568, 360×640 and 412×915 with CDP network throttling to 400 kbps down/up and 2,000 ms round-trip (page target), then fully offline. First load took <strong>6.16 s</strong> at all three widths (105.8 KB of CSS/JS transferred; CSS 2.8 s, JS 4.1 s). The service worker cached 9 files under <code>mavuno-v4</code>. Cached reloads took 17–23 ms and offline reloads 17–23 ms on this local machine; these are cache timings, not a forecast of phone-radio speed. Offline, every view opened in both languages with 0 unresolved keys and 0 px overflow; 3 price cards and 1 surplus post survived a second offline reload; share payload carried contact/pickup; 9 sources loaded; the privacy warning and Save page worked; 0 page errors, 0 console errors, 0 failed requests, 0 external requests.</p>
+
+<h3>Post-playtest polish (re-checked on the final build)</h3>
+<ul>
+  <li>Opening “Show collected” now scrolls the first collected card into view and focuses its heading (at 320×568 the card ends at y = 444, above the tab bar at 501).</li>
+  <li>A toast clears when the user moves to another tab, so a previous screen’s message no longer follows across tabs. The shared-list arrival toast still appears.</li>
+  <li>Price helper now reads “Only price so far for this market. Add a price on another day to see the change.” in English (and the Kiswahili equivalent), which is accurate after a same-day update too.</li>
+  <li>Save step 1 now says “Tap the first download button below for the one-file version…”; the Swahili step 2 adds “(Downloads)” next to “Vipakuliwa”.</li>
+</ul>
+<p>Final live check: fresh browser on the temporary link loaded all five views in English and Kiswahili with the sticky switch visible and 0 unresolved keys; service worker cached 9 files; prices, surplus and collected/shared states worked; both download files matched local SHA-256; offline reload showed the banner, 3 prices, 2 posts, 9 sources and the Save page; shared received view placed “Post your own spare food” at y = 151–205 (360) and 147–201 (320); 0 errors and 0 external requests.</p>
+
+<h3>What Round 3 did not remove</h3>
+<ul>
+  <li><strong>No physical phone was used.</strong> The APK ran on a real Android 14 system image in an emulator with airplane mode on, but real speech voices, dialler, SMS app, native share sheet and the phone’s install-unknown-apps prompt remain unverified on hardware.</li>
+  <li><strong>Permanent hosting is still blocked</strong> until sb supplies GitHub auth or <code>VERCEL_TOKEN</code>; the live link above is anonymous and expires after 60 minutes.</li>
+  <li><strong>Minor product friction remains:</strong> a same-day price update replaces the old value with no audit trail; the surplus form is six fields long (two optional); status messages above an auto-scrolled card may be off-screen; citation chips are 36 px visually; read-aloud needs a phone with TTS voices.</li>
+  <li><strong>Agent playtests still cannot prove farmer adoption.</strong> The supervised pilot in Section 5 remains the next real test.</li>
+</ul>
 
 <p class="footer-note">Mavuno adoption report · 16 December 2026 · Prepared for Shaurjesh (“sb”). Agent playtests show interface clarity only. Real farmer adoption is unproven until a supervised pilot with real farmers measures it.</p>
 
