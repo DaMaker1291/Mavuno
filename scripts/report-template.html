@@ -65,7 +65,7 @@
 </head>
 <body>
 
-<p class="eyebrow">Adoption report · Working prototype · 16 December 2026</p>
+<p class="eyebrow">Adoption report · Working prototype · 17 December 2026</p>
 <h1>Mavuno: would farmers use it?</h1>
 <p class="subtitle">Playtest findings, fixes and a pilot plan for maize and tomato farmers in Kenya</p>
 <p class="meta">Prepared for Shaurjesh (“sb”) · App: Mavuno (Swahili for “harvest”) · Pilot crops: maize and tomatoes · Languages: English and Kiswahili · Built only for Kenya</p>
@@ -74,17 +74,17 @@
 <div class="callout">
   <p><strong>Read this first: what these tests do and do not prove.</strong></p>
   <p>Every test in this report was a <strong>playtest by AI agents acting as five different people</strong> in a headless browser with emulated phones. Agent playtests can find unclear words, hidden buttons, dead ends and broken flows. <strong>They cannot prove that real farmers will use Mavuno.</strong></p>
-  <p>No real farmer was interviewed. No farmer feedback, usage numbers or field figures from Kenya are invented or included here. The only Kenya-specific facts in the app come from the published sources listed inside it. Times below are scripted action times, not human reading time. Real voice, dialler, SMS and share-sheet behaviour must be checked on real phones.</p>
+  <p>No real farmer was interviewed. No farmer feedback, usage numbers or field figures from Kenya are invented or included here. The only Kenya-specific facts in the app come from the published sources listed inside it. Times below are scripted action times, not human reading time. Real dialler, SMS and share-sheet behaviour must be checked on real phones. Read aloud was removed in Round 4 (Section 9); the read-aloud rows in Rounds 1–3 are kept as history.</p>
 </div>
 
 <div class="metrics">
-  <div class="metric"><b>51.1 KB</b><span>compressed size of the full cached app (9 files, 143.8 KB uncompressed)</span></div>
+  <div class="metric"><b>50.1 KB</b><span>compressed size of the cached app (9 cache entries, 8 files, 141.4 KB uncompressed)</span></div>
   <div class="metric"><b>0</b><span>external requests. No login, no cookies, no analytics, no paid APIs.</span></div>
   <div class="metric"><b>5 of 5</b><span>core tasks completed in Rounds 1, 2 and 3, by each of the 5 personas</span></div>
   <div class="metric"><b>3 of 5 → 0 of 5</b><span>testers who had to scroll to see the drying answer: Round 1 → Round 2</span></div>
 </div>
 
-<p><strong>Short answer.</strong> Mavuno works as a small, free, offline-first web app. Five agent personas completed all three core tasks in both rounds. Round 1 exposed real friction: the guide started below the fold, the drying answer was hard to read, saved cards were off-screen, market-name variants split price history, and a shared list opened on an empty form instead of the food. These issues were fixed. In Round 2, every persona completed the tasks, the drying answer was visible without scrolling, and saved cards moved into view. In Round 3, the same five personas completed their tasks again after a requested set of fixes: a sticky language switch on every screen, optional contact name and pickup time, a still-available/collected toggle with collected items hidden by default, “Post your own spare food” above the fold on a shared list, the phone-number privacy warning above the share buttons, optional crate/bucket size in plain words, and a “Save this app” page with two offline downloads. Two offline files are ready: a single-file HTML app and a debug-signed Android APK. Round 3 found no blockers. The next step is not more polishing. It is a small, supervised pilot with real farmers, run with a local partner, using the questions and adoption thresholds in Section 5.</p>
+<p><strong>Short answer.</strong> Mavuno works as a small, free, offline-first web app. Five agent personas completed all three core tasks across Rounds 1–3. Round 1 exposed real friction: the guide started below the fold, the drying answer was hard to read, saved cards were off-screen, market-name variants split price history, and a shared list opened on an empty form instead of the food. These issues were fixed. In Round 2, every persona completed the tasks, the drying answer was visible without scrolling, and saved cards moved into view. In Round 3, the same five personas completed their tasks again after a requested set of fixes: a sticky language switch on every screen, optional contact name and pickup time, a still-available/collected toggle with collected items hidden by default, “Post your own spare food” above the fold on a shared list, the phone-number privacy warning above the share buttons, optional crate/bucket size in plain words, and a “Save this app” page with two offline downloads. Round 3 found no blockers. In Round 4, sb reported that the read-aloud voice sounded bad and might be hard for some people to use. No clear offline voice for both English and Kiswahili could be verified, so read aloud was removed completely instead of shipping a bad voice. On-screen reading was improved with larger type, clearer headings, shorter sentences and an <code>Aa</code> text-size control (Normal → Large → Largest) that is saved on the phone. The app is permanently live at <a href="{{LIVE_URL}}">{{LIVE_URL}}</a>. The next step is not more polishing. It is a small, supervised pilot with real farmers, run with a local partner, using the questions and adoption thresholds in Section 5.</p>
 
 <div class="toc">
   <strong>Contents</strong>
@@ -95,8 +95,9 @@
     <li>Fixes and Round 2 retest</li>
     <li>What a real pilot would need (10 farmers, one market, one local partner, exact questions, adoption thresholds)</li>
     <li>Existing free projects for Kenyan farmers and what is new here</li>
-    <li>Live link, hosting blocker and technical checks</li>
+    <li>Permanent live site and technical checks</li>
     <li>Round 3 update: fixes, downloads, small screens and offline checks</li>
+    <li>Round 4 update: read aloud removed, reading improved and live checks</li>
   </ol>
 </div>
 
@@ -107,7 +108,7 @@
   <tr><th style="width:20%">Part of the app</th><th>What a farmer can do</th><th style="width:27%">What is different or limited</th></tr>
   <tr>
     <td><strong>Storage and drying guide</strong></td>
-    <td>Read 7 plain steps for maize and 6 for tomatoes in English or Kiswahili. Each card starts with a direct answer: how long maize took to dry in a Kenyan study, and how long tomatoes keep in cool storage. A read-aloud button reads the card where the phone has a suitable voice.</td>
+    <td>Read 7 plain steps for maize and 6 for tomatoes in English or Kiswahili. Each card starts with a direct answer: how long maize took to dry in a Kenyan study, and how long tomatoes keep in cool storage. An <code>Aa</code> button in the top bar changes the text size (Normal, Large, Largest) across the app and is saved on the phone. Read aloud was removed in Round 4.</td>
     <td>Every number is cited. Nine sources are listed in the app: KALRO, IITA/Aflasafe, CIMMYT, three FAO documents, Kenya’s Ministry of Agriculture with SHEP PLUS, and one Research Square preprint (marked as not peer reviewed). No number is invented. Uncertain or conditional figures keep their conditions.</td>
   </tr>
   <tr>
@@ -130,9 +131,9 @@
 <h3>How it meets the “real farmer” constraints</h3>
 <ul>
   <li><strong>Offline after first load:</strong> a service worker caches all nine app files. In a local test, the browser was switched offline and reloaded. The guide, saved price, saved surplus post and all nine sources still loaded, with the offline banner shown.</li>
-  <li><strong>Small for slow networks:</strong> all nine cached files total 126,684 bytes raw and 47,637 bytes compressed (46.5 KB). The three code files are 3.9 KB (HTML), 4.1 KB (CSS) and 20.3 KB (JavaScript) compressed. There are no web fonts, photos or third-party scripts. This is a size check, not a measurement on a real 2G phone.</li>
-  <li><strong>Cheap Android and 320 px screens:</strong> tested at 320 × 568, 360 × 640, 360 × 740 and 393 × 851 with touch enabled. No page had horizontal overflow. Primary buttons, tabs and inputs are at least 48 px high. Body text is 18 px; bottom tab labels are 14.5 px.</li>
-  <li><strong>Read aloud without paid services:</strong> uses the phone’s built-in browser speech engine and picks an English or Kiswahili voice when one is installed. With no voice, the button is disabled and shows a plain note. A synthetic test with fake English and Kiswahili voices confirmed the wiring: correct text, correct voice, “Stop reading” while active, stop on second press, and a clear note when only an English voice exists on a Kiswahili screen. Real audio quality was not heard in any test.</li>
+  <li><strong>Small for slow networks:</strong> the app shell’s eight distinct files (nine cache entries, because <code>/</code> and <code>index.html</code> hold the same page) total 144,786 bytes raw and 51,258 bytes gzipped at level 9 (50.1 KB). The code files are 4.9 KB (HTML), 5.1 KB (CSS) and 21.9 KB (JavaScript) gzipped. There are no web fonts, photos, third-party scripts or audio files. This is a size check, not a measurement on a real 2G phone.</li>
+  <li><strong>Cheap Android and 320 px screens:</strong> tested at 320 × 568, 360 × 640, 360 × 740 and 393 × 851 with touch enabled. No page had horizontal overflow in any text size. Primary buttons, tabs and inputs are at least 48 px high; the language buttons are 46 px high and the <code>Aa</code> text-size button is 44 × 46 px at 320 px and 46 × 46 px at wider sizes. Guide reading text starts at 19 px with 1.55 line height; bottom tab labels are 14.5 px.</li>
+  <li><strong>On-screen reading, no audio voice:</strong> read aloud was removed completely in Round 4: no speech-synthesis code, speech buttons or audio files. The guide uses 19 px reading text, bold 19 px step headings with light rules between steps, 24 px crop headings and 28–35 px page headings. Sentences were shortened in English and Kiswahili and helper text was darkened. In a browser contrast audit of both languages, every visible text element passed WCAG AA; the lowest solid-background text contrast was 6.94:1, the lowest top-bar text contrast was 6.89:1, and input placeholder text was 6.02:1. The sticky top-bar <code>Aa</code> button cycles Normal → Large → Largest (main content 1.0×, 1.15×, 1.3×), announces the new size, and remembers the choice on the phone and offline.</li>
   <li><strong>English and Kiswahili:</strong> all interface words, buttons, notices, placeholders, error messages, share text and date labels switch. Brand names, “KSh”, “SMS”, language names and typed user data stay as they are. Two Swahili reviewers found no untranslated interface labels in Round 2.</li>
   <li><strong>No login, tracking, paid APIs or server cost:</strong> the app is plain HTML, CSS and JavaScript. It sets no cookies, loads nothing from other domains and has no analytics or accounts. The only data is in browser storage on the phone.</li>
 </ul>
@@ -162,15 +163,16 @@
   <li>Record today’s maize price for a stated market and 90 kg bag: Wote 3,200; Nakuru 4,100; Wakulima, Nairobi 4,500; Eldoret 3,900; Kisumu 4,000.</li>
   <li>Post spare tomatoes with a stated amount, place and phone number. The older farmer worked in Kiswahili and switched language first.</li>
 </ol>
-<p>Extra tasks checked the parts each persona cared about: back-dating a price to see the change over days (young farmer, trader); same-day re-entry and market-name variants (trader); Swahili completeness (older farmer, trader, charity worker, young farmer); the read-aloud button state (all); Call and SMS links (school cook, charity worker); sharing the list (school cook, charity worker).</p>
+<p>Extra tasks checked the parts each persona cared about: back-dating a price to see the change over days (young farmer, trader); same-day re-entry and market-name variants (trader); Swahili completeness (older farmer, trader, charity worker, young farmer); the read-aloud button state (all; read aloud was removed in Round 4); Call and SMS links (school cook, charity worker); sharing the list (school cook, charity worker).</p>
 
 <h3>How time and taps were counted</h3>
 <ul>
   <li><strong>Time</strong> is wall-clock script time from the first action in a task to the success check. It <strong>excludes human reading and thinking time</strong>. Use it to compare the same persona before and after, not as a forecast of farmer speed.</li>
   <li><strong>Taps</strong> are clicks or taps on a button, tab, link, summary or input. Typing and scrolling do not count as taps. Agents kept their own counting rule across both rounds; some counted tapping an input field and some did not. Compare taps within a persona, not across personas.</li>
-  <li><strong>What was not available:</strong> headless Chromium exposed zero speech voices and has no dialler, SMS app, Web Share sheet or home-screen install. Read-aloud buttons therefore showed their disabled state and note. Call and SMS controls were checked by reading their links. Native sharing was checked through the copy-link fallback.</li>
+  <li><strong>What was not available:</strong> headless Chromium exposed zero speech voices and has no dialler, SMS app, Web Share sheet or home-screen install. Read-aloud buttons in Rounds 1–3 therefore showed their disabled state and note; read aloud was removed completely in Round 4. Call and SMS controls were checked by reading their links. Native sharing was checked through the copy-link fallback.</li>
 </ul>
 
+<p class="small">Read-aloud rows in the tables below are historical. They record Rounds 1–3 only; read aloud was removed in Round 4 and replaced by on-screen reading improvements (Section 9).</p>
 <h3>Round 1 personas’ results (before fixes)</h3>
 <table>
   <tr><th style="width:16%">Persona</th><th>Find how long to dry maize</th><th>Record maize price</th><th>Post spare tomatoes</th><th>Read-aloud state</th></tr>
@@ -347,7 +349,7 @@
 
 <h3>Remaining issues after Round 2</h3>
 <ul>
-  <li><strong>Read-aloud is wired but not heard.</strong> Headless browsers had zero voices, so Round 2 only confirmed the disabled state and note. The synthetic voice test confirmed the code path, including a Kiswahili-only voice check. Real speech and pronunciation still need a real Android phone with TTS voices installed.</li>
+  <li><strong>Read-aloud was wired but not heard (resolved by removal in Round 4).</strong> Headless browsers had zero voices, so Rounds 2–3 only confirmed the disabled state and note. When sb tried the live site, the device voice sounded bad. No clear offline voice for both languages could be verified, so read aloud was removed (Section 9).</li>
   <li><strong>Language switch is at the top only.</strong> From the bottom of the Prices screen, the trader needed about 878 px of upward scrolling to reach it. This is a deliberate trade-off to keep the first screen short, but it slows switching mid-task.</li>
   <li><strong>“Post your own spare food” is below the shared card on arrival.</strong> The charity worker had to scroll once to find it. The received food is deliberately first.</li>
   <li><strong>Share help text can be slightly below the buttons.</strong> At 320 px, the phone-number warning sits partly under the bottom bar when the share buttons first fit on screen. One more short scroll shows the whole warning. The buttons already say “whole list”.</li>
@@ -370,7 +372,7 @@
   <tr><td><strong>Local partner</strong></td><td>One named person or small organisation already trusted in that market: an extension officer, cooperative, market committee, community-based organisation or secondary-school agriculture club with a local host. The partner recruits, speaks the farmers’ language, helps install the app, runs check-ins and keeps the paper or phone records. The partner should be paid or thanked fairly for time and transport; agree this in writing before starting.</td></tr>
   <tr><td><strong>Length</strong></td><td>6 weeks of use, plus one week for setup and analysis. Week 0: consent, baseline, install. Week 1: 30-minute hands-on session in Kiswahili. Week 2: first check-in. Week 4: short visit. Week 6: follow-up survey and a short interview. Week 7: share results with farmers and decide go / change / stop.</td></tr>
   <tr><td><strong>Place</strong></td><td>One market town, not several. Choose a maize and tomato growing area where the partner already works. Do not claim results for other counties or crops.</td></tr>
-  <tr><td><strong>Phones and data</strong></td><td>Ask each farmer to bring the phone they use daily. Check that it can open the web app, install to the home screen and store data. Check whether a Kiswahili and English voice is installed for read-aloud. Reimburse a small fixed amount of airtime or data for the pilot; do not pay for answers.</td></tr>
+  <tr><td><strong>Phones and data</strong></td><td>Ask each farmer to bring the phone they use daily. Check that it can open the web app, install to the home screen and store data. Ask them to read the guide and try the <code>Aa</code> text-size button (Normal, Large, Largest). Reimburse a small fixed amount of airtime or data for the pilot; do not pay for answers.</td></tr>
   <tr><td><strong>What to bring</strong></td><td>One-page printed guide in Swahili and English with the web link and a QR code; a short install script; consent form; baseline and follow-up forms; a simple log sheet for the partner; a charged power bank. All app costs stay at zero: free hosting, no server, no accounts.</td></tr>
 </table>
 
@@ -397,7 +399,7 @@
     <p class="q"><b>F5.</b> How easy was it to record a price? (1–5; ask them to show you the saved price)</p>
     <p class="q"><b>F6.</b> How easy was it to post spare food? (1–5; ask them to show you the post)</p>
     <p class="q"><b>F7.</b> Which words or steps were confusing? (open; write exact words)</p>
-    <p class="q"><b>F8.</b> Did the read-aloud button work on your phone? In which language? (yes English / yes Kiswahili / no / did not try; note what happened)</p>
+    <p class="q"><b>F8.</b> Could you read the guide easily on your phone? Did you use the <code>Aa</code> text-size button? (Normal / Large / Largest; what changed)</p>
   </div>
 </div>
 
@@ -521,25 +523,25 @@
   <li><strong>What remains to be proven:</strong> whether farmers who are not being observed find enough value to keep it on their phones and use it in a second week. That is the question the pilot is for.</li>
 </ul>
 
-<h2>7. Live link, hosting and technical checks</h2>
-<h3>Live link and hosting blocker</h3>
+<h2>7. Permanent live site and technical checks</h2>
+<h3>Permanent live site</h3>
 <div class="callout">
-  <p><strong>Temporary live link:</strong> <a href="{{LIVE_URL}}">{{LIVE_URL}}</a></p>
-  <p><strong>What blocked a permanent deployment on sb’s account:</strong> GitHub auth was not available in this sandbox (<code>gh</code> is not installed, and there is no git remote, credential helper or token), so the app could not be pushed to a public repo under <strong>DaMaker1291</strong> for GitHub Pages. The Vercel CLI was also logged out and no <code>VERCEL_TOKEN</code> was present, so the workspace could not deploy to user <strong>damaker1291</strong>, team <strong>dat_guy</strong>. No login was attempted because it needs a browser.</p>
-  <p><strong>What happened instead:</strong> Vercel CLI’s anonymous temporary deployment was used. It loads the real app on Vercel’s network, but it <strong>expires 60 minutes after the final deploy</strong> and is not on sb’s account.</p>
-  <p><strong>What is needed from sb to keep it live:</strong> add a Vercel token for the account as a project secret named <code>VERCEL_TOKEN</code> in Freebuff (Settings → Project settings → Secrets), or authenticate GitHub (<code>gh auth login</code> or push credentials) for a public repo under <code>DaMaker1291</code> with Pages switched on. Then deploy with <code>npx vercel deploy --prod --yes</code> or push to the repo. Never paste a token into chat or a file.</p>
+  <p><strong>Permanent live URL:</strong> <a href="{{LIVE_URL}}">{{LIVE_URL}}</a></p>
+  <p><strong>Hosting:</strong> Vercel production project <code>mavuno</code>, team <code>dat_guy</code>, account <code>damaker1291</code>. The Round 4 build was deployed on 17 December 2026 to the permanent <code>vercel.app</code> production address, not a temporary <code>tmp.now</code> preview.</p>
+  <p><strong>Access:</strong> deployed with the Vercel token supplied as the <code>VERCEL_TOKEN</code> environment variable. No Vercel account settings, domains, billing or other projects were changed. No token is stored in the app, report or repository.</p>
+  <p><strong>Downloads:</strong> both files in <code>download/</code> are served from the live site and linked from the Save this app page. Their live SHA-256 hashes match the rebuilt local files (Section 9).</p>
 </div>
 
 <h3>Technical checks run on the final build</h3>
 <table>
   <tr><th style="width:34%">Check</th><th>Result</th></tr>
-  <tr><td>Offline reload after first load</td><td>Passed. With the browser offline, the app reloaded in Kiswahili with the offline banner, saved prices, saved surplus posts and nine sources. Cache held nine files under <code>mavuno-v4</code>. Round 3 repeated this at 320, 360 and 412 px and on the live temporary link.</td></tr>
+  <tr><td>Offline reload after first load</td><td>Passed on the live production site in Round 4. With the browser offline, the app reloaded with the offline banner, saved prices and surplus posts, nine sources, the Save page and the chosen text size. Cache held nine entries under <code>mavuno-v5</code>. Also checked at 320, 360 and 412 px in English and Kiswahili.</td></tr>
   <tr><td>Saved data after reload</td><td>Passed. Language choice, prices and surplus posts survived a reload in the same browser.</td></tr>
   <tr><td>Shared list link</td><td>Passed. A shared link imported the post into a fresh browser, cleared the address fragment, opened the Surplus tab in received mode, and showed the food with Call and SMS links. An invalid link shows an error message.</td></tr>
   <tr><td>External requests</td><td>The app loaded no external resources in any test run: no third-party fonts, analytics, images or scripts. The only outside link tried was a <code>tel:</code> link in the charity test; headless Chromium has no dialler.</td></tr>
-  <tr><td>Layout at 320 px</td><td>0 px horizontal overflow on Guide, Prices, Surplus and Sources. Primary controls at least 48 px high; citation chips have a 44 px tap area.</td></tr>
+  <tr><td>Layout at 320 px</td><td>0 px horizontal overflow on all five views at 320, 360 and 412 px in English and Kiswahili, at Normal, Large and Largest text size. The 64 px top bar fits the brand, <code>Aa</code> text-size button and both language buttons without overlap. Citation chips have a 44 px tap area.</td></tr>
   <tr><td>Translation keys</td><td>No unresolved or empty translated elements. All 9 sources listed with links; all nine links returned HTTP 200 when checked.</td></tr>
-  <tr><td>Read-aloud code path</td><td>Passed with synthetic English and Kiswahili voices: correct voice choice, full text, active state, stop on second press, disabled state with a clear note when no matching voice exists. Real voice output not heard.</td></tr>
+  <tr><td>Read aloud / reading comfort</td><td>Read aloud removed completely in Round 4: zero speech-synthesis references in the shipped HTML, CSS and JavaScript, zero speech buttons, zero audio elements. The <code>Aa</code> text-size control works in both languages, persists across reloads and works offline. Contrast audit passed for every visible text element in both languages.</td></tr>
   <tr><td>App files and tests</td><td>Static HTML, CSS and JavaScript; no build step or runtime dependencies. Playwright tests and round reports are kept in the project folder and excluded from the deployed site.</td></tr>
 </table>
 
@@ -556,11 +558,11 @@
   <tr><td>Save this app page and downloads</td><td>New page reachable from the Guide install card and Sources. Five home-screen steps plus iPhone note; four steps for keeping the one-file copy; download buttons for the HTML file and APK on the web app. In the one-file copy, HTTP-only buttons hide and a keep-this-file note shows.</td><td>Steps and translations checked in both languages; both buttons delivered the exact files from the live link (SHA-256 match); file-only mode shows the note instead of dead links.</td></tr>
 </table>
 
-<h3>Offline downloads</h3>
+<h3>Offline downloads (current Round 4 build)</h3>
 <table>
   <tr><th style="width:23%">File</th><th>Build and size</th><th style="width:30%">Tested</th></tr>
-  <tr><td><code>download/mavuno-offline.html</code></td><td>One self-contained HTML file with CSS, JS and icons inline; 130,932 bytes; SHA-256 <code>74d1cf95…e176038</code>.</td><td>Opened from a <code>file://</code> URL with browser offline and service workers blocked: loads with 0 external requests and 0 errors; prices, surplus posts and language switching work; reload keeps data; share copies a plain-text list; Save page shows the file note.</td></tr>
-  <tr><td><code>download/Mavuno.apk</code></td><td>Debug-signed Android WebView wrapper; package <code>com.mavuno.app</code> 1.0, min API 21, target API 34; 78,729 bytes; SHA-256 <code>9cfd0a8a…a2ada6ac0</code>; <strong>no permissions</strong>; built with JDK 17 and Android SDK 34 (no Gradle).</td><td>Installed on an Android 14 emulator in airplane mode (not a physical phone). WebView test at 412, 360 and 320 dp: 0 failures, 0 px overflow, language switch on every view, all new surplus/price/Save features, shared received view and Save page file note. Asset inside the APK matches the HTML file by SHA-256. Emulator test cannot check real TTS, dialler, SMS send, native share sheet or a real phone’s install prompt.</td></tr>
+  <tr><td><code>download/mavuno-offline.html</code></td><td>One self-contained HTML file with CSS, JS and icons inline; 130,859 bytes; SHA-256 <code>5d5b9d2e…e3a76080</code>.</td><td>Opened from a <code>file://</code> URL with the browser offline at 320 and 360 px: loads with 0 external requests and 0 errors; all five views work in English and Kiswahili; 13 guide steps, 9 sources, 9 Save steps and the file note show; the <code>Aa</code> text-size control changes text size and persists after an offline reload; no speech buttons or audio elements; 0 px horizontal overflow.</td></tr>
+  <tr><td><code>download/Mavuno.apk</code></td><td>Debug-signed Android WebView wrapper; package <code>com.mavuno.app</code> 1.0, min API 21, target API 34; 78,729 bytes; SHA-256 <code>ce7a3ae0…1b704a4</code>; <strong>no permissions</strong>; built with JDK 17 and Android SDK 34 (no Gradle).</td><td>Rebuilt in Round 4; v1, v2 and v3 signatures verified with <code>apksigner</code>. The <code>assets/mavuno-offline.html</code> inside the APK has the same SHA-256 as the HTML file above. The Round 3 APK was installed on an Android 14 emulator in airplane mode and passed WebView checks at 412, 360 and 320 dp; the Round 4 APK was not re-run in the emulator because the emulator binary was not restored in this workspace.</td></tr>
 </table>
 <p><code>download/README.md</code> lists both files, checksums, install notes and exact rebuild steps (<code>scripts/build_offline.py</code>, <code>scripts/build_apk.sh</code>, source in <code>android/</code>). The APK is debug-signed for sideloading, not a Play Store release; each rebuild creates a fresh debug key, so uninstall an older debug copy before installing a rebuild.</p>
 
@@ -574,17 +576,63 @@
   <li>Price helper now reads “Only price so far for this market. Add a price on another day to see the change.” in English (and the Kiswahili equivalent), which is accurate after a same-day update too.</li>
   <li>Save step 1 now says “Tap the first download button below for the one-file version…”; the Swahili step 2 adds “(Downloads)” next to “Vipakuliwa”.</li>
 </ul>
-<p>Final live check: fresh browser on the temporary link loaded all five views in English and Kiswahili with the sticky switch visible and 0 unresolved keys; service worker cached 9 files; prices, surplus and collected/shared states worked; both download files matched local SHA-256; offline reload showed the banner, 3 prices, 2 posts, 9 sources and the Save page; shared received view placed “Post your own spare food” at y = 151–205 (360) and 147–201 (320); 0 errors and 0 external requests.</p>
+<p>Final live check (Round 3, on the temporary link — that preview has expired): fresh browser loaded all five views in English and Kiswahili with the sticky switch visible and 0 unresolved keys; service worker cached 9 files; prices, surplus and collected/shared states worked; both download files matched local SHA-256; offline reload showed the banner, 3 prices, 2 posts, 9 sources and the Save page; shared received view placed “Post your own spare food” at y = 151–205 (360) and 147–201 (320); 0 errors and 0 external requests.</p>
 
 <h3>What Round 3 did not remove</h3>
 <ul>
-  <li><strong>No physical phone was used.</strong> The APK ran on a real Android 14 system image in an emulator with airplane mode on, but real speech voices, dialler, SMS app, native share sheet and the phone’s install-unknown-apps prompt remain unverified on hardware.</li>
-  <li><strong>Permanent hosting is still blocked</strong> until sb supplies GitHub auth or <code>VERCEL_TOKEN</code>; the live link above is anonymous and expires after 60 minutes.</li>
-  <li><strong>Minor product friction remains:</strong> a same-day price update replaces the old value with no audit trail; the surplus form is six fields long (two optional); status messages above an auto-scrolled card may be off-screen; citation chips are 36 px visually; read-aloud needs a phone with TTS voices.</li>
+  <li><strong>No physical phone was used.</strong> The Round 3 APK ran on a real Android 14 system image in an emulator with airplane mode on, but the dialler, SMS app, native share sheet and the phone’s install-unknown-apps prompt remain unverified on hardware. The Round 3 read-aloud feature was removed in Round 4.</li>
+  <li><strong>Permanent hosting was still blocked</strong> during Round 3; it was finished on 17 December 2026 at <a href="{{LIVE_URL}}">{{LIVE_URL}}</a> (Sections 7 and 9).</li>
+  <li><strong>Minor product friction remains:</strong> a same-day price update replaces the old value with no audit trail; the surplus form is six fields long (two optional); status messages above an auto-scrolled card may be off-screen; citation chips are 36 px visually.</li>
   <li><strong>Agent playtests still cannot prove farmer adoption.</strong> The supervised pilot in Section 5 remains the next real test.</li>
 </ul>
 
-<p class="footer-note">Mavuno adoption report · 16 December 2026 · Prepared for Shaurjesh (“sb”). Agent playtests show interface clarity only. Real farmer adoption is unproven until a supervised pilot with real farmers measures it.</p>
+<h2 class="page-break">9. Round 4 update: read aloud removed, reading improved and live checks</h2>
+<p>sb tried the live site on 17 December 2026 and said the read-aloud feature was bad: the voice sounded robotic and might be hard for some people to use. The app used the phone browser’s built-in speech engine (<code>window.speechSynthesis</code>). It picked the first matching English or Kiswahili voice installed on the device, read the guide card text with numbers as written, and depended completely on the phone. Many phones have no Kiswahili voice, and device voices vary from clear to robotic. Earlier rounds only checked the disabled state and code path; no speech was ever heard by ear.</p>
+
+<h3>Why the voice was removed instead of replaced</h3>
+<ul>
+  <li><strong>Rule followed:</strong> keep a voice only if it is clear and actually understandable in both languages; do not ship a bad voice.</li>
+  <li><strong>Bundled audio or a new local voice reviewed:</strong> no small, clear, licence-safe offline voice for both English and Kiswahili could be verified here. The small Piper Kiswahili voice (<code>sw_CD-lanfrica-medium</code>) is marked non-commercial/research-only and its clarity could not be checked by ear. Newer neural voices (for example F5-TTS Swahili or Msingi Dia 1.6B) need large models and heavy compute, far beyond a roughly 130 KB offline file, and their output could not be listened to here. Device browser voices remain device-dependent and produced the bad voice sb heard.</li>
+  <li><strong>Decision:</strong> remove read aloud completely. Ship no audio, no speech button and no speech code. Make on-screen reading much better instead, as the rule allows when no good clear voice exists for both languages.</li>
+</ul>
+
+<h3>What changed in the app</h3>
+<table>
+  <tr><th style="width:19%">Area</th><th>Change</th><th style="width:27%">Live check</th></tr>
+  <tr><td>Read aloud removed</td><td>Deleted the speech-synthesis code, speaker button, no-voice notes, icon and CSS. No audio elements or audio files are in the app, offline HTML or APK.</td><td>Deployed <code>index.html</code>, <code>styles.css</code> and <code>app.js</code> contain zero speech references. Live DOM has 0 speech buttons, 0 audio elements and no “read aloud” text in either language.</td></tr>
+  <tr><td>Text-size control</td><td>An <code>Aa</code> button in the sticky top bar cycles Normal → Large → Largest. It shows a confirmation message, updates its accessible label in English or Kiswahili, and saves the choice on the phone. Main content scales 1.0×, 1.15× and 1.3×; the top bar and bottom tabs stay fixed.</td><td>Guide step text 19 → 21.85 → 24.7 px; quick answer 21 → 24.15 → 27.3 px. Labels and messages verified in both languages. Choice persists after reload and works offline. At 320 px the button is 44 × 46 px and does not overlap brand or language buttons. 0 px horizontal overflow on all five views at 320, 360 and 412 px in every text size.</td></tr>
+  <tr><td>Larger, clearer reading</td><td>Guide reading text raised from 18 px to 19 px with 1.55 line height; quick answers 21 px; crop headings 24 px; page headings 28–35 px; step headings 19 px bold with light rules between steps; helper text and input placeholders darkened.</td><td>At 320×568 with Normal size, the drying answer is fully above the fold in both languages: English bottom y = 373 and Kiswahili bottom y = 465, while the tab bar starts at 501. Contrast audit passed for every visible text element in both languages: lowest solid-background text 6.94:1, lowest top-bar text 6.89:1, input placeholder 6.02:1.</td></tr>
+  <tr><td>Shorter sentences</td><td>Long sentences were split in English and Kiswahili guide copy (for example the bite test, the moisture warning and the zero-energy cooler). Facts, numbers and source citations are unchanged.</td><td>Both languages show 13 guide steps (7 maize, 6 tomato), 9 source cards, 9 Save steps and 0 untranslated keys on the live site.</td></tr>
+</table>
+
+<h3>Live checks on the production URL</h3>
+<table>
+  <tr><th style="width:26%">Check</th><th>Result on <a href="{{LIVE_URL}}">{{LIVE_URL}}</a></th></tr>
+  <tr><td>All five views in English and Kiswahili</td><td>Passed. Guide, Prices, Surplus, Sources and Save this app loaded in both languages with 0 unresolved keys. The sticky 64 px top bar kept the language switch and <code>Aa</code> button visible on every view and after deep scroll.</td></tr>
+  <tr><td>Storage steps and sources</td><td>Passed. 7 maize steps and 6 tomato steps; 9 source cards and 9 links; all 9 source URLs returned HTTP 200; Save page has 9 steps and both download links visible.</td></tr>
+  <tr><td>Prices and surplus</td><td>Passed. Added maize and tomato prices, optional crate size (“Size: one crate about 20 kg”), update and bucket price with the “Only price so far” helper. Posted two surplus foods with contact and pickup, marked one collected (hidden, Call/SMS removed), restored it, shared the list with only the available post, and saw the privacy warning above the share buttons. Shared received view passed at 360 and 320 px.</td></tr>
+  <tr><td>Offline reload after caching</td><td>Passed. Service worker <code>mavuno-v5</code> cached 9 entries. After going offline and reloading, the banner showed; saved prices, posts, 9 sources, Save page and the chosen text size were present; every view worked in both languages; the <code>Aa</code> button changed text size offline. 0 px overflow.</td></tr>
+  <tr><td>No external requests</td><td>Passed. 0 external requests, 0 page errors and 0 console errors in every live run. All shell files served by Vercel matched the local files byte-for-byte.</td></tr>
+  <tr><td>320 px checks</td><td>Passed. Separate 320×568 runs covered all five views in English and Kiswahili, Normal/Large/Largest sizes, sticky controls, prices, surplus and collected states, Save page downloads and offline reload, with 0 failures and 0 px horizontal overflow.</td></tr>
+</table>
+
+<h3>Updated download files</h3>
+<table>
+  <tr><th style="width:22%">File</th><th>Size and SHA-256</th><th style="width:30%">Live check</th></tr>
+  <tr><td><code>download/mavuno-offline.html</code></td><td>130,859 bytes<br><code>5d5b9d2e33226f4b49aca853f7e2932360382d17737b9992645cf876e3a76080</code></td><td>Served live (HTTP 200) and downloaded through the Save this app page; SHA-256 matched. Opened from <code>file://</code> offline at 320 and 360 px: all views in both languages, text-size control persisted after reload, 0 errors and 0 external requests.</td></tr>
+  <tr><td><code>download/Mavuno.apk</code></td><td>78,729 bytes<br><code>ce7a3ae09d59b59684374a405348c2752f3cd6583789f0e8d6e1665241b704a4</code></td><td>Served live (HTTP 200, Android package type) and downloaded through the Save this app page; SHA-256 matched. Rebuilt with the same Round 4 HTML; v1, v2 and v3 signatures verified; the HTML inside the APK has the same SHA-256.</td></tr>
+</table>
+<p><code>download/README.md</code> was updated with the new file sizes, hashes and a Round 4 note.</p>
+
+<h3>Limits of Round 4</h3>
+<ul>
+  <li><strong>No audio was played or heard during checks.</strong> The fix was to remove the voice, not replace it. No human listening test is claimed.</li>
+  <li><strong>No new five-persona playtest was run.</strong> Round 4 used scripted browser tests on the live production URL and the offline file. Real-farmer reading comfort and the <code>Aa</code> control still need real-phone checks in the pilot (Section 5).</li>
+  <li><strong>The Round 4 APK was not re-run in the Android emulator.</strong> It was rebuilt, signature-verified and its embedded HTML hash matched. The Round 3 APK emulator test remains the latest Android WebView run.</li>
+  <li><strong>Offline banner on small screens.</strong> The offline banner adds 45 px. At 320×568 in Kiswahili in the offline one-file copy with the banner shown, the drying answer extends slightly below the first screen; without the banner the answer ends at y = 465, above the 501 px tab bar. On the live site with internet, the answer is fully visible above the fold in both languages.</li>
+</ul>
+
+<p class="footer-note">Mavuno adoption report · 17 December 2026 · Prepared for Shaurjesh (“sb”). Agent playtests show interface clarity only. Real farmer adoption is unproven until a supervised pilot with real farmers measures it.</p>
 
 </body>
 </html>

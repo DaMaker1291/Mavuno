@@ -1,7 +1,7 @@
 /* Mavuno service worker: caches the whole app so it opens without internet. */
 'use strict';
 
-var CACHE_NAME = 'mavuno-v4';
+var CACHE_NAME = 'mavuno-v6';
 var APP_SHELL = [
   './',
   './index.html',

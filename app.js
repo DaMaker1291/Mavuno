@@ -7,10 +7,1233 @@
 
 var STORE_KEYS = {
   lang: 'mavuno.v1.lang',
+  textSize: 'mavuno.v1.textSize',
+  welcome: 'mavuno.v1.welcome',
   prices: 'mavuno.v1.prices',
   posts: 'mavuno.v1.posts'
 };
 
+var LANGUAGES = [
+  { code: 'en', native: 'English' },
+  { code: 'sw', native: 'Kiswahili' },
+  { code: 'ki', native: 'Gĩkũyũ' },
+  { code: 'luo', native: 'Dholuo' },
+  { code: 'kam', native: 'Kikamba' },
+  { code: 'bxk', native: 'Lubukusu' },
+  { code: 'so', native: 'Soomaali' }
+];
+var LANG_CODES = LANGUAGES.map(function (l) { return l.code; });
+var EXTRA_PACKS = {};
+/*__EXTRA_LANG_PACKS__*/
+EXTRA_PACKS.ki = {
+  months: null,
+  sources: [
+    "Kiwango cha maaĩ 13%; uma kũrĩ turubai; tandaza mbembe tabaka-inĩ ĩmwe; hĩndũra o ithaa; gĩtĩria mbura na umande.",
+    "Vuna mbembe ĩrĩ tayari; uma nginya thĩ ya 13%; ndũume thĩ ya gĩthaka kana lami; ngatia punje kũpima ũmĩte.",
+    "Kũrĩ jaribio rĩa Kenya, magunia ma hermetic mafungĩtĩre wega nĩmalindĩtĩre mbembe nginya mwaka ũmwe.",
+    "Mbembe ĩkĩtĩkĩra mĩthenya 10 nginya 15 ĩrĩ na maaĩ kũrĩtũkĩria 18%, ukungu nĩũngĩota.",
+    "Muda nyanya nĩĩkaaga handũ ha baridi; kilo 20 nginya 25 kreti-inĩ kũrĩ ndunyu ya haũ kana ya mũji.",
+    "Hatua na ĩthaa rĩa kũchuma; kĩvuli mara ĩmwe; chambua kũrĩ meza; tumia kreti ngumu cia plastiki; ndũikare igũrũ ya kreti.",
+    "Chuma rũciinĩ; iga handũ ha baridi, kĩvuli na hewa; kĩthagi kĩa baridi kĩa makaa na kĩtarĩ na stima.",
+    "Chuma rũciinĩ; iga matunda handũ ha baridi, kĩvuli na hewa.",
+    "Ũthomi wa mbere: 80.8% ya wakulima kũrĩ Kenya ya mashariki maciumaga mbembe rĩũa-inĩ kũrĩtũkĩria mĩthenya 6."
+  ],
+  guide: {
+    maize: {
+      eyebrow: "Mbembe",
+      title: "Mbembe: uma wega, kisha ige",
+      lead: "Mbembe ĩrĩ na maaĩ nĩĩngĩota sumu ĩĩtagwo aflatoxin. Uma mbembe wega mbere ya kũiga.",
+      quickLabel: "Mĩthenya ĩĩngĩ kũuma mbembe?",
+      quickAnswer: "Wakulima aingĩ kũrĩ ũthomi nĩ maciumaga mbembe rĩũa-inĩ kũrĩtũkĩria mĩthenya 6. [9]",
+      quick: "Muda wa kũuma nĩũhĩndũkaga na hali ya hewa na maaĩ ma mbembe. Gũtirĩ namba ya mĩthenya ĩmwe. Mbembe nĩĩtayarĩire ĩrĩ na maaĩ 13% kana thĩ. [1] Gũtirĩ kĩpimo? Ngatia punje. Mbembe ĩmĩte nĩ ngumu na nĩĩthũkaga na sauti ĩrĩũku. [2]",
+      steps: [
+        { title: "Vuna mbembe ĩrĩ tayari", text: "Vuna mbembe rĩrĩa ĩrĩ tayari. Ndũĩtigare shambani. [2]" },
+        { title: "Uma kũrĩ turubai theru", text: "Weka mbembe kũrĩ turubai theru, mkeka kana sakafu ya saruji. Ndũĩume thĩ ya gĩthaka kana lami. Kũrĩ ũru na ukungu. [1][2]" },
+        { title: "Tandaza na ũhĩndũre", text: "Tandaza mbembe tabaka-inĩ ĩmwe. Hĩndũra mbembe takriban o ithaa rĩmwe rĩũa-inĩ. Hĩndũra mara nyingi mũthenya-inĩ. [1]" },
+        { title: "Funika mbembe", text: "Funika mbembe mbura ĩkĩgũa. Funika kana ĩingĩre thĩinĩ ũtukũ nĩguĩ umande ndũĩnyũrĩre. Tiga kuku, mbũri na ndege. [1]" },
+        { title: "Pima kana ĩmĩte", text: "Tumia kĩpimo kĩa maaĩ ũrĩ nakĩo. Na moko matheru, ngatia punje. Mbembe ĩmĩte nĩ ngumu na nĩĩthũkaga na sauti ĩrĩũku. Mbembe ĩrĩ na maaĩ nĩ nyoroku na nĩĩshikaga meno. [2]" },
+        { title: "Ndũĩtigare na maaĩ", text: "Maaĩ makĩrĩtũkĩria 18% kũrĩtũkĩria mĩthenya 10 nginya 15, ukungu nĩũngĩota. [4] Ĩume ĩmĩte mũno kana ũũrie ũteithio." },
+        { title: "Iga mbembe ĩmĩte na ĩfunĩtĩre", text: "Weka mbembe ĩmĩte biũ kũrĩ magunia matheru ma hermetic (matatũrĩtie hewa) kana silo cia chuma. Mafunge wega. Kũrĩ jaribio rĩa Kenya, magunia ma hermetic mafungĩtĩre wega nĩmalindĩtĩre mbembe nginya mwaka ũmwe. [3] Iga mbembe handũ theru, hamĩte na he na hewa." }
+      ],
+      tip: "Ukungu nĩũngĩtoa sumu ĩĩtagwo aflatoxin. [2] Uma mbembe wega mbere ya kũifunga kĩondo-inĩ."
+    },
+    tomato: {
+      eyebrow: "Nyanya",
+      title: "Nyanya: iga handũ ha baridi na hatarĩ rĩũa",
+      lead: "Nyanya nĩĩharĩkaga haraka. Iga handũ ha baridi na hatarĩ rĩũa.",
+      quickLabel: "Nyanya nĩĩkaa mĩthenya ĩĩngĩ?",
+      quickAnswer: "Nyanya iria ciĩrĩtĩre nĩĩkaa mĩthenya 4 nginya 7 handũ ha baridi. [5]",
+      quick: "FAO nĩĩtigana atĩ ĩĩ nĩ kũrĩ 13 nginya 15°C. Nyanya cia kĩrũ iria ciĩrĩtĩre nĩĩkaa nginya wiki 2 kũrĩ 18 nginya 20°C. [5] Shamba nyingĩ gũtirĩ handũ ha baridi. Ũndie kana ũgawane nyanya iria ciĩrĩtĩre haraka.",
+      steps: [
+        { title: "Chuma rũciinĩ", text: "Chuma nyanya rũciinĩ kana ĩthaa rĩa baridi rĩa mũthenya. Iga kĩvuli mara ĩmwe. [6][7][8]" },
+        { title: "Chuma iria ciĩrĩtĩre", text: "Kũrĩ ndunyu ĩrĩ kũraya, chuma nyanya cia kĩrũ iria ciĩrĩtĩre kana iria ciambĩrĩria kũrĩa. Kũrĩ ndunyu ĩrĩ hakuhĩ, chuma iria ciĩ na rangi ya pinki kana nyekundu ngumu. Ndũchume matunda matarĩ tayari. [6]" },
+        { title: "Chambua kũrĩ meza theru", text: "Chambua nyanya kũrĩ meza theru, ti thĩ. Ondoa iria ciĩkatĩtĩre, cihĩtĩtĩre, cipasũkĩtĩre kana ciotĩtĩre. Iga iria cihĩtĩtĩre kũraya na nyanya njega. [6]" },
+        { title: "Pakia kũrĩ kreti ngumu", text: "Tumia kreti cia plastiki theru na ngumu. Ndũtũmicie magunia kana neti. Kũrĩ ndunyu ya haũ kana ya mũji, ndũikire kũrĩtũkĩria kilo 20 nginya 25 kreti-inĩ ĩmwe. [5][6]" },
+        { title: "Iga handũ ha baridi", text: "Iga kreti handũ ha baridi, ha kĩvuli na he na hewa ĩhĩndũkaga. Kĩthagi kĩa baridi kĩa makaa no kĩteithie. Kĩthagi kĩa baridi kĩtarĩ na stima gĩtũmaga hewa na maaĩ. [7]" },
+        { title: "Rora o mũthenya", text: "Rora kreti o mũthenya. Ũndie kana ũgawane nyanya iria ciĩrĩtĩre mbere. Ondoa haraka iria ciotĩtĩre nĩguĩ ndũharĩkia iria ingĩ. [6]" }
+      ],
+      tip: "Tũma kreti na upole. Ndũikare igũrũ wayo na ndũiyangũre. [6]"
+    }
+  },
+  strings: {
+    meta: {
+      title: "Mavuno — kũuma, kũiga na kũgawana irio",
+      desc: "Ũtaaro wa bũrũri bila intaneti wa kũuma na kũiga mbembe na nyanya, ubao wa thogora wa ndunyu, na ubao wa irio kĩrĩũ. Kũrĩ wakulima a mbembe na nyanya Kenya."
+    },
+    skip: "Thiĩ kũrĩ maũndũ",
+    brandTagline: "Mbembe na nyanya · Kenya",
+    offlineReady: "Ĩĩ tayari bila intaneti",
+    offline: "Gũtirĩ intaneti",
+    offlineBanner: "Gũtirĩ intaneti. Mavuno nĩ ĩho.",
+    langGroup: "Thuura rũthiomi",
+    navGroup: "Ihĩndĩ",
+    nav: { guide: "Ũtaaro", prices: "Thogora", surplus: "Kĩrĩũ", sources: "Mĩthomo" },
+    install: {
+      title: "Weka Mavuno kũrĩ thimũ yaku",
+      hint: "Menyu-inĩ ya kivinjari, gusa Ongeza kũrĩ skrini ya mbere.",
+      button: "Weka programu",
+      help: "Iga programu ĩĩ",
+      installedTitle: "Mavuno nĩ ĩtayarĩire thimũ-inĩ yaku",
+      installedHint: "Ĩfungũre Mavuno kũrĩ skrini ya mbere. Nĩĩrutĩra bila intaneti."
+    },
+    guide: {
+      title: "Uma na ige irio",
+      lead: "Hatua cia mbembe na nyanya. Kila namba ĩtoka kũrĩ chanzo kĩandĩkĩtĩre.",
+      note: "Hatua cia mbembe na nyanya. Kila namba ĩtoka kũrĩ chanzo kĩandĩkĩtĩre. Mavuno gũtirĩ mbeeca. Gũtirĩ kũingĩra. Gũtirĩ kũũmĩrĩra. Thogora na maandĩko nĩ ikaga thimũ-inĩ ĩĩ.",
+      tipLabel: "Kĩririkania"
+    },
+    textSize: {
+      label: "Ũnene wa maandĩko",
+      tap: "Gusa kũhĩndũra",
+      changed: "Ũnene wa maandĩko: {size}",
+      normal: "Wa kawaida",
+      large: "Mũnene",
+      xlarge: "Mũnene mũno"
+    },
+    sources: {
+      title: "Mĩthomo",
+      lead: "Kila namba ndani ya Mavuno ĩtoka kũrĩ mĩthomo ĩĩ. Ithangĩ ithurũrĩka nyaraka cia mbere, nyingĩ cia Gĩthungũ.",
+      note: "Mĩtwe ya nyaraka ĩbaki rũthiomi rwayo. Namba cia “takriban” nĩ cia kũgayania.",
+      open: "Fungura chanzo",
+      cite: "Rora chanzo {n}"
+    },
+    crops: { maize: "Mbembe", tomato: "Nyanya" },
+    units: { kg: "Kilo 1", bag90: "Kĩondo kĩa kilo 90", crate: "Kreti 1", bucket: "Ndoo 1" },
+    unitPrice: { kg: "kwa kilo 1", bag90: "kwa kĩondo kĩa kilo 90", crate: "kwa kreti", bucket: "kwa ndoo" },
+    prices: {
+      title: "Ubao wa thogora wa ndunyu",
+      lead: "Andĩka thogora wa ũmũthĩ. Rora ũrĩa thogora ihĩndũkaga mĩthenya-inĩ.",
+      disclaimer: "Thogora ici ciandĩkĩtĩre nĩ andũ thimũ-inĩ ĩĩ. Ti thogora cia mbere kana cia ndunyu ĩyo.",
+      formTitle: "Ongerera thogora wa ũmũthĩ",
+      cropLabel: "Thuura irio",
+      unitLabel: "Thogora wa kĩigana gĩkĩ?",
+      marketLabel: "Rĩĩtwa rĩa ndunyu",
+      marketPh: "Kwa ngerekano: Nakuru",
+      priceLabel: "Thogora kwa KSh",
+      pricePh: "Kwa ngerekano: 4500",
+      unitHelp: "Kreti kana ndoo no ithiĩ ũnene ũngĩ. Ũmanya ũnene, andĩka haha thĩ. Tumia ũnene ũmwe o rĩrĩa ũlinganĩthia thogora.",
+      sizeLabel: "Ũnene wa kreti kana ndoo (si lazima)",
+      sizePh: "Kwa ngerekano: kreti ĩmwe kilo 20",
+      sizeHelp: "Tumia ciugo ciaku. Gũtirĩ bata gũpima.",
+      sizeShown: "Ũnene: {size}",
+      dateToggle: "Hĩndũra tarĩki (si lazima)",
+      dateLabel: "Tarĩki",
+      save: "Iga thogora",
+      saved: "Thogora nĩ ũigĩtĩre thimũ-inĩ ĩĩ.",
+      updatedToday: "Thogora wa ũmũthĩ wa ndunyu ĩĩ nĩ ũhĩndũrĩtĩre.",
+      listTitle: "Thogora iria ciigĩtĩre thimũ-inĩ ĩĩ",
+      emptyTitle: "Gũtirĩ thogora rĩu.",
+      emptyBody: "Ongerera thogora wa mbere haha igũrũ. Nĩũkaga thimũ-inĩ ĩĩ.",
+      first: "Thogora ũmwe tu wa ndunyu ĩĩ. Ongerera wa mũthenya ũngĩ kũona hĩndũka.",
+      up: "Ĩrĩ ĩgũrũku na {amount} kuuma {date}",
+      down: "Ĩrĩ thĩ na {amount} kuuma {date}",
+      same: "Gũtirĩ hĩndũka kuuma {date}",
+      earlier: "Mbere: {price} tarĩki {date}",
+      updated: "Ĩhĩndũrĩtĩre: {date}",
+      history: "Thogora cia mbere ({n})",
+      hideHistory: "Hitha thogora cia mbere",
+      delete: "Thĩnia",
+      confirmDelete: "Thĩnia thogora ũyũ?",
+      deleted: "Thogora nĩ ũthinĩtĩre.",
+      errMarket: "Andĩka rĩĩtwa rĩa ndunyu.",
+      errPrice: "Andĩka thogora kwa KSh.",
+      errPriceNumber: "Andĩka thogora na namba tu, ta 4500.",
+      errPriceHigh: "Andĩka thogora ũrĩ thĩ ya KSh 1,000,000.",
+      errDate: "Andĩka tarĩki ĩrĩĩ wega. Ti ya mahĩndĩ ma mbere.",
+      savedFail: "Gũtirĩ kũiga thimũ-inĩ ĩĩ. Rora mĩhĩnga ya kũiga ya kivinjari."
+    },
+    surplus: {
+      title: "Ubao wa irio kĩrĩũ",
+      lead: "Andĩka irio iria ciigĩrĩire nĩguĩ shule, kĩũngũ kana jirani akũhũrĩre.",
+      note: "Gũtirĩ akaunti ĩbatarĩka. Maandĩko nĩ ikaga thimũ-inĩ ĩĩ. Gawana mũtaratara nĩguĩ andũ angĩ maone.",
+      formTitle: "Andĩka irio iria ciigĩrĩire",
+      foodLabel: "Irio ĩrĩkĩ?",
+      foodPh: "Kwa ngerekano: nyanya",
+      qtyLabel: "Kĩigana gĩkĩ?",
+      qtyPh: "Kwa ngerekano: kreti 3",
+      placeLabel: "Kũ?",
+      placePh: "Kwa ngerekano: Kawangware",
+      phoneLabel: "Namba ya thimũ",
+      phonePh: "Kwa ngerekano: 0712 345 678",
+      phoneHelp: "Andũ nĩ makona namba ĩĩ na makũhũrĩra kana matangĩre SMS.",
+      contactLabel: "Rĩĩtwa rĩa mũndũ (si lazima)",
+      contactPh: "Kwa ngerekano: Mary",
+      pickupLabel: "Ĩthaa rĩa gũtora (si lazima)",
+      pickupPh: "Kwa ngerekano: ũmũthĩ mbere ya saa 12 hwaĩ-inĩ",
+      post: "Andĩka irio",
+      postedStatus: "Irio ciandĩkĩtĩre thimũ-inĩ ĩĩ.",
+      listTitle: "Irio cia kũgawana",
+      emptyTitle: "Gũtirĩ irio ciandĩkĩtĩre.",
+      emptyBody: "Ũandĩka irio, nĩcionekanaga haha nginya ũciikĩre atĩ ciatoretwo kana ũcithĩnie.",
+      emptyAvailableTitle: "Gũtirĩ irio ciĩho rĩu.",
+      emptyAvailableBody: "Irio iria ciatoretwo nĩ cihithĩtĩre. Gusa “Onyesha iria ciatoretwo” kũciona.",
+      call: "Hũrĩra",
+      sms: "SMS",
+      callAria: "Hũrĩra {phone}",
+      smsAria: "Tũma SMS kũrĩ {phone}",
+      remove: "Ondoa",
+      confirmRemove: "Ondoa maandĩko maya?",
+      removed: "Maandĩko nĩ maondorĩtĩre.",
+      postedOn: "Ciandĩkĩtĩre {date}",
+      contactLine: "Rĩĩtwa: {name}",
+      pickupLine: "Gũtora: {time}",
+      stillAvailable: "Nĩ ĩho",
+      collectedBadge: "Nĩ ĩtoretwo",
+      markCollected: "Ĩka ta ĩtoretwo",
+      markAvailable: "Ĩka ta ĩrĩho",
+      markedCollected: "Nĩ ĩkĩrĩtĩre ta ĩtoretwo. Nĩ ĩhithĩtĩre rĩu.",
+      markedAvailable: "Nĩ ĩkĩrĩtĩre ta ĩrĩho.",
+      showCollected: "Onyesha iria ciatoretwo ({n})",
+      hideCollected: "Hitha iria ciatoretwo ({n})",
+      sharedTag: "Ĩtũmĩĩre kũrĩ we",
+      sharedBanner: "Ĩtũmĩĩre kũrĩ we. Iria ciĩ na rangi ya bluu nĩ cia mũndũ ũngĩ.",
+      showForm: "Andĩka irio ciaku iria ciigĩrĩire",
+      shareList: "Gawana mũtaratara wothe",
+      smsList: "Tũma mũtaratara wothe na SMS",
+      shareHelp: "Ibutũni ici nĩ igawana irio iria ciĩho tu, ti iria ciatoretwo kana maandĩko ĩmwe. Mũndũ wothe ũrĩ na kiungo no aone namba cia thimũ.",
+      shareCopied: "Kiungo kĩa mũtaratara nĩ kĩnakĩrĩtĩre. Kĩtũme kũrĩ mũndũ ũrĩ na ũrũmĩrĩri.",
+      listTextCopied: "Mũtaratara wa irio nĩ ũnakĩrĩtĩre. Ũtũme kũrĩ mũndũ ũrĩ na ũrũmĩrĩri.",
+      shareFailed: "Gũtirĩ kũgawana. Gerera rĩngĩ.",
+      nothingToShare: "Andĩka irio mbere.",
+      nothingAvailable: "Gũtirĩ irio ciĩho cia kũgawana.",
+      imported: "Irio ciongerĩtĩre kuuma kũrĩ mũtaratara ũgawainĩtĩre: {n}",
+      importInvalid: "Kiungo kĩĩ kĩa mũtaratara ti kĩrĩĩ wega.",
+      shareTitle: "Mavuno — irio cia kũgawana",
+      shareText: "Irio cia kũgawana kũrĩ Mavuno:",
+      smsIntro: "Irio cia kũgawana (Mavuno):",
+      smsPostPrefix: "Ũhoro, ndona maandĩko maku kũrĩ Mavuno:",
+      errFood: "Andĩka irio.",
+      errQty: "Andĩka kĩigana.",
+      errPlace: "Andĩka kũ.",
+      errPhone: "Andĩka namba ya thimũ ĩrĩ na namba 7 nginya 15.",
+      savedFail: "Gũtirĩ kũiga thimũ-inĩ ĩĩ. Rora mĩhĩnga ya kũiga ya kivinjari."
+    },
+    save: {
+      title: "Iga programu ĩĩ",
+      lead: "Njĩra igĩrĩ cia kũiga Mavuno thimũ-inĩ yaku. Ici ikoragwo bila intaneti thutha wa kũfungurwo mbere.",
+      installTitle: "1. Weka Mavuno kũrĩ skrini ya mbere",
+      step1: "Fungura Mavuno kũrĩ Chrome thimũ-inĩ yaku.",
+      step2: "Gusa nukta ithatũ igũrũ kũrĩ gũthĩ.",
+      step3: "Gusa “Ongeza kũrĩ skrini ya mbere” kana “Weka programu”.",
+      step4: "Gusa “Weka” kana “Ongeza”. Alama ya Mavuno nĩĩonekanaga kũrĩ skrini ya mbere.",
+      step5: "Ĩfungũre kuuma kũrĩ skrini ya mbere. Nĩĩrutĩra bila intaneti.",
+      iphone: "Kũrĩ iPhone: gusa Shiriki, kisha “Ongeza kũrĩ skrini ya mbere”.",
+      fileTitle: "2. Iga Mavuno ta faili thimũ-inĩ yaku",
+      fileStep1: "Gusa ibutũ rĩa mbere rĩa kũpakua haha thĩ kũrĩ faili ĩmwe. Nĩ faili ĩmwe ĩrĩ na programu yothe.",
+      fileStep2: "Ĩige kũrĩ Faili kana Vipakuliwa. Ndũĩthĩnie.",
+      fileStep3: "Fungura faili. Thimũ ĩkĩũria, thuura Chrome kana kivinjari kĩngĩ.",
+      fileStep4: "Mavuno nĩĩfungũkaga bila intaneti. Kũgawana, tũma faili kũrĩ mũndũ ũngĩ na Bluetooth kana WhatsApp.",
+      downloadHtml: "Pakua Mavuno bila intaneti (faili ĩmwe)",
+      downloadApk: "Pakua programu ya Android (APK)",
+      apkHelp: "APK nĩ ya thimũ cia Android. Thimũ ĩkĩũria, ruhusia “Weka programu isiyojulikana” kũrĩ kivinjari chaku. Faili ĩmwe ĩrĩ igũrũ nĩĩrutĩra kũrĩ thimũ nyingĩ.",
+      fileNote: "Ũrutĩra nakala ya faili ĩmwe ya Mavuno. Ĩige kũrĩ Faili. Tũma faili ĩĩ kũgawana na mũndũ ũngĩ.",
+      back: "Rudi kũrĩ ũtaaro",
+      open: "Ũrĩa wa kũiga programu ĩĩ"
+    },
+    common: {
+      storageError: "Gũtirĩ kũiga thimũ-inĩ ĩĩ. Rora mĩhĩnga ya kũiga ya kivinjari.",
+      close: "Funga"
+    },
+    welcome: {
+      title: "Karibu Mavuno",
+      point1: "Uma na ige mbembe na nyanya wega.",
+      point2: "Andĩka thogora cia ndunyu na ũrone hĩndũka.",
+      point3: "Gawana irio iria ciigĩrĩire na andũ arĩa barĩ haũ.",
+      choose: "Thuura rũthiomi rwaku",
+      start: "Ambĩrĩria kũrũtĩra Mavuno",
+      note: "Gũtirĩ mbeeca. Ĩrutĩra bila intaneti. Gũtirĩ kũingĩra."
+    },
+    langPicker: { current: "Rũthiomi: {lang}. Gusa kũhĩndũra." }
+  }
+};
+
+EXTRA_PACKS.luo = {
+  months: null,
+  sources: [
+    "Kiwango mar pi 13%; chod e turubai; yar oduma e tabaka achiel; lok saa achiel achiel; geng’ koth gi umande.",
+    "Kay ka osetie; chod nyaka chini ya 13%; kik ichod e lowo kata lami; ng’ud cham mondo ipe ka oseke.",
+    "E temo mar Kenya, mifuko mar hermetic mofung maber norito oduma nyaka higa achiel.",
+    "Ka oduma ok chod nyaka ndalo mokalo 10 nyaka 15 mondo pi oket chini ya 18%, ukungu nyalo pudo.",
+    "Kinde nyanya nyalo kaa e kar baridi; kilo 20 nyaka 25 e kreti mar chiro machiegni kata mar taon.",
+    "Kinde kay gi saa mar kay; kivuli apiyo; yier e mesa; tiy gi kreti mar plastik mategno; kik ibed ewi kreti.",
+    "Kay mapok okinyi; kan e kar baridi, kivuli kendo man gi yamo; kar kano mabaro mar makaa gi mar baridi maonge stima.",
+    "Kay mapok okinyi; kan olemb e kar baridi, kivuli kendo man gi yamo.",
+    "Nonro mokwongo: 80.8% jopur e Kenya masawa nochodo oduma e chieng’ kuom ndalo mokalo 6."
+  ],
+  guide: {
+    maize: {
+      eyebrow: "Oduma",
+      title: "Oduma: chod maber, kae to kan",
+      lead: "Oduma ma nigi pi nyalo kido yath miluongo aflatoxin. Chod oduma maber kapok ikano.",
+      quickLabel: "Oduma chodi e ndalo adi?",
+      quickAnswer: "Jopur mang’eny e nonro nochodo oduma e chieng’ kuom ndalo mokalo 6. [9]",
+      quick: "Chode chieng’ lokore kuom kor tieng’ gi pi manie oduma. Onge namba achiel mar ndalo. Oduma oikore ka nigi pi 13% kata tin. [1] Onge pim? Ng’ud cham. Oduma moseke en ngumu kendo ng’ado gi tieng’ matek. [2]",
+      steps: [
+        { title: "Kay oduma ka osetie", text: "Kay oduma ka osetie. Kik iwe e puodho. [2]" },
+        { title: "Chod e turubai maler", text: "Chod oduma e turubai maler, mkeka kata ot saruji. Kik ichode e lowo kata lami. Nitie lowo gi ukungu. [1][2]" },
+        { title: "Yar mang’eny kendo ilok", text: "Yar oduma e tabaka achiel. Lok oduma saa achiel achiel e chieng’. Kuom oduma mosek, lok nyadi mang’eny e odiechieng. [1]" },
+        { title: "Geng’ koth gi le", text: "Um oduma ka koth chwe. Um kata kel e ot gotieno mondo umande kik onyool. Geng’ gwen, diel gi winy. [1]" },
+        { title: "Pim ka oseke", text: "Tiy gi pim mar pi ka initie. Gi lwet maler, ng’ud cham. Oduma moseke en ngumu kendo ng’ado gi tieng’ matek. Oduma ma nigi pi en ng’ol kendo mak e dak. [2]" },
+        { title: "Kik iwe sare gi pi", text: "Ka pi odong’ malo 18% kuom ndalo mokalo 10 nyaka 15, ukungu nyalo pudo. [4] Chode moloyo kata penj konyruok." },
+        { title: "Kan oduma moseke e mifuko mofung", text: "Ket oduma moseke e mifuko maler mar hermetic (mifuko ma ok ogweyo yamo) kata silo mar chuma. Fung maber. E temo mar Kenya, mifuko mar hermetic mofung maber norito oduma nyaka higa achiel. [3] Kan ot maler, motwo kendo man gi yamo." }
+      ],
+      tip: "Ukungu nyalo miyo yath miluongo aflatoxin. [2] Chod oduma maber kapok ifungo e mfuko."
+    },
+    tomato: {
+      eyebrow: "Nyanya",
+      title: "Nyanya: kan e kuonde mabaro kendo man gi kivuli",
+      lead: "Nyanya kethore apiyo. Kik iyware matek. Kan e kuonde mabaro kendo yor chieng’.",
+      quickLabel: "Nyanya nyalo kaa ndalo adi?",
+      quickAnswer: "Nyanya mosek nyalo kaa ndalo 4 nyaka 7 e kuonde mabaro. [5]",
+      quick: "FAO wacho ni ma en e 13 nyaka 15°C. Nyanya mag rangi girini motho nyalo kaa nyaka juma 2 e 18 nyaka 20°C. [5] Puodho mang’eny onge kar kano mabaro. Ngato nyanya mosek apiyo.",
+      steps: [
+        { title: "Kay mapok okinyi", text: "Kay nyanya mapok okinyi kata kinde mabor. Ket e kivuli apiyo. [6][7][8]" },
+        { title: "Kay e kinde maber", text: "Kuom chiro mabor, kay nyanya mag girini motho kata mochako nyek. Kuom chiro machiegni, kay mag rangi pink kata nyek mategno. Kik ikay olemb ma pok otho. [6]" },
+        { title: "Yier e mesa maler", text: "Yier nyanya e mesa maler, ok e lowo. Gol olemb moket, mopwodhi, mopasore kata mool. We mag osetop e mabor gi nyanya mabeyo. [6]" },
+        { title: "Ket e kreti mategno", text: "Tiy gi kreti mar plastik maler kendo mategno. Kik itiy gi gunia kata net. Kuom chiro machiegni kata mar taon, kik iket moloyo kilo 20 nyaka 25 e kreti. [5][6]" },
+        { title: "Kan e kuonde mabaro", text: "Ket kreti e kuonde mabaro, man gi kivuli kendo man gi yamo. Kar kano mabaro mar makaa nyalo konyo. Kar kano mabaro maonge stima tiyo gi yamo gi pi. [7]" },
+        { title: "Ne ndiechieng’ duto", text: "Ne kreti ndiechieng’ duto. Ngato kata pog nyanya mosek mokwongo. Gol apiyo olemb mool mondo kik oketh nyanya mokalo. [6]" }
+      ],
+      tip: "Tiy gi kreti amol. Kik ibed ewi kreti kendo kik iwite piny. [6]"
+    }
+  },
+  strings: {
+    meta: {
+      title: "Mavuno — chodo, kano kendo pogo chiemo",
+      desc: "Muma maonge intaneti mar chodo kendo kano oduma gi nyanya, bao mar nengo mag chiro, kod bao mar chiemo mokalo. Kuom jopur mag oduma gi nyanya e Kenya."
+    },
+    skip: "Dhi e weche",
+    brandTagline: "Oduma gi nyanya · Kenya",
+    offlineReady: "Oikore maonge intaneti",
+    offline: "Onge intaneti",
+    offlineBanner: "Onge intaneti. Mavuno pod tiyo.",
+    langGroup: "Yier dhok",
+    navGroup: "Kuonde",
+    nav: { guide: "Pwonjo", prices: "Nengo", surplus: "Chiemo", sources: "Kuma" },
+    install: {
+      title: "Ket Mavuno e simu mari",
+      hint: "E menu mar kivinjari, go “Med e screen mokwongo”.",
+      button: "Ket program",
+      help: "Kan program ma",
+      installedTitle: "Mavuno oikore e simu mari",
+      installedHint: "Fung Mavuno koa e screen mokwongo. Tiyo maonge intaneti."
+    },
+    guide: {
+      title: "Chod kendo kan chiemo",
+      lead: "Kuonde matin kuom oduma gi nyanya. Namba moro amora oa kuom kuma mondiki.",
+      note: "Kuonde matin kuom oduma gi nyanya. Namba moro amora oa kuom kuma mondiki. Mavuno en nono. Onge donjo. Onge luwo. Nengo gi weche odong’ e simu ma.",
+      tipLabel: "Par"
+    },
+    textSize: {
+      label: "Kido mar ndiko",
+      tap: "Molo mondo ilok",
+      changed: "Kido mar ndiko: {size}",
+      normal: "Kawaida",
+      large: "Duong’",
+      xlarge: "Duong’ moloyo"
+    },
+    sources: {
+      title: "Kuma",
+      lead: "Namba moro amora e Mavuno oa kuom kuma ma. Links yawongo dokumente mokwongo, mathothi kuom Kiingereza.",
+      note: "Tik mag dokumente odong’ e dhok mokwongo. Namba mokwondiki “takriban” ok ng’adi ler.",
+      open: "Fungu kuma",
+      cite: "Ne kuma {n}"
+    },
+    crops: { maize: "Oduma", tomato: "Nyanya" },
+    units: { kg: "Kilo 1", bag90: "Gunia mar kilo 90", crate: "Kreti 1", bucket: "Ndoo 1" },
+    unitPrice: { kg: "kuom kilo 1", bag90: "kuom gunia mar kilo 90", crate: "kuom kreti", bucket: "kuom ndoo" },
+    prices: {
+      title: "Bao mar nengo mag chiro",
+      lead: "Ndik nengo mar kawuono. Ne kaka nengo lokore kuom ndalo.",
+      disclaimer: "Nengo ma jondiki gi ji e simu ma. Ok gin nengo mar sirkal kata nengo manyiso chiro sani.",
+      formTitle: "Med nengo mar kawuono",
+      cropLabel: "Yier chiemo",
+      unitLabel: "Nengo kuom adi?",
+      marketLabel: "Nying chiro",
+      marketPh: "Kuom ranyisi: Nakuru",
+      priceLabel: "Nengo e KSh",
+      pricePh: "Kuom ranyisi: 4500",
+      unitHelp: "Kreti kata ndoo nyalo bedo gi kido mopogore. Ango kido, ndike piny kae. Tiy gi kido achiel seche duto ma ilingon nengo.",
+      sizeLabel: "Kido mar kreti kata ndoo (ok ochun)",
+      sizePh: "Kuom ranyisi: kreti achiel kilo 20",
+      sizeHelp: "Tiy gi weche mari. Onge ketho pimo.",
+      sizeShown: "Kido: {size}",
+      dateToggle: "Lok odiechieng (kata ok)",
+      dateLabel: "Odiechieng",
+      save: "Kan nengo",
+      saved: "Nengo okane e simu ma.",
+      updatedToday: "Nengo mar kawuono kuom chiro ma olokore.",
+      listTitle: "Nengo mokane e simu ma",
+      emptyTitle: "Pod onge nengo.",
+      emptyBody: "Med nengo mokwongo ewi. Odong’ e simu ma.",
+      first: "Nengo achiel kende kuom chiro ma. Med nengo mar odiechieng machielo mondo ine lokruok.",
+      up: "Okalo malo {amount} chakre {date}",
+      down: "Olor piny {amount} chakre {date}",
+      same: "Onge lokruok chakre {date}",
+      earlier: "Mokwongo: {price} e {date}",
+      updated: "Ookan e: {date}",
+      history: "Nengo mokwongo ({n})",
+      hideHistory: "Pando nengo mokwongo",
+      delete: "Golo",
+      confirmDelete: "Golo nengo ma?",
+      deleted: "Nengo ogol e.",
+      errMarket: "Ndik nying chiro.",
+      errPrice: "Ndik nengo e KSh.",
+      errPriceNumber: "Ndik nengo gi namba kende, mana 4500.",
+      errPriceHigh: "Ndik nengo matin ni KSh 1,000,000.",
+      errDate: "Ndik odiechieng maber. Ok nyal bedo mar bangi.",
+      savedFail: "Ok onyal kano e simu ma. Ne seting mar kano mar kivinjari."
+    },
+    surplus: {
+      title: "Bao mar chiemo mokalo",
+      lead: "Ndik chiemo mokalo mondo skul, charity kata jirani oluong.",
+      note: "Onge akaunti. Weche odong’ e simu ma. Pog list mondo jomoko one.",
+      formTitle: "Ndik chiemo mokalo",
+      foodLabel: "Chiemo mane?",
+      foodPh: "Kuom ranyisi: nyanya",
+      qtyLabel: "Adi?",
+      qtyPh: "Kuom ranyisi: kreti 3",
+      placeLabel: "Kure?",
+      placePh: "Kuom ranyisi: Kawangware",
+      phoneLabel: "Namba mar simu",
+      phonePh: "Kuom ranyisi: 0712 345 678",
+      phoneHelp: "Ji nobi ne namba ma kendo oluong kata otim SMS.",
+      contactLabel: "Nying ng’at (kata ok)",
+      contactPh: "Kuom ranyisi: Mary",
+      pickupLabel: "Saa mar kawo (kata ok)",
+      pickupPh: "Kuom ranyisi: kawuono kapok saa 12 mar odhiambo",
+      post: "Ndik chiemo",
+      postedStatus: "Chiemo ondiki e simu ma.",
+      listTitle: "Chiemo mar pogo",
+      emptyTitle: "Pod onge chiemo mondiki.",
+      emptyBody: "Ka indiko chiemo, ninywol e kae nyaka inyis ni osekaw kata igolo.",
+      emptyAvailableTitle: "Sani onge chiemo.",
+      emptyAvailableBody: "Chiemo mokaw opandi. Go “Nyis mokaw” mondo ine.",
+      call: "Luong",
+      sms: "SMS",
+      callAria: "Luong {phone}",
+      smsAria: "Or SMS ne {phone}",
+      remove: "Golo",
+      confirmRemove: "Golo weche ma?",
+      removed: "Weche ogol e.",
+      postedOn: "Ondiki {date}",
+      contactLine: "Nying: {name}",
+      pickupLine: "Kawo: {time}",
+      stillAvailable: "Pod inyalo nwang’e",
+      collectedBadge: "Osekaw",
+      markCollected: "Nyis ni osekaw",
+      markAvailable: "Nyis ni pod inyalo nwang’e",
+      markedCollected: "Oonyis ni osekaw. Opandi sani.",
+      markedAvailable: "Oonyis ni pod inyalo nwang’e.",
+      showCollected: "Nyis mokaw ({n})",
+      hideCollected: "Pand mokaw ({n})",
+      sharedTag: "Oor ni in",
+      sharedBanner: "Oor ni in. Mag gi rangi bluu oa kuom ng’ato machielo.",
+      showForm: "Ndik chiemo mari mokalo",
+      shareList: "Pog list duto",
+      smsList: "Or list duto gi SMS",
+      shareHelp: "Buton ma pogo chiemo manie kende, ok chiemo mokaw kata post achiel. Ng’ato amora man gi link nyalo neno namba mag simu.",
+      shareCopied: "Link mar list onak. Ore ne ng’ato ma igen.",
+      listTextCopied: "List mar chiemo onak. Ore ne ng’ato ma igen.",
+      shareFailed: "Ok onyal pogo. Tem kendo.",
+      nothingToShare: "Dik chiemo mokwongo.",
+      nothingAvailable: "Onge chiemo mar pogo.",
+      imported: "Chiemo momed kuom list mopog: {n}",
+      importInvalid: "Link mar list ma ok kare.",
+      shareTitle: "Mavuno — chiemo mar pogo",
+      shareText: "Chiemo mar pogo e Mavuno:",
+      smsIntro: "Chiemo mar pogo (Mavuno):",
+      smsPostPrefix: "Misawa, aneno post mari e Mavuno:",
+      errFood: "Ndik chiemo.",
+      errQty: "Ndik adi.",
+      errPlace: "Ndik kure.",
+      errPhone: "Ndik namba mar simu ma nigi namba 7 nyaka 15.",
+      savedFail: "Ok onyal kano e simu ma. Ne seting mar kano mar kivinjari."
+    },
+    save: {
+      title: "Kan program ma",
+      lead: "Yore ariyo mar kano Mavuno e simu mari. Giduto tiyo maonge intaneti bang’ fungruok mokwongo.",
+      installTitle: "1. Ket Mavuno e screen mokwongo",
+      step1: "Fung Mavuno e Chrome e simu mari.",
+      step2: "Go doto adek ewi korachwich.",
+      step3: "Go “Med e screen mokwongo” kata “Ket program”.",
+      step4: "Go “Ket” kata “Med”. Ranyisi mar Mavuno ninywol e screen mokwongo.",
+      step5: "Fung koa e screen mokwongo. Tiyo maonge intaneti.",
+      iphone: "E iPhone: go Share, kae to “Med e screen mokwongo”.",
+      fileTitle: "2. Kan Mavuno kaka fail e simu mari",
+      fileStep1: "Go buton mokwongo mar download piny kae kuom fail achiel. En fail achiel ma nigi program duto.",
+      fileStep2: "Kane e Files kata Downloads. Kik golo.",
+      fileStep3: "Fung fail. Ka simu penji, yier Chrome kata browser machielo.",
+      fileStep4: "Mavuno yawore maonge intaneti. Mondo ipog, or fail ne ng’ato machielo gi Bluetooth kata WhatsApp.",
+      downloadHtml: "Download Mavuno maonge intaneti (fail achiel)",
+      downloadApk: "Download program mar Android (APK)",
+      apkHelp: "APK en mar simu Android. Ka simu penji, yie “Ket program ma ok ing’eyo” ne browser mari. Fail achiel man malo tiyo gi simu mang’eny.",
+      fileNote: "Itiyo gi nakala mar fail achiel mar Mavuno. Kane fail ma e Files. Or fail ma achiel ma mondo ipog.",
+      back: "Dog e pwonjo",
+      open: "Kaka ikano program ma"
+    },
+    common: {
+      storageError: "Ok onyal kano e simu ma. Ne seting mar kano mar kivinjari.",
+      close: "Lor"
+    },
+    welcome: {
+      title: "Misawa, in e Mavuno",
+      point1: "Chod kendo kan oduma gi nyanya maber.",
+      point2: "Ndik nengo mag chiro kendo ine lokruok.",
+      point3: "Pog chiemo mokalo gi ji machiegni in.",
+      choose: "Yier dhok mari",
+      start: "Chak tiyo gi Mavuno",
+      note: "En nono. Tiyo maonge intaneti. Onge donjo."
+    },
+    langPicker: { current: "Dhok: {lang}. Go mondo ilok." }
+  }
+};
+
+EXTRA_PACKS.kam = {
+  months: null,
+  sources: [
+    "Kiwango cha kiwũ 13%; uma kũrĩ tulubai; tandaza mbemba tabaka-inĩ ĩmwe; hĩndũla o ĩthaa; gĩtĩlia mbua na umande.",
+    "Uma mbemba ĩlĩ tayali; uma nginya thĩ ya 13%; ndũume thĩ ya gĩthaka kana lami; ngatia punje kũpima ũmĩte.",
+    "Kũrĩ jaribio lĩa Kenya, magunia ma hermetic mafungĩtwe nzeo nĩmalindĩtwe mbemba nginya mwaka ũmwe.",
+    "Mbemba ĩkĩtĩkĩla mĩthenya 10 nginya 15 ĩlĩ na kiwũ kũlĩtũkĩla 18%, ukungu nĩũngĩota.",
+    "Ĩvinda inyaanya nĩsĩkaaga handũ ha balidi; kilo 20 nginya 25 kreti-inĩ kũrĩ ndunyu ya haũ kana ya mũji.",
+    "Hatua na ĩthaa ya kũchuma; kĩvuli ĩvinda ĩmwe; chambua kũrĩ mesa; tũmĩa kreti ngumu sya plastiki; ndũĩkale igũlũ ya kreti.",
+    "Chuma tene; ĩka handũ ha balidi, kĩvuli na hewa; kĩthagi kĩa balidi kĩa makaa na kĩtaĩ na stima.",
+    "Chuma tene; ĩka matunda handũ ha balidi, kĩvuli na hewa.",
+    "Ũthomi wa mbeli: 80.8% ya amĩmi kũrĩ Kenya ya mashaliki nĩmaumaga mbemba rĩũa-inĩ kũlĩtũkĩla mĩthenya 6."
+  ],
+  guide: {
+    maize: {
+      eyebrow: "Mbemba",
+      title: "Mbemba: uma nzeo, kisha ĩke",
+      lead: "Mbemba ĩlĩ na kiwũ nĩĩngĩota sumu ĩĩtawa aflatoxin. Uma mbemba nzeo mbeli ya kũĩka.",
+      quickLabel: "Mĩthenya ĩĩngĩ kũuma mbemba?",
+      quickAnswer: "Amĩmi alingĩ kũrĩ ũthomi nĩmaumaga mbemba rĩũa-inĩ kũlĩtũkĩla mĩthenya 6. [9]",
+      quick: "Ĩvinda ya kũuma nĩĩhĩndũkaga na hali ya hewa na kiwũ kĩa mbemba. Gũtirĩ namba ya mĩthenya ĩmwe. Mbemba nĩĩtayalĩle ĩlĩ na kiwũ 13% kana thĩ. [1] Gũtirĩ kĩpimo? Ngatia punje. Mbemba ĩmĩte nĩ ngumu na nĩĩthũkaga na sauti ĩlĩũku. [2]",
+      steps: [
+        { title: "Uma mbemba ĩlĩ tayali", text: "Uma mbemba rĩrĩa ĩlĩ tayali. Ndũĩtigale mũnda-inĩ. [2]" },
+        { title: "Uma kũrĩ tulubai thelu", text: "Weka mbemba kũrĩ tulubai thelu, mkeka kana sakafu ya saruji. Ndũĩume thĩ ya gĩthaka kana lami. Kũrĩ ũru na ukungu. [1][2]" },
+        { title: "Tandaza na ũhĩndũle", text: "Tandaza mbemba tabaka-inĩ ĩmwe. Hĩndũla mbemba takliban o ĩthaa ĩmwe rĩũa-inĩ. Hĩndũla mbemba mĩthenya-inĩ yothe. [1]" },
+        { title: "Funika mbemba", text: "Funika mbemba mbua ĩkĩgũa. Funika kana ĩingĩle thĩinĩ ũtukũ nĩguo umande ndũĩnyũlĩle. Tiga nguku, mbũi na ndege. [1]" },
+        { title: "Pima kana ĩmĩte", text: "Tũmĩa kĩpimo kĩa kiwũ ũlĩ nakĩo. Na moko mathelu, ngatia punje. Mbemba ĩmĩte nĩ ngumu na nĩĩthũkaga na sauti ĩlĩũku. Mbemba ĩlĩ na kiwũ nĩ nyoloku na nĩĩshikaga meno. [2]" },
+        { title: "Ndũĩtigale na kiwũ", text: "Kiwũ kĩkĩlĩtũkĩla 18% kũlĩtũkĩla mĩthenya 10 nginya 15, ukungu nĩũngĩota. [4] Ĩume ĩmĩte mũno kana ũũlie ũteithio." },
+        { title: "Ĩka mbemba ĩmĩte na ĩfunĩtwe", text: "Weka mbemba ĩmĩte biũ kũrĩ magunia mathelu ma hermetic (matatũlĩtie hewa) kana silo sya chuma. Mafunge nzeo. Kũrĩ jaribio lĩa Kenya, magunia ma hermetic mafungĩtwe nzeo nĩmalindĩtwe mbemba nginya mwaka ũmwe. [3] Ĩka mbemba handũ thelu, hamĩte na halĩ na hewa." }
+      ],
+      tip: "Ukungu nĩũngĩtoa sumu ĩĩtawa aflatoxin. [2] Uma mbemba nzeo mbeli ya kũifunga kyondo-inĩ."
+    },
+    tomato: {
+      eyebrow: "Inyaanya",
+      title: "Inyaanya: ĩke handũ ha balidi na halĩ na riũa",
+      lead: "Inyaanya nĩsĩhalĩkaga halaka. Ĩke handũ ha balidi na halĩ na riũa.",
+      quickLabel: "Inyaanya nĩsĩkaa mĩthenya ĩĩngĩ?",
+      quickAnswer: "Inyaanya isaĩlĩtwe nĩsĩkaa mĩthenya 4 nginya 7 handũ ha balidi. [5]",
+      quick: "FAO nĩĩtigana atĩ ĩĩ nĩ kũrĩ 13 nginya 15°C. Inyaanya isa kĩlũ isaĩlĩtwe nĩsĩkaa nginya wiki 2 kũrĩ 18 nginya 20°C. [5] Mũnda mwingĩ gũtirĩ handũ ha balidi. Ndĩa kana ũgawane inyaanya isaĩlĩtwe halaka.",
+      steps: [
+        { title: "Chuma tene", text: "Chuma inyaanya tene kana ĩthaa ya balidi ya mũthenya. Ĩke kĩvuli ĩvinda ĩmwe. [6][7][8]" },
+        { title: "Chuma inyaanya isaĩlĩtwe", text: "Kũrĩ ndunyu ĩlĩ kũlaya, chuma inyaanya isa kĩlũ isaĩlĩtwe. Kũrĩ ndunyu ĩlĩ vakuvĩ, chuma isa syĩ na rangi ya pinki kana nyekundu ngumu. Ndũchume matunda mataĩ tayali. [6]" },
+        { title: "Chambua kũrĩ mesa thelu", text: "Chambua inyaanya kũrĩ mesa thelu, ti thĩ. Ondoa isa syakatĩtwe, syahĩtĩtwe, syapasũkĩtwe kana syoola. Ĩka isa syahĩtĩtwe kũlaya na inyaanya nzeo. [6]" },
+        { title: "Pakia kũrĩ kreti ngumu", text: "Tũmĩa kreti sya plastiki thelu na ngumu. Ndũtũmĩe magunia kana neti. Kũrĩ ndunyu ya haũ kana ya mũji, ndũĩke kũlĩtũkĩla kilo 20 nginya 25 kreti-inĩ ĩmwe. [5][6]" },
+        { title: "Ĩke handũ ha balidi", text: "Ĩka kreti handũ ha balidi, ha kĩvuli na halĩ na hewa ĩhĩndũkaga. Kĩthagi kĩa balidi kĩa makaa nĩkĩngĩteithia. Kĩthagi kĩa balidi kĩtaĩ na stima kĩtũmaga hewa na kiwũ. [7]" },
+        { title: "Tala o mũthenya", text: "Tala kreti o mũthenya. Ndĩa kana ũgawane inyaanya isaĩlĩtwe mbeli. Ondoa halaka isa syoola nĩguo ndũsyahalĩkie isa ingĩ. [6]" }
+      ],
+      tip: "Tũma kreti na upole. Ndũĩkale igũlũ yayo na ndũĩangũle. [6]"
+    }
+  },
+  strings: {
+    meta: {
+      title: "Mavuno — kũuma, kũĩka na kũgawana lĩu",
+      desc: "Ũtangi wa bũrũri bila intaneti wa kũuma na kũĩka mbemba na inyaanya, ubao wa bei wa ndunyu, na ubao wa lĩu sya kũgawana. Kwa amĩmi a mbemba na inyaanya Kenya."
+    },
+    skip: "Thiĩ kũrĩ maũndũ",
+    brandTagline: "Mbemba na inyaanya · Kenya",
+    offlineReady: "Ĩĩ tayari bila intaneti",
+    offline: "Gũtirĩ intaneti",
+    offlineBanner: "Gũtirĩ intaneti. Mavuno nĩĩtũmĩka.",
+    langGroup: "Thuura ndeto",
+    navGroup: "Mbiti",
+    nav: { guide: "Ũtaaro", prices: "Bei", surplus: "Lĩu", sources: "Mĩthangĩ" },
+    install: {
+      title: "Weka Mavuno kũrĩ simu yaku",
+      hint: "Kũrĩ menyu ya kivinjari, nyeta Ongeza kũrĩ skrini ya mbere.",
+      button: "Weka programu",
+      help: "Ĩka programu ĩĩ",
+      installedTitle: "Mavuno nĩ ĩtayarĩire kũrĩ simu yaku",
+      installedHint: "Ĩfungũre Mavuno kuuma kũrĩ skrini ya mbere. Nĩĩtũmĩka bila intaneti."
+    },
+    guide: {
+      title: "Uma na ĩka lĩu",
+      lead: "Hatua sya mbemba na inyaanya. Kila namba ĩtoka kũrĩ chanzo kĩandĩkĩtwe.",
+      note: "Hatua sya mbemba na inyaanya. Kila namba ĩtoka kũrĩ chanzo kĩandĩkĩtwe. Mavuno gũtirĩ mbesa. Gũtirĩ kũingĩa. Gũtirĩ kũũmĩlĩla. Bei na maandĩko nĩmakala simu-inĩ ĩĩ.",
+      tipLabel: "Kĩkalĩlĩlo"
+    },
+    textSize: {
+      label: "Ũnene wa maandĩko",
+      tap: "Nyeta kũhĩndũla",
+      changed: "Ũnene wa maandĩko: {size}",
+      normal: "Wa kawaida",
+      large: "Mũnene",
+      xlarge: "Mũnene mũno"
+    },
+    sources: {
+      title: "Mĩthangĩ",
+      lead: "Kila namba ĩlĩ Mavuno ĩtoka kũrĩ mĩthangĩ ĩĩ. Ithangĩ nĩsyaũlũla nyaraka sya mbeli, nyingĩ sya Gĩthungũ.",
+      note: "Mĩtwe ya nyaraka ĩbaki ĩndeto yayo. Namba sya “takliban” nĩsya kũgayania.",
+      open: "Ũlũla chanzo",
+      cite: "Tala chanzo {n}"
+    },
+    crops: { maize: "Mbemba", tomato: "Inyaanya" },
+    units: { kg: "Kilo 1", bag90: "Kyondo kĩa kilo 90", crate: "Kreti 1", bucket: "Ndoo 1" },
+    unitPrice: { kg: "kwa kilo 1", bag90: "kwa kyondo kĩa kilo 90", crate: "kwa kreti", bucket: "kwa ndoo" },
+    prices: {
+      title: "Ubao wa bei wa ndunyu",
+      lead: "Andĩka bei ya ũmũnthĩ. Tala ũndũ bei syahĩndũka mĩthenya-inĩ.",
+      disclaimer: "Bei isu syandĩkĩtwe nĩ andũ simu-inĩ ĩĩ. Ti bei sya mbeli kana sya ndunyu ĩyo.",
+      formTitle: "Ongela bei ya ũmũnthĩ",
+      cropLabel: "Thuura lĩu",
+      unitLabel: "Bei ya kĩigana kĩkĩ?",
+      marketLabel: "Ĩtawa ya ndunyu",
+      marketPh: "Kwa ngelekanyo: Nakuru",
+      priceLabel: "Bei kwa KSh",
+      pricePh: "Kwa ngelekanyo: 4500",
+      unitHelp: "Kreti kana ndoo nĩĩngĩtũmĩka na ũnene ũngĩ. Ũmanya ũnene, andĩka haha thĩ. Tũmĩa ũnene ũmwe o ĩvinda yothe ya kũlinganĩthia bei.",
+      sizeLabel: "Ũnene wa kreti kana ndoo (si lazima)",
+      sizePh: "Kwa ngelekanyo: kreti ĩmwe kilo 20",
+      sizeHelp: "Tũmĩa nthimo syaku. Gũtirĩ bata wa kũpima.",
+      sizeShown: "Ũnene: {size}",
+      dateToggle: "Hĩndũla tarĩki (si lazima)",
+      dateLabel: "Tarĩki",
+      save: "Ĩka bei",
+      saved: "Bei nĩĩĩkĩtwe simu-inĩ ĩĩ.",
+      updatedToday: "Bei ya ũmũnthĩ ya ndunyu ĩĩ nĩyahĩndũlĩtwe.",
+      listTitle: "Bei syaĩkĩtwe simu-inĩ ĩĩ",
+      emptyTitle: "Gũtirĩ bei ĩngĩ.",
+      emptyBody: "Ongela bei ya mbeli haha igũlũ. Nĩĩkala simu-inĩ ĩĩ.",
+      first: "Bei ĩmwe tu ya ndunyu ĩĩ. Ongela bei ya mũthenya ũngĩ kũtala hĩndũko.",
+      up: "Ĩlĩ igũlũ na {amount} kuuma {date}",
+      down: "Ĩlĩ thĩ na {amount} kuuma {date}",
+      same: "Gũtirĩ hĩndũko kuuma {date}",
+      earlier: "Mbeli: {price} tarĩki {date}",
+      updated: "Ĩhĩndũlĩtwe: {date}",
+      history: "Bei sya mbeli ({n})",
+      hideHistory: "Hitha bei sya mbeli",
+      delete: "Thĩnia",
+      confirmDelete: "Thĩnia bei ĩĩ?",
+      deleted: "Bei nĩĩthĩnĩtwe.",
+      errMarket: "Andĩka ĩtawa ya ndunyu.",
+      errPrice: "Andĩka bei kwa KSh.",
+      errPriceNumber: "Andĩka bei na namba tu, ta 4500.",
+      errPriceHigh: "Andĩka bei ĩlĩ thĩ ya KSh 1,000,000.",
+      errDate: "Andĩka tarĩki ĩlĩ nzeo. Ti ya mahĩndĩ ma mbeli.",
+      savedFail: "Gũtirĩ kũĩka simu-inĩ ĩĩ. Tala mĩhĩnga ya kũĩka ya kivinjari."
+    },
+    surplus: {
+      title: "Ubao wa lĩu sya kũgawana",
+      lead: "Andĩka lĩu ila syĩtheu nĩguo shule, kĩũngũ kana jirani akũĩte.",
+      note: "Gũtirĩ akaunti ĩbatarĩka. Maandĩko nĩmakala simu-inĩ ĩĩ. Gawana orodha nĩguo angĩ maone.",
+      formTitle: "Andĩka lĩu ila syĩtheu",
+      foodLabel: "Lĩu kĩkĩ?",
+      foodPh: "Kwa ngelekanyo: inyaanya",
+      qtyLabel: "Kĩigana kĩkĩ?",
+      qtyPh: "Kwa ngelekanyo: kreti 3",
+      placeLabel: "Kũ?",
+      placePh: "Kwa ngelekanyo: Kawangware",
+      phoneLabel: "Namba ya simu",
+      phonePh: "Kwa ngelekanyo: 0712 345 678",
+      phoneHelp: "Andũ nĩmakona namba ĩĩ na makũĩta kana matũme SMS.",
+      contactLabel: "Ĩtawa ya mũndũ (si lazima)",
+      contactPh: "Kwa ngelekanyo: Mary",
+      pickupLabel: "Ĩvinda ya kũtoa (si lazima)",
+      pickupPh: "Kwa ngelekanyo: ũmũnthĩ mbeli ya 6 jioni",
+      post: "Andĩka lĩu",
+      postedStatus: "Lĩu nĩsyandĩkĩtwe simu-inĩ ĩĩ.",
+      listTitle: "Lĩu sya kũgawana",
+      emptyTitle: "Gũtirĩ lĩu syandĩkĩtwe.",
+      emptyBody: "Ũandĩka lĩu, nĩsyonekana haha nginya ũsyĩke atĩ syatolewe kana ũsyathĩnie.",
+      emptyAvailableTitle: "Gũtirĩ lĩu syĩho ĩndĩ.",
+      emptyAvailableBody: "Lĩu syatolewe nĩsihithĩtwe. Nyeta “Onyesha syatolewe” kũsiona.",
+      call: "Ĩta",
+      sms: "SMS",
+      callAria: "Ĩta {phone}",
+      smsAria: "Tũma SMS kwa {phone}",
+      remove: "Ondoa",
+      confirmRemove: "Ondoa maandĩko aya?",
+      removed: "Maandĩko nĩmaondorĩtwe.",
+      postedOn: "Syandĩkĩtwe {date}",
+      contactLine: "Ĩtawa: {name}",
+      pickupLine: "Kũtoa: {time}",
+      stillAvailable: "Nĩsyĩho",
+      collectedBadge: "Nĩsyatolewe",
+      markCollected: "Ĩka ta syatolewe",
+      markAvailable: "Ĩka ta syĩho",
+      markedCollected: "Nĩsyĩkĩtwe ta syatolewe. Nĩsihithĩtwe ĩndĩ.",
+      markedAvailable: "Nĩsyĩkĩtwe ta syĩho.",
+      showCollected: "Onyesha syatolewe ({n})",
+      hideCollected: "Hitha syatolewe ({n})",
+      sharedTag: "Syatũmĩĩtwe kũrĩ ũ",
+      sharedBanner: "Syatũmĩĩtwe kũrĩ ũ. Isu syĩ na rangi ya bluu nĩsya mũndũ ũngĩ.",
+      showForm: "Andĩka lĩu syaku sya kĩtheu",
+      shareList: "Gawana orodha yothe",
+      smsList: "Tũma orodha yothe kwa SMS",
+      shareHelp: "Ibutoni isu nĩsigawana lĩu syĩho tu, ti syatolewe kana maandĩko ĩmwe. Mũndũ wothe ũlĩ na kiungo nĩangĩona namba sya simu.",
+      shareCopied: "Kiungo kĩa orodha nĩkĩnakĩlĩtwe. Kĩtũme kũrĩ mũndũ ũlĩ na ũlũmĩlĩli.",
+      listTextCopied: "Orodha ya lĩu nĩĩnakĩlĩtwe. Ĩtũme kũrĩ mũndũ ũlĩ na ũlũmĩlĩli.",
+      shareFailed: "Gũtirĩ kũgawana. Linga ĩngĩ.",
+      nothingToShare: "Andĩka lĩu mbeli.",
+      nothingAvailable: "Gũtirĩ lĩu syĩho sya kũgawana.",
+      imported: "Lĩu syongelĩtwe kuuma kũrĩ orodha ĩgawainĩtwe: {n}",
+      importInvalid: "Kiungo kĩkĩ kĩa orodha ti kĩlĩ nzeo.",
+      shareTitle: "Mavuno — lĩu sya kũgawana",
+      shareText: "Lĩu sya kũgawana kũrĩ Mavuno:",
+      smsIntro: "Lĩu sya kũgawana (Mavuno):",
+      smsPostPrefix: "Wĩmwega, nĩmbona maandĩko maku kũrĩ Mavuno:",
+      errFood: "Andĩka lĩu.",
+      errQty: "Andĩka kĩigana.",
+      errPlace: "Andĩka kũ.",
+      errPhone: "Andĩka namba ya simu ĩlĩ na namba 7 nginya 15.",
+      savedFail: "Gũtirĩ kũĩka simu-inĩ ĩĩ. Tala mĩhĩnga ya kũĩka ya kivinjari."
+    },
+    save: {
+      title: "Ĩka programu ĩĩ",
+      lead: "Njĩra igĩlĩ sya kũĩka Mavuno simu-inĩ yaku. Isu nĩsyatũmĩka bila intaneti ĩtina wa kũfungũlwa mbeli.",
+      installTitle: "1. Weka Mavuno kũrĩ skrini ya mbere",
+      step1: "Fungũla Mavuno kũrĩ Chrome simu-inĩ yaku.",
+      step2: "Nyeta nukta ithatũ igũlũ kũrĩ gũthĩ.",
+      step3: "Nyeta “Ongeza kũrĩ skrini ya mbere” kana “Weka programu”.",
+      step4: "Nyeta “Weka” kana “Ongeza”. Alama ya Mavuno nĩĩonekana kũrĩ skrini ya mbere.",
+      step5: "Ĩfungũle kuuma kũrĩ skrini ya mbere. Nĩĩtũmĩka bila intaneti.",
+      iphone: "Kũrĩ iPhone: nyeta Shiriki, kisha “Ongeza kũrĩ skrini ya mbere”.",
+      fileTitle: "2. Ĩka Mavuno ta faili simu-inĩ yaku",
+      fileStep1: "Nyeta ibutoni ya mbeli ya kũpakua haha thĩ kũrĩ faili ĩmwe. Nĩ faili ĩmwe ĩlĩ na programu yothe.",
+      fileStep2: "Ĩĩke kũrĩ Faili kana Vipakuliwa. Ndũĩthĩnie.",
+      fileStep3: "Fungũla faili. Simu ĩkĩũlĩa, thuura Chrome kana kivinjari kĩngĩ.",
+      fileStep4: "Mavuno nĩĩfungũka bila intaneti. Kũgawana, tũma faili kũrĩ mũndũ ũngĩ na Bluetooth kana WhatsApp.",
+      downloadHtml: "Pakua Mavuno bila intaneti (faili ĩmwe)",
+      downloadApk: "Pakua programu ya Android (APK)",
+      apkHelp: "APK nĩ ya simu sya Android. Simu ĩkĩũlĩa, yĩtĩkĩla “Weka programu isiyojulikana” kũrĩ kivinjari chaku. Faili ĩmwe ĩlĩ igũlũ nĩĩtũmĩka kũrĩ simu nyingĩ.",
+      fileNote: "Ũtũmĩa nakala ya faili ĩmwe ya Mavuno. Ĩĩke kũrĩ Faili. Tũma faili ĩĩ kũgawana na mũndũ ũngĩ.",
+      back: "Rudi kũrĩ ũtaaro",
+      open: "Ũndũ wa kũĩka programu ĩĩ"
+    },
+    common: {
+      storageError: "Gũtirĩ kũĩka simu-inĩ ĩĩ. Tala mĩhĩnga ya kũĩka ya kivinjari.",
+      close: "Funga"
+    },
+    welcome: {
+      title: "Karibu Mavuno",
+      point1: "Uma na ĩke mbemba na inyaanya nzeo.",
+      point2: "Andĩka bei sya ndunyu na ũtale hĩndũko.",
+      point3: "Gawana lĩu sya kĩtheu na andũ arĩa me vakuvĩ nawe.",
+      choose: "Thuura ndeto yaku",
+      start: "Ambĩlĩlia kũtũmĩa Mavuno",
+      note: "Gũtirĩ mbesa. Nĩĩtũmĩka bila intaneti. Gũtirĩ kũingĩa."
+    },
+    langPicker: { current: "Ndeto: {lang}. Nyeta kũhĩndũla." }
+  }
+};
+
+EXTRA_PACKS.bxk = {
+  months: null,
+  sources: [
+    "Kameechi 13%; koma khu turubai; andala kamayindi mu tabaka ndala; kalukha buli saa ndala; kalinda efula nende umande.",
+    "Yana nga kali tayari; koma okhula chini ya 13%; shikakoma khu lowo butswa no lami tawe; khuluma kamayindi kamwe wamanye kaba kakomwe.",
+    "Mu Kenya, magunia ma hermetic amafungwe bulayi kalinda kamayindi okhula omwaka ndala.",
+    "Kamayindi kaba kali nende kameechi juu ya 18% khukhila enyiinga 10 okhula 15, ukungu kungamera.",
+    "Ebise enyanya shingakhala mu handu ha baridi; kilo 20 okhula 25 mu kreti khu esoko eshi pakhurwe no eshi tauni.",
+    "Ebishe bia khuyana nende saa; kivuli haraka; rura khu mesa; kholesa kreti shingumu sha plastiki; shikakale khu kreti tawe.",
+    "Yana kare; shirinde mu handu ha baridi, kivuli nende hewa; eshindu shia baridi shia makaa nende eshilibulaho stima.",
+    "Yana kare; shirinde matunda mu handu ha baridi, kivuli nende hewa.",
+    "Eshiloma shia kwanza: 80.8% ya abalimi mu Kenya ya mashariki bakoma kamayindi mu enjuba enyiinga shingi khukhila 6."
+  ],
+  guide: {
+    maize: {
+      eyebrow: "Kamayindi",
+      title: "Kamayindi: koma bulayi, khandi urinde",
+      lead: "Kamayindi kali nende kameechi kingakhala nende sumu ibita aflatoxin. Koma kamayindi bulayi nibuli urinde.",
+      quickLabel: "Kamayindi kakomwa enyiinga shinga?",
+      quickAnswer: "Abalimi bangi bakoma kamayindi mu enjuba enyiinga shingi khukhila 6. [9]",
+      quick: "Ebise bia khukoma biikalukhana nende obwiire nende kameechi kari mu kamayindi. Shilibulaho namba ndala ya enyiinga. Kamayindi kali tayari kaba kali nende kameechi 13% no chini. [1] Shilibulaho kipimo? Khuluma kamayindi kamwe. Kamayindi kakomwe kali ngumu khandi kakhatula. [2]",
+      steps: [
+        { title: "Yana kamayindi nga kali tayari", text: "Yana kamayindi nga kali tayari. Shilikala mu shamba tawe. [2]" },
+        { title: "Koma khu turubai ili bulayi", text: "Khura kamayindi khu turubai ili bulayi, mkeka no sakafu ya saruji. Shikakoma khu lowo butswa no lami tawe. Kuli obuafu nende ukungu. [1][2]" },
+        { title: "Andala khandi kalukha", text: "Andala kamayindi mu tabaka ndala. Kalukha kamayindi buli saa ndala mu enjuba. Khu kamayindi kakobolwe, kalukha khandi khandi mu enyiinga. [1]" },
+        { title: "Kalinda efula nende ebisolo", text: "Funikha kamayindi efula ningakhuba. Funikha no khingishe mu inzu mu eshiro nuku umande kulakama. Kalinda tsingokho, mbuli nende ndege. [1]" },
+        { title: "Pima kaba kakomwe", text: "Kholesa kipimo kia kameechi kaba unakho. Nende amakhono amasafi, khuluma kamayindi kamwe. Kamayindi kakomwe kali ngumu khandi kakhatula. Kamayindi kali nende kameechi kali nyorofu khandi kakamata ameno. [2]" },
+        { title: "Shikakale nende kameechi ebise bingi", text: "Kameechi kaba kali juu ya 18% khukhila enyiinga 10 okhula 15, ukungu kungamera. [4] Koma khandi no saba musaada." },
+        { title: "Rinda kamayindi kakomwe nga kafungwe", text: "Khura kamayindi kakomwe muno mu magunia amasafi ma hermetic (magunia kakalekha yamo tawe) no mu silo sha chuma. Kafunge bulayi. Mu Kenya, magunia ma hermetic amafungwe bulayi kalinda kamayindi okhula omwaka ndala. [3] Khola handu ha khurinda hasafi, hakomwe khandi hali nende hewa." }
+      ],
+      tip: "Ukungu kungamela sumu ibita aflatoxin. [2] Koma kamayindi bulayi nibuli ukafunga mu gunia."
+    },
+    tomato: {
+      eyebrow: "Enyanya",
+      title: "Enyanya: shirinde handu ha baridi nende mu kivuli",
+      lead: "Enyanya shiangabola haraka. Kholesa nende upole. Shirinde handu ha baridi khandi khu kivuli.",
+      quickLabel: "Enyanya shingakhala enyiinga shinga?",
+      quickAnswer: "Enyanya eshikhulile shingakhala enyiinga 4 okhula 7 handu ha baridi. [5]",
+      quick: "FAO iboola nuku shino ni khu 13 okhula 15°C. Enyanya eshili girini eshikhulile shingakhala okhula wiki 2 khu 18 okhula 20°C. [5] Amashamba amangi shilibulaho handu ha baridi. Khukusa no khukabana enyanya eshikhulile haraka.",
+      steps: [
+        { title: "Yana enyanya kare", text: "Yana enyanya kare. Shikure mu kivuli haraka. [6][7][8]" },
+        { title: "Rura enyanya eshikhulile", text: "Khu esoko eshi kure, yana enyanya eshili girini eshikhulile no eshi khwambila khukhala nyekundu. Khu esoko eshi pakhurwe, yana eshili pinki no nyekundu ngumu. Shikayane matunda kakali tayari. [6]" },
+        { title: "Rura khu mesa ili bulayi", text: "Rura enyanya khu mesa ili bulayi, shitili khu lowo. Futa enyanya eshihinyitwe, eshipondiwe, eshipasuule no eshibole. Khura eshihinyitwe kure nende eshindi eshilayi. [6]" },
+        { title: "Khura mu kreti shingumu", text: "Kholesa kreti tsa plastiki eshili bulayi khandi shingumu. Shikholese magunia no neti tawe. Khu esoko eshi pakhurwe no eshi tauni, shikure shingi khukhila kilo 20 okhula 25 mu kreti ndala. [5][6]" },
+        { title: "Shirinde handu ha baridi", text: "Khura kreti handu ha baridi, ha kivuli khandi hali nende hewa bulayi. Eshindu shia baridi shia makaa shingakhala shia musaada. Eshindu shia baridi eshilibulaho stima shikholesa hewa nende kameechi. [7]" },
+        { title: "Lola buli enyiinga", text: "Lola kreti buli enyiinga. Khukusa no khukabana enyanya eshikhulile kwanza. Futa haraka enyanya eshibole nuku shilakone eshindi. [6]" }
+      ],
+      tip: "Kholesa kreti nende upole. Shikakale khu kreti tawe khandi shikayiwise. [6]"
+    }
+  },
+  strings: {
+    meta: {
+      title: "Mavuno — khukoma, khurinda nende khukabana khulia",
+      desc: "Eshitabu shia bwiishila shilibulaho internet shia khukoma nende khurinda kamayindi nende enyanya, ebao ya pei shia esoko, nende ebao ya khukabana khulia. Khulwa abalimi ba kamayindi nende enyanya Kenya."
+    },
+    skip: "Shiila ku biandikwe",
+    brandTagline: "Kamayindi nende enyanya · Kenya",
+    offlineReady: "Shiikho tayari shilibulaho internet",
+    offline: "Shilibulaho internet",
+    offlineBanner: "Shilibulaho internet. Mavuno ikali khukhola.",
+    langGroup: "Rura lulimi",
+    navGroup: "Ebikondo",
+    nav: { guide: "Khumanya", prices: "Pei", surplus: "Khulia", sources: "Ekhurulwa" },
+    install: {
+      title: "Khura Mavuno khu simu yao",
+      hint: "Mu menu ya kivinjari, nyeta “Kongera khu skrini ya kwanza”.",
+      button: "Khura program",
+      help: "Rinda program ino",
+      installedTitle: "Mavuno shiikho tayari khu simu yao",
+      installedHint: "Shifungule Mavuno khu skrini ya kwanza. Shikhola shilibulaho internet."
+    },
+    guide: {
+      title: "Khukoma nende khurinda khulia",
+      lead: "Amakhuwa amatoto khu kamayindi nende enyanya. Bulai buli namba yirura khu chanzo shiandikwe.",
+      note: "Amakhuwa amatoto khu kamayindi nende enyanya. Bulai buli namba yirura khu chanzo shiandikwe. Mavuno shilibulaho shilinji. Shilibulaho kuingia. Shilibulaho khufwatilia. Pei nende amaposti bikhalanga khu simu ino.",
+      tipLabel: "Yitsukha"
+    },
+    textSize: {
+      label: "Bunene bwa biandikwe",
+      tap: "Nyeta khukalukha",
+      changed: "Bunene bwa biandikwe: {size}",
+      normal: "Kawaida",
+      large: "Bikhongo",
+      xlarge: "Bikhongo muno"
+    },
+    sources: {
+      title: "Ebikhurulwa",
+      lead: "Buli namba shiili mu Mavuno yirura khu ebikhurulwa bino. Linki shiingulanga dokumente shia kwanza, shingi mu Kizungu.",
+      note: "Amadiira ka dokumente kali mu lulimi lwa kwanza. Namba shiandikwe “takriban” shili shia khukana buulamu.",
+      open: "Ingula chanzo",
+      cite: "Lola chanzo {n}"
+    },
+    crops: { maize: "Kamayindi", tomato: "Enyanya" },
+    units: { kg: "Kilo 1", bag90: "Gunia ya kilo 90", crate: "Kreti 1", bucket: "Ndoo 1" },
+    unitPrice: { kg: "khu kilo 1", bag90: "khu gunia ya kilo 90", crate: "khu kreti", bucket: "khu ndoo" },
+    prices: {
+      title: "Ebao ya pei shia esoko",
+      lead: "Andika pei ya lelo. Lola kanga pei shikalukhana.",
+      disclaimer: "Pei shiili kuno shiandikwe khu andu khu simu ino. Shitili shia serikali no shia esoko ya lelo.",
+      formTitle: "Kongera pei ya lelo",
+      cropLabel: "Rura khulia",
+      unitLabel: "Pei ya shinga?",
+      marketLabel: "Esina lya esoko",
+      marketPh: "Khu ngero: Nakuru",
+      priceLabel: "Pei mu KSh",
+      pricePh: "Khu ngero: 4500",
+      unitHelp: "Kreti no ndoo shingakhala nende bunene bwakhala. Wa manya bunene, andika khasi. Kholesa bunene bubosi buli shindu wa linganisa pei.",
+      sizeLabel: "Bunene bwa kreti no ndoo (si lazima)",
+      sizePh: "Khu ngero: kreti ndala kilo 20",
+      sizeHelp: "Kholesa amakhuwa kakhwe. Shilibulaho khupima.",
+      sizeShown: "Bunene: {size}",
+      dateToggle: "Kalukha tariki (si lazima)",
+      dateLabel: "Tariki",
+      save: "Rinda pei",
+      saved: "Pei shiirindwe khu simu ino.",
+      updatedToday: "Pei ya lelo ya esoko ino shikalukhiwe.",
+      listTitle: "Pei shiili khu simu ino",
+      emptyTitle: "Shilibulaho pei.",
+      emptyBody: "Kongera pei ya kwanza khasi. Shikhalanga khu simu ino.",
+      first: "Ne pei ndala tu ya esoko ino. Kongera pei ya enyiinga yindi walola kukalukhana.",
+      up: "Ili juu {amount} khukhwama {date}",
+      down: "Ili chini {amount} khukhwama {date}",
+      same: "Shilibulaho kukalukhana khukhwama {date}",
+      earlier: "Kwanza: {price} khu {date}",
+      updated: "Shikalukhiwe: {date}",
+      history: "Pei shia kwanza ({n})",
+      hideHistory: "Fisa pei shia kwanza",
+      delete: "Futa",
+      confirmDelete: "Futa pei ino?",
+      deleted: "Pei ifutwe.",
+      errMarket: "Andika esina lya esoko.",
+      errPrice: "Andika pei mu KSh.",
+      errPriceNumber: "Andika pei nende namba tu, nga 4500.",
+      errPriceHigh: "Andika pei ili chini ya KSh 1,000,000.",
+      errDate: "Andika tariki ili bulayi. Shingakhala ya mahinda ka kwiitsa.",
+      savedFail: "Shilikhwelele khurinda khu simu ino. Lola mipangilio ya kivinjari."
+    },
+    surplus: {
+      title: "Ebao ya khukabana khulia",
+      lead: "Andika khulia khuli khubakana nende shule, charity no jirani akhuyete.",
+      note: "Shilikhulwa akaunti. Amaposti kakhalanga khu simu ino. Kabana orodha nuku andu bandi balole.",
+      formTitle: "Andika khulia khuli khubakana",
+      foodLabel: "Khulia shishi?",
+      foodPh: "Khu ngero: enyanya",
+      qtyLabel: "Shinga?",
+      qtyPh: "Khu ngero: kreti 3",
+      placeLabel: "Hena?",
+      placePh: "Khu ngero: Kawangware",
+      phoneLabel: "Namba ya simu",
+      phonePh: "Khu ngero: 0712 345 678",
+      phoneHelp: "Andu bakhalola namba ino nende okhuyeta no okhuruma SMS.",
+      contactLabel: "Esina lya mundu (si lazima)",
+      contactPh: "Khu ngero: Mary",
+      pickupLabel: "Umwanya wa khutoola (si lazima)",
+      pickupPh: "Khu ngero: lelo kabla ya 6 jioni",
+      post: "Andika khulia",
+      postedStatus: "Khulia khwiandikwe khu simu ino.",
+      listTitle: "Khulia khwa khukabana",
+      emptyTitle: "Shilikhala khulia khwiandikwe.",
+      emptyBody: "Wa andika khulia, shikhalolekha khasi okhula wa shimanya nga shichukuliwe no wa shifuta.",
+      emptyAvailableTitle: "Shilibulaho khulia rero.",
+      emptyAvailableBody: "Khulia shichukuliwe shifiswe. Nyeta “Lola shichukuliwe” walole.",
+      call: "Yeta",
+      sms: "SMS",
+      callAria: "Yeta {phone}",
+      smsAria: "Ruma SMS khu {phone}",
+      remove: "Futa",
+      confirmRemove: "Futa posti ino?",
+      removed: "Posti ifutwe.",
+      postedOn: "Khandikwe {date}",
+      contactLine: "Esina: {name}",
+      pickupLine: "Khutoola: {time}",
+      stillAvailable: "Ikali khuo",
+      collectedBadge: "Shichukuliwe",
+      markCollected: "Khola nga shichukuliwe",
+      markAvailable: "Khola nga shikali khuo",
+      markedCollected: "Shikholwe nga shichukuliwe. Shifiswe rero.",
+      markedAvailable: "Shikholwe nga shikali khuo.",
+      showCollected: "Lola shichukuliwe ({n})",
+      hideCollected: "Fisa shichukuliwe ({n})",
+      sharedTag: "Shikarumirwe khuwe",
+      sharedBanner: "Shikarumirwe khuwe. Shili nende rangi ya bluu shirumirwe nende mundu yandi.",
+      showForm: "Andika khulia khakho khuli khubakana",
+      shareList: "Kabana orodha yosi",
+      smsList: "Ruma orodha yosi nende SMS",
+      shareHelp: "Butoni shino shikabana khulia khili khuo butswa, shiti shichukuliwe no posti ndala. Mundu yosi uli nende linki anyala walola namba tsa simu.",
+      shareCopied: "Linki ya orodha inakilwe. Irume khu mundu ukhwirikhira.",
+      listTextCopied: "Orodha ya khulia inakilwe. Irume khu mundu ukhwirikhira.",
+      shareFailed: "Shilikhwelele khukabana. Leka khandi.",
+      nothingToShare: "Andika khulia kwanza.",
+      nothingAvailable: "Shilibulaho khulia khwa khukabana.",
+      imported: "Khulia shiongekwe khukhwaama khu orodha eyi kabirwe: {n}",
+      importInvalid: "Linki ino ya orodha shili bulayi.",
+      shareTitle: "Mavuno — khulia khwa khukabana",
+      shareText: "Khulia khwa khukabana khu Mavuno:",
+      smsIntro: "Khulia khwa khukabana (Mavuno):",
+      smsPostPrefix: "Mulembe, nabona posti yao khu Mavuno:",
+      errFood: "Andika khulia.",
+      errQty: "Andika shinga.",
+      errPlace: "Andika hena.",
+      errPhone: "Andika namba ya simu ili nende namba 7 okhula 15.",
+      savedFail: "Shilikhwelele khurinda khu simu ino. Lola mipangilio ya kivinjari."
+    },
+    save: {
+      title: "Rinda program ino",
+      lead: "Injira shibili shia khurinda Mavuno khu simu yao. Shiosi shikhola shilibulaho internet nibwa shifungulwe kwanza.",
+      installTitle: "1. Khura Mavuno khu skrini ya kwanza",
+      step1: "Ingula Mavuno mu Chrome khu simu yao.",
+      step2: "Nyeta doti ndatu khu juu kwa munyekele.",
+      step3: "Nyeta “Kongera khu skrini ya kwanza” no “Khura program”.",
+      step4: "Nyeta “Khura” no “Kongera”. Alama ya Mavuno shikhalolekha khu skrini ya kwanza.",
+      step5: "Shifungule khukhwaama khu skrini ya kwanza. Shikhola shilibulaho internet.",
+      iphone: "Khu iPhone: nyeta Shiriki, khandi “Kongera khu skrini ya kwanza”.",
+      fileTitle: "2. Rinda Mavuno nga faili khu simu yao",
+      fileStep1: "Nyeta butoni ya kwanza ya download khasi khu faili ndala. Ni faili ndala ili nende program yosi.",
+      fileStep2: "Shirinde mu Faili no Vipakuliwa. Shifuta tawe.",
+      fileStep3: "Ingula faili. Simu ningakhureba, rura Chrome no kivinjari kindi.",
+      fileStep4: "Mavuno shingulakha shilibulaho internet. Khukabana, ruma faili khu mundu yandi nende Bluetooth no WhatsApp.",
+      downloadHtml: "Download Mavuno shilibulaho internet (faili ndala)",
+      downloadApk: "Download program ya Android (APK)",
+      apkHelp: "APK ni ya simu sha Android. Simu ningakhureba, ruhusa “Khura program shilia manyekhana” khu kivinjari chao. Faili ndala ili juu shikhola khu simu shingi.",
+      fileNote: "Okholesa nakala ya faili ndala ya Mavuno. Shirinde mu Faili. Ruma faili ino khu mundu yandi.",
+      back: "Doka khu khumanya",
+      open: "Kanga urinda program ino"
+    },
+    common: {
+      storageError: "Shilikhwelele khurinda khu simu ino. Lola mipangilio ya kivinjari.",
+      close: "Funga"
+    },
+    welcome: {
+      title: "Mulembe khu Mavuno",
+      point1: "Koma nende urinde kamayindi nende enyanya bulayi.",
+      point2: "Andika pei sha esoko walole kukalukhana.",
+      point3: "Kabana khulia khuli khubakana nende andu bali karibu nawe.",
+      choose: "Rura lulimi lwao",
+      start: "Chaka khukholesa Mavuno",
+      note: "Shilibulaho shilinji. Shikhola shilibulaho internet. Shilibulaho kuingia."
+    },
+    langPicker: { current: "Lulimi: {lang}. Nyeta khukalukha." }
+  }
+};
+
+EXTRA_PACKS.so = {
+  months: ["Jan", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Seb", "Okt", "Nof", "Dis"],
+  sources: [
+    "Qoyaanka 13%; shiraac ku qallaji; qabooska hal lakab ku fidi; saacad kasta rog; roobka iyo sayaxa ka ilaali.",
+    "Marka uu bislaado goosta; ilaa 13% ka hooseeya qallaji; ciidda qaawan ama laamiga ha ku qallajin; midho qaniinyo si aad u hubiso qallaylka.",
+    "Tijaabo Kenya ah, kiishash hermetic oo si fiican loo xiray ayaa galley ilaaliyay ilaa sannad.",
+    "Haddii galley in ka badan 10 ilaa 15 maalmood u qaato si qoyaanku 18% ka hooseeyo, caaryo ayaa ka soo bixin karta.",
+    "Cimriga yaanyada heerkulka qabow; sanduuq beereed 20 ilaa 25 kg suuqa deegaanka ama magaalada.",
+    "Marxaladda goosashada iyo waqtiga maalinta; isla markiiba hadh; miis ku kala sooc; sanduuqyo plastic adag isticmaal; sanduuqyada ha kor fadhiisan.",
+    "Subax hore goosta; meel qabow, hadh leh oo hawo leh ku hay; qaboojiyaha dhuxusha iyo qaboojiyaha tamar-la'aan.",
+    "Subax hore goosta; midhaha meel qabow, hadh leh oo hawo leh ku hay.",
+    "Daraasad hordhac ah: 80.8% beeraleyda bariga hoose ee Kenya ayaa galley qorrax ku qallajiyay in ka badan 6 maalmood."
+  ],
+  guide: {
+    maize: {
+      eyebrow: "Galley",
+      title: "Galley: si fiican u qallaji, ka dibna kaydi",
+      lead: "Galka qoyan wuxuu ka soo bixin karaa sun la yiraahdo aflatoxin. Galley si fiican u qallaji ka hor inta aadan kaydin.",
+      quickLabel: "Immisa maalmood ayaa galley lagu qallajiyaa?",
+      quickAnswer: "Beeraleyda badankood ee daraasadda waxay galley qorrax ku qallajiyeen in ka badan 6 maalmood. [9]",
+      quick: "Waqtiga qallajinta wuxuu ku beddelmaa cimilada iyo qoyaanka galley. Ma jiro maalmo go'an. Galley wuu diyaar yahay marka qoyaanku 13% ama ka yar yahay. [1] Miisaan ma hayso? Midho qaniinyo. Galley qallalan waa adag yahay oo wuxuu ku jabaa dhawaaq fiiqan. [2]",
+      steps: [
+        { title: "Goosta marka uu bislaado", text: "Goosta galley marka uu bislaado. Ha uga tagin beerta. [2]" },
+        { title: "Shiraac nadiif ah ku qallaji", text: "Galley saar shiraac nadiif ah, katiinad ama sagxad siminti ah. Waligaa ha ku qallajin ciidda qaawan ama laamiga. Waxay leeyihiin wasakh iyo caaryo. [1][2]" },
+        { title: "Si khafiif ah u fidi oo u rog", text: "Qabooska hal lakab oo khafiif ah ku fidi. Qorraxda qabooska u rog qiyaastii saacad kasta. Hadhuudhka la jebiyay, maalintii dhowr jeer u rog. [1]" },
+        { title: "Roobka iyo xayawaanka ka ilaali", text: "Haddii roob da'o, galley dabool. Habeenkii dabool ama gudaha u keen si sayaxu uusan u qoyin. Digaag, riyo iyo shimbiro ka fogee. [1]" },
+        { title: "Hubi haddii uu qallalan yahay", text: "Haddii aad haysato miisaan qoyaanka isticmaal. Gacmo nadiif ah, midho qaniinyo. Galley qallalan waa adag yahay oo wuxuu ku jabaa dhawaaq fiiqan. Galley qoyan waa jilicsan yahay oo ilkaha ku dheggan. [2]" },
+        { title: "Ha u oggolayn inuu qoyan sii jiito", text: "Haddii qoyaanku ka sarreeyo 18% in ka badan 10 ilaa 15 maalmood, caaryo ayaa ka soo bixin karta. [4] Si dheeraad ah u qallaji ama caawimaad weydiiso." },
+        { title: "Si qallalan oo xiran u kaydi", text: "Galley si buuxda u qallalan ku rid kiishash nadiif ah oo hermetic ah (kiishash aan hawo u gudbin) ama silo bir ah. Si fiican u xir. Tijaabo Kenya ah, kiishash hermetic oo si fiican loo xiray ayaa galley ilaaliyay ilaa sannad. [3] Bakhaarka ha noqdo mid nadiif ah, qallalan oo hawadu gudaha u gasho." }
+      ],
+      tip: "Caaryadu waxay soo saari kartaa sun la yiraahdo aflatoxin. [2] Galley si fiican u qallaji ka hor inta aadan kiish ku xirin."
+    },
+    tomato: {
+      eyebrow: "Yaanyo",
+      title: "Yaanyo: qabow oo hadh ku hay",
+      lead: "Yaanyadu si dhakhso ah ayay u xumaadaan. Si tartiib ah u qabta. Meel qabow oo qorraxdu gaadhi karin ku hay.",
+      quickLabel: "Yaanyadu immisa maalmood ayay sii jiraan?",
+      quickAnswer: "Yaanyada bisil waxay 4 ilaa 7 maalmood ku sii jiraan meel qabow. [5]",
+      quick: "FAO waxay sheegtay in tani ay tahay 13 ilaa 15°C. Yaanyada cagaaran ee si buuxda u koray waxay ilaa 2 toddobaad ku sii jiri karaan 18 ilaa 20°C. [5] Beero badan ma laha bakhaar qabow. Yaanyada bisil si dhakhso ah u iibi ama u wadaag.",
+      steps: [
+        { title: "Subax hore goosta", text: "Subax hore ama waqtiga qabow ee maalinta yaanyada goosta. Isla markiiba hadh ku hay. [6][7][8]" },
+        { title: "Marxaladda saxda ah ka goosta", text: "Suuqa fog, yaanyo cagaaran oo si buuxda u koray ama kuwa casaan noqonaya goosta. Suuqa dhow, kuwa casaan khafiif ah ama casaan adag goosta. Midho aan bislaan ha goosin. [6]" },
+        { title: "Miis nadiif ah ku kala sooc", text: "Yaanyada miis nadiif ah ku kala sooc, kuma kala sooc ciidda. Midhaha la jaray, la burbursaday, dillaacsan ama qudhun ah ka saar. Midhaha xun midhaha wanaagsan ka fogee. [6]" },
+        { title: "Sanduuq adag ku pack garee", text: "Sanduuqyo plastic nadiif ah oo adag isticmaal. Kiishash ama shabaag ha isticmaalin. Suuqa deegaanka ama magaalada, sanduuqa beerta hal sanduuq ha ka buuxin in ka badan 20 ilaa 25 kg. [5][6]" },
+        { title: "Qabow ku hay", text: "Sanduuqyada meel qabow, hadh leh oo hawo dhaqaaqdo ku hay. Qaboojiyaha dhuxusha ayaa caawin kara. Qaboojiyaha tamar-la'aan wuxuu isticmaalaa hawo iyo biyo, ma isticmaalo koronto. [7]" },
+        { title: "Maalin kasta hubi", text: "Sanduuqyada maalin kasta hubi. Yaanyada bisil marka hore iibi ama wadaag. Midhaha qudhun ah isla markiiba ka saar si aysan kuwa kale u kharribin. [6]" }
+      ],
+      tip: "Sanduuqyada si tartiib ah u qabta. Ha kor fadhiisan ama ha tuurin. [6]"
+    }
+  },
+  strings: {
+    meta: {
+      title: "Mavuno — qallaji, kaydi oo wadaag cunto",
+      desc: "Hanuunin bila internet oo lacag la'aan ah oo ku saabsan qallajinta iyo kaydinta galley iyo yaanyo, loox qiimaha suuqa, iyo loox cunto dheeraad ah. Beeraleyda galley iyo yaanyo ee Kenya."
+    },
+    skip: "U gudub nuxurka",
+    brandTagline: "Galley iyo yaanyo · Kenya",
+    offlineReady: "Diyaar u ah internet la'aan",
+    offline: "Internet ma jiro",
+    offlineBanner: "Internet ma jiro. Mavuno way sii shaqeynaysaa.",
+    langGroup: "Dooro luuqadda",
+    navGroup: "Qeybaha",
+    nav: { guide: "Hanuunin", prices: "Qiimaha", surplus: "Dheeraad", sources: "Tixraacyo" },
+    install: {
+      title: "Ku rakib Mavuno taleefankaaga",
+      hint: "Menu-ga biraawsarka, taabo “Ku dar bogga hore”.",
+      button: "Rakib abka",
+      help: "Kaydi abkan",
+      installedTitle: "Mavuno diyaar ayuu ku yahay taleefankaaga",
+      installedHint: "Ka fur Mavuno bogga hore. Wuxuu shaqeeyaa internet la'aan."
+    },
+    guide: {
+      title: "Qallaji oo kaydi cunto",
+      lead: "Tallaabooyin fudud oo galley iyo yaanyo ah. Nambar kastaa wuxuu ka yimid il la diiwaangeliyay.",
+      note: "Tallaabooyin fudud oo galley iyo yaanyo ah. Nambar kastaa wuxuu ka yimid il la diiwaangeliyay. Mavuno waa bilaash. Galitaan ma jiro. Raadraac ma jiro. Qiimaha iyo qoraalladu waxay ku sii jiraan taleefankan.",
+      tipLabel: "Xusuuso"
+    },
+    textSize: {
+      label: "Cabbirka qoraalka",
+      tap: "Taabo si aad u beddesho",
+      changed: "Cabbirka qoraalka: {size}",
+      normal: "Caadi",
+      large: "Weyn",
+      xlarge: "Aad u weyn"
+    },
+    sources: {
+      title: "Tixraacyo",
+      lead: "Nambar kasta oo Mavuno ku jira wuxuu ka yimid tixraacyadan. Xiriiriyeyaashu waxay furan dukumentiyada asalka ah, oo badankood Ingiriisi ku qoran.",
+      note: "Cinwaannada waxay ku sii jiraan luuqaddooda asalka ah. Tirooyinka lagu calaamadeeyay “qiyaas” waa la soo koobay.",
+      open: "Fur tixraaca",
+      cite: "Arag tixraaca {n}"
+    },
+    crops: { maize: "Galley", tomato: "Yaanyo" },
+    units: { kg: "1 kg", bag90: "Kiish 90 kg", crate: "1 sanduuq", bucket: "1 baaldi" },
+    unitPrice: { kg: "1 kg", bag90: "kiish 90 kg", crate: "sanduuq", bucket: "baaldi" },
+    prices: {
+      title: "Loox qiimaha suuqa",
+      lead: "Qor qiimaha maanta. Arag sida qiimuhu u beddelmo maalmaha.",
+      disclaimer: "Qiimaha halkan waxaa geliyay dad taleefankan ku haysta. Ma aha qiimo rasmi ah ama qiimo suuqa oo toos ah.",
+      formTitle: "Ku dar qiimaha maanta",
+      cropLabel: "Dooro cunto",
+      unitLabel: "Qiimaha xaddiga intee le'eg?",
+      marketLabel: "Magaca suuqa",
+      marketPh: "Tusaale: Nakuru",
+      priceLabel: "Qiimaha KSh",
+      pricePh: "Tusaale: 4500",
+      unitHelp: "Sanduuqa ama baaldigu wuu kala cabbirro karaa. Haddii aad taqaan cabbirka, hoos ku qor. Isticmaal cabbir isku mid ah marka aad barbardhigayso qiimaha.",
+      sizeLabel: "Cabbirka sanduuqa ama baaldiga (ikhtiyaari)",
+      sizePh: "Tusaale: hal sanduuq oo qiyaastii 20 kg ah",
+      sizeHelp: "Isticmaal erayadaada. Miisaamin ma loo baahna.",
+      sizeShown: "Cabbir: {size}",
+      dateToggle: "Beddel taariikhda (ikhtiyaari)",
+      dateLabel: "Taariikhda",
+      save: "Kaydi qiimaha",
+      saved: "Qiimaha waa la kaydiyay taleefankan.",
+      updatedToday: "Qiimaha maanta ee suuqan waa la cusboonaysiiyay.",
+      listTitle: "Qiimaha taleefankan ku jira",
+      emptyTitle: "Weli qiimo ma jiro.",
+      emptyBody: "Ku dar qiimaha ugu horreeya kor. Wuxuu ku sii jiraa taleefankan.",
+      first: "Kani waa qiimaha kaliya ee suuqan ilaa hadda. Ku dar qiimo maalin kale si aad u aragto isbeddelka.",
+      up: "Kor {amount} tan iyo {date}",
+      down: "Hoos {amount} tan iyo {date}",
+      same: "Isbeddel ma jiro tan iyo {date}",
+      earlier: "Hore: {price} {date}",
+      updated: "Markii ugu dambeysay la cusboonaysiiyay: {date}",
+      history: "Qiimihii hore ({n})",
+      hideHistory: "Qari qiimihii hore",
+      delete: "Tirtir",
+      confirmDelete: "Tirtir qiimahan?",
+      deleted: "Qiimaha waa la tirtiray.",
+      errMarket: "Qor magaca suuqa.",
+      errPrice: "Qor qiimaha KSh.",
+      errPriceNumber: "Qor qiimo tirooyin oo keliya, sida 4500.",
+      errPriceHigh: "Qor qiimo ka hooseeya 1,000,000 KSh.",
+      errDate: "Qor taariikh sax ah. Ma noqon karto mustaqbalka.",
+      savedFail: "Lama kaydin karin taleefankan. Hubi dejinta kaydka biraawsarkaaga."
+    },
+    surplus: {
+      title: "Loox cunto dheeraad ah",
+      lead: "Ku dheji cunto dheeraad ah si dugsi, hay'ad ama deris uu ku soo waco.",
+      note: "Akoon ma loo baahna. Qoraalladu waxay ku sii jiraan taleefankan. Wadaag liiska si dadkal kale ay u arkaan.",
+      formTitle: "Ku dheji cunto dheeraad ah",
+      foodLabel: "Cunto noocee ah?",
+      foodPh: "Tusaale: yaanyo",
+      qtyLabel: "Intee le'eg?",
+      qtyPh: "Tusaale: 3 sanduuq",
+      placeLabel: "Xaggee?",
+      placePh: "Tusaale: Kawangware",
+      phoneLabel: "Lambarka taleefanka",
+      phonePh: "Tusaale: 0712 345 678",
+      phoneHelp: "Dadku waxay arki doonaan lambarkan waxayna ku soo wacaan ama SMS u diraan.",
+      contactLabel: "Magaca qofka (ikhtiyaari)",
+      contactPh: "Tusaale: Mary",
+      pickupLabel: "Waqtiga qaadista (ikhtiyaari)",
+      pickupPh: "Tusaale: maanta 6 galabnimo ka hor",
+      post: "Dheji cuntada",
+      postedStatus: "Cuntada waa la dhejiyay taleefankan.",
+      listTitle: "Cunto la wadaago",
+      emptyTitle: "Weli cunto lama dhejin.",
+      emptyBody: "Marka aad dhejiso cunto, waxay halkan ka muuqanaysaa ilaa aad calaamadeyso qaadasho ama aad tirtirto.",
+      emptyAvailableTitle: "Hadda cunto ma jirto.",
+      emptyAvailableBody: "Cuntada la qaaday waa qarsoon tahay. Taabo “Muuji la qaaday” si aad u aragto.",
+      call: "Wac",
+      sms: "SMS",
+      callAria: "Wac {phone}",
+      smsAria: "U dir SMS {phone}",
+      remove: "Ka saar",
+      confirmRemove: "Ka saar qoraalkan?",
+      removed: "Qoraalka waa la saaray.",
+      postedOn: "La dhejiyay {date}",
+      contactLine: "Magaca: {name}",
+      pickupLine: "Qaadista: {time}",
+      stillAvailable: "Weli waa la heli karaa",
+      collectedBadge: "La qaaday",
+      markCollected: "Calaamadee la qaaday",
+      markAvailable: "Calaamadee weli la heli karaa",
+      markedCollected: "Waxaa loo calaamadeeyay la qaaday. Hadda waa qarsoon tahay.",
+      markedAvailable: "Waxaa loo calaamadeeyay weli la heli karaa.",
+      showCollected: "Muuji la qaaday ({n})",
+      hideCollected: "Qari la qaaday ({n})",
+      sharedTag: "Waa laguula wadaagay",
+      sharedBanner: "Waa laguula wadaagay. Qoraallada sumadda buluugga leh waxaa ka yimid qof kale.",
+      showForm: "Dheji cuntadaada dheeraadka ah",
+      shareList: "Wadaag liiska oo dhan",
+      smsList: "Liiska oo dhan SMS ku dir",
+      shareHelp: "Badhannadan waxay wadaagaan oo keliya cunto la heli karo, ma wadaagaan cunto la qaaday ama qoraal keli ah. Qof kasta oo xiriiriyaha haysta wuu arki karaa lambarada taleefanka.",
+      shareCopied: "Xiriiriyaha liiska waa la koobiyeeyay. U dir qof aad aaminsan tahay.",
+      listTextCopied: "Liiska cuntada waa la koobiyeeyay. U dir qof aad aaminsan tahay.",
+      shareFailed: "Lama wadaagi karin. Isku day mar kale.",
+      nothingToShare: "Marka hore dheji cunto.",
+      nothingAvailable: "Ma jirto cunto la heli karo oo la wadaago.",
+      imported: "Qoraallo cunto ah oo laga soo daray liis la wadaagay: {n}",
+      importInvalid: "Xiriiriyahan liiska ma saxna.",
+      shareTitle: "Mavuno — cunto la wadaago",
+      shareText: "Cunto la wadaago Mavuno:",
+      smsIntro: "Cunto la wadaago (Mavuno):",
+      smsPostPrefix: "Salaan, waxaan arkay qoraalkaaga Mavuno:",
+      errFood: "Qor cuntada.",
+      errQty: "Qor xaddiga.",
+      errPlace: "Qor goobta.",
+      errPhone: "Qor lambar taleefan oo leh 7 ilaa 15 tiro.",
+      savedFail: "Lama kaydin karin taleefankan. Hubi dejinta kaydka biraawsarkaaga."
+    },
+    save: {
+      title: "Kaydi abkan",
+      lead: "Laba siyaabood oo Mavuno taleefankaaga ku hayso. Labaduba waxay shaqeeyaan internet la'aan marka hore la furay.",
+      installTitle: "1. Ku dar Mavuno bogga hore",
+      step1: "Ka fur Mavuno Chrome taleefankaaga.",
+      step2: "Taabo saddexda dhibcood ee karaanka sare ee midig.",
+      step3: "Taabo “Ku dar bogga hore” ama “Rakib abka”.",
+      step4: "Taabo “Rakib” ama “Ku dar”. Calaamada Mavuno waxay ka muuqan doontaa bogga hore.",
+      step5: "Ka fur bogga hore. Wuxuu shaqeeyaa internet la'aan.",
+      iphone: "iPhone: taabo Share, ka dibna “Ku dar bogga hore”.",
+      fileTitle: "2. Mavuno u hayso fayl ahaan taleefankaaga",
+      fileStep1: "Taabo badhanka ugu horreeya ee hoos ku yaal si aad u hesho nooca fayl keli ah. Waa fayl keli ah oo abka oo dhan ku jiro.",
+      fileStep2: "Ku kaydi Faylasha ama Downloads. Ha tirtirin.",
+      fileStep3: "Fur faylka. Haddii taleefanku ku weydiiyo, dooro Chrome ama biraawsar kale.",
+      fileStep4: "Mavuno wuxuu u furmaa internet la'aan. Si aad u wadaagto, faylka u dir qof kale Bluetooth ama WhatsApp.",
+      downloadHtml: "Soo dejiso Mavuno offline (fayl keli ah)",
+      downloadApk: "Soo dejiso abka Android (APK)",
+      apkHelp: "APK waa taleefannada Android. Haddii taleefanku ku weydiiyo, u oggolow “Rakib ab aan la aqoon” biraawsarkaaga. Nooca fayl keli ah ee kor ku yaal wuxuu ka shaqeeyaa taleefanno badan.",
+      fileNote: "Waxaad isticmaalaysaa nuqul fayl keli ah oo Mavuno ah. Faylkan ku hayso Faylasha. Faylkan la mid ah u dir qof kale.",
+      back: "Ku noqo hanuuninta",
+      open: "Sida abkan loo kaydiyo"
+    },
+    common: {
+      storageError: "Lama kaydin karin taleefankan. Hubi in daawashada gaarka ah ay dammaan tahay oo kaydku uusan buuxin.",
+      close: "Xir"
+    },
+    welcome: {
+      title: "Ku soo dhawoow Mavuno",
+      point1: "Galley iyo yaanyo si fiican u qallaji oo u kaydi.",
+      point2: "Qor qiimaha suuqa oo arag isbeddelka.",
+      point3: "Cunto dheeraad ah la wadaag dadka ku dhow.",
+      choose: "Dooro luuqaddaada",
+      start: "Ka bilow Mavuno",
+      note: "Bilaash. Wuxuu shaqeeyaa offline. Galitaan ma jiro."
+    },
+    langPicker: { current: "Luuqad: {lang}. Taabo si aad u beddesho." }
+  }
+};
 var CROPS = ['maize', 'tomato'];
 var UNITS = ['kg', 'bag90', 'crate', 'bucket'];
 var DEFAULT_UNIT = { maize: 'bag90', tomato: 'crate' };
@@ -145,7 +1368,7 @@ var GUIDE = {
       lead: 'Wet maize can grow a poison called aflatoxin. Dry maize well before you store it.',
       quickLabel: 'How long to dry maize?',
       quickAnswer: 'Most farmers in the study dried maize in the sun for more than 6 days. [9]',
-      quick: 'Drying time changes with the weather and how wet the maize is. There is no fixed number of days. Maize is ready when it has 13% moisture or less. [1] No meter? Bite a grain: dry maize is hard and breaks with a sharp sound. [2]',
+      quick: 'Drying time changes with the weather and how wet the maize is. There is no fixed number of days. Maize is ready when it has 13% moisture or less. [1] No meter? Bite a grain. Dry maize is hard and breaks with a sharp sound. [2]',
       steps: [
         {
           title: 'Harvest when it is mature',
@@ -169,7 +1392,7 @@ var GUIDE = {
         },
         {
           title: 'Do not let it stay wet',
-          text: 'If it takes more than 10 to 15 days to get below 18% moisture, mould may grow. [4] Dry it more or ask for help.'
+          text: 'If moisture stays above 18% for more than 10 to 15 days, mould may grow. [4] Dry it more or ask for help.'
         },
         {
           title: 'Store it dry and sealed',
@@ -204,7 +1427,7 @@ var GUIDE = {
         },
         {
           title: 'Keep them cool',
-          text: 'Keep crates in a cool, shaded place with moving air. A charcoal cooler or a zero-energy cooler (it uses air and water, not electricity) can help. [7]'
+          text: 'Keep crates in a cool, shaded place with moving air. A charcoal cooler can help. A zero-energy cooler uses air and water, not electricity. [7]'
         },
         {
           title: 'Check every day',
@@ -221,7 +1444,7 @@ var GUIDE = {
       lead: 'Mahindi yenye unyevu yanaweza kuota sumu inayoitwa aflatoxin. Kausha mahindi vizuri kabla ya kuhifadhi.',
       quickLabel: 'Siku ngapi kukausha?',
       quickAnswer: 'Wakulima wengi katika utafiti walikausha mahindi jua kwa zaidi ya siku 6. [9]',
-      quick: 'Muda wa kukausha jua hubadilika kulingana na hali ya hewa na unyevu wa mahindi. Hakuna idadi maalum ya siku. Mahindi yako tayari yakiwa na unyevu wa 13% au chini. [1] Huna kipimo cha unyevu? Ng’ata punje: mahindi makavu ni magumu na hupasuka kwa sauti kali. [2]',
+      quick: 'Muda wa kukausha jua hubadilika kulingana na hali ya hewa na unyevu wa mahindi. Hakuna idadi maalum ya siku. Mahindi yako tayari yakiwa na unyevu wa 13% au chini. [1] Huna kipimo cha unyevu? Ng’ata punje. Mahindi makavu ni magumu na hupasuka kwa sauti kali. [2]',
       steps: [
         {
           title: 'Vuna yakiwa yamekomaa',
@@ -245,7 +1468,7 @@ var GUIDE = {
         },
         {
           title: 'Usiyaache na unyevu muda mrefu',
-          text: 'Ikichukua zaidi ya siku 10 hadi 15 kupunguza unyevu hadi chini ya 18%, ukungu unaweza kuota. [4] Yakaushe zaidi au omba msaada.'
+          text: 'Ikiwa unyevu unabaki juu ya 18% kwa zaidi ya siku 10 hadi 15, ukungu unaweza kuota. [4] Yakaushe zaidi au omba msaada.'
         },
         {
           title: 'Hifadhi mahindi makavu na yaliyofungwa',
@@ -280,7 +1503,7 @@ var GUIDE = {
         },
         {
           title: 'Zihifadhi mahali pa baridi',
-          text: 'Weka kreti mahali pa baridi, kivulini na penye hewa inayosogea. Chombo cha baridi cha makaa au cha upepo na maji (bila umeme) kinaweza kusaidia. [7]'
+          text: 'Weka kreti mahali pa baridi, kivulini na penye hewa inayosogea. Chombo cha baridi cha makaa kinaweza kusaidia. Chombo cha baridi kisichotumia umeme kinatumia hewa na maji. [7]'
         },
         {
           title: 'Kagua kila siku',
@@ -318,11 +1541,15 @@ var STRINGS = {
       title: 'Dry and store food',
       lead: 'Simple steps for maize and tomatoes. Every number comes from a listed source.',
       note: 'Simple steps for maize and tomatoes. Every number comes from a listed source. Mavuno is free. No login. No tracking. Prices and posts stay on this phone.',
-      readAloud: 'Read aloud',
-      stopReading: 'Stop reading',
-      noVoice: 'No reading voice found on this phone.',
-      noSwVoice: 'No Kiswahili voice found on this phone. Switch to English to listen.',
       tipLabel: 'Remember'
+    },
+    textSize: {
+      label: 'Text size',
+      tap: 'Tap to change',
+      changed: 'Text size: {size}',
+      normal: 'Normal',
+      large: 'Large',
+      xlarge: 'Largest'
     },
     sources: {
       title: 'Sources',
@@ -464,7 +1691,20 @@ var STRINGS = {
       back: 'Back to the guide',
       open: 'How to save this app'
     },
-    common: { storageError: 'Could not save on this phone. Check that private browsing is off and storage is not full.' }
+    common: {
+      storageError: 'Could not save on this phone. Check that private browsing is off and storage is not full.',
+      close: 'Close'
+    },
+    welcome: {
+      title: 'Welcome to Mavuno',
+      point1: 'Dry and store maize and tomatoes well.',
+      point2: 'Write down market prices and see changes.',
+      point3: 'Share spare food with people near you.',
+      choose: 'Choose your language',
+      start: 'Start using Mavuno',
+      note: 'Free. Works offline. No login.'
+    },
+    langPicker: { current: 'Language: {lang}. Tap to change.' }
   },
   sw: {
     meta: {
@@ -491,11 +1731,15 @@ var STRINGS = {
       title: 'Kausha na kuhifadhi chakula',
       lead: 'Hatua rahisi kwa mahindi na nyanya. Kila namba ina chanzo kwenye orodha.',
       note: 'Hatua rahisi kwa mahindi na nyanya. Kila namba ina chanzo kwenye orodha. Mavuno ni bure. Hakuna kuingia. Hakuna ufuatiliaji. Bei na machapisho yanabaki kwenye simu hii.',
-      readAloud: 'Soma kwa sauti',
-      stopReading: 'Simamisha kusoma',
-      noVoice: 'Sauti ya kusoma haikupatikana kwenye simu hii.',
-      noSwVoice: 'Sauti ya Kiswahili haikupatikana kwenye simu hii. Badilisha kuwa English ili usikilize.',
       tipLabel: 'Kumbuka'
+    },
+    textSize: {
+      label: 'Ukubwa wa maandishi',
+      tap: 'Gusa kubadilisha',
+      changed: 'Ukubwa wa maandishi: {size}',
+      normal: 'Kawaida',
+      large: 'Kubwa',
+      xlarge: 'Kubwa zaidi'
     },
     sources: {
       title: 'Vyanzo',
@@ -637,8 +1881,38 @@ var STRINGS = {
       back: 'Rudi kwenye mwongozo',
       open: 'Jinsi ya kuhifadhi programu hii'
     },
-    common: { storageError: 'Imeshindikana kuhifadhi kwenye simu hii. Angalia kuwa kuvinjari kwa faragha hakijawashwa na kumbukumbu haijajaa.' }
+    common: {
+      storageError: 'Imeshindikana kuhifadhi kwenye simu hii. Angalia kuwa kuvinjari kwa faragha hakijawashwa na kumbukumbu haijajaa.',
+      close: 'Funga'
+    },
+    welcome: {
+      title: 'Karibu Mavuno',
+      point1: 'Kausha na kuhifadhi mahindi na nyanya vizuri.',
+      point2: 'Andika bei za soko na uone mabadiliko.',
+      point3: 'Shiriki chakula cha ziada na watu karibu nawe.',
+      choose: 'Chagua lugha yako',
+      start: 'Anza kutumia Mavuno',
+      note: 'Ni bure. Inafanya kazi bila mtandao. Hakuna kuingia.'
+    },
+    langPicker: { current: 'Lugha: {lang}. Gusa kubadilisha.' }
   }
+};
+
+Object.keys(EXTRA_PACKS).forEach(function (code) {
+  var pack = EXTRA_PACKS[code];
+  if (pack.months) MONTHS[code] = pack.months;
+  if (pack.guide) GUIDE[code] = pack.guide;
+  if (pack.strings) STRINGS[code] = pack.strings;
+  if (pack.sources) {
+    SOURCES.forEach(function (src, i) {
+      src.use[code] = pack.sources[i];
+    });
+  }
+});
+
+var UI_ICONS = {
+  phone: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path></svg>',
+  sms: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>'
 };
 
 var CROP_ICONS = {
@@ -646,11 +1920,12 @@ var CROP_ICONS = {
   tomato: '<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false"><circle cx="20" cy="23" r="12" fill="#d94a32"></circle><path d="M20 12c0-4 2-6 5-7M20 12c-2-4-5-5-8-5M20 12c3-1 6-1 9 1M20 12c-3-1-6 0-8 2" fill="none" stroke="#1f7a4a" stroke-width="2.4" stroke-linecap="round"></path><path d="M14 22c1-3 3-5 6-6" fill="none" stroke="#f59a8a" stroke-width="2" stroke-linecap="round"></path></svg>'
 };
 
-var SPEAKER_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>';
-
 var state = {
   lang: 'en',
   tab: 'guide',
+  welcomeOpen: false,
+  langModalOpen: false,
+  textSize: 'normal',
   prices: [],
   posts: [],
   priceCrop: 'maize',
@@ -663,12 +1938,6 @@ var state = {
 };
 
 var els = {};
-
-var speech = {
-  supported: false,
-  voices: [],
-  currentId: null
-};
 
 /* ---------------------------- Small helpers ---------------------------- */
 
@@ -686,14 +1955,20 @@ function esc(value) {
   });
 }
 
-function lookup(key) {
+function lookupIn(dict, key) {
   var parts = key.split('.');
-  var node = STRINGS[state.lang];
+  var node = dict;
   for (var i = 0; i < parts.length; i++) {
     if (node == null) return undefined;
     node = node[parts[i]];
   }
-  return node;
+  return typeof node === 'string' ? node : undefined;
+}
+
+function lookup(key) {
+  var value = lookupIn(STRINGS[state.lang], key);
+  if (value === undefined) value = lookupIn(STRINGS.en, key);
+  return value;
 }
 
 function t(key, vars) {
@@ -755,7 +2030,9 @@ function parseISODate(iso) {
 
 function fmtDateObj(date) {
   if (!(date instanceof Date) || isNaN(date.getTime())) return '';
-  return date.getDate() + ' ' + MONTHS[state.lang][date.getMonth()] + ' ' + date.getFullYear();
+  var months = MONTHS[state.lang];
+  if (!months) return date.getDate() + '/' + (date.getMonth() + 1) + '/' + date.getFullYear();
+  return date.getDate() + ' ' + months[date.getMonth()] + ' ' + date.getFullYear();
 }
 
 function fmtDate(iso) {
@@ -831,10 +2108,6 @@ function citeText(text) {
   return esc(text).replace(/\[(\d+)\]/g, function (match, n) {
     return '<button type="button" class="cite" data-source="' + n + '" aria-label="' + esc(t('sources.cite', { n: n })) + '">[' + n + ']</button>';
   });
-}
-
-function stripCites(text) {
-  return String(text).replace(/\s*\[\d+\]/g, '').replace(/\s+/g, ' ').trim();
 }
 
 /* ---------------------------- Storage and data ---------------------------- */
@@ -934,14 +2207,32 @@ function applyStaticTranslations() {
   });
 }
 
+function languageMeta(code) {
+  for (var i = 0; i < LANGUAGES.length; i++) {
+    if (LANGUAGES[i].code === code) return LANGUAGES[i];
+  }
+  return LANGUAGES[0];
+}
+
+function langChoicesHtml() {
+  return LANGUAGES.map(function (l) {
+    var active = l.code === state.lang;
+    return '<button type="button" class="lang-choice" data-lang="' + l.code + '" lang="' + l.code + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+      '<span>' + esc(l.native) + '</span>' +
+      '<span class="lang-check" aria-hidden="true">✓</span>' +
+    '</button>';
+  }).join('');
+}
+
 function updateLangButtons() {
-  var en = $('langEn');
-  var sw = $('langSw');
-  if (!en || !sw) return;
-  en.classList.toggle('is-active', state.lang === 'en');
-  sw.classList.toggle('is-active', state.lang === 'sw');
-  en.setAttribute('aria-pressed', state.lang === 'en' ? 'true' : 'false');
-  sw.setAttribute('aria-pressed', state.lang === 'sw' ? 'true' : 'false');
+  var current = $('langCurrent');
+  if (current) current.textContent = languageMeta(state.lang).native;
+  var toggle = $('langToggle');
+  if (toggle) toggle.setAttribute('aria-label', t('langPicker.current', { lang: languageMeta(state.lang).native }));
+  document.querySelectorAll('.lang-choice').forEach(function (btn) {
+    var active = btn.getAttribute('data-lang') === state.lang;
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
 }
 
 function applyLanguage() {
@@ -958,7 +2249,7 @@ function applyLanguage() {
   renderSources();
   updateNetUI();
   applyInstalledCopy();
-  if (state.tab === 'guide') refreshSpeakButtons();
+  applyTextSize();
 }
 
 function applyInstalledCopy() {
@@ -973,15 +2264,89 @@ function applyInstalledCopy() {
   if (btn) btn.hidden = true;
 }
 
-function setLanguage(lang) {
-  if (lang !== 'en' && lang !== 'sw') return;
-  if (lang === state.lang) return;
-  stopSpeech();
+function setLanguage(lang, options) {
+  if (LANG_CODES.indexOf(lang) === -1) return;
+  options = options || {};
+  var persist = options.persist !== false;
+  if (lang === state.lang && !options.force) return;
   state.lang = lang;
-  try { window.localStorage.setItem(STORE_KEYS.lang, lang); } catch (e) { /* Language still changes for this visit. */ }
-  hidePermanentMessages();
-  hideToast();
+  if (persist) {
+    try { window.localStorage.setItem(STORE_KEYS.lang, lang); } catch (e) { /* Language still changes for this visit. */ }
+  }
+  if (!state.welcomeOpen) {
+    hidePermanentMessages();
+    hideToast();
+  }
   applyLanguage();
+}
+
+/* ---------------------------- Welcome and language picker ---------------------------- */
+
+function renderLangChoices() {
+  if (els.welcomeLangs) els.welcomeLangs.innerHTML = langChoicesHtml();
+  if (els.langList) els.langList.innerHTML = langChoicesHtml();
+}
+
+function pickWelcomeLanguage(lang) {
+  if (LANG_CODES.indexOf(lang) === -1) return;
+  if (lang === state.lang) return;
+  state.lang = lang;
+  applyLanguage();
+}
+
+function openLangModal() {
+  if (!els.langModal || state.langModalOpen) return;
+  state.langModalOpen = true;
+  els.langModal.hidden = false;
+  if (els.langToggle) els.langToggle.setAttribute('aria-expanded', 'true');
+  var active = els.langList ? els.langList.querySelector('[aria-pressed="true"]') : null;
+  var first = active || (els.langList ? els.langList.querySelector('.lang-choice') : null);
+  if (first) {
+    try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
+  }
+}
+
+function closeLangModal() {
+  if (!els.langModal || !state.langModalOpen) return;
+  state.langModalOpen = false;
+  els.langModal.hidden = true;
+  if (els.langToggle) {
+    els.langToggle.setAttribute('aria-expanded', 'false');
+    els.langToggle.focus();
+  }
+}
+
+function finishWelcome() {
+  try { window.localStorage.setItem(STORE_KEYS.welcome, '1'); } catch (e) { /* Welcome stays skipped for this visit. */ }
+  try { window.localStorage.setItem(STORE_KEYS.lang, state.lang); } catch (e) { /* Language still works for this visit. */ }
+  state.welcomeOpen = false;
+  if (els.welcome) els.welcome.hidden = true;
+  ['topbar', 'main', 'tabbar'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.hidden = false;
+  });
+  applyLanguage();
+  setTab('guide', { focus: false, scroll: false });
+  handleShareHash();
+  var heading = $('guideHeading');
+  if (heading) {
+    try { heading.focus({ preventScroll: true }); } catch (e) { heading.focus(); }
+  }
+}
+
+function showWelcome() {
+  state.welcomeOpen = true;
+  renderLangChoices();
+  if (els.welcome) els.welcome.hidden = false;
+  ['topbar', 'main', 'tabbar'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.hidden = true;
+  });
+  applyLanguage();
+  var active = els.welcomeLangs ? els.welcomeLangs.querySelector('[aria-pressed="true"]') : null;
+  if (active) {
+    try { active.focus({ preventScroll: true }); } catch (e) { active.focus(); }
+  }
 }
 
 function hidePermanentMessages() {
@@ -1025,26 +2390,10 @@ function renderGuide() {
         '<p class="quick-text">' + citeText(g.quick) + '</p>' +
       '</div>' +
       '<p class="guide-lead">' + esc(g.lead) + '</p>' +
-      '<div class="speak-row">' +
-        '<button type="button" class="btn btn-secondary btn-speak" data-speak="' + key + '" aria-pressed="false">' + SPEAKER_ICON + '<span data-speak-label>' + esc(t('guide.readAloud')) + '</span></button>' +
-        '<p class="speak-note" data-speak-note hidden></p>' +
-      '</div>' +
       '<ol class="steps">' + steps + '</ol>' +
       '<p class="tip"><strong>' + esc(t('guide.tipLabel')) + '</strong>' + citeText(g.tip) + '</p>' +
     '</article>';
   }).join('');
-  refreshSpeakButtons();
-}
-
-function guideReadText(crop) {
-  var g = GUIDE[state.lang][crop];
-  if (!g) return '';
-  var parts = [g.title + '.', g.lead, g.quickLabel + ' ' + stripCites(g.quickAnswer) + ' ' + stripCites(g.quick)];
-  g.steps.forEach(function (step, index) {
-    parts.push(' ' + (index + 1) + '. ' + step.title + '. ' + stripCites(step.text));
-  });
-  parts.push(' ' + t('guide.tipLabel') + ': ' + stripCites(g.tip));
-  return parts.join(' ');
 }
 
 function goToSource(n) {
@@ -1057,141 +2406,6 @@ function goToSource(n) {
   window.setTimeout(function () {
     el.classList.remove('is-flash');
   }, 1800);
-}
-
-/* ---------------------------- Read aloud ---------------------------- */
-
-function initSpeech() {
-  speech.supported = ('speechSynthesis' in window) && (typeof window.SpeechSynthesisUtterance === 'function');
-  if (!speech.supported) return;
-
-  function loadVoices() {
-    var list = [];
-    try {
-      list = window.speechSynthesis.getVoices() || [];
-    } catch (e) {
-      list = [];
-    }
-    if (list.length) speech.voices = Array.prototype.slice.call(list);
-    refreshSpeakButtons();
-  }
-
-  loadVoices();
-  if (typeof window.speechSynthesis.addEventListener === 'function') {
-    window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
-  } else {
-    window.speechSynthesis.onvoiceschanged = loadVoices;
-  }
-  [250, 800, 1800, 3500].forEach(function (ms) {
-    window.setTimeout(loadVoices, ms);
-  });
-}
-
-function pickVoice(lang) {
-  if (!speech.supported) return null;
-  var voices = speech.voices;
-  if (!voices.length) {
-    try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; }
-    if (voices.length) speech.voices = Array.prototype.slice.call(voices);
-  }
-  if (!voices.length) return null;
-  var prefix = lang === 'sw' ? 'sw' : 'en';
-
-  function normalLang(v) {
-    return String(v.lang || '').toLowerCase().replace(/_/g, '-');
-  }
-
-  var exact = null;
-  for (var i = 0; i < voices.length; i++) {
-    var code = normalLang(voices[i]);
-    if (code === prefix || code.indexOf(prefix + '-') === 0) {
-      exact = voices[i];
-      break;
-    }
-  }
-  if (exact) return exact;
-  if (lang === 'en') {
-    for (var j = 0; j < voices.length; j++) {
-      if (normalLang(voices[j]).indexOf('en') === 0) return voices[j];
-    }
-  }
-  return null;
-}
-
-function refreshSpeakButtons() {
-  if (!els.guideCards) return;
-  var buttons = els.guideCards.querySelectorAll('[data-speak]');
-  if (!buttons.length) return;
-  var voice = pickVoice(state.lang);
-  buttons.forEach(function (btn) {
-    var id = btn.getAttribute('data-speak');
-    var isActive = speech.currentId === id;
-    var label = btn.querySelector('[data-speak-label]');
-    btn.disabled = !voice && !isActive;
-    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-    if (label) label.textContent = isActive ? t('guide.stopReading') : t('guide.readAloud');
-
-    var row = btn.parentElement;
-    var note = row ? row.querySelector('[data-speak-note]') : null;
-    if (note) {
-      if (voice) {
-        note.hidden = true;
-        note.textContent = '';
-      } else {
-        note.hidden = false;
-        note.textContent = (speech.supported && speech.voices.length > 0 && state.lang === 'sw') ? t('guide.noSwVoice') : t('guide.noVoice');
-      }
-    }
-  });
-}
-
-function stopSpeech() {
-  if (speech.supported) {
-    try { window.speechSynthesis.cancel(); } catch (e) { /* Nothing to stop. */ }
-  }
-  speech.currentId = null;
-  refreshSpeakButtons();
-}
-
-function speakGuide(crop) {
-  if (!speech.supported) return;
-  if (speech.currentId === crop) {
-    stopSpeech();
-    return;
-  }
-  stopSpeech();
-  var voice = pickVoice(state.lang);
-  if (!voice) {
-    refreshSpeakButtons();
-    return;
-  }
-  var text = guideReadText(crop);
-  if (!text) return;
-  var utterance = new window.SpeechSynthesisUtterance(text);
-  utterance.voice = voice;
-  utterance.lang = voice.lang || (state.lang === 'sw' ? 'sw-KE' : 'en-KE');
-  utterance.rate = 0.95;
-  utterance.pitch = 1;
-  speech.currentId = crop;
-  utterance.onend = function () {
-    if (speech.currentId === crop) {
-      speech.currentId = null;
-      refreshSpeakButtons();
-    }
-  };
-  utterance.onerror = function () {
-    if (speech.currentId === crop) {
-      speech.currentId = null;
-      refreshSpeakButtons();
-    }
-  };
-  try {
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
-  } catch (e) {
-    speech.currentId = null;
-  }
-  refreshSpeakButtons();
 }
 
 /* ---------------------------- Price board ---------------------------- */
@@ -1390,7 +2604,6 @@ function handlePriceSubmit(event) {
   els.priceStatus.hidden = false;
   renderPriceList();
   revealCard(els.priceList, 'data-price-group', state.priceCrop + '|' + marketKey + '|' + state.priceUnit);
-  refreshSpeakButtons();
 }
 
 /* ---------------------------- Surplus board ---------------------------- */
@@ -1451,8 +2664,8 @@ function surplusCardHtml(p) {
   var actions = '';
   if (!isCollected) {
     actions = '<div class="surplus-actions">' +
-      '<a class="btn btn-call" href="' + esc(telHref(p.phone)) + '" aria-label="' + esc(t('surplus.callAria', { phone: p.phone })) + '">' + esc(t('surplus.call')) + '</a>' +
-      '<a class="btn btn-sms" href="' + esc(smsHref(p.phone, buildPostSmsBody(p))) + '" aria-label="' + esc(t('surplus.smsAria', { phone: p.phone })) + '">' + esc(t('surplus.sms')) + '</a>' +
+      '<a class="btn btn-call" href="' + esc(telHref(p.phone)) + '" aria-label="' + esc(t('surplus.callAria', { phone: p.phone })) + '">' + UI_ICONS.phone + '<span>' + esc(t('surplus.call')) + '</span></a>' +
+      '<a class="btn btn-sms" href="' + esc(smsHref(p.phone, buildPostSmsBody(p))) + '" aria-label="' + esc(t('surplus.smsAria', { phone: p.phone })) + '">' + UI_ICONS.sms + '<span>' + esc(t('surplus.sms')) + '</span></a>' +
     '</div>';
   }
   return '<article class="card surplus-card' + (isCollected ? ' is-collected' : '') + '" data-post-id="' + esc(p.id) + '">' +
@@ -1795,7 +3008,6 @@ function setTab(tab, options) {
       else btn.removeAttribute('aria-current');
     }
   });
-  if (tab === 'guide') refreshSpeakButtons();
   if (options.scroll !== false) window.scrollTo(0, 0);
   if (options.focus !== false) {
     var heading = document.querySelector('#view-' + tab + ' h1');
@@ -1832,7 +3044,7 @@ function updateNetUI() {
   }
   if (banner) {
     banner.textContent = t('offlineBanner');
-    banner.hidden = !offline;
+    banner.hidden = !offline || state.welcomeOpen;
   }
 }
 
@@ -1893,10 +3105,34 @@ function setPriceDefaults() {
 }
 
 function bindEvents() {
-  document.querySelectorAll('.lang-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      setLanguage(btn.getAttribute('data-lang'));
+  if (els.langToggle) els.langToggle.addEventListener('click', openLangModal);
+  if (els.langClose) els.langClose.addEventListener('click', closeLangModal);
+  if (els.langModal) {
+    els.langModal.addEventListener('click', function (event) {
+      if (event.target === els.langModal) closeLangModal();
     });
+  }
+  if (els.langList) {
+    els.langList.addEventListener('click', function (event) {
+      var choice = event.target.closest('.lang-choice');
+      if (!choice) return;
+      setLanguage(choice.getAttribute('data-lang'));
+      closeLangModal();
+    });
+  }
+  if (els.welcomeLangs) {
+    els.welcomeLangs.addEventListener('click', function (event) {
+      var choice = event.target.closest('.lang-choice');
+      if (!choice) return;
+      pickWelcomeLanguage(choice.getAttribute('data-lang'));
+    });
+  }
+  if (els.welcomeStart) els.welcomeStart.addEventListener('click', finishWelcome);
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && state.langModalOpen) {
+      event.preventDefault();
+      closeLangModal();
+    }
   });
 
   document.querySelectorAll('.tab').forEach(function (btn) {
@@ -1909,13 +3145,13 @@ function bindEvents() {
     var cite = event.target.closest('.cite');
     if (cite) {
       goToSource(cite.getAttribute('data-source'));
-      return;
-    }
-    var speakBtn = event.target.closest('[data-speak]');
-    if (speakBtn) {
-      speakGuide(speakBtn.getAttribute('data-speak'));
     }
   });
+
+  var sizeToggle = $('textSizeToggle');
+  if (sizeToggle) {
+    sizeToggle.addEventListener('click', cycleTextSize);
+  }
 
   document.querySelectorAll('[data-price-crop]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -2071,6 +3307,13 @@ function cacheElements() {
   els.shareListBtn = $('shareListBtn');
   els.sourcesList = $('sourcesList');
   els.toast = $('toast');
+  els.welcome = $('welcome');
+  els.welcomeLangs = $('welcomeLangs');
+  els.welcomeStart = $('welcomeStart');
+  els.langToggle = $('langToggle');
+  els.langModal = $('langModal');
+  els.langList = $('langList');
+  els.langClose = $('langClose');
 }
 
 function registerServiceWorker() {
@@ -2087,10 +3330,59 @@ function initSavePage() {
   }
 }
 
+function loadTextSize() {
+  var saved = null;
+  try { saved = window.localStorage.getItem(STORE_KEYS.textSize); } catch (e) { saved = null; }
+  return (saved === 'large' || saved === 'xlarge') ? saved : 'normal';
+}
+
+function applyTextSize() {
+  document.documentElement.setAttribute('data-text-size', state.textSize);
+  var btn = $('textSizeToggle');
+  if (btn) {
+    btn.setAttribute('aria-label', t('textSize.label') + ': ' + t('textSize.' + state.textSize) + '. ' + t('textSize.tap'));
+  }
+}
+
+function setTextSize(size) {
+  if (size !== 'normal' && size !== 'large' && size !== 'xlarge') return;
+  if (size === state.textSize) return;
+  state.textSize = size;
+  try { window.localStorage.setItem(STORE_KEYS.textSize, size); } catch (e) { /* Size still changes for this visit. */ }
+  applyTextSize();
+}
+
+function cycleTextSize() {
+  var order = ['normal', 'large', 'xlarge'];
+  var next = order[(order.indexOf(state.textSize) + 1) % order.length];
+  setTextSize(next);
+  showToast(t('textSize.changed', { size: t('textSize.' + next) }), 'ok');
+}
+
+function detectLanguage() {
+  var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+  for (var i = 0; i < list.length; i++) {
+    var code = String(list[i] || '').toLowerCase().split('-')[0];
+    if (LANG_CODES.indexOf(code) !== -1) return code;
+  }
+  return 'en';
+}
+
 function init() {
   var savedLang = null;
-  try { savedLang = window.localStorage.getItem(STORE_KEYS.lang); } catch (e) { savedLang = null; }
-  state.lang = savedLang === 'sw' ? 'sw' : 'en';
+  var onboarded = false;
+  try {
+    savedLang = window.localStorage.getItem(STORE_KEYS.lang);
+    onboarded = window.localStorage.getItem(STORE_KEYS.welcome) === '1';
+  } catch (e) {
+    savedLang = null;
+    onboarded = false;
+  }
+  var validSaved = LANG_CODES.indexOf(savedLang) !== -1;
+  /* Round 4 users already picked a language, so they do not see the welcome screen again. */
+  state.lang = validSaved ? savedLang : detectLanguage();
+  if (validSaved) onboarded = true;
+  state.textSize = loadTextSize();
   state.prices = loadPrices();
   state.posts = loadPosts();
 
@@ -2100,11 +3392,16 @@ function init() {
   updatePriceSizeField();
   initSavePage();
   bindEvents();
-  initSpeech();
+  renderLangChoices();
+  applyTextSize();
   initInstall();
-  applyLanguage();
-  setTab('guide', { focus: false, scroll: false });
-  handleShareHash();
+  if (onboarded) {
+    applyLanguage();
+    setTab('guide', { focus: false, scroll: false });
+    handleShareHash();
+  } else {
+    showWelcome();
+  }
   registerServiceWorker();
 }
 

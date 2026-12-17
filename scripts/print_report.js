@@ -25,7 +25,7 @@ const { chromium } = require(path.join(root, '.test-tools', 'node_modules', 'pla
     });
   });
   const footer = `<div style="width:100%;font-family:'DejaVu Sans',Arial,sans-serif;font-size:7pt;color:#6b7a6e;padding:0 14mm;display:flex;justify-content:space-between;">
-    <span>Mavuno adoption report · 16 December 2026</span>
+    <span>Mavuno adoption report · 17 December 2026</span>
     <span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>
   </div>`;
   const header = `<div style="width:100%;font-family:'DejaVu Sans',Arial,sans-serif;font-size:7pt;color:#6b7a6e;padding:0 14mm;">
