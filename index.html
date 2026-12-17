@@ -98,6 +98,8 @@
       </h1>
       <p class="lead" data-i18n="home.lead">Three things to check today.</p>
 
+      <section id="monthCard" class="card month-card" aria-labelledby="monthTitle"></section>
+
       <ol class="home-list">
         <li class="card home-card home-harvest">
           <div class="home-card-head">
@@ -116,6 +118,10 @@
             <button type="button" class="btn btn-secondary" data-open-guide-crop="tomato">
               <span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26" focusable="false"><circle cx="20" cy="23" r="12" fill="#d94a32"></circle><path d="M20 12c0-4 2-6 5-7M20 12c-2-4-5-5-8-5M20 12c3-1 6-1 9 1M20 12c-3-1-6 0-8 2" fill="none" stroke="#1f7a4a" stroke-width="2.4" stroke-linecap="round"></path><path d="M14 22c1-3 3-5 6-6" fill="none" stroke="#f59a8a" stroke-width="2" stroke-linecap="round"></path></svg></span>
               <span data-i18n="home.openTomato">Tomato guide</span>
+            </button>
+            <button type="button" class="btn btn-secondary" data-goto="harvest">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2z"></path><path d="M9 8h6M9 12h6M9 16h4"></path></svg>
+              <span data-i18n="home.openHarvest">My harvest record</span>
             </button>
           </div>
           <p class="home-source" data-i18n="home.harvestSource">Advice from KALRO, IITA/Aflasafe, CIMMYT and FAO. See About.</p>
@@ -180,6 +186,22 @@
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.5 1.5A3.5 3.5 0 0 1 17 15z"></path><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"></path></svg>
         <p data-i18n="guide.weather">Mavuno does not know this week's weather. Check the sky, listen to the radio forecast or ask your extension officer. Dry and harvest only when rain is not expected.</p>
       </div>
+
+      <section id="seasonCalendar" class="card calendar-card" aria-labelledby="calendarTitle">
+        <div class="calendar-head">
+          <span class="h2-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4M17 3v4M3 10h18"></path><path d="M8 14h2M14 14h2M8 17h2"></path></svg>
+          </span>
+          <h2 id="calendarTitle" data-i18n="calendar.title">Rain seasons in Kenya (for drying and harvest)</h2>
+        </div>
+        <ul class="calendar-list">
+          <li><span data-i18n="calendar.long">Long rains: March to May. Rain makes drying hard. Check the sky before harvest or drying.</span></li>
+          <li><span data-i18n="calendar.short">Short rains: October to December. Check the sky before harvest or drying. Store only dry grain.</span></li>
+          <li><span data-i18n="calendar.other">Some coastal, Lake Victoria and western highland areas also get rain from June to August.</span></li>
+        </ul>
+        <p class="calendar-source" data-i18n="calendar.source">Source: Kenya Meteorological Department, State of the Climate in Kenya 2023. Normal seasons, not this week's forecast.</p>
+        <a class="source-link" href="https://meteo.go.ke/documents/105/SoC_Kenya_2023_final.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="calendar.sourceLink">Open KMD report</span> <span aria-hidden="true">↗</span></a>
+      </section>
 
       <div id="guideCards"></div>
 
@@ -356,6 +378,27 @@
         <p class="success" id="surplusStatus" role="status" hidden></p>
       </form>
 
+      <section id="postShare" class="card share-panel" aria-labelledby="postShareTitle" hidden>
+        <h2 id="postShareTitle" data-i18n="share.postTitle">Send this food to people</h2>
+        <p class="share-warning" data-i18n="share.staysOnPhone">Your post stays on this phone until you send it. Mavuno does not send anything for you.</p>
+        <p class="share-warning" data-i18n="share.numbersPublic">Anyone with the link or QR code can see the phone numbers.</p>
+        <div class="share-actions">
+          <a id="postWhatsApp" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5A8.5 8.5 0 1 1 20.5 11.5z"></path><path d="M8.5 8.5c.6 3 2.5 5 5.5 5.7"></path></svg>
+            <span data-i18n="share.whatsapp">Send on WhatsApp</span>
+          </a>
+          <a id="postSms" class="btn btn-sms" href="#">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span data-i18n="share.sms">Send by SMS</span>
+          </a>
+          <button id="postCopy" type="button" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+            <span data-i18n="share.copy">Copy message</span>
+          </button>
+        </div>
+        <div id="postQr" class="qr-box"></div>
+      </section>
+
       <h2 class="list-title" data-i18n="surplus.listTitle">Food to share</h2>
       <div id="surplusList" class="card-list"></div>
 
@@ -365,18 +408,130 @@
       </div>
 
       <div id="surplusActions" class="share-box" hidden>
-        <p class="share-warning" data-i18n="surplus.shareHelp">These buttons share available food only, not collected food or one post. Anyone with the link can see the phone numbers.</p>
+        <p class="share-warning" data-i18n="surplus.shareHelp">A post stays on this phone until you send it. Nothing is sent automatically. Anyone with the link or QR code can see the phone numbers.</p>
         <div class="share-actions">
           <button type="button" id="shareListBtn" class="btn btn-secondary">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
             <span data-i18n="surplus.shareList">Share whole list</span>
           </button>
+          <a id="waListLink" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5A8.5 8.5 0 1 1 20.5 11.5z"></path><path d="M8.5 8.5c.6 3 2.5 5 5.5 5.7"></path></svg>
+            <span data-i18n="surplus.whatsappList">Send whole list on WhatsApp</span>
+          </a>
           <a id="smsListLink" class="btn btn-secondary" href="#">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             <span data-i18n="surplus.smsList">Send whole list by SMS</span>
           </a>
+          <button id="copyListBtn" type="button" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+            <span data-i18n="surplus.copyList">Copy list message</span>
+          </button>
         </div>
+        <div id="listQr" class="qr-box"></div>
       </div>
+    </section>
+
+    <section id="view-harvest" class="view" aria-labelledby="harvestHeading" hidden>
+      <h1 id="harvestHeading" tabindex="-1">
+        <span class="h1-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10h16l-2 10H6z"></path><path d="M8 10 12 4l4 6"></path><path d="M9 14v3M15 14v3"></path></svg>
+        </span>
+        <span data-i18n="harvest.title">My harvest</span>
+      </h1>
+      <p class="lead" data-i18n="harvest.lead">Record what you harvested and how you stored it. It stays on this phone.</p>
+
+      <form id="harvestForm" class="card form-card" novalidate>
+        <h2>
+          <span class="h2-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5v14M5 12h14"></path></svg>
+          </span>
+          <span data-i18n="harvest.formTitle">Add a harvest</span>
+        </h2>
+
+        <fieldset class="field">
+          <legend data-i18n="prices.cropLabel">Choose food</legend>
+          <div class="seg">
+            <button type="button" class="seg-btn" data-harvest-crop="maize" aria-pressed="true"><span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26" focusable="false"><path d="M20 5c5 4 7 9 7 15s-2 11-7 15c-5-4-7-9-7-15s2-11 7-15z" fill="#e0a52e"></path><path d="M20 9v20M15 13c2 2 2 5 0 7M25 13c-2 2-2 5 0 7M15 22c2 2 2 4 0 6M25 22c-2 2-2 4 0 6" fill="none" stroke="#7a4b00" stroke-width="1.8" stroke-linecap="round"></path><path d="M13 30c-3-2-5-6-5-10 3 1 5 4 6 7M27 30c3-2 5-6 5-10-3 1-5 4-6 7" fill="#2c7a4b"></path></svg></span><span data-i18n="crops.maize">Maize</span></button>
+            <button type="button" class="seg-btn" data-harvest-crop="tomato" aria-pressed="false"><span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26" focusable="false"><circle cx="20" cy="23" r="12" fill="#d94a32"></circle><path d="M20 12c0-4 2-6 5-7M20 12c-2-4-5-5-8-5M20 12c3-1 6-1 9 1M20 12c-3-1-6 0-8 2" fill="none" stroke="#1f7a4a" stroke-width="2.4" stroke-linecap="round"></path><path d="M14 22c1-3 3-5 6-6" fill="none" stroke="#f59a8a" stroke-width="2" stroke-linecap="round"></path></svg></span><span data-i18n="crops.tomato">Tomatoes</span></button>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="harvestQty" data-i18n="harvest.qtyLabel">Amount</label>
+          <input id="harvestQty" name="qty" type="text" inputmode="decimal" maxlength="10" autocomplete="off" data-i18n-ph="harvest.qtyPh" placeholder="For example: 3" aria-describedby="harvestQtyError">
+          <p class="error" id="harvestQtyError" role="alert" hidden></p>
+        </div>
+
+        <fieldset class="field">
+          <legend data-i18n="harvest.unitLabel">How is the amount counted?</legend>
+          <div class="seg seg-units">
+            <button type="button" class="seg-btn" data-harvest-unit="kg" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v3"></path><path d="M5 19h14l-2-9H7z"></path><path d="M10 10a2 2 0 0 1 4 0"></path></svg><span data-i18n="units.kg">1 kg</span></button>
+            <button type="button" class="seg-btn" data-harvest-unit="bag50" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8l-1 4c2 2 3 5 3 8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2c0-3 1-6 3-8z"></path><path d="M9 4h6"></path></svg><span data-i18n="units.bag50">50 kg bag</span></button>
+            <button type="button" class="seg-btn" data-harvest-unit="bag90" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8l-1 4c2 2 3 5 3 8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2c0-3 1-6 3-8z"></path><path d="M9 4h6"></path></svg><span data-i18n="units.bag90">90 kg bag</span></button>
+          </div>
+        </fieldset>
+
+        <div class="field date-field">
+          <label for="harvestDate" data-i18n="prices.dateLabel">Date</label>
+          <input id="harvestDate" name="date" type="date" aria-describedby="harvestDateError">
+          <p class="error" id="harvestDateError" role="alert" hidden></p>
+        </div>
+
+        <fieldset class="field">
+          <legend data-i18n="harvest.conditionLabel">Dry or fresh?</legend>
+          <div class="seg">
+            <button type="button" class="seg-btn" data-harvest-condition="dry" aria-pressed="true"><span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"></path></svg></span><span data-i18n="harvest.dry">Dry</span></button>
+            <button type="button" class="seg-btn" data-harvest-condition="fresh" aria-pressed="false"><span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"></path><path d="M12 9v8"></path></svg></span><span data-i18n="harvest.fresh">Fresh</span></button>
+          </div>
+          <p class="help" data-i18n="harvest.dryHint">For maize, dry means 13% moisture or less. For tomatoes, fresh is normal.</p>
+        </fieldset>
+
+        <p class="error" id="harvestFormError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5 10 17.5 19.5 7"></path></svg>
+          <span data-i18n="harvest.save">Save harvest</span>
+        </button>
+        <p class="success" id="harvestStatus" role="status" hidden></p>
+      </form>
+
+      <h2 class="list-title" data-i18n="harvest.listTitle">My harvest records</h2>
+      <div id="harvestList" class="card-list"></div>
+
+      <section id="backupCard" class="card backup-card" aria-labelledby="backupTitle">
+        <h2 id="backupTitle">
+          <span class="h2-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 20h16"></path></svg>
+          </span>
+          <span data-i18n="backup.title">Back up all my data</span>
+        </h2>
+        <p class="help" data-i18n="backup.lead">Copy this text to keep your prices, posts, harvests and settings. Use it to move them to a new phone.</p>
+        <p class="backup-warning" data-i18n="backup.privacy">The backup text contains your phone numbers and records. Keep it private.</p>
+        <div class="field">
+          <label for="backupOut" data-i18n="backup.exportLabel">Your backup text</label>
+          <textarea id="backupOut" rows="4" readonly data-i18n-ph="backup.exportPh" placeholder="Tap Create backup text to see your backup here."></textarea>
+        </div>
+        <div class="share-actions backup-actions">
+          <button id="backupCreate" type="button" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 20h16"></path></svg>
+            <span data-i18n="backup.export">Create backup text</span>
+          </button>
+          <button id="backupCopy" type="button" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+            <span data-i18n="backup.copy">Copy backup text</span>
+          </button>
+        </div>
+        <p class="success" id="backupOutStatus" role="status" hidden></p>
+        <div class="field backup-in-field">
+          <label for="backupIn" data-i18n="backup.importLabel">Paste backup text</label>
+          <textarea id="backupIn" rows="4" data-i18n-ph="backup.importPh" placeholder="Paste your backup text here"></textarea>
+        </div>
+        <button id="backupImport" type="button" class="btn btn-secondary btn-block">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V9"></path><path d="m7 14 5-5 5 5"></path><path d="M4 4h16"></path></svg>
+          <span data-i18n="backup.import">Import backup text</span>
+        </button>
+        <p class="success" id="backupInStatus" role="status" hidden></p>
+        <p class="error" id="backupInError" role="alert" hidden></p>
+      </section>
     </section>
 
     <section id="view-save" class="view" aria-labelledby="saveHeading" hidden>
@@ -481,6 +636,45 @@
         </h2>
         <p class="about-text" data-i18n="about.pricesBody">WFP reference prices are wholesale prices collected on the date shown. They are not farmgate prices or today's local price. All other prices are entries made on this phone.</p>
         <p class="about-text" data-i18n="about.noFeed">Mavuno has no live official price feed. Enter the price you were offered or paid.</p>
+        <a class="source-link" href="https://data.humdata.org/dataset/wfp-food-prices-for-kenya" target="_blank" rel="noopener noreferrer"><span data-i18n="prices.refLink">Open WFP dataset on HDX</span> <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="card about-card help-card">
+        <h2>
+          <span class="h2-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path></svg>
+          </span>
+          <span data-i18n="about.helpTitle">Get help from the government</span>
+        </h2>
+        <p class="about-text" data-i18n="about.helpLead">These are official contacts from Kenyan government pages. Mavuno does not run these lines. If a number does not work, open the source page.</p>
+        <div class="help-contact">
+          <h3>Ministry of Agriculture and Livestock Development</h3>
+          <p data-i18n="about.helpMinistry">Farmer call centre, toll free: 0800 724 891. Monday to Friday, 8 am to 5 pm. Email: info@kilimo.go.ke</p>
+          <div class="help-actions">
+            <a class="btn btn-call btn-small" href="tel:0800724891">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path></svg>
+              <span data-i18n="surplus.call">Call</span><span>0800 724 891</span>
+            </a>
+            <a class="source-link" href="https://kilimo.go.ke/contact-us" target="_blank" rel="noopener noreferrer"><span data-i18n="about.helpSource">Open official page</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="help-contact">
+          <h3>KALRO Contact Centre</h3>
+          <p data-i18n="about.helpKalro">Contact Centre, toll free: 0800 721 741. Call: 0111010100. Email: info@kalro.org</p>
+          <div class="help-actions">
+            <a class="btn btn-call btn-small" href="tel:0800721741">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path></svg>
+              <span data-i18n="surplus.call">Call</span><span>0800 721 741</span>
+            </a>
+            <a class="source-link" href="https://kalro.org/contact-us" target="_blank" rel="noopener noreferrer"><span data-i18n="about.helpSource">Open official page</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="help-actions">
+            <a class="btn btn-secondary btn-small" href="tel:0111010100">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path></svg>
+              <span data-i18n="surplus.call">Call</span><span>0111010100</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       <h2 class="list-title" data-i18n="about.sourcesTitle">Where this advice comes from</h2>
@@ -501,6 +695,10 @@
       <button type="button" class="tab" data-tab="home" aria-controls="view-home" aria-current="page">
         <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>
         <span class="tab-label" data-i18n="nav.home">Home</span>
+      </button>
+      <button type="button" class="tab" data-tab="harvest" aria-controls="view-harvest">
+        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10h16l-2 10H6z"></path><path d="M8 10 12 4l4 6"></path><path d="M9 14v3M15 14v3"></path></svg>
+        <span class="tab-label" data-i18n="nav.harvest">Harvest</span>
       </button>
       <button type="button" class="tab" data-tab="prices" aria-controls="view-prices">
         <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M9 8h6M9 12h6M12 8v8"></path></svg>
