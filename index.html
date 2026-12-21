@@ -54,6 +54,7 @@
       </ul>
       <p class="welcome-choose" data-i18n="welcome.choose">Choose your language</p>
       <div id="welcomeLangs" class="lang-grid" role="group" data-i18n-aria="langGroup" aria-label="Choose language"></div>
+      <p id="welcomeError" class="welcome-error" role="alert" hidden></p>
       <p class="welcome-choose" data-i18n="region.selectLabel">Choose your country</p>
       <div id="welcomeRegions" class="lang-grid region-grid" role="group" data-i18n-aria="region.selectLabel" aria-label="Choose your country"></div>
       <p class="welcome-note region-note" id="welcomeRegionNote"></p>
@@ -97,6 +98,21 @@
   <div id="netBanner" class="net-banner" role="status" hidden></div>
 
   <main id="main" tabindex="-1">
+    <div id="draftBar" class="draft-bar" role="note" hidden>
+      <div class="draft-bar-text">
+        <p><span class="lang-draft" data-i18n="langPicker.draft">Draft</span> <span id="draftBarText"></span></p>
+        <p class="draft-bar-en" lang="en">Draft language. It may contain mistakes.</p>
+      </div>
+      <button type="button" id="draftBarBtn" class="btn btn-secondary btn-small draft-bar-btn" data-i18n="draft.reopen">Read the draft notice</button>
+    </div>
+    <div id="draftGap" class="notice draft-gap" role="alert" hidden>
+      <div class="draft-gap-body">
+        <p id="draftGapNative" class="draft-gap-native"><strong id="draftGapTitle"></strong> <span id="draftGapBody"></span></p>
+        <p class="draft-gap-en" lang="en"><strong>Some text here is not translated yet.</strong> Untranslated text is shown in English.</p>
+      </div>
+      <button type="button" id="draftGapBtn" class="btn btn-secondary btn-small" data-i18n="langGroup">Choose language</button>
+    </div>
+
     <section id="view-home" class="view" aria-labelledby="homeHeading">
       <h1 id="homeHeading" tabindex="-1">
         <span class="h1-icon" aria-hidden="true">
@@ -104,7 +120,26 @@
         </span>
         <span data-i18n="home.title">Today</span>
       </h1>
-      <p class="lead" data-i18n="home.lead">Three things to check today.</p>
+      <p class="lead" data-i18n="home.lead">Check your price, harvest and spare food.</p>
+
+      <section class="card hero-card" aria-labelledby="heroTitle">
+        <p class="eyebrow" data-i18n="home.heroEyebrow">Start here</p>
+        <h2 id="heroTitle" data-i18n="home.heroTitle">Today's price</h2>
+        <p class="hero-text" data-i18n="home.heroText">Ask two traders what they offer. Then save it here.</p>
+        <button type="button" id="homeRecordPrice" class="btn btn-primary btn-hero btn-block" data-goto="prices" data-goto-form="priceAmount">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M9.5 9.5h5M9.5 14.5h5"></path></svg>
+          <span data-i18n="home.recordToday">Record today's price</span>
+        </button>
+        <p class="hero-note" data-i18n="home.heroNote">Saved only on this phone. Works offline.</p>
+      </section>
+
+      <div id="homeInstallTip" class="install-tip" role="note" hidden>
+        <div class="install-tip-text">
+          <strong data-i18n="installTip.title">Add Mavuno to your home screen</strong>
+          <p data-i18n="installTip.body">Keep Mavuno on your phone. It opens like an app and works offline.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-small" data-dismiss-install-tip data-i18n="installTip.dismiss">Not now</button>
+      </div>
 
       <section id="monthCard" class="card month-card" aria-labelledby="monthTitle"></section>
 
@@ -114,18 +149,14 @@
             <span class="home-icon home-icon-green" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"></path><path d="M5 19c3-4 7-7 11-9"></path></svg>
             </span>
-            <h2 data-i18n="home.harvestTitle">My harvest: store or sell?</h2>
+            <h2 data-i18n="home.harvestTitle">Store or sell?</h2>
           </div>
-          <p class="home-text" data-i18n="home.harvestMaize">Maize: dry to 13% moisture or less. Store it dry and sealed in airtight (hermetic) bags. If you cannot dry or store it safely, sell now.</p>
-          <p class="home-text" data-i18n="home.harvestTomato">Tomatoes: ripe fruit keeps 4 to 7 days at 13–15°C. If you cannot keep them cool, sell or share ripe fruit fast.</p>
+          <p class="home-text" data-i18n="home.harvestMaize">Dry maize to 13% moisture or less. Store it dry and sealed in an airtight bag. If you cannot, sell now.</p>
+          <p class="home-text" data-i18n="home.harvestTomato">Ripe tomatoes keep 4 to 7 days at 13–15°C. If you cannot keep them cool, sell or share them fast.</p>
           <div class="home-actions">
-            <button type="button" class="btn btn-primary" data-open-guide-crop="maize">
+            <button type="button" class="btn btn-secondary" data-open-guide-crop="maize">
               <span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26" focusable="false"><path d="M20 5c5 4 7 9 7 15s-2 11-7 15c-5-4-7-9-7-15s2-11 7-15z" fill="#f3c75c"></path><path d="M20 9v20M15 13c2 2 2 5 0 7M25 13c-2 2-2 5 0 7M15 22c2 2 2 4 0 6M25 22c-2 2-2 4 0 6" fill="none" stroke="#6b4200" stroke-width="1.8" stroke-linecap="round"></path><path d="M13 30c-3-2-5-6-5-10 3 1 5 4 6 7M27 30c3-2 5-6 5-10-3 1-5 4-6 7" fill="#2c7a4b"></path></svg></span>
-              <span data-i18n="home.openMaize">Maize guide</span>
-            </button>
-            <button type="button" class="btn btn-secondary" data-open-guide-crop="tomato">
-              <span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26" focusable="false"><circle cx="20" cy="23" r="12" fill="#d94a32"></circle><path d="M20 12c0-4 2-6 5-7M20 12c-2-4-5-5-8-5M20 12c3-1 6-1 9 1M20 12c-3-1-6 0-8 2" fill="none" stroke="#1f7a4a" stroke-width="2.4" stroke-linecap="round"></path><path d="M14 22c1-3 3-5 6-6" fill="none" stroke="#f59a8a" stroke-width="2" stroke-linecap="round"></path></svg></span>
-              <span data-i18n="home.openTomato">Tomato guide</span>
+              <span data-i18n="home.openGuide">Open growing guide</span>
             </button>
             <button type="button" class="btn btn-secondary" data-goto="harvest">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2z"></path><path d="M9 8h6M9 12h6M9 16h4"></path></svg>
@@ -140,18 +171,14 @@
             <span class="home-icon home-icon-amber" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M9 8h6M9 12h6M12 8v8"></path></svg>
             </span>
-            <h2 data-i18n="home.priceTitle">What is the price today?</h2>
+            <h2 data-i18n="home.priceTitle">Your saved prices</h2>
           </div>
-          <p class="home-text" data-i18n="home.priceUnknown">Mavuno does not know today's price at your market. Ask traders, then record what you were offered or paid.</p>
+          <p class="home-text" data-i18n="home.priceUnknown">Mavuno does not know today's price at your market. Ask traders, then save what you were offered or paid.</p>
           <p id="homePriceSummary" class="home-summary"></p>
           <div class="home-actions">
-            <button type="button" class="btn btn-primary" data-goto="prices" data-goto-form="priceAmount">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M9.5 9.5h5M9.5 14.5h5"></path></svg>
-              <span data-i18n="home.recordPrice">Record a price</span>
-            </button>
-            <button type="button" class="btn btn-secondary" data-goto="prices" data-goto-list="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h12M8 12h12M8 18h12"></path><circle cx="4" cy="6" r="1.2"></circle><circle cx="4" cy="12" r="1.2"></circle><circle cx="4" cy="18" r="1.2"></circle></svg>
-              <span data-i18n="home.priceHistory">My price history</span>
+            <button type="button" class="btn btn-secondary" data-goto="prices">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
+              <span data-i18n="home.pricesLink">See prices and share</span>
             </button>
           </div>
         </li>
@@ -161,18 +188,20 @@
             <span class="home-icon home-icon-blue" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
             </span>
-            <h2 data-i18n="home.shareTitle">Who can use spare food?</h2>
+            <h2 data-i18n="home.shareTitle">Spare food</h2>
           </div>
           <p class="home-text" data-i18n="home.shareBody">Post spare food so a school, charity or neighbour can call you.</p>
           <p id="homeShareSummary" class="home-summary"></p>
           <div class="home-actions">
-            <button type="button" class="btn btn-primary" data-goto="surplus" data-goto-form="surplusFood">
+            <button type="button" class="btn btn-secondary" data-goto="surplus" data-goto-form="surplusFood">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"></path></svg>
               <span data-i18n="home.postFood">Post spare food</span>
             </button>
           </div>
         </li>
       </ol>
+
+      <div id="homeListen" class="home-listen"></div>
 
       <p class="home-save">
         <button type="button" class="btn btn-secondary btn-block" data-open-save>
@@ -590,6 +619,14 @@
       </h1>
       <p class="lead" data-i18n="about.lead">Mavuno is a free offline guide for maize and tomato farmers. It is a guide, not a replacement for advice from your extension officer.</p>
 
+      <div id="aboutInstallTip" class="install-tip" role="note" hidden>
+        <div class="install-tip-text">
+          <strong data-i18n="installTip.title">Add Mavuno to your home screen</strong>
+          <p data-i18n="installTip.body">Keep Mavuno on your phone. It opens like an app and works offline.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-small" data-dismiss-install-tip data-i18n="installTip.dismiss">Not now</button>
+      </div>
+
       <div class="card about-card region-card">
         <h2>
           <span class="h2-icon" aria-hidden="true">
@@ -613,9 +650,11 @@
 
       <div id="draftNotice" class="notice draft-notice" role="note">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
-        <div>
+        <div class="draft-notice-body">
           <strong class="notice-title" data-i18n="about.draftTitle">Language status</strong>
           <p id="draftNoticeText" data-i18n="about.draftNoticeStd">English and Kiswahili are complete. Gĩkũyũ, Dholuo, Kikamba, Lubukusu and Soomaali are draft translations awaiting review by a local speaker.</p>
+          <p id="draftNoticeEn" class="draft-notice-en" lang="en" hidden>This language is a draft. It may contain mistakes. English and Kiswahili are the checked languages.</p>
+          <button type="button" id="draftNoticeOpen" class="btn btn-secondary btn-small draft-notice-open" data-i18n="draft.reopen" hidden>Read the draft notice</button>
         </div>
       </div>
 
@@ -715,6 +754,36 @@
       </div>
       <div id="langList" class="lang-grid" role="group" data-i18n-aria="langGroup" aria-label="Choose language"></div>
       <p class="modal-note" data-i18n="langPicker.draftNote">Gĩkũyũ, Dholuo, Kikamba, Lubukusu and Soomaali are draft translations awaiting a local speaker review.</p>
+    </div>
+  </div>
+
+  <div id="draftModal" class="modal-backdrop draft-backdrop" hidden>
+    <div class="modal-sheet draft-sheet" role="dialog" aria-modal="true" aria-labelledby="draftModalTitle" aria-describedby="draftModalNative draftModalEn">
+      <div class="modal-head">
+        <h2 id="draftModalTitle"></h2>
+        <button type="button" id="draftModalClose" class="icon-btn" aria-label="Close" data-i18n-aria="common.close">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <p id="draftModalNative" class="draft-native"></p>
+      <div class="draft-en" lang="en">
+        <p class="draft-en-label">In English</p>
+        <p id="draftModalEn" class="draft-en-text">This language is a draft. It may contain mistakes. English and Kiswahili are the checked languages.</p>
+      </div>
+      <button type="button" id="draftModalOk" class="btn btn-primary btn-block draft-ok">OK, I understand</button>
+    </div>
+  </div>
+
+  <div id="easyRead" class="easy-backdrop" hidden>
+    <div class="easy-sheet" role="dialog" aria-modal="true" aria-labelledby="easyReadTitle">
+      <div class="modal-head">
+        <h2 id="easyReadTitle" data-i18n="read.easyTitle">Easy text</h2>
+        <button type="button" id="easyReadClose" class="icon-btn" aria-label="Close" data-i18n-aria="read.close">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <p id="easyReadNote" class="easy-note" role="status"></p>
+      <ul id="easyReadList" class="easy-list"></ul>
     </div>
   </div>
 

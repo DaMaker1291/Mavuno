@@ -4,17 +4,61 @@ Both files are free and work with no internet. This folder is included in the we
 
 | File | Size | What it is | How to use it |
 |---|---:|---|---|
-| `mavuno-offline.html` | 482,531 bytes | One file with the whole app inside (HTML, CSS, JS, verified WFP price series for Kenya, Ethiopia and Malawi, and icons). No internet or server needed. | Send it to a phone (WhatsApp, Bluetooth, USB, SD card). Open it from the phone's **Files** app and choose Chrome or another browser. Works straight from the file. |
+| `mavuno-offline.html` | 540,068 bytes | One file with the whole app inside (HTML, CSS, JS, verified WFP price series for Kenya, Ethiopia and Malawi, and icons). No internet or server needed. | Send it to a phone (WhatsApp, Bluetooth, USB, SD card). Open it from the phone's **Files** app and choose Chrome or another browser. Works straight from the file. |
 | `Mavuno.apk` | 164,745 bytes | Real Android app (debug-signed) that wraps the same one-file app in a WebView. Package `com.mavuno.app`, **version 1.3 (versionCode 4)**, Android 5.0+ (API 21–34). **No permissions**, not even internet. | Copy it to an Android phone, tap it, and allow “Install unknown apps” for the app you used to open it. It installs as **Mavuno**. |
 
-## Checksums (final build, Round 8)
+## Checksums (final build, Round 13)
 
 ```text
-SHA-256  mavuno-offline.html  4e0d29d172be54d095e946d9cfb122ff99fd1f52d3718d41dc9af1c1c28851bb
+SHA-256  mavuno-offline.html  4612837f85bfa8e98e595227fa97c56db572abc9ae709553c6ba3b08f612e73f
 SHA-256  Mavuno.apk            fabbf6dd9d697d5fe8139798606be68dbf5dbefc72956443465555a03eb8c912
 ```
 
-`Mavuno.apk` still embeds the earlier Round 8 copy of `mavuno-offline.html` (SHA-256 `9a045cad82aa58ad1271e77d97f45799c135bf29ff0c93ed337ffacbab0d5624`). The only difference is the page description text. Rebuild the APK with `scripts/build_apk.sh` (needs a JDK and Android SDK 34) to refresh it. The APK is signed with the Android debug key (v1, v2 and v3 signature schemes verified). Each APK rebuild creates a new debug key, so the APK checksum changes on every rebuild.
+`Mavuno.apk` was **not rebuilt for Round 9, 10, 11, 12 or 13**. It still embeds the Round 8 copy of `mavuno-offline.html` (SHA-256 `9a045cad82aa58ad1271e77d97f45799c135bf29ff0c93ed337ffacbab0d5624`, 482,531 bytes). Round 9 changes (read-aloud, easy text, price sharing, simpler home), Round 10 (draft-language notice and reviewer list), Round 11 (install tip, offline queue, faster first load) and Round 13 (fixed offline label styling) are in the web app and in the one-file HTML only. Rebuild the APK with `scripts/build_apk.sh` (needs a JDK and Android SDK 34) to refresh it. The APK is signed with the Android debug key (v1, v2 and v3 signature schemes verified). Each APK rebuild creates a new debug key, so the APK checksum changes on every rebuild.
+
+## What changed in Round 9 (21 December 2026)
+
+Round 9 makes the app easier to use for farmers who read slowly, use a small phone, or want to pass a price on quickly. **No price data changed:** the WFP snapshot is still dated **15 November 2026**, retrieved **20 December 2026**, 300 rows (Kenya 76, Ethiopia 132, Malawi 92).
+
+### 1. Simpler home screen
+
+- **One obvious primary button:** a single green **“Record today's price”** button at the top of Home. The maize/tomato guide, saved-price list and spare-food links are now white secondary buttons so there is only one first choice.
+- **Fewer, shorter lines:** each card says one thing in short sentences. The “Today's price” hero explains what to do: ask two traders, then save the price. It also says the price is saved only on this phone and works offline.
+- **“This month in Kenya” card:** now shows each crop as a separate row with the crop name, big WFP price, unit, estimated price per kg, market, WFP date (15 Nov 2026), 3-month and 12-month change, and a short note that these are wholesale WFP prices, not today's local price.
+- **Clearer wording:** “WFP market prices” replaces the old reference label, with a **“Not today's price”** badge and **“WFP data date: 15 Nov 2026”**.
+- All labels and new text were added in **English and Kiswahili**. The five draft languages keep working through the English fallback and do not show Listen buttons.
+
+### 2. Read aloud, with easy text when speech is not available
+
+- **Listen buttons** (English and Kiswahili only) on Home, the month card, both growing guides and the WFP price section. A button changes to **Stop** while reading; switching tab, language or country stops it.
+- **Short spoken sentences:** each script is one short sentence per line, and prices are spoken as words (“4,940 shillings”, “4,940 shilingi”, “8,500 birr”, “1,144.83 kwacha”). The month and price scripts are built from the bundled WFP data, so they always match the real date and market.
+- **Easy-text fallback:** if the phone has no speech engine, has no English or Kiswahili voice, or speech fails, Mavuno opens an **Easy text** panel with the same short lines in large type and a plain note explaining why (“No English voice was found on this phone. Read the easy text below.”). No audio file is bundled and nothing is downloaded.
+- **Speech is done by the phone's built-in voice.** Voice availability, pronunciation and whether a cheap phone speaks Kiswahili well were **not tested on a real phone**; automated checks cover the script text, the fallback panel and the queue/stop logic with a mock voice.
+
+### 3. One-tap price sharing
+
+- **WhatsApp** and **SMS** buttons on every WFP market row in the month card and price section, and on every saved own-price card.
+- **Short, honest messages.** WFP example: “Maize: KSh 4,940 for 90 kg bag at Kibuye (Kisumu). WFP price from 15 Nov 2026. Not today's local price. Sent from Mavuno.” Own price example: “My price: Maize, KSh 4,200 per 90 kg bag at Nakuru (21 Dec 2026). Sent from Mavuno.” Kiswahili versions are included; units are localised (“gunia la kilo 90”, “kreti ya kilo 64”).
+- Buttons are ordinary `wa.me` and `sms:` links; Mavuno still sends nothing by itself and needs no new permissions.
+
+### 4. Bigger text and touch targets
+
+- Body text is now **19px** (up from 18px). The main Home button is **64px** tall, Listen buttons are **52px**, `.top-btn` and `.icon-btn` are **48×48px**, source links and check labels are at least **48px**, and citation buttons have a **48px** tap area.
+- WhatsApp buttons use a dark green (`#0f6b3a`) with white text for stronger contrast. Share buttons sit in a two-column row that wraps cleanly at 320px.
+- The old 18px/44px targets are kept only where the earlier round checks intentionally test them; new CSS is at the end of `styles.css` under “Round 9”.
+
+### 5. Offline cache and files
+
+- Service worker cache bumped from `mavuno-v9` to **`mavuno-v10`**, so returning users get the new shell on next online visit. The same 10 app-shell files are cached.
+- `download/mavuno-offline.html` rebuilt: **504,030 bytes**, SHA-256 `38ed91feed7384bef65ddbcfbf4aec52445d76bdb87a4d5b6063f57af1ff6bef`. Contains the new Home, easy-text panel, read-aloud code, share links and CSS.
+- Current raw sizes: `app.js` **375,703 bytes**, `styles.css` **49,818 bytes**, `index.html` **60,684 bytes**, `prices-snapshot.js` **11,913 bytes** (unchanged).
+- `download/Mavuno.apk` unchanged (still Round 8, 164,745 bytes; no JDK/Android SDK in this workspace to rebuild it).
+
+### 6. Round 9 checks
+
+- **New dependency-free check:** `node scripts/r9-check.js` (no browser, no Playwright). It checks the WFP snapshot invariants (countries, licence, dates, row counts 76/132/92, latest Kibuye values), every `index.html` translation key, all new English/Kiswahili strings, short-sentence limits for read scripts, exactly one primary button on Home, CSS size/tap rules, cache `mavuno-v10` and all 10 shell files, offline HTML markers and README checksum, then loads `app.js` in a Node `vm` sandbox and tests voice selection, spoken money, share texts, month/reference/own-price/guide/home rendering, no-voice and speech-error fallback, the easy-text panel, speech queueing and stopping, and honest no-data read scripts.
+- **Round 8 check made partly runnable without a browser:** `scripts/r8-check.js` now skips only its Playwright browser section (with a clear note) when `.test-tools` is absent, and still runs the snapshot and download/checksum checks. `scripts/r6-check.js` and `scripts/r7-check.js` are historical round checks with stale expectations (for example cache `mavuno-v7`, “no speech or audio code”, retrieved date 17 December 2026); they are not expected to pass after later rounds and were not edited.
+- **Not verified in Round 9:** real-phone speech voices or pronunciation, real WhatsApp/SMS hand-off on a phone, the Android APK (not rebuilt), and native-speaker review of the new Kiswahili wording. Browser screenshots and real-device tests need a browser/device not present in this workspace; the app logic is covered by the sandbox check above.
 
 ## What changed in Round 8 (20 December 2026)
 
@@ -134,7 +178,7 @@ All Round 8 country names, region labels, no-data messages, calendar texts, sour
 
 - **Not a substitute for extension officer advice.** Mavuno is a simple guide for maize and tomatoes. It does not replace an extension officer, a vet, a market survey or a soil test.
 - **Only three countries have local data.** Kenya, Ethiopia and Malawi have verified prices, calendars and contacts. The other eight countries show the no-data state and still let farmers record their own prices, harvests and surplus food.
-- **Draft languages:** Gĩkũyũ, Dholuo, Kikamba, Lubukusu and Soomaali need review by fluent local speakers before wider sharing. Round 8 strings in those languages are also drafts.
+- **Draft languages:** Gĩkũyũ, Dholuo, Kikamba, Lubukusu and Soomaali need review by fluent local speakers before wider sharing. Round 8 and Round 9 strings are not translated in those languages; new Home, price and read-aloud text falls back to English and Listen buttons are hidden.
 - **Prices:** WFP values are real dated market prices (**15 November 2026**), not farmgate prices, not today's prices and not the farmer's local market. Where WFP has gaps, the app says “not enough data”. Own prices and harvests are the farmer's own notes, not official prices. Mavuno has no live price feed.
 - **Weather and aflatoxin:** the rain calendar is normal season timing, not this week's forecast. Mavuno cannot know the weather or test for aflatoxin, and says aflatoxin cannot be seen or smelled.
 - **Contacts:** only the verified Ministry and KALRO contacts listed above are shown. Phone numbers and opening hours can change; the app links the official source pages. Mavuno does not run these lines.
@@ -142,7 +186,7 @@ All Round 8 country names, region labels, no-data messages, calendar texts, sour
 - **QR codes:** drawn in the app and tested by decoding the rendered screen for all 77 country-language pairs. On a very long list that exceeds one QR code's capacity, the app shows a message to use the link instead. Real phone-camera scanning was not tested on a physical phone.
 - **No real farmer or native speaker has reviewed this round yet.** Automated checks, an emulator and emulated profiles show the interface works; they do not prove that farmers understand or trust it, or that the five draft languages read naturally.
 - **APK:** debug-signed, tested on an Android 14 emulator only. **A real cheap-phone test is still needed.** Each run of `scripts/build_apk.sh` creates a fresh debug key; uninstall an older copy before installing a newer rebuild (`adb uninstall com.mavuno.app` removes app data). The APK has **no internet permission** and loads only `file:///android_asset/mavuno-offline.html`.
-- **Sound:** there is no sound, speech or read-aloud code anywhere in the app. No audio was played during checks.
+- **Read aloud:** since Round 9, English and Kiswahili offer Listen buttons that use the phone's built-in speech engine (`speechSynthesis`). No audio files are bundled, nothing is downloaded, and draft languages do not offer Listen. If no matching voice exists or speech fails, the app shows the easy-text panel instead. Real-phone voice availability, pronunciation and the easy-text fallback on a device were not tested on a physical phone in this round.
 - The one-file HTML works on more phones (Android and iPhone) and is the safer default to share widely.
 - Prices, posts, harvests and settings stay on the phone in `localStorage`. Clearing browser data removes them; use the backup text to move them to a new phone.
 
@@ -179,24 +223,145 @@ Kenya shows sources 1–10. All other countries show only the four global FAO so
 - Ethiopia: Ministry of Agriculture, https://www.moa.gov.et/contact-us (+251 11 646 21 99, info@moa.gov.et).
 - Malawi: Ministry of Agriculture, https://www.agriculture.gov.mw/contacts (+265 (0) 1 789 033, +265 (0) 988 558 115, agriculture@agriculture.gov.mw).
 
+## Round 13 (21 December 2026): last audit before export
+
+### 1. Price script now writes all three countries
+
+- `scripts/update_prices.py` was rewritten. It now writes the full three-country `PRICE_SNAPSHOTS` object (Kenya `ke`, Ethiopia `et`, Malawi `mw`) plus the `PRICE_SNAPSHOT = PRICE_SNAPSHOTS.ke` alias the app uses. It stops with an error if any of the three countries is missing from the output, so a run can no longer drop Ethiopia and Malawi.
+- Options: a cache folder holding the three CSV files (`wfp_food_prices_ken.csv`, `_eth.csv`, `_mwi.csv`) and optional `<dataset-slug>.meta.json` files; `--offline` (uses only the cache folder, never the network); `--out FILE` (default `prices-snapshot.js`); `--retrieved YYYY-MM-DD`; `--check` (writes nothing, exits 1 if the file differs from what the source generates).
+- Tested on 21 December 2026 against live HDX. `python3 scripts/update_prices.py --check` printed "OK: …/prices-snapshot.js matches what the script generates from the source (retrieved 2026-12-20)." Generating with `--retrieved 2026-12-20` (online, and offline from the cache folder) produced a file byte-identical to `prices-snapshot.js` (11,913 bytes, SHA-256 `4807df7207fa7e9dff192745e674498e38e797618a149692577b50467b6fb1fc`). A fresh run without `--retrieved` changed only the retrieved date (2026-12-21) in each country entry and the header comment; every price series was identical, so the repository snapshot was left unchanged. No newer WFP data exists since the Round 12 check.
+
+### 2. Phone-width end-to-end pass, all 7 languages
+
+Checked in headless Chromium at 360×640 with touch, as a farmer would use it: welcome (7 languages, 11 countries), switching through all seven languages (English, Kiswahili and the five draft languages, including each draft notice), Home, Harvest, Prices, Surplus, About, the growing guide and the Save page. Also: recorded a maize price (Nakuru, KSh 4,200) and a spare-food post (Tomatoes, 3 crates, Kawangware), shared the whole list (WhatsApp and SMS links, two QR codes drawn, copy message), read the About helplines, saw the install tip, dismissed it and confirmed it stayed hidden after reload. Offline: reloaded with the server shut down and network off, recorded a price (Eldoret, KSh 4,300), saw "Saved on this phone, not sent yet" stay after another offline reload, then went back online and saw the label clear and "Back online. Your saved items are ready."
+
+- **No console errors, page errors or failed requests.** No empty text, raw translation key, `{placeholder}`, `undefined`, `NaN` or `Invalid Date` in any of the 7 languages.
+- **No horizontal overflow or cut-off text** at 360 px on any view in any language; tabs measured 72×68 to 72×71 px and other buttons were at least 48 px tall. The small `[1]`/`[2]` source markers in the guide keep a 48 px invisible tap area.
+- **Dates matched the data everywhere:** "WFP data date: 15 Nov 2026" on the Prices view and "Source checked: 20 Dec 2026" in About (with the localised month name in draft languages, for example "15 Nof 2026" and "20 Dis 2026" in Somali).
+- **One visual defect found and fixed:** the dashed offline label "Saved on this phone, not sent yet" wraps to two lines on a 360 px phone, and its fully rounded border (`border-radius: 999px`) curved into the first letters. `.offline-pill` in `styles.css` is now a rounded rectangle (`border-radius: 14px`, padding 4px 12px). After the fix the label reads cleanly: `reports/playtests/round13/06-prices-offline-en.png`.
+- Raw results and screenshots are kept as a record in `reports/playtests/round13-audit.json` and `reports/playtests/round13/` (the temporary audit script itself was deleted).
+
+### 3. Rebuilt files and checks
+
+- Service worker cache bumped from `mavuno-v12` to **`mavuno-v13`**, because the cache-first worker would otherwise keep serving the old `styles.css` to phones that installed Mavuno earlier. Same 11 app-shell files.
+- `download/mavuno-offline.html` rebuilt because `styles.css` changed: **540,068 bytes**, SHA-256 `4612837f85bfa8e98e595227fa97c56db572abc9ae709553c6ba3b08f612e73f`. `download/Mavuno.apk` is unchanged (still the Round 8 build, 164,745 bytes).
+- `EXPORT.md` in the repository root lists every file added or changed since the project was imported (Rounds 9–13), one line each. No files were deleted.
+- Check scripts updated for this round: `r9-check.js`, `r10-check.js` and `r11-check.js` now expect cache `mavuno-v13`; `r11-check.js` accepts the checksum heading `(final build, Round 13)`, reads the current offline size and SHA-256 from this Round 13 section, and still requires the Round 11 notes to mention `mavuno-v12` and `129,602`.
+- `prices-snapshot.js`, `app.js`, `index.html` and `lang-packs.js` were not changed in Round 13.
+- Final re-run on 21 December 2026: **r8 1,558/1,558** (browser, 0 console/page errors, cache `mavuno-v13`, 11 shell files), **r9 306/306**, **r10 450/450**, **r11 406/406**, **r12 595/595** (online, nothing skipped), and `python3 scripts/update_prices.py --check` printed OK.
+
+### 4. Still not verified
+
+- A real phone: home-screen install, standalone launch, real speech voices, and the WhatsApp/SMS hand-off into the real apps.
+- The Android APK was not rebuilt (no JDK or Android SDK in this workspace; it is still the Round 8 build with the Round 8 offline file inside).
+- The five draft languages have not been checked by fluent local speakers.
+
+## Round 12 (21 December 2026): price data check and helplines
+
+### Price data: checked, no newer data, prices unchanged
+
+On **21 December 2026** the WFP price datasets on HDX were checked again. **No newer data was available, so the prices were not changed:** `prices-snapshot.js` still has data date **2026-11-15** and was retrieved 2026-12-20.
+
+- Kenya dataset page: https://data.humdata.org/dataset/wfp-food-prices-for-kenya
+- Kenya CSV downloaded for the check: https://data.humdata.org/dataset/e0d3fba6-f9a2-45d7-b949-140c455197ff/resource/517ee1bf-2437-4f8c-aa1b-cb9925b9d437/download/wfp_food_prices_ken.csv
+- HDX metadata API: https://data.humdata.org/api/3/action/package_show?id=wfp-food-prices-for-kenya
+- HDX last modified: 2026-12-13T08:57:11.238088 (same as the snapshot); licence CC BY-IGO.
+- The Kenya CSV (3,829,679 bytes, 29,566 rows) still ends on **2026-11-15**. The Ethiopia and Malawi CSVs also still end on 2026-11-15.
+- All **300** price rows in the snapshot (76 Kenya, 132 Ethiopia, 92 Malawi) were traced to real rows in those source files (same date, market, region, commodity, unit, currency, price type, price flag and price). None were missing and none were invented.
+
+Full record: `reports/price-check-round12.md`. `download/mavuno-offline.html` and `download/Mavuno.apk` were not rebuilt because no app file changed (the offline file still embeds the same snapshot).
+
+### Helplines: all verified against official pages, none removed
+
+Every phone number shown in the app was checked on **21 December 2026** against the official page the app links to:
+
+| Country | Who | Numbers shown | Official page checked | Result |
+|---|---|---|---|---|
+| Kenya | Ministry of Agriculture and Livestock Development | 0800 724 891 (toll free), info@kilimo.go.ke, Mon–Fri 8 am–5 pm | https://kilimo.go.ke/contact-us | Verified: page shows "MINISTRY CALL-CENTRE - TOLL FREE 0800724891", the email and "Monday to Friday 8am to 5pm" |
+| Kenya | KALRO Contact Centre | 0800 721 741, 0111010100, info@kalro.org | https://kalro.org/contact-us | Verified: page shows "Contact Centre: 0111010100 and 0800 721 741" and the email |
+| Ethiopia | Ministry of Agriculture | +251 11 646 21 99, info@moa.gov.et | https://www.moa.gov.et/contact-us | Verified: page shows "+251 11646 21 99" and the email |
+| Malawi | Ministry of Agriculture | +265 (0) 1 789 033, +265 (0) 988 558 115, agriculture@agriculture.gov.mw | https://www.agriculture.gov.mw/contacts | Verified: page shows both numbers and the email |
+
+**No number was removed and no number was changed:** every number on screen matched its official page. The numbers were checked against the pages only; nobody called them. (The Ethiopia ministry page had an incomplete certificate chain when fetched from the test machine, so it was read with certificate checking relaxed; the content came from www.moa.gov.et.)
+
+### New check
+
+`node scripts/r12-check.js` verifies the snapshot structure and dates, every price row, the "as of" date wiring in the app, the helpline entries and strings, and the README notes. With network access it also fetches the HDX metadata and CSVs for all three countries (checking that the snapshot date equals the latest source date and that every price row traces to a source row) and the four official helpline pages. Use `node scripts/r12-check.js --offline` to skip the network part.
+
+## What changed in Round 11 (21 December 2026)
+
+- **Offline file rebuilt:** `download/mavuno-offline.html` is now **539,913 bytes** (under 600 KB), SHA-256 `de4112d0761ed670a46e317d617f3fdb80bcba48d755ee3fdaaf7fa5e1208350`. It now inlines `lang-packs.js` too.
+- **Service worker:** cache bumped to `mavuno-v12`; the app shell now has 11 files (adds `./lang-packs.js`).
+- **Lighter first load:** the five draft-language packs moved out of `app.js` (391,348 → 233,590 bytes) into `lang-packs.js`, which is only fetched when a draft language is picked. First-load bytes fell from 129,602 to 85,899.
+- **Install tip:** "Add Mavuno to your home screen" shows once on Home and About, can be dismissed, and stays hidden when the app is installed.
+- **Offline queue:** prices and spare-food posts recorded with no network get a small "Saved on this phone, not sent yet" label and an offline queue (`mavuno.v1.queue`). When the phone is back online the label clears and a "ready" message shows. There is no server: nothing is uploaded anywhere, items stay on the phone.
+
+### Slow-phone measurement (Slow 3G + 6x CPU)
+
+Measured in headless Chromium (Chromium 156) with Chrome DevTools Protocol network throttling (500 kbit/s down, 500 kbit/s up, 400 ms round trip) and 6x CPU slowdown, served from a local gzip server (the same harness for both rows). Each row is the median of two runs; times are from starting the page load.
+
+| | First load (page `load` event) | "Record today's price" can be tapped | First-load bytes |
+|---|---:|---:|---:|
+| Before (Round 10) | 3,004 ms | 3,437 ms | 129,602 bytes |
+| After (Round 11) | 2,277 ms | 2,741 ms | 85,899 bytes |
+| Change | −727 ms (−24%) | −696 ms (−20%) | −43,703 bytes (−34%) |
+
+Returning visit after Round 11 (no welcome screen): 2,183 ms to load, 2,269 ms to the button, same 85,899 bytes. First load now fetches only `/`, `/styles.css`, `/prices-snapshot.js` and `/app.js`; `lang-packs.js` is not requested until a draft language is chosen.
+
+### Offline test (real browser, network cut)
+
+In the same headless Chromium: loaded once online (service worker `mavuno-v12` cached all 11 files), then switched offline **and shut the local server down** so nothing could be fetched, then reloaded.
+
+- The app opened from the cache with no server requests and `transferSize` 0. Screen showed "You are offline. Mavuno still works."
+- Recorded a new maize price: Nakuru, KSh 4,200 per 90 kg bag. The form said **"Saved on this phone, not sent yet. It will sync later."** The price card showed **"Saved on this phone, not sent yet"**, with working WhatsApp and SMS share links ("My price: Maize, KSh 4,200 per 90 kg bag at Nakuru (21 Dec 2026). Sent from Mavuno.").
+- Reloaded again offline: the price and its label were still there, still no server requests.
+- Went back online: the label cleared at once and a message said **"Back online. Your saved items are ready."** The price stayed, with no label after another reload.
+- No console errors, page errors or failed requests were recorded.
+
+### Not verified
+
+- Real phone: home-screen install, standalone launch, speech, and the WhatsApp/SMS hand-off into the real apps.
+- The APK was not rebuilt (still the Round 8 build; see below).
+- Kiswahili strings are written; the five draft languages are machine drafts and still need a native-speaker check.
+
+## Rebuild the Android APK
+
+The APK is **not rebuilt for Round 11**; `download/Mavuno.apk` is still the Round 8 build. To rebuild it on a machine with the Android tools:
+
+1. Install **JDK 17**, Android SDK platform **android-34**, **build-tools 34.0.0** and **platform-tools**. Set `JAVA_HOME` and `ANDROID_HOME`.
+2. Rebuild the offline HTML first: `python3 scripts/build_offline.py`
+3. Build the APK: `bash scripts/build_apk.sh`
+4. Output: `download/Mavuno.apk`. Update its size and SHA-256 in this README, and never claim a new APK until this has actually run.
+
 ## Rebuild from source
 
 ```bash
 # 1. Refresh the WFP price snapshot (network needed; Python 3 only). Writes prices-snapshot.js
-#    Optional: pass a cached folder with the three WFP CSV files: python3 scripts/update_prices.py /path/to/folder
+#    for Kenya, Ethiopia and Malawi (PRICE_SNAPSHOTS.ke/.et/.mw) and stops if any country is missing.
+#    Check without writing (exit 1 on any difference):  python3 scripts/update_prices.py --check
+#    Use a cache folder (3 CSVs named wfp_food_prices_ken.csv, _eth.csv, _mwi.csv, plus
+#    <dataset-slug>.meta.json files) and never touch the network:  python3 scripts/update_prices.py /path/to/folder --offline
+#    Other options: --out FILE, --retrieved YYYY-MM-DD
 python3 scripts/update_prices.py
 
-# 2. One-file offline app (Python 3 only). Inlines prices-snapshot.js and app.js
+# 2. One-file offline app (Python 3 only). Inlines prices-snapshot.js, app.js and lang-packs.js
+#    (lang-packs.js holds the five draft-language packs, so it must sit next to app.js)
 python3 scripts/build_offline.py
 
 # 3. Android debug APK (needs JDK 17+, Android SDK platform 34, build-tools 34.0.0, platform-tools)
+#    Run step 2 first: the APK bundles download/mavuno-offline.html.
 ANDROID_HOME=/path/to/Android/Sdk JAVA_HOME=/path/to/jdk17 bash scripts/build_apk.sh
 
-# 4. Automated Round 8 checks (needs Playwright, jsqr and pngjs in .test-tools; see scripts/r8-check.js)
-source .test-tools/env.sh && node scripts/r8-check.js http://localhost:3000/
+# 4. Automated checks
+node scripts/r9-check.js                     # dependency-free Round 9 checks (snapshot, strings, logic, offline file)
+node scripts/r10-check.js                    # Round 10 checks (draft notice, draft bar, About notice, reviewer list, cache, offline hash, WFP data)
+node scripts/r11-check.js                    # Round 11 checks (PWA manifest/icons, service worker shell, lazy lang-packs.js, install tip, offline queue, APK notes, offline file under 600 KB)
+node scripts/r12-check.js                    # Round 12 checks (snapshot dates and every price row; live HDX trace and helpline pages when online; --offline skips the network part)
+python3 scripts/update_prices.py --check     # Round 13: confirms prices-snapshot.js matches what the script generates from HDX (online; uses the recorded retrieved date)
+source .test-tools/env.sh && node scripts/r8-check.js http://localhost:3000/   # Round 8 browser checks (Playwright etc. in .test-tools)
 
 # 5. Install on a phone with USB debugging enabled
 adb install download/Mavuno.apk
 ```
 
-Android source is in `android/` (`AndroidManifest.xml`, `res/`, `src/com/mavuno/app/MainActivity.java`). Build files are produced by the scripts; no Gradle or Android Studio is needed. The app source is `index.html`, `styles.css`, `app.js`, `prices-snapshot.js`, `sw.js`, `manifest.webmanifest` and `icons/`.
+Android source is in `android/` (`AndroidManifest.xml`, `res/`, `src/com/mavuno/app/MainActivity.java`). Build files are produced by the scripts; no Gradle or Android Studio is needed. The app source is `index.html`, `styles.css`, `app.js`, `lang-packs.js`, `prices-snapshot.js`, `sw.js`, `manifest.webmanifest` and `icons/`. `app.js` and `lang-packs.js` are both needed; the offline file inlines both.

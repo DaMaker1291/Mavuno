@@ -1,13 +1,14 @@
 /* Mavuno service worker: caches the whole app so it opens without internet. */
 'use strict';
 
-var CACHE_NAME = 'mavuno-v9';
+var CACHE_NAME = 'mavuno-v13';
 var APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './prices-snapshot.js',
   './app.js',
+  './lang-packs.js',
   './manifest.webmanifest',
   './icons/favicon.svg',
   './icons/icon-192.png',

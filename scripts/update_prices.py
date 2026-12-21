@@ -1,18 +1,34 @@
 #!/usr/bin/env python3
-"""Refresh prices-snapshot.js from the WFP Kenya food price dataset on HDX.
+"""Refresh prices-snapshot.js from the WFP food price datasets on HDX.
 
-Source: World Food Programme (WFP) VAM food prices for Kenya, published on the
-Humanitarian Data Exchange (HDX). Licence: CC BY-IGO (CC BY 3.0 IGO).
-Dataset page: https://data.humdata.org/dataset/wfp-food-prices-for-kenya
+Sources: World Food Programme (WFP) VAM food prices for Kenya, Ethiopia and
+Malawi, published on the Humanitarian Data Exchange (HDX). Licence: CC BY-IGO.
+Dataset pages:
+  https://data.humdata.org/dataset/wfp-food-prices-for-kenya
+  https://data.humdata.org/dataset/wfp-food-prices-for-ethiopia
+  https://data.humdata.org/dataset/wfp-food-prices-for-malawi
 
-The script downloads the dataset metadata (to verify the licence and data date)
-and the CSV. It keeps real monthly wholesale records for white dry maize
-(90 kg bag) and tomatoes (64 kg crate) for the markets that report both crops
-on the latest data date. It writes a compact JavaScript snapshot with the
-source URL and licence, and prints the 3-month and 12-month trends.
+For each country the script downloads the dataset metadata (to verify the
+licence) and the CSV, keeps the real monthly records the app shows (white dry
+maize and tomatoes for the three markets with the most months of data that
+report both crops), and writes prices-snapshot.js with the three-country
+PRICE_SNAPSHOTS object (keyed ke, et, mw) plus the PRICE_SNAPSHOT =
+PRICE_SNAPSHOTS.ke alias the app uses. Every other country in the file is kept
+when one country's source has not changed.
 
-Run: python3 scripts/update_prices.py [optional local csv path]
+Run:
+  python3 scripts/update_prices.py
+  python3 scripts/update_prices.py /path/to/cache-folder
+  python3 scripts/update_prices.py --retrieved 2026-12-20 --out /tmp/regen.js
+  python3 scripts/update_prices.py /path/to/cache-folder --offline --out /tmp/regen.js
+  python3 scripts/update_prices.py --check
+
+A cache folder holds the three CSV files (wfp_food_prices_ken.csv,
+wfp_food_prices_eth.csv, wfp_food_prices_mwi.csv) and, for --offline, the HDX
+metadata for each dataset saved as <slug>.meta.json (for example
+wfp-food-prices-for-kenya.meta.json, the package_show JSON or its "result").
 """
+import argparse
 import csv
 import datetime as dt
 import io
@@ -25,28 +41,63 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "prices-snapshot.js"
-CSV_URL = (
-    "https://data.humdata.org/dataset/e0d3fba6-f9a2-45d7-b949-140c455197ff/"
-    "resource/517ee1bf-2437-4f8c-aa1b-cb9925b9d437/download/wfp_food_prices_ken.csv"
-)
-DATASET_PAGE = "https://data.humdata.org/dataset/wfp-food-prices-for-kenya"
-PACKAGE_API = "https://data.humdata.org/api/3/action/package_show?id=wfp-food-prices-for-kenya"
-LICENCE = "CC BY-IGO"
-LICENCE_NAME = "Creative Commons Attribution for Intergovernmental Organisations 3.0 IGO"
-LICENCE_URL = "http://creativecommons.org/licenses/by/3.0/igo/legalcode"
 SOURCE_NAME = "World Food Programme (WFP) VAM food prices, via the Humanitarian Data Exchange (HDX)"
+LICENCE = "CC BY-IGO"
+LICENCE_NAME = "Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO)"
+LICENCE_URL = "http://creativecommons.org/licenses/by/3.0/igo/legalcode"
+DATASET_PAGE = "https://data.humdata.org/dataset/"
+PACKAGE_API = "https://data.humdata.org/api/3/action/package_show?id="
 SERIES_START = "2025-01-01"
-WANTED = {
-    "Maize (white, dry)": {
-        "crop": "maize", "unit": "90 kg bag", "weightKg": 90, "rawUnit": "90 KG",
-        "min": 1500, "max": 12000,
-    },
-    "Tomatoes": {
-        "crop": "tomato", "unit": "64 kg crate", "weightKg": 64, "rawUnit": "64 KG",
-        "min": 800, "max": 30000,
-    },
-}
 MAX_MARKETS = 3
+TREND = " Changes compare with the same month 3 or 12 months earlier."
+
+# The three countries in the snapshot, in output order. Each country lists the
+# two commodities the app shows and the exact source rows they come from
+# (currency, price type, price flag, unit). "min"/"max" reject broken prices.
+COUNTRIES = [
+    {
+        "code": "ke",
+        "country": "Kenya",
+        "slug": "wfp-food-prices-for-kenya",
+        "csvFile": "wfp_food_prices_ken.csv",
+        "currency": "KES",
+        "priceType": "Wholesale",
+        "priceFlag": "actual",
+        "note": "Real monthly WFP wholesale market prices, not farmgate or today's local prices." + TREND,
+        "commodities": [
+            {"name": "Maize (white, dry)", "crop": "maize", "unit": "90 kg bag", "weightKg": 90, "rawUnit": "90 KG", "min": 1500, "max": 12000},
+            {"name": "Tomatoes", "crop": "tomato", "unit": "64 kg crate", "weightKg": 64, "rawUnit": "64 KG", "min": 800, "max": 30000},
+        ],
+    },
+    {
+        "code": "et",
+        "country": "Ethiopia",
+        "slug": "wfp-food-prices-for-ethiopia",
+        "csvFile": "wfp_food_prices_eth.csv",
+        "currency": "ETB",
+        "priceType": "Retail",
+        "priceFlag": "actual",
+        "note": "Real monthly WFP retail market prices, not farmgate or today's local prices." + TREND,
+        "commodities": [
+            {"name": "Maize (white)", "crop": "maize", "unit": "100 kg bag", "weightKg": 100, "rawUnit": "100 KG", "min": 1000, "max": 100000},
+            {"name": "Tomatoes", "crop": "tomato", "unit": "1 kg", "weightKg": 1, "rawUnit": "KG", "min": 5, "max": 5000},
+        ],
+    },
+    {
+        "code": "mw",
+        "country": "Malawi",
+        "slug": "wfp-food-prices-for-malawi",
+        "csvFile": "wfp_food_prices_mwi.csv",
+        "currency": "MWK",
+        "priceType": "Retail",
+        "priceFlag": "aggregate",
+        "note": "Real monthly WFP retail market average (aggregate) prices, not farmgate or today's local prices." + TREND,
+        "commodities": [
+            {"name": "Maize", "crop": "maize", "unit": "1 kg", "weightKg": 1, "rawUnit": "KG", "min": 100, "max": 50000},
+            {"name": "Tomatoes", "crop": "tomato", "unit": "1 kg", "weightKg": 1, "rawUnit": "KG", "min": 100, "max": 50000},
+        ],
+    },
+]
 
 
 def fetch(url: str, timeout: int = 90) -> bytes:
@@ -55,34 +106,33 @@ def fetch(url: str, timeout: int = 90) -> bytes:
         return resp.read()
 
 
-def fetch_metadata() -> dict:
-    meta = json.loads(fetch(PACKAGE_API, 45).decode("utf-8"))["result"]
+def fetch_metadata(country: dict, cache_dir, offline: bool = False):
+    """HDX dataset metadata, from the cache folder when present, else the HDX API."""
+    cached = (Path(cache_dir) / (country["slug"] + ".meta.json")) if cache_dir is not None else None
+    if cached is not None and cached.exists():
+        meta = json.loads(cached.read_text(encoding="utf-8"))
+        return meta.get("result", meta)
+    if offline:
+        raise SystemExit("%s: cached metadata %s.meta.json is required with --offline" % (country["code"], country["slug"]))
+    meta = json.loads(fetch(PACKAGE_API + country["slug"], 45).decode("utf-8"))["result"]
     licence_id = (meta.get("license_id") or "").lower()
     licence_title = meta.get("license_title") or ""
     if "cc-by-igo" not in licence_id and "CC BY-IGO" not in licence_title:
-        raise SystemExit("HDX metadata licence is not CC BY-IGO: %r / %r" % (licence_id, licence_title))
-    resources = meta.get("resources") or []
-    csv_res = [r for r in resources if (r.get("format") or "").upper() == "CSV"]
-    if not csv_res:
-        raise SystemExit("HDX metadata has no CSV resource")
-    return {
-        "title": meta.get("title") or "Kenya - Food Prices",
-        "licenceTitle": licence_title,
-        "licenceId": meta.get("license_id"),
-        "licenceUrl": meta.get("license_url") or LICENCE_URL,
-        "lastModified": meta.get("last_modified"),
-        "datasetDate": meta.get("dataset_date"),
-        "csvLastModified": csv_res[0].get("last_modified"),
-    }
+        raise SystemExit("%s: HDX metadata licence is not CC BY-IGO: %r / %r" % (country["slug"], licence_id, licence_title))
+    return meta
 
 
-def fetch_csv() -> str:
-    if len(sys.argv) > 1 and Path(sys.argv[1]).exists():
-        raw = Path(sys.argv[1]).read_bytes()
+def fetch_csv(country: dict, csv_url: str, cache_dir) -> str:
+    if cache_dir is not None:
+        cached = Path(cache_dir) / country["csvFile"]
+        if cached.exists():
+            raw = cached.read_bytes()
+        else:
+            raise SystemExit("%s: cached CSV %s not found in %s" % (country["code"], country["csvFile"], cache_dir))
     else:
-        raw = fetch(CSV_URL, 120)
+        raw = fetch(csv_url, 120)
     if not raw.lstrip().lower().startswith(b"date,"):
-        raise SystemExit("HDX download did not return the expected CSV")
+        raise SystemExit("%s: HDX download did not return the expected CSV" % country["code"])
     return raw.decode("utf-8-sig")
 
 
@@ -109,50 +159,57 @@ def trend(points, latest_date: str, months: int):
     return (latest - old) / old * 100.0
 
 
-def main() -> None:
-    meta = fetch_metadata()
-    text = fetch_csv()
+def build_country(country: dict, meta: dict, text: str, today: str):
+    """Return (snapshot_entry, summary_lines) for one country."""
+    resources = meta.get("resources") or []
+    csv_res = [r for r in resources if (r.get("format") or "").upper() == "CSV" and (r.get("url") or "").endswith("/" + country["csvFile"])]
+    if not csv_res:
+        csv_res = [r for r in resources if (r.get("format") or "").upper() == "CSV"]
+    if not csv_res:
+        raise SystemExit("%s: HDX metadata has no CSV resource" % country["slug"])
+    csv_url = csv_res[0]["url"]
+
     rows = list(csv.DictReader(io.StringIO(text)))
     if not rows:
-        raise SystemExit("CSV has no rows")
-    today = dt.date.today().isoformat()
-    valid_dates = sorted({r["date"] for r in rows if re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]) and r["date"] <= today})
+        raise SystemExit("%s: CSV has no rows" % country["code"])
+    valid_dates = sorted({r["date"] for r in rows if re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"] or "") and r["date"] <= today})
     if not valid_dates:
-        raise SystemExit("CSV has no valid dates")
+        raise SystemExit("%s: CSV has no valid dates" % country["code"])
     latest = valid_dates[-1]
 
-    # Verified records only: KES, actual observations, wholesale, exact unit, sane price.
+    # Verified records only: this country's currency, price type and price flag,
+    # the exact unit of the commodity, and a sane price.
     cleaned = []
-    for r in rows:
-        spec = WANTED.get(r["commodity"])
-        if not spec:
-            continue
-        if r["currency"] != "KES" or r["pricetype"] != "Wholesale" or r["priceflag"] != "actual":
-            continue
-        if r["unit"].strip().upper() != spec["rawUnit"]:
-            continue
-        try:
-            price = float(r["price"])
-        except (TypeError, ValueError):
-            continue
-        if not (spec["min"] <= price <= spec["max"]):
-            continue
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]) or r["date"] > today:
-            continue
-        cleaned.append({
-            "date": r["date"], "market": r["market"], "region": r["admin1"],
-            "commodity": r["commodity"], "crop": spec["crop"], "price": round(price, 2),
-        })
+    for spec in country["commodities"]:
+        for r in rows:
+            if r["commodity"] != spec["name"]:
+                continue
+            if r["currency"] != country["currency"] or r["pricetype"] != country["priceType"] or r["priceflag"] != country["priceFlag"]:
+                continue
+            if (r["unit"] or "").strip().upper() != spec["rawUnit"]:
+                continue
+            try:
+                price = float(r["price"])
+            except (TypeError, ValueError):
+                continue
+            if not (spec["min"] <= price <= spec["max"]):
+                continue
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"] or "") or r["date"] > today:
+                continue
+            cleaned.append({
+                "date": r["date"], "market": r["market"], "region": r["admin1"],
+                "commodity": r["commodity"], "crop": spec["crop"], "price": round(price, 2),
+            })
 
     latest_by_crop = {
         spec["crop"]: {r["market"] for r in cleaned if r["crop"] == spec["crop"] and r["date"] == latest}
-        for spec in WANTED.values()
+        for spec in country["commodities"]
     }
     common = sorted(set.intersection(*latest_by_crop.values()))
     if not common:
-        raise SystemExit("No market has verified maize and tomato rows on the latest date %s" % latest)
+        raise SystemExit("%s: no market has verified rows for both crops on the latest date %s" % (country["code"], latest))
 
-    # Choose markets with the most monthly points in the recent window.
+    # Markets with the most monthly points in the recent window (ties by name).
     counts = defaultdict(int)
     for r in cleaned:
         if r["market"] in common and r["date"] >= SERIES_START:
@@ -163,7 +220,7 @@ def main() -> None:
     series = []
     summary = []
     total_points = 0
-    for commodity, spec in WANTED.items():
+    for spec in country["commodities"]:
         market_blocks = []
         for m in markets:
             pts = sorted(
@@ -171,7 +228,6 @@ def main() -> None:
                  and r["date"] >= SERIES_START and r["date"] <= latest],
                 key=lambda r: r["date"],
             )
-            # One verified row per market and date (duplicates are not expected).
             by_date = {}
             for r in pts:
                 by_date[r["date"]] = r["price"]
@@ -183,55 +239,135 @@ def main() -> None:
             market_blocks.append({"market": m, "region": region, "points": points})
             t3 = trend(points, latest, 3)
             t12 = trend(points, latest, 12)
-            summary.append((spec["crop"], m, len(points), points[0][0], points[-1][0],
-                            points[-1][1], t3, t12))
-        if not any(blk["market"] == m for blk in market_blocks for m in markets):
-            raise SystemExit("No verified rows for %s" % commodity)
+            summary.append((spec["crop"], m, len(points), points[0][0], points[-1][0], points[-1][1], t3, t12))
+        if not market_blocks:
+            raise SystemExit("%s: no verified rows for %s" % (country["code"], spec["name"]))
         series.append({
             "crop": spec["crop"],
-            "commodity": commodity,
-            "priceType": "Wholesale",
-            "currency": "KES",
+            "commodity": spec["name"],
+            "priceType": country["priceType"],
+            "priceFlag": country["priceFlag"],
+            "currency": country["currency"],
             "unit": spec["unit"],
             "unitKg": spec["weightKg"],
-            "source": DATASET_PAGE,
+            "source": DATASET_PAGE + country["slug"],
             "licence": LICENCE,
             "markets": market_blocks,
         })
 
     if len(series) != 2 or total_points < 24:
-        raise SystemExit("Unexpected series shape: %d crops, %d points" % (len(series), total_points))
+        raise SystemExit("%s: unexpected series shape: %d crops, %d points" % (country["code"], len(series), total_points))
     longest = max(len(blk["points"]) for s in series for blk in s["markets"])
     if longest < 12:
-        raise SystemExit("Longest market series is only %d points; expected at least 12" % longest)
+        raise SystemExit("%s: longest market series is only %d points; expected at least 12" % (country["code"], longest))
+    for s in series:
+        for blk in s["markets"]:
+            if blk["points"][-1][0] != latest:
+                raise SystemExit("%s: market %s (%s) latest point %s is not on data date %s" % (country["code"], blk["market"], s["crop"], blk["points"][-1][0], latest))
 
-    snapshot = {
-        "dataset": meta["title"],
+    entry = {
+        "country": country["country"],
+        "regionCode": country["code"],
+        "dataset": meta.get("title") or (country["country"] + " - Food Prices"),
         "source": SOURCE_NAME,
-        "datasetPage": DATASET_PAGE,
+        "datasetPage": DATASET_PAGE + country["slug"],
+        "csvUrl": csv_url,
         "licence": LICENCE,
-        "licenceName": meta.get("licenceTitle") or LICENCE_NAME,
-        "licenceUrl": meta.get("licenceUrl") or LICENCE_URL,
+        "licenceName": meta.get("license_title") or LICENCE_NAME,
+        "licenceUrl": meta.get("license_url") or LICENCE_URL,
         "retrieved": today,
         "dataDate": latest,
-        "note": "Real monthly WFP wholesale market prices, not farmgate or today's local prices. Changes compare with the same month 3 or 12 months earlier.",
+        "hdxLastModified": meta.get("last_modified"),
+        "note": country["note"],
         "series": series,
     }
-    js = (
-        "/* Generated by scripts/update_prices.py. Do not edit by hand.\n"
-        "   Source: %s\n   Dataset: %s\n   Licence: %s (%s)\n"
-        "   Data date: %s; retrieved: %s */\n"
-        "var PRICE_SNAPSHOT = %s;\n"
-        % (SOURCE_NAME, DATASET_PAGE, LICENCE, snapshot["licenceName"], latest, today,
-           json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")))
-    )
-    OUT.write_text(js, encoding="utf-8")
-    print("Wrote %s (%d bytes), data date %s, retrieved %s" % (OUT, OUT.stat().st_size, latest, today))
-    print("HDX licence:", meta.get("licenceTitle"), "| last modified:", meta.get("lastModified"))
+    lines = []
     for crop, m, n, first, last, price, t3, t12 in summary:
         fmt = lambda v: "n/a" if v is None else "%+.1f%%" % v
-        print("  %-6s %-26s %2d points %s..%s latest %s 3m %s 12m %s" % (
-            crop, m, n, first, last, price, fmt(t3), fmt(t12)))
+        lines.append("  %-6s %-26s %2d points %s..%s latest %s 3m %s 12m %s" % (crop, m, n, first, last, price, fmt(t3), fmt(t12)))
+    return entry, lines
+
+
+def render(snapshots: dict, verified_on: str) -> str:
+    countries = ", ".join(c["country"] for c in COUNTRIES)
+    return (
+        "/* Generated by scripts/update_prices.py. Do not edit by hand.\n"
+        "   Sources: World Food Programme (WFP) VAM food prices via HDX.\n"
+        "   Licence: %s. Countries: %s.\n"
+        "   Verified against HDX metadata and CSV on %s. */\n"
+        "var PRICE_SNAPSHOTS = %s;\n"
+        "var PRICE_SNAPSHOT = PRICE_SNAPSHOTS.ke;\n"
+        % (LICENCE, countries, verified_on, json.dumps(snapshots, ensure_ascii=False, separators=(",", ":")))
+    )
+
+
+def recorded_retrieved(path: Path):
+    """The retrieved date already written in an existing snapshot file, if readable."""
+    if not path.exists():
+        return None
+    text = path.read_text(encoding="utf-8")
+    m = re.search(r'"retrieved"\s*:\s*"(\d{4}-\d{2}-\d{2})"', text)
+    return m.group(1) if m else None
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Refresh prices-snapshot.js from the WFP HDX datasets for Kenya, Ethiopia and Malawi.")
+    ap.add_argument("cache_dir", nargs="?", help="folder with cached CSVs (wfp_food_prices_ken.csv, _eth.csv, _mwi.csv) and optional <slug>.meta.json files")
+    ap.add_argument("--out", default=str(OUT), help="file to write (default: prices-snapshot.js in the project root)")
+    ap.add_argument("--retrieved", help="date to record as the retrieval date, YYYY-MM-DD (default: today; with --check, the date already in the file)")
+    ap.add_argument("--offline", action="store_true", help="never use the network; requires cache_dir with the CSVs and <slug>.meta.json files")
+    ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if the generated file differs from --out")
+    args = ap.parse_args()
+
+    out_path = Path(args.out)
+    cache_dir = Path(args.cache_dir) if args.cache_dir else None
+    if args.offline and cache_dir is None:
+        raise SystemExit("--offline needs a cache folder: python3 scripts/update_prices.py /path/to/folder --offline")
+    today = dt.date.today().isoformat()
+    if args.retrieved:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.retrieved):
+            raise SystemExit("--retrieved must be YYYY-MM-DD")
+        retrieved = args.retrieved
+    elif args.check:
+        retrieved = recorded_retrieved(out_path) or today
+    else:
+        retrieved = today
+
+    snapshots = {}
+    for country in COUNTRIES:
+        meta = fetch_metadata(country, cache_dir, offline=args.offline)
+        csv_url = ""
+        if cache_dir is None:
+            found = [r["url"] for r in (meta.get("resources") or [])
+                     if (r.get("format") or "").upper() == "CSV" and (r.get("url") or "").endswith("/" + country["csvFile"])]
+            if not found:
+                raise SystemExit("%s: HDX metadata has no CSV resource named %s" % (country["slug"], country["csvFile"]))
+            csv_url = found[0]
+        text = fetch_csv(country, csv_url, cache_dir)
+        entry, lines = build_country(country, meta, text, today=retrieved)
+        snapshots[country["code"]] = entry
+        print("%s (%s): data date %s, retrieved %s, HDX last modified %s, licence %s" % (
+            country["country"], country["code"], entry["dataDate"], entry["retrieved"], entry["hdxLastModified"], meta.get("license_title")))
+        for line in lines:
+            print(line)
+
+    # Every country must be present: a run must never drop a country from the file.
+    missing = [c["code"] for c in COUNTRIES if c["code"] not in snapshots]
+    if missing or list(snapshots.keys()) != [c["code"] for c in COUNTRIES]:
+        raise SystemExit("Snapshot is missing countries: %s" % ", ".join(missing or ["order mismatch"]))
+
+    js = render(snapshots, retrieved)
+    if args.check:
+        existing = out_path.read_text(encoding="utf-8") if out_path.exists() else ""
+        if existing == js:
+            print("OK: %s matches what the script generates from the source (retrieved %s)." % (out_path, retrieved))
+            return
+        pos = next((i for i, (a, b) in enumerate(zip(existing, js)) if a != b), min(len(existing), len(js)))
+        raise SystemExit("DIFFERS: %s does not match the generated snapshot (first difference at byte %d; recorded %d bytes, generated %d bytes; retrieved %s)." % (
+            out_path, pos, len(existing.encode("utf-8")), len(js.encode("utf-8")), retrieved))
+    out_path.write_text(js, encoding="utf-8")
+    print("Wrote %s (%d bytes), countries %s, data date %s, retrieved %s" % (
+        out_path, out_path.stat().st_size, ",".join(snapshots.keys()), snapshots["ke"]["dataDate"], retrieved))
 
 
 if __name__ == "__main__":

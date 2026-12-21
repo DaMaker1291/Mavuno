@@ -1964,6 +1964,7 @@ html.is-file .http-only {
 
 .tab-label {
   max-width: 100%;
+  font-size: clamp(11px, 3.15vw, 14px);
   line-height: 1.15;
   text-align: center;
   overflow-wrap: anywhere;
@@ -2852,4 +2853,506 @@ html.is-file .http-only {
     scroll-behavior: auto !important;
     transition: none !important;
   }
+}
+
+/* ---------- Round 9: clearer home, bigger controls, read aloud, price sharing ---------- */
+body {
+  font-size: 19px;
+}
+
+.top-btn {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.lang-toggle {
+  min-width: 48px;
+}
+
+.icon-btn {
+  width: 48px;
+  height: 48px;
+}
+
+.check-label {
+  min-height: 48px;
+}
+
+.help-actions .source-link {
+  min-height: 48px;
+}
+
+.cite {
+  min-width: 40px;
+  height: 38px;
+  min-height: 38px;
+}
+
+.cite::after {
+  inset: -5px;
+}
+
+.hero-card {
+  padding: 18px 16px;
+  background: linear-gradient(180deg, #fff7e2 0%, #ffffff 100%);
+  border: 2px solid #e3c98f;
+}
+
+.hero-card .eyebrow {
+  margin: 0 0 2px;
+  color: #6b4200;
+}
+
+.hero-card h2 {
+  margin: 0 0 6px;
+  font-size: calc(27px * var(--ts));
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.hero-text {
+  margin: 0 0 14px;
+  font-size: calc(19px * var(--ts));
+  line-height: 1.5;
+}
+
+.btn-hero {
+  min-height: 64px;
+  padding: 12px 16px;
+  font-size: calc(21px * var(--ts));
+}
+
+.hero-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: calc(15.5px * var(--ts));
+  line-height: 1.4;
+  text-align: center;
+}
+
+.home-listen {
+  margin: 0 0 12px;
+}
+
+.btn-listen {
+  min-height: 52px;
+}
+
+.btn-listen.is-reading {
+  background: #14385a;
+  border-color: #14385a;
+  color: #fff;
+}
+
+.read-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.btn-wa {
+  background: #0f6b3a;
+  border-color: #0f6b3a;
+  color: #fff;
+}
+
+.btn-wa:active {
+  background: #0a4f2b;
+}
+
+.share-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 2px;
+}
+
+.share-row .btn {
+  width: 100%;
+  min-width: 0;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.share-row .btn span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.month-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.month-foot .btn {
+  flex: 1 1 150px;
+}
+
+.month-prices li.month-price-row {
+  gap: 3px;
+  padding: 11px 12px;
+}
+
+.month-price-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+
+.month-crop {
+  color: var(--green-950);
+  font-size: calc(18px * var(--ts));
+  line-height: 1.3;
+}
+
+.month-price-main {
+  font-size: calc(18px * var(--ts));
+  line-height: 1.3;
+}
+
+.month-perkg {
+  margin: 0;
+  color: #2e4235;
+  font-size: calc(15.5px * var(--ts));
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.month-market {
+  margin: 0;
+  color: #33473a;
+  font-size: calc(15.5px * var(--ts));
+  line-height: 1.4;
+}
+
+.month-price-row .share-row {
+  margin-top: 8px;
+}
+
+.ref-head {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.ref-head h2 {
+  flex: 1 1 180px;
+}
+
+.ref-head-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ref-market .share-row {
+  margin-top: 9px;
+}
+
+.price-card > .share-row {
+  margin-top: 10px;
+}
+
+/* Easy-read panel: large, short lines used when speech is not available. */
+.easy-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  background: rgba(11, 46, 27, 0.62);
+}
+
+.easy-sheet {
+  width: 100%;
+  max-width: 620px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+  background: #fffdf6;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -8px 30px rgba(11, 46, 27, 0.3);
+}
+
+.easy-note {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-line);
+  border-radius: 12px;
+  color: #5a3600;
+  font-size: calc(18px * var(--ts));
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.easy-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.easy-list li {
+  padding: 10px 12px;
+  background: var(--green-25);
+  border: 1px solid #d6e6d0;
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: calc(21px * var(--ts));
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (min-width: 520px) {
+  .easy-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+
+  .easy-sheet {
+    border-radius: 22px;
+  }
+}
+
+/* ---------- Round 10: draft language bar, untranslated-text warning, bilingual draft notice ---------- */
+.draft-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: #fff1d6;
+  border: 1px solid #d99a2b;
+  border-left: 6px solid #b26b00;
+  border-radius: 14px;
+  color: #3d2a05;
+}
+
+.draft-bar-text {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin: 0;
+  font-size: calc(16px * var(--ts));
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.draft-bar-text p {
+  margin: 0;
+}
+
+.draft-bar .lang-draft {
+  display: inline-block;
+  margin-right: 4px;
+}
+
+.draft-bar-en {
+  margin-top: 2px;
+  color: #6b4200;
+  font-size: calc(14.5px * var(--ts));
+  font-weight: 600;
+}
+
+.draft-bar-btn {
+  flex: 1 1 auto;
+  min-height: 48px;
+  white-space: normal;
+  text-align: center;
+}
+
+.draft-gap {
+  flex-wrap: wrap;
+  align-items: center;
+  border-left: 6px solid #b26b00;
+}
+
+.draft-gap-body {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.draft-gap-body p {
+  margin: 0;
+}
+
+.draft-gap-en {
+  margin-top: 4px !important;
+  padding-top: 4px;
+  border-top: 1px dashed #d99a2b;
+  font-weight: 600;
+}
+
+.draft-bar[hidden],
+.draft-gap[hidden],
+.draft-gap-en[hidden],
+.draft-notice-en[hidden],
+.draft-notice-open[hidden] {
+  display: none;
+}
+
+.draft-backdrop {
+  z-index: 70;
+}
+
+.draft-sheet {
+  border-top: 6px solid #d99a2b;
+}
+
+.draft-native {
+  margin: 0 0 12px;
+  font-size: calc(20px * var(--ts));
+  font-weight: 700;
+  line-height: 1.45;
+  color: #2b1a03;
+  overflow-wrap: anywhere;
+}
+
+.draft-en {
+  margin: 0 0 14px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e8c88a;
+  border-radius: 12px;
+  color: #3d2a05;
+  font-size: calc(17px * var(--ts));
+  line-height: 1.45;
+}
+
+.draft-en-label {
+  margin: 0 0 4px;
+  font-size: calc(13.5px * var(--ts));
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a5a00;
+}
+
+.draft-en-text {
+  margin: 0;
+  font-weight: 600;
+}
+
+.draft-ok {
+  min-height: 56px;
+  font-size: calc(19px * var(--ts));
+}
+
+.draft-notice-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.draft-notice-en {
+  margin-top: 8px !important;
+  padding-top: 8px;
+  border-top: 1px dashed #d99a2b;
+  font-weight: 600;
+}
+
+.draft-notice-open {
+  margin-top: 10px;
+  min-height: 48px;
+  white-space: normal;
+}
+
+#welcomeLangs .lang-draft {
+  order: 3;
+  flex-basis: 100%;
+  padding: 1px 5px;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ---------------------------- Round 11: install tip and offline queue ---------------------------- */
+
+.install-tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 2px solid #b7791f;
+  border-radius: 14px;
+  background: #fff8e6;
+}
+
+.install-tip[hidden] {
+  display: none;
+}
+
+.install-tip-text {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.install-tip-text strong {
+  display: block;
+  font-size: calc(19px * var(--ts));
+  color: #6b4200;
+}
+
+.install-tip-text p {
+  margin: 4px 0 0;
+  font-size: calc(17px * var(--ts));
+}
+
+.install-tip .btn {
+  flex: 0 0 auto;
+  min-height: 48px;
+}
+
+.welcome-error {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fdecea;
+  color: #8a1c12;
+  font-size: calc(17px * var(--ts));
+  font-weight: 700;
+}
+
+.welcome-error[hidden] {
+  display: none;
+}
+
+.offline-pill {
+  display: inline-block;
+  margin: 6px 0 2px;
+  padding: 4px 12px;
+  border: 1.5px dashed #b7791f;
+  /* Rounded rectangle, not a full pill: this label can wrap to two lines on a
+     narrow phone, and a 999px radius would curve into the first letters. */
+  border-radius: 14px;
+  background: #fff8e6;
+  color: #6b4200;
+  font-size: calc(14.5px * var(--ts));
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.offline-pill-small {
+  margin: 0 0 0 8px;
+  padding: 1px 8px;
+  font-size: calc(13px * var(--ts));
+  vertical-align: middle;
+}
+
+.history-list li {
+  flex-wrap: wrap;
 }

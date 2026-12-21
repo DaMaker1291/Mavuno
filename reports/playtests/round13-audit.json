@@ -1,0 +1,1756 @@
+{
+  "console": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "welcome": {
+    "welcomeTitle": "Welcome to Mavuno",
+    "langs": [
+      {
+        "code": "en",
+        "label": "English",
+        "h": 54
+      },
+      {
+        "code": "sw",
+        "label": "Kiswahili",
+        "h": 54
+      },
+      {
+        "code": "ki",
+        "label": "Gĩkũyũ",
+        "h": 54
+      },
+      {
+        "code": "luo",
+        "label": "Dholuo",
+        "h": 54
+      },
+      {
+        "code": "kam",
+        "label": "Kikamba",
+        "h": 54
+      },
+      {
+        "code": "bxk",
+        "label": "Lubukusu",
+        "h": 54
+      },
+      {
+        "code": "so",
+        "label": "Soomaali",
+        "h": 54
+      }
+    ],
+    "regions": [
+      {
+        "code": "ke",
+        "label": "Kenya",
+        "h": 67
+      },
+      {
+        "code": "ug",
+        "label": "Uganda",
+        "h": 67
+      },
+      {
+        "code": "tz",
+        "label": "Tanzania",
+        "h": 67
+      },
+      {
+        "code": "et",
+        "label": "Ethiopia",
+        "h": 67
+      },
+      {
+        "code": "rw",
+        "label": "Rwanda",
+        "h": 67
+      },
+      {
+        "code": "zm",
+        "label": "Zambia",
+        "h": 67
+      },
+      {
+        "code": "mw",
+        "label": "Malawi",
+        "h": 67
+      },
+      {
+        "code": "mz",
+        "label": "Mozambique",
+        "h": 67
+      },
+      {
+        "code": "gh",
+        "label": "Ghana",
+        "h": 67
+      },
+      {
+        "code": "ng",
+        "label": "Nigeria",
+        "h": 67
+      },
+      {
+        "code": "in",
+        "label": "India",
+        "h": 67
+      }
+    ],
+    "startBtn": "Start using Mavuno",
+    "startHeight": 56,
+    "docOverflow": 0
+  },
+  "languages": {
+    "en": {
+      "draftModal": null,
+      "htmlLang": "en",
+      "i18n": {
+        "lang": "en",
+        "title": "Mavuno — dry, store and share food",
+        "empty": [],
+        "raw": [],
+        "phEmpty": [],
+        "phRaw": [],
+        "ariaEmpty": [],
+        "ariaRaw": []
+      },
+      "homeHeading": "Today",
+      "heroBtn": "Record today's price",
+      "installTip": {
+        "visible": true,
+        "text": "Add Mavuno to your home screen Keep Mavuno on your phone. It opens like an app and works offline. Not now"
+      },
+      "tabLabels": [
+        "Home",
+        "Harvest",
+        "Prices",
+        "Surplus",
+        "About"
+      ],
+      "tabs": [
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Home"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Harvest"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Prices"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Surplus"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "About"
+        }
+      ],
+      "views": {
+        "home": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Today Check your price, harvest and spare food. START HERE Today's price Ask two traders what they offer. Then save it here. Record today's price Saved only on this phone. Works offline. Add Mavuno to"
+        },
+        "harvest": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "My harvest Record what you harvested and how you stored it. It stays on this phone. Add a harvest Choose food Maize Tomatoes Amount How is the amount counted? 1 kg 50 kg bag 90 kg bag Date Dry or fres"
+        },
+        "prices": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Prices Save a price you were offered. See WFP market prices. Share with one tap. Mavuno does not know today's price at your market. Ask traders. Then save what you were offered or paid. Your entries a"
+        },
+        "surplus": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Surplus food board Post spare food so a school, charity or neighbour can call you. No account needed. Mavuno does not find buyers or check posts. A post stays on this phone until you send it. Nothing "
+        },
+        "about": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "About Mavuno Mavuno is a free offline guide for maize and tomato farmers. It is a guide, not a replacement for advice from your extension officer. Add Mavuno to your home screen Keep Mavuno on your ph"
+        },
+        "guide": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 38,
+          "smallTargets": [
+            {
+              "t": "[9]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            }
+          ],
+          "textSample": "Dry and store food Mavuno does not know this week's weather. Check the sky, listen to the radio forecast or ask your extension officer. Dry and harvest only when rain is not expected. Rain seasons in "
+        },
+        "save": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Save this app Two ways to keep Mavuno on your phone. Both work without internet after the first load. 1. Put Mavuno on your home screen Open Mavuno in Chrome on your phone. Tap the three dots at the t"
+        }
+      },
+      "pricesDate": {
+        "refDate": "WFP data date: 15 Nov 2026",
+        "monthCard": "This month in KenyaDec 2026October to December is the short rains. Rain can come at any time. Check the sky before you harvest or dry. Store only dry grain.MaizeKSh 4,940 per 90 kg bagAbout KSh 54.89 per kg (estimate)Kibuye (Kisumu) · 15 Nov 20263 months: up 7.4% · 12 months: up 23.5%WhatsAppSMSTomatoesKSh 8,448 per 64 kg crateAbout KSh 132 per kg (estimate)Kibuye (Kisumu) · 15 Nov 20263 months: down 9.4% · 12 months: up 4.1%WhatsAppSMSLatest WFP data: 15 Nov 2026. Not today's local price. Rain seasons: Kenya Meteorological Department. Prices: WFP via HDX.See all pricesListen"
+      },
+      "pricesRefSample": "WFP market prices NOT TODAY'S PRICE Listen WFP data date: 15 Nov 2026 WFP market prices. Dated, not today's price at your market. Maize · 90 kg bag · Wholesale Eldoret town (Uasin Gishu) Rift Valley KSh 4,879 per 90 kg bag About KSh 54.21 per kg (estimate) 15 ",
+      "aboutInstallTipVisible": true,
+      "helpTitle": "Prices, rain seasons, contacts, currency and units follow your country. Verified local data is shown only where we checked an official source.",
+      "helpBlock": "Ministry of Agriculture and Livestock Development Farmer call centre, toll free: 0800 724 891. Monday to Friday, 8 am to 5 pm. Email: info@kilimo.go.ke Call 0800 724 891 info@kilimo.go.ke Open official page ↗ KALRO Contact Centre Contact Centre, toll free: 0800 721 741. Call: 0111010100. Email: info@kalro.org Call 0800 721 741 Call 0111010100 info@kalro.org Open official page ↗",
+      "helpLinks": [
+        {
+          "t": "Call0800 724 891",
+          "href": "tel:0800724891"
+        },
+        {
+          "t": "info@kilimo.go.ke",
+          "href": "mailto:info@kilimo.go.ke"
+        },
+        {
+          "t": "Open official page ↗",
+          "href": "https://kilimo.go.ke/contact-us"
+        },
+        {
+          "t": "Call0800 721 741",
+          "href": "tel:0800721741"
+        },
+        {
+          "t": "Call0111010100",
+          "href": "tel:0111010100"
+        },
+        {
+          "t": "info@kalro.org",
+          "href": "mailto:info@kalro.org"
+        },
+        {
+          "t": "Open official page ↗",
+          "href": "https://kalro.org/contact-us"
+        }
+      ],
+      "aboutPrices": "Open WFP dataset on HDX ↗ WFP data date: 15 Nov 2026 Source checked: 20 Dec 2026. Source: WFP via HDX (CC BY-IGO). Market reference only, not local or farmgate."
+    },
+    "sw": {
+      "draftModal": null,
+      "htmlLang": "sw",
+      "i18n": {
+        "lang": "sw",
+        "title": "Mavuno — kausha, hifadhi na shiriki chakula",
+        "empty": [],
+        "raw": [],
+        "phEmpty": [],
+        "phRaw": [],
+        "ariaEmpty": [],
+        "ariaRaw": []
+      },
+      "homeHeading": "Leo",
+      "heroBtn": "Andika bei ya leo",
+      "installTip": {
+        "visible": true,
+        "text": "Ongeza Mavuno kwenye skrini kuu ya simu yako Weka Mavuno kwenye simu yako. Inafunguka kama programu na inafanya kazi bila mtandao. Si sasa"
+      },
+      "tabLabels": [
+        "Nyumbani",
+        "Mavuno",
+        "Bei",
+        "Ziada",
+        "Kuhusu"
+      ],
+      "tabs": [
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Nyumbani"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Mavuno"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Bei"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Ziada"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Kuhusu"
+        }
+      ],
+      "views": {
+        "home": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Leo Angalia bei, mavuno na chakula cha ziada. ANZA HAPA Bei ya leo Uliza wafanyabiashara wawili wanatoa bei gani. Kisha ihifadhi hapa. Andika bei ya leo Huhifadhiwa kwenye simu hii tu. Inafanya kazi b"
+        },
+        "harvest": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Mavuno yangu Andika ulichovuna na ulichofanya kuhifadhi. Hubaki kwenye simu hii. Ongeza mavuno Chagua chakula Mahindi Nyanya Kiasi Kiasi kimehesabiwa vipi? Kilo 1 Gunia la kilo 50 Gunia la kilo 90 Tar"
+        },
+        "prices": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Bei Hifadhi bei uliyopewa. Ona bei za soko za WFP. Shiriki kwa mguso mmoja. Mavuno haijui bei ya leo sokoni kwako. Uliza wafanyabiashara. Kisha hifadhi uliyopewa au uliolipa. Bei zako si bei rasmi. Be"
+        },
+        "surplus": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Ubao wa chakula cha ziada Tangaza chakula cha ziada ili shule, shirika au jirani akuite. Hakuna akaunti inayohitajika. Mavuno haitafuti wanunuzi wala kukagua machapisho. Chapisho hubaki kwenye simu hi"
+        },
+        "about": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Kuhusu Mavuno Mavuno ni mwongozo wa bure bila mtandao kwa wakulima wa mahindi na nyanya. Ni mwongozo tu, si badala ya ushauri wa afisa wa ugani. Ongeza Mavuno kwenye skrini kuu ya simu yako Weka Mavun"
+        },
+        "guide": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 38,
+          "smallTargets": [
+            {
+              "t": "[9]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            }
+          ],
+          "textSample": "Kausha na kuhifadhi chakula Mavuno haijui hali ya hewa ya wiki hii. Angalia mbingu, sikiliza utabiri wa redio au muulize afisa wa ugani. Kausha na vuna tu wakati mvua haitarajiwi. Misimu ya mvua nchin"
+        },
+        "save": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Hifadhi programu hii Njia mbili za kuweka Mavuno kwenye simu yako. Zote zinafanya kazi bila mtandao baada ya kufunguliwa mara ya kwanza. 1. Weka Mavuno kwenye skrini ya kwanza Fungua Mavuno kwenye Chr"
+        }
+      },
+      "pricesDate": {
+        "refDate": "Tarehe ya data ya WFP: 15 Nov 2026",
+        "monthCard": "Mwezi huu nchini KenyaDes 2026Oktoba hadi Desemba ni mvua fupi. Mvua inaweza kuja wakati wowote. Angalia anga kabla ya kuvuna au kukausha. Hifadhi nafaka iliyokauka tu.MahindiKSh 4,940 kwa gunia la kilo 90Takriban KSh 54.89 kwa kilo (kadirio)Kibuye (Kisumu) · 15 Nov 2026Miezi 3: juu 7.4% · Miezi 12: juu 23.5%WhatsAppSMSNyanyaKSh 8,448 kwa kreti ya kilo 64Takriban KSh 132 kwa kilo (kadirio)Kibuye (Kisumu) · 15 Nov 2026Miezi 3: chini 9.4% · Miezi 12: juu 4.1%WhatsAppSMSData ya hivi karibuni ya WFP: 15 Nov 2026. Si bei ya leo sokoni. Misimu ya mvua: Kenya Meteorological Department. Bei: WFP kupitia HDX.Ona bei zoteSikiliza"
+      },
+      "pricesRefSample": "Bei za soko za WFP SI BEI YA LEO Sikiliza Tarehe ya data ya WFP: 15 Nov 2026 Bei za soko za WFP. Zina tarehe, si bei ya leo sokoni kwako. Mahindi · 90 kg bag · Jumla Eldoret town (Uasin Gishu) Rift Valley KSh 4,879 kwa gunia la kilo 90 Takriban KSh 54.21 kwa k",
+      "aboutInstallTipVisible": true,
+      "helpTitle": "Bei, misimu ya mvua, anwani, sarafu na vipimo hufuata nchi yako. Data ya ndani iliyothibitishwa huonyeshwa tu pale tulipothibitisha chanzo rasmi.",
+      "helpBlock": "Ministry of Agriculture and Livestock Development Kituo cha simu cha wakulima, bila malipo: 0800 724 891. Jumatatu hadi Ijumaa, 8 asubuhi hadi 5 jioni. Barua pepe: info@kilimo.go.ke Piga simu 0800 724 891 info@kilimo.go.ke Fungua ukurasa rasmi ↗ KALRO Contact Centre Kituo cha mawasiliano, bila malipo: 0800 721 741. Piga: 0111010100. Barua pepe: info@kalro.org Piga simu 0800 721 741 Piga simu 0111010100 info@kalro.org Fungua ukurasa rasmi ↗",
+      "helpLinks": [
+        {
+          "t": "Piga simu0800 724 891",
+          "href": "tel:0800724891"
+        },
+        {
+          "t": "info@kilimo.go.ke",
+          "href": "mailto:info@kilimo.go.ke"
+        },
+        {
+          "t": "Fungua ukurasa rasmi ↗",
+          "href": "https://kilimo.go.ke/contact-us"
+        },
+        {
+          "t": "Piga simu0800 721 741",
+          "href": "tel:0800721741"
+        },
+        {
+          "t": "Piga simu0111010100",
+          "href": "tel:0111010100"
+        },
+        {
+          "t": "info@kalro.org",
+          "href": "mailto:info@kalro.org"
+        },
+        {
+          "t": "Fungua ukurasa rasmi ↗",
+          "href": "https://kalro.org/contact-us"
+        }
+      ],
+      "aboutPrices": "Fungua data ya WFP kwenye HDX ↗ Tarehe ya data ya WFP: 15 Nov 2026 Chanzo kimehakikiwa: 20 Des 2026. Chanzo: WFP kupitia HDX (CC BY-IGO). Marejeleo ya soko tu, si bei ya eneo lako."
+    },
+    "ki": {
+      "draftModal": {
+        "title": "Rũthiomi rũa rasimu",
+        "native": "Rũthiomi rũũ nĩ rasimu. Ciugo imwe no ithiĩ hĩa. Gĩthungũ na Kiswahili nĩ ithiomi ithonokĩtwe."
+      },
+      "htmlLang": "ki",
+      "i18n": {
+        "lang": "ki",
+        "title": "Mavuno — kũuma, kũiga na kũgawana irio",
+        "empty": [],
+        "raw": [],
+        "phEmpty": [],
+        "phRaw": [],
+        "ariaEmpty": [],
+        "ariaRaw": []
+      },
+      "homeHeading": "Ũmũthĩ",
+      "heroBtn": "Andĩka thogora wa ũmũthĩ",
+      "installTip": {
+        "visible": true,
+        "text": "Ongerera Mavuno kũrĩ skrini ya mbere ya thimu yaku Iga Mavuno thimu-ini yaku. Ĩhumbũraga ta mũteng'ere na ĩtũmĩkaga hatarĩ intaneti. Tiguo rĩu"
+      },
+      "tabLabels": [
+        "Mũcii",
+        "Mavuno",
+        "Thogora",
+        "Kĩrĩũ",
+        "Ũhoro"
+      ],
+      "tabs": [
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Mũcii"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Mavuno"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Thogora"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Kĩrĩũ"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Ũhoro"
+        }
+      ],
+      "views": {
+        "home": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Ũmũthĩ Rora thogora waku, mavuno na irio ciigĩrĩire. AMBĨRĨRIA HAHA Thogora wa ũmũthĩ Ũũrie arĩa kũhũrũra thogora ũrĩa mangĩheana. Kisha ũige haha. Andĩka thogora wa ũmũthĩ Nĩ ũigĩtĩre thimũ-inĩ ĩĩ tu"
+        },
+        "harvest": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Mavuno makwa Andĩka ũrĩa wavunire na ũrĩa ũigire. Ikaga thimũ-inĩ ĩĩ. Ongererera mavuno Thuura irio Mbembe Nyanya Ũingĩ Ũingĩ nĩ ũtarĩtĩwe atĩa? Kilo 1 Kĩondo kĩa kilo 50 Kĩondo kĩa kilo 90 Tarĩki Ĩmĩ"
+        },
+        "prices": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Thogora Andĩka thogora ũrĩa wakũheire. Rora thogora cia soko cia WFP. Gawana na gũtinya kũmwe. Mavuno ndĩĩmenya thogora wa ũmũthĩ ndunyu-inĩ yaku. Ũũrie andũ arĩa kũhũrũra. Kisha andĩka ũrĩa wakũheire"
+        },
+        "surplus": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Ubao wa irio kĩrĩũ Andĩka irio iria ciigĩrĩire nĩguĩ shule, kĩũngũ kana jirani akũhũrĩre. Gũtirĩ akaunti. Mavuno ndĩĩcaria anunuzi wala ndĩkũrĩra maandĩko. Maandĩko makaga thimũ-inĩ ĩĩ nginya ũrĩa ũga"
+        },
+        "about": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Ũhoro wa Mavuno Mavuno nĩ ũtaaro wa gũtirĩ mbeeca, ũrĩa ũtũmĩkaga bila intaneti, kũrĩ wakulima a mbembe na nyanya. Nĩ ũtaaro tu, ti gũcookera ũtaaro wa afisa wa ũrĩmi. Ongerera Mavuno kũrĩ skrini ya m"
+        },
+        "guide": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 38,
+          "smallTargets": [
+            {
+              "t": "[9]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            }
+          ],
+          "textSample": "Uma na ige irio Mavuno ndĩĩmenya hali ya hewa ya kiumia gĩkĩ. Rora igũrũ, ũthikĩrĩrie ũtabiri wa redio kana ũũrie afisa wa ũrĩmi. Uma na vuna rĩrĩa ũtigana ta mbura ndĩrĩ gũgũa. Ihinda cia mbura kũrĩ "
+        },
+        "save": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Iga programu ĩĩ Njĩra igĩrĩ cia kũiga Mavuno thimũ-inĩ yaku. Ici ikoragwo bila intaneti thutha wa kũfungurwo mbere. 1. Weka Mavuno kũrĩ skrini ya mbere Fungura Mavuno kũrĩ Chrome thimũ-inĩ yaku. Gusa "
+        }
+      },
+      "pricesDate": {
+        "refDate": "Tarĩki ya data ya WFP: 15 Nov 2026",
+        "monthCard": "Mweri ũyũ kũrĩ KenyaDes 2026Oktoba nginya Desemba nĩ ihinda rĩa mbura nini. Mbura nĩĩngĩgũa o kahinda. Rora igũrũ mbere ya kũvuna kana kũuma. Iga irio ithiĩte mĩte biũ.MbembeKSh 4,940 kwa Kĩondo kĩa kilo 90Takriban KSh 54.89 kwa kiloKibuye (Kisumu) · 15 Nov 2026Mĩeri 3: igũrũ 7.4% · Mĩeri 12: igũrũ 23.5%WhatsAppSMSNyanyaKSh 8,448 kwa 64 kg crateTakriban KSh 132 kwa kiloKibuye (Kisumu) · 15 Nov 2026Mĩeri 3: thĩ 9.4% · Mĩeri 12: igũrũ 4.1%WhatsAppSMSData ya hĩndĩ ya WFP: 15 Nov 2026. Ti thogora wa ũmũthĩ ndunyu-inĩ yaku. Ihinda cia mbura: Kenya Meteorological Department. Thogora: WFP kũrĩ HDX.Rora thogora ciothe"
+      },
+      "pricesRefSample": "Thogora cia soko cia WFP TI THOGORA WA ŨMŨTHĨ Tarĩki ya data ya WFP: 15 Nov 2026 Thogora cia soko cia WFP. Nĩ cia tarĩki, ti thogora wa ũmũthĩ ndunyu-inĩ yaku. Mbembe · 90 kg bag · Ndunyu nene Eldoret town (Uasin Gishu) Rift Valley KSh 4,879 kwa Kĩondo kĩa kil",
+      "aboutInstallTipVisible": true,
+      "helpTitle": "Thogora, ihinda cia mbura, mawasiliano, mbũcũ na ũgimũ nĩikũũmĩrĩra bũrũri waku. Data ya haũ ĩrĩ kũhonoka ĩtonyekaga tu harĩa twahonoka chanzo kĩa mbere.",
+      "helpBlock": "Ministry of Agriculture and Livestock Development Kituo cha simu kĩa arĩmi, gũtirĩ mbeeca: 0800 724 891. Jumatatu nginya Ijumaa, 8 rũciinĩ nginya 5 mũthenya-inĩ. Barũa: info@kilimo.go.ke Hũrĩra 0800 724 891 info@kilimo.go.ke Fungura ukurasa wa mbere ↗ KALRO Contact Centre Kituo cha mawasiliano, gũtirĩ mbeeca: 0800 721 741. Ita: 0111010100. Barũa: info@kalro.org Hũrĩra 0800 721 741 Hũrĩra 0111010100 info@kalro.org Fungura ukurasa wa mbere ↗",
+      "helpLinks": [
+        {
+          "t": "Hũrĩra0800 724 891",
+          "href": "tel:0800724891"
+        },
+        {
+          "t": "info@kilimo.go.ke",
+          "href": "mailto:info@kilimo.go.ke"
+        },
+        {
+          "t": "Fungura ukurasa wa mbere ↗",
+          "href": "https://kilimo.go.ke/contact-us"
+        },
+        {
+          "t": "Hũrĩra0800 721 741",
+          "href": "tel:0800721741"
+        },
+        {
+          "t": "Hũrĩra0111010100",
+          "href": "tel:0111010100"
+        },
+        {
+          "t": "info@kalro.org",
+          "href": "mailto:info@kalro.org"
+        },
+        {
+          "t": "Fungura ukurasa wa mbere ↗",
+          "href": "https://kalro.org/contact-us"
+        }
+      ],
+      "aboutPrices": "Fungura data ya WFP kũrĩ HDX ↗ Tarĩki ya data ya WFP: 15 Nov 2026 Chanzo kĩhonokĩtwe: 20 Des 2026. Kĩrĩa gĩrutĩtwo: WFP kũrĩa HDX (CC BY-IGO). Nĩ gĩcunjĩ gĩa ndunyu gĩa kũrũmĩra, ti bei ya gĩthaka kana ya gĩcigo gĩaku."
+    },
+    "luo": {
+      "draftModal": {
+        "title": "Dhok mar ranyisi",
+        "native": "Dhok ma en ranyisi. Weche moko nyalo bedo mar rocho. Kiingereza gi Kiswahili gin dhok ma wasepon."
+      },
+      "htmlLang": "luo",
+      "i18n": {
+        "lang": "luo",
+        "title": "Mavuno — chodo, kano kendo pogo chiemo",
+        "empty": [],
+        "raw": [],
+        "phEmpty": [],
+        "phRaw": [],
+        "ariaEmpty": [],
+        "ariaRaw": []
+      },
+      "homeHeading": "Kawuono",
+      "heroBtn": "Ndik nengo mar kawuono",
+      "installTip": {
+        "visible": true,
+        "text": "Med Mavuno e skrin maduong' mar simu Ket Mavuno e simu. Ofungore ka programa kendo tiyo maonge intanet. Ok sani"
+      },
+      "tabLabels": [
+        "Ot",
+        "Mavuno",
+        "Nengo",
+        "Chiemo",
+        "Kuom"
+      ],
+      "tabs": [
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Ot"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Mavuno"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Nengo"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Chiemo"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Kuom"
+        }
+      ],
+      "views": {
+        "home": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Kawuono Ne nengo mari, ikayo mari kodi chiemo mokalo. CHAK KAE Nengo mar kawuono Penj jochiro gima gin miyo. Kae to ndik ewi. Ndik nengo mar kawuono Okan e simu ma kende. Tiyo maonge intaneti. Med Mav"
+        },
+        "harvest": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Chiemo chana Ndik gima ikayo gi kaka ikan. Odong’ e simu ma. Med mavuno Yier chiemo Oduma Nyanya Adi Adi okwan gi kido mane? Kilo 1 Gunia mar kilo 50 Gunia mar kilo 90 Odiechieng Moseke kata manyien? "
+        },
+        "prices": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Nengo Ndik nengo misek. Ne nengo mag soko mag WFP. Pog gi diyo achiel. Mavuno ok ing’eyo nengo mar kawuono e chiro mari. Penj jochiro. Kae to ndik misek kata misembo. Nengo mari ok gin nengo mar sirka"
+        },
+        "surplus": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Bao mar chiemo mokalo Ndik chiemo mokalo mondo skul, charity kata jirani oluong. Onge akaunti. Mavuno ok many ng’at ma ngato, kendo ok ine post. Post odong’ e simu ma nyaka in ior. Onge gimoro ma ior "
+        },
+        "about": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Kuom Mavuno Mavuno en pwonjo maonge pesa, maonge intaneti, ne jopur mag oduma gi nyanya. En pwonjo kende, ok karalo mar pwonjo mar afisa mar pur. Med Mavuno e skrin maduong' mar simu Ket Mavuno e simu"
+        },
+        "guide": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 38,
+          "smallTargets": [
+            {
+              "t": "[9]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            }
+          ],
+          "textSample": "Chod kendo kan chiemo Mavuno ok ing’eyo kor tieng’ mar juma ma. Ne polo, chik weche mar redio kata penj afisa mar pur. Chod kata kay ka ok ipar ni koth biro chwe. Kinde koth e Kenya (kuom chodo gi kay"
+        },
+        "save": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Kan program ma Yore ariyo mar kano Mavuno e simu mari. Giduto tiyo maonge intaneti bang’ fungruok mokwongo. 1. Ket Mavuno e screen mokwongo Fung Mavuno e Chrome e simu mari. Go doto adek ewi korachwic"
+        }
+      },
+      "pricesDate": {
+        "refDate": "Odiechieng mar data mar WFP: 15 Nov 2026",
+        "monthCard": "Dwe ma e KenyaDes 2026Dwe mar Oktoba nyaka Desemba en kinde koth matin. Koth nyalo biro seche moro amora. Ne polo kapok ikayo kata ichodo. Kan cham moseke chuth kende.OdumaKSh 4,940 kuom Gunia mar kilo 90Mana KSh 54.89 kuom kiloKibuye (Kisumu) · 15 Nov 2026Dwe 3: malo 7.4% · Dwe 12: malo 23.5%WhatsAppSMSNyanyaKSh 8,448 kuom 64 kg crateMana KSh 132 kuom kiloKibuye (Kisumu) · 15 Nov 2026Dwe 3: piny 9.4% · Dwe 12: malo 4.1%WhatsAppSMSData manyo mar WFP: 15 Nov 2026. Ok en nengo mar kawuono e chiro mari. Kinde koth: Kenya Meteorological Department. Nengo: WFP kokalo kuom HDX.Ne nengo duto"
+      },
+      "pricesRefSample": "Nengo mag soko mag WFP OK NENGO MAR KAWUONO Odiechieng mar data mar WFP: 15 Nov 2026 Nengo mag soko mag WFP. Gin mag tarik, ok nengo mar kawuono e chiro mari. Oduma · 90 kg bag · Chiro maduong’ Eldoret town (Uasin Gishu) Rift Valley KSh 4,879 kuom Gunia mar ki",
+      "aboutInstallTipVisible": true,
+      "helpTitle": "Nengo, kinde koth, namba, pesa kod kido luwo piny mari. Data mar piny mabeyo nyisore kende kama wasepon kuma madier.",
+      "helpBlock": "Ministry of Agriculture and Livestock Development Kituo mar simu mar jopur, nono: 0800 724 891. Jumatatu nyaka Jumaa, 8 okinyi nyaka 5 odhiambo. Barua pepe: info@kilimo.go.ke Luong 0800 724 891 info@kilimo.go.ke Fung ukurasa madier ↗ KALRO Contact Centre Kituo mar mawasiliano, nono: 0800 721 741. Luong: 0111010100. Barua pepe: info@kalro.org Luong 0800 721 741 Luong 0111010100 info@kalro.org Fung ukurasa madier ↗",
+      "helpLinks": [
+        {
+          "t": "Luong0800 724 891",
+          "href": "tel:0800724891"
+        },
+        {
+          "t": "info@kilimo.go.ke",
+          "href": "mailto:info@kilimo.go.ke"
+        },
+        {
+          "t": "Fung ukurasa madier ↗",
+          "href": "https://kilimo.go.ke/contact-us"
+        },
+        {
+          "t": "Luong0800 721 741",
+          "href": "tel:0800721741"
+        },
+        {
+          "t": "Luong0111010100",
+          "href": "tel:0111010100"
+        },
+        {
+          "t": "info@kalro.org",
+          "href": "mailto:info@kalro.org"
+        },
+        {
+          "t": "Fung ukurasa madier ↗",
+          "href": "https://kalro.org/contact-us"
+        }
+      ],
+      "aboutPrices": "Fung data mar WFP e HDX ↗ Odiechieng mar data mar WFP: 15 Nov 2026 Kuma osenon: 20 Des 2026. Kama kama: WFP kuom HDX (CC BY-IGO). En mana mar chiro, ok en nemat puodho kata chiro mar gweng’u."
+    },
+    "kam": {
+      "draftModal": {
+        "title": "Ndeto ya rasimu",
+        "native": "Ndeto ĩĩ nĩ rasimu. Nthimo imwe nĩĩngĩtũmika ĩtina. Gĩthungũ na Kiswahili nĩ ndeto sya honokĩtwe."
+      },
+      "htmlLang": "kam",
+      "i18n": {
+        "lang": "kam",
+        "title": "Mavuno — kũuma, kũĩka na kũgawana lĩu",
+        "empty": [],
+        "raw": [],
+        "phEmpty": [],
+        "phRaw": [],
+        "ariaEmpty": [],
+        "ariaRaw": []
+      },
+      "homeHeading": "Ũmũnthĩ",
+      "heroBtn": "Andĩka bei ya ũmũnthĩ",
+      "installTip": {
+        "visible": true,
+        "text": "Ongela Mavuno kwa skrini ya mbee ya simu yaku Ika Mavuno simuini yaku. Ĩyathukũla ta mũteng'ele na ĩtũmĩka ũtethye intaneti. Ti ĩndĩ yĩu"
+      },
+      "tabLabels": [
+        "Mũsyi",
+        "Mavuno",
+        "Bei",
+        "Lĩu",
+        "Ũhoro"
+      ],
+      "tabs": [
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Mũsyi"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Mavuno"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Bei"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Lĩu"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Ũhoro"
+        }
+      ],
+      "views": {
+        "home": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Ũmũnthĩ Tala bei syaku, mavuno na lĩu sya kĩtheu. AMBĨLĨLIA HAHA Bei ya ũmũnthĩ Ũũlĩe andũ a kũlinga ĩla mangĩnenga. Kisha ũke haha. Andĩka bei ya ũmũnthĩ Nĩĩkĩtwe simu-inĩ ĩĩ tu. Nĩĩtũmĩka bila intan"
+        },
+        "harvest": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Mavuno makwa Andĩka ĩla wavuna na ũndũ wa kũĩka. Nĩĩkala simu-inĩ ĩĩ. Ongela mavuno Thuura lĩu Mbemba Inyaanya Kĩigana Kĩigana nĩkĩhesabwa ata? Kilo 1 Kyondo kĩa kilo 50 Kyondo kĩa kilo 90 Tarĩki Ĩmĩt"
+        },
+        "prices": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Bei Andĩka bei ĩla wakũnengie. Tala bei sya ndunyu sya WFP. Gawana na kũtĩna kũmwe. Mavuno ndĩĩmenya bei ya ũmũnthĩ ndunyu-inĩ yaku. Ũũlĩe andũ a kũlinga. Kisha andĩka ĩla wakũnengie kana walipie. Bei"
+        },
+        "surplus": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Ubao wa lĩu sya kũgawana Andĩka lĩu ila syĩtheu nĩguo shule, kĩũngũ kana jirani akũĩte. Gũtirĩ akaunti. Mavuno ndĩĩsakũla anunzi wala ndĩtala maandĩko. Maandĩko nĩmakala simu-inĩ ĩĩ nginya ũtũme. Gũti"
+        },
+        "about": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Ũhoro wa Mavuno Mavuno nĩ ũtaaro wa gũtirĩ mbesa, ũrĩa ũtũmĩkaga bila intaneti, kũrĩ amĩmi a mbemba na inyaanya. Nĩ ũtaaro tu, ti gũsukania ũtaaro wa afisa wa ũlĩmi. Ongela Mavuno kwa skrini ya mbee y"
+        },
+        "guide": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 38,
+          "smallTargets": [
+            {
+              "t": "[9]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            }
+          ],
+          "textSample": "Uma na ĩka lĩu Mavuno ndĩĩmenya hali ya hewa ya wiki ĩĩ. Tala ĩtũni, thikĩlĩla ũtabili wa ledio kana ũũlĩe afisa wa ũlĩmi. Uma na uma ĩvinda ũtigana ta mbua ndĩĩtũka. Ĩvinda ya mbua Kenya-inĩ (kũrĩ kũ"
+        },
+        "save": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Ĩka programu ĩĩ Njĩra igĩlĩ sya kũĩka Mavuno simu-inĩ yaku. Isu nĩsyatũmĩka bila intaneti ĩtina wa kũfungũlwa mbeli. 1. Weka Mavuno kũrĩ skrini ya mbere Fungũla Mavuno kũrĩ Chrome simu-inĩ yaku. Nyeta"
+        }
+      },
+      "pricesDate": {
+        "refDate": "Tarĩki ya data ya WFP: 15 Nov 2026",
+        "monthCard": "Mwai ũũ Kenya-inĩDes 2026Oktoba nginya Desemba nĩ ĩvinda ya mbua mbĩnĩ. Mbua nĩĩngĩkũa o ĩvinda. Tala ĩtũni mbeli ya kũuma mavuno kana kũuma. Ĩka mbemba ĩmĩte biũ tu.MbembaKSh 4,940 kwa Kyondo kĩa kilo 90Takliban KSh 54.89 kwa kiloKibuye (Kisumu) · 15 Nov 2026Myai 3: igũlũ 7.4% · Myai 12: igũlũ 23.5%WhatsAppSMSInyaanyaKSh 8,448 kwa 64 kg crateTakliban KSh 132 kwa kiloKibuye (Kisumu) · 15 Nov 2026Myai 3: thĩ 9.4% · Myai 12: igũlũ 4.1%WhatsAppSMSData ya mbeli ya WFP: 15 Nov 2026. Ti bei ya ũmũnthĩ ndunyu-inĩ yaku. Ĩvinda ya mbua: Kenya Meteorological Department. Bei: WFP kũrĩ HDX.Tala bei syonthe"
+      },
+      "pricesRefSample": "Bei sya ndunyu sya WFP TI BEI YA ŨMŨNTHĨ Tarĩki ya data ya WFP: 15 Nov 2026 Bei sya ndunyu sya WFP. Nĩ sya tarĩki, ti bei ya ũmũnthĩ ndunyu-inĩ yaku. Mbemba · 90 kg bag · Ndunyu nene Eldoret town (Uasin Gishu) Rift Valley KSh 4,879 kwa Kyondo kĩa kilo 90 Takli",
+      "aboutInstallTipVisible": true,
+      "helpTitle": "Bei, ĩvinda ya mbua, mawasiliano, mbũcũ na kĩigana nĩsĩlũmĩlĩla ĩthembwa lyaku. Data ya haũ ĩlĩ kũhonoka ĩonanyaka tu vala twahonoka chanzo kĩa mbee.",
+      "helpBlock": "Ministry of Agriculture and Livestock Development Kĩtĩo kya simu kya amĩmi, bila mbesa: 0800 724 891. Jumatatu nginya Ijumaa, 8 asubuhi nginya 5 jioni. Email: info@kilimo.go.ke Ĩta 0800 724 891 info@kilimo.go.ke Ũlũla ukurasa wa mbee ↗ KALRO Contact Centre Kĩtĩo kya mawasiliano, bila mbesa: 0800 721 741. Ĩta: 0111010100. Email: info@kalro.org Ĩta 0800 721 741 Ĩta 0111010100 info@kalro.org Ũlũla ukurasa wa mbee ↗",
+      "helpLinks": [
+        {
+          "t": "Ĩta0800 724 891",
+          "href": "tel:0800724891"
+        },
+        {
+          "t": "info@kilimo.go.ke",
+          "href": "mailto:info@kilimo.go.ke"
+        },
+        {
+          "t": "Ũlũla ukurasa wa mbee ↗",
+          "href": "https://kilimo.go.ke/contact-us"
+        },
+        {
+          "t": "Ĩta0800 721 741",
+          "href": "tel:0800721741"
+        },
+        {
+          "t": "Ĩta0111010100",
+          "href": "tel:0111010100"
+        },
+        {
+          "t": "info@kalro.org",
+          "href": "mailto:info@kalro.org"
+        },
+        {
+          "t": "Ũlũla ukurasa wa mbee ↗",
+          "href": "https://kalro.org/contact-us"
+        }
+      ],
+      "aboutPrices": "Ũlũla data ya WFP kũrĩ HDX ↗ Tarĩki ya data ya WFP: 15 Nov 2026 Chanzo kĩhonokĩtwe: 20 Des 2026. Kĩtumĩtwo: WFP kũlĩa HDX (CC BY-IGO). Nĩ kĩelekanĩ kĩa ndunyu, ti bei ya mũnda kana ya kĩvũlũ kyaku."
+    },
+    "bxk": {
+      "draftModal": {
+        "title": "Lulimi lwa rasimu",
+        "native": "Lulimi luno ni rasimu. Amakhuwa kandi kangakhala kashihoyi. Kizungu nende Kiswahili shalolekhwe."
+      },
+      "htmlLang": "bxk",
+      "i18n": {
+        "lang": "bxk",
+        "title": "Mavuno — khukoma, khurinda nende khukabana khulia",
+        "empty": [],
+        "raw": [],
+        "phEmpty": [],
+        "phRaw": [],
+        "ariaEmpty": [],
+        "ariaRaw": []
+      },
+      "homeHeading": "Lelo",
+      "heroBtn": "Andika pei ya lelo",
+      "installTip": {
+        "visible": true,
+        "text": "Metela Mavuno khu skrini ya kwanza ya simu yao Rekha Mavuno mu simu yao. Kabukulanga shifana nende app khandi kakholekha butoka internet. Sasa tawuli"
+      },
+      "tabLabels": [
+        "Enyumba",
+        "Khweya",
+        "Pei",
+        "Khulia",
+        "Kuhusu"
+      ],
+      "tabs": [
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Enyumba"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Khweya"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Pei"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Khulia"
+        },
+        {
+          "h": 68,
+          "w": 72,
+          "label": "Kuhusu"
+        }
+      ],
+      "views": {
+        "home": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Lelo Lola pei yao, ebikhweya nende khulia khuli khubakana. CHAKA KHASI Pei ya lelo Reba abasuubili shia bakhunanga. Khandi andika khasi. Andika pei ya lelo Irindwe khu simu ino butswa. Ikhola shilibul"
+        },
+        "harvest": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Khweya shakho Andika shia weya nende shia ukhola khurinda. Bikhalanga khu simu ino. Ongeza khweya Rura khulia Kamayindi Enyanya Bingi shinga Bingi shinga bishitirwa buti? Kilo 1 Gunia ya kilo 50 Gunia"
+        },
+        "prices": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Pei Andika pei shia uhewe. Lola pei sha esoko sha WFP. Kabana khu nyeta ndala. Mavuno shimanyile pei ya lelo khu esoko yao tawe. Reba abasuubili. Khandi andika shia uhewe no shia walipa. Ebiandikwe bi"
+        },
+        "surplus": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Ebao ya khukabana khulia Andika khulia khuli khubakana nende shule, charity no jirani akhuyete. Shilikhulwa akaunti tawe. Mavuno shimanyile bakusi tawe, kandi shilolekha amaposti tawe. Aposti kakhalan"
+        },
+        "about": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Kuhusu Mavuno Mavuno ni kamayila ka bwiishila shilibulaho internet khulwa abalimi ba kamayindi nende enyanya. Ni kamayila butswa, shiti kalisia kamayila ka afisa wa amashamba tawe. Metela Mavuno khu s"
+        },
+        "guide": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 38,
+          "smallTargets": [
+            {
+              "t": "[9]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            }
+          ],
+          "textSample": "Khukoma nende khurinda khulia Mavuno shimanyile obwiire bwa wiki ino tawe. Lola likulu, uwekesa okhuboola khwa redio no reba afisa wa amashamba. Koma nende khweya olwa okhufwana nasho efula shirikwiit"
+        },
+        "save": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Rinda program ino Injira shibili shia khurinda Mavuno khu simu yao. Shiosi shikhola shilibulaho internet nibwa shifungulwe kwanza. 1. Khura Mavuno khu skrini ya kwanza Ingula Mavuno mu Chrome khu simu"
+        }
+      },
+      "pricesDate": {
+        "refDate": "Tariki ya data ya WFP: 15 Nov 2026",
+        "monthCard": "Omwezi kuno mu KenyaDes 2026Oktoba okhula Desemba ni obwiire bwa efula enjeru. Efula yingakhula obwiire bwosi. Lola likulu nibuli ukweya no khukoma. Rinda kamayindi kakomwe bulayi butswa.KamayindiKSh 4,940 khu Gunia ya kilo 90Nga KSh 54.89 khu kiloKibuye (Kisumu) · 15 Nov 2026Miezi 3: juu 7.4% · Miezi 12: juu 23.5%WhatsAppSMSEnyanyaKSh 8,448 khu 64 kg crateNga KSh 132 khu kiloKibuye (Kisumu) · 15 Nov 2026Miezi 3: chini 9.4% · Miezi 12: juu 4.1%WhatsAppSMSData ya WFP ya bise bia hawele: 15 Nov 2026. Shiti pei ya lelo khu esoko yao tawe. Ebise bia efula: Kenya Meteorological Department. Pei: WFP khukhwama HDX.Lola pei shiosi"
+      },
+      "pricesRefSample": "Pei sha esoko sha WFP SHITI PEI YA LELO TAWE Tariki ya data ya WFP: 15 Nov 2026 Pei sha esoko sha WFP. Shia tariki, shiti pei ya lelo khu esoko yao tawe. Kamayindi · 90 kg bag · Esoko khungongo Eldoret town (Uasin Gishu) Rift Valley KSh 4,879 khu Gunia ya kilo",
+      "aboutInstallTipVisible": true,
+      "helpTitle": "Pei, ebise bia efula, ennamba, esente nende ebipimo bikhoera enyika yao. Data ya enyika yalolekha yolekha butswa awo wekhwaloolela chanzo sha serikali.",
+      "helpBlock": "Ministry of Agriculture and Livestock Development Kituo kia simu kia abalimi, shilibulaho shilinji: 0800 724 891. Jumatatu okhula Ijumaa, 8 asubuhi okhula 5 jioni. Imeli: info@kilimo.go.ke Yeta 0800 724 891 info@kilimo.go.ke Yula ukurasa wa serikali ↗ KALRO Contact Centre Kituo kia khubukula, shilibulaho shilinji: 0800 721 741. Nyeta: 0111010100. Imeli: info@kalro.org Yeta 0800 721 741 Yeta 0111010100 info@kalro.org Yula ukurasa wa serikali ↗",
+      "helpLinks": [
+        {
+          "t": "Yeta0800 724 891",
+          "href": "tel:0800724891"
+        },
+        {
+          "t": "info@kilimo.go.ke",
+          "href": "mailto:info@kilimo.go.ke"
+        },
+        {
+          "t": "Yula ukurasa wa serikali ↗",
+          "href": "https://kilimo.go.ke/contact-us"
+        },
+        {
+          "t": "Yeta0800 721 741",
+          "href": "tel:0800721741"
+        },
+        {
+          "t": "Yeta0111010100",
+          "href": "tel:0111010100"
+        },
+        {
+          "t": "info@kalro.org",
+          "href": "mailto:info@kalro.org"
+        },
+        {
+          "t": "Yula ukurasa wa serikali ↗",
+          "href": "https://kalro.org/contact-us"
+        }
+      ],
+      "aboutPrices": "Yula data ya WFP khu HDX ↗ Tariki ya data ya WFP: 15 Nov 2026 Chanzo khalolekha: 20 Des 2026. Shianifwa: WFP khurula mu HDX (CC BY-IGO). Nishiindu shia esoko butswa, shikali bia shamba no bia esoko yakhwe tawe."
+    },
+    "so": {
+      "draftModal": {
+        "title": "Luuqad qoraal hordhac ah",
+        "native": "Luuqaddan waa qoraal hordhac ah. Erayada qaarkood way khaldami karaan. Ingiriisi iyo Kiswahili waa luuqadaha la hubiyay."
+      },
+      "htmlLang": "so",
+      "i18n": {
+        "lang": "so",
+        "title": "Mavuno — qallaji, kaydi oo wadaag cunto",
+        "empty": [],
+        "raw": [],
+        "phEmpty": [],
+        "phRaw": [],
+        "ariaEmpty": [],
+        "ariaRaw": []
+      },
+      "homeHeading": "Maanta",
+      "heroBtn": "Qor qiimaha maanta",
+      "installTip": {
+        "visible": true,
+        "text": "Ku dar Mavuno shaashadda guriga taleefanka Mavuno ku hay taleefankaaga. Wuxuu u furmaa sida app wuxuuna ka shaqeeyaa internet la'aan. Hadda ma aha"
+      },
+      "tabLabels": [
+        "Guriga",
+        "Dalag",
+        "Qiimaha",
+        "Dheeraad",
+        "Ku saabsan"
+      ],
+      "tabs": [
+        {
+          "h": 71,
+          "w": 72,
+          "label": "Guriga"
+        },
+        {
+          "h": 71,
+          "w": 72,
+          "label": "Dalag"
+        },
+        {
+          "h": 71,
+          "w": 72,
+          "label": "Qiimaha"
+        },
+        {
+          "h": 71,
+          "w": 72,
+          "label": "Dheeraad"
+        },
+        {
+          "h": 71,
+          "w": 72,
+          "label": "Ku saabsan"
+        }
+      ],
+      "views": {
+        "home": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Maanta Hubi qiimahaaga, dalaggayga iyo cunto dheeraadka ah. HALKAN KA BILOW Qiimaha maanta Weydii laba ganacsade waxay soo bandhigaan. Ka dibna halkan ku kaydi. Qor qiimaha maanta Kaliya taleefankan l"
+        },
+        "harvest": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Dalaggayga Qor wixii aad goosatay iyo sida aad u kaydisay. Wuxuu ku sii jiraa taleefankan. Ku dar dalag Dooro cunto Galley Yaanyo Qadar Qadarku sidee loo tiriyay? 1 kg Kiish 50 kg Kiish 90 kg Taariikh"
+        },
+        "prices": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Qiimaha Kaydi qiimaha laguu soo bandhigay. Arag qiimaha suuqyada WFP. Ku wadaag hal taabo. Mavuno ma oga qiimaha maanta suuqaaga. Weydii ganacsatada. Ka dibna qor wixii laguu soo bandhigay ama aad bix"
+        },
+        "surplus": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Loox cunto dheeraad ah Ku dheji cunto dheeraad ah si dugsi, hay'ad ama deris uu ku soo waco. Akoon ma loo baahna. Mavuno ma raadiso macaamiil mana hubiso qoraallada. Qoraal wuxuu ku sii jiraa taleefan"
+        },
+        "about": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 48,
+          "smallTargets": [],
+          "textSample": "Ku saabsan Mavuno Mavuno waa hanuunin bilaash oo offline ah oo loogu talagalay beeraleyda galley iyo yaanyo. Waa hanuunin, ma aha beddelka talada sarkaalka beeraha. Ku dar Mavuno shaashadda guriga tal"
+        },
+        "guide": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 38,
+          "smallTargets": [
+            {
+              "t": "[9]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[2]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            },
+            {
+              "t": "[1]",
+              "h": 38,
+              "w": 40
+            }
+          ],
+          "textSample": "Qallaji oo kaydi cunto Mavuno ma oga cimilada toddobaadkan. Fiiri cirka, dhageyso saadaasha raadiyaha ama weydii sarkaalka beeraha. Qallaji oo goosta oo kaliya marka roob aan la filaynin. Xilliyada ro"
+        },
+        "save": {
+          "visible": true,
+          "docOverflow": 0,
+          "overflowEls": [],
+          "badText": [],
+          "minBtn": 54,
+          "smallTargets": [],
+          "textSample": "Kaydi abkan Laba siyaabood oo Mavuno taleefankaaga ku hayso. Labaduba waxay shaqeeyaan internet la'aan marka hore la furay. 1. Ku dar Mavuno bogga hore Ka fur Mavuno Chrome taleefankaaga. Taabo saddex"
+        }
+      },
+      "pricesDate": {
+        "refDate": "Taariikhda xogta WFP: 15 Nof 2026",
+        "monthCard": "Bishan gudaheeda KenyaDis 2026Oktoobar ilaa Diseembar waa xilliga roobka gaaban. Roobku wuxuu iman karaa wakhti kasta. Fiiri cirka ka hor goosashada ama qallajinta. Kaydi kaliya galley si buuxda u qallalan.GalleyKSh 4,940 Kiish 90 kg kastaQiyaastii KSh 54.89 kg kastaKibuye (Kisumu) · 15 Nof 20263 bilood: kor 7.4% · 12 bilood: kor 23.5%WhatsAppSMSYaanyoKSh 8,448 64 kg crate kastaQiyaastii KSh 132 kg kastaKibuye (Kisumu) · 15 Nof 20263 bilood: hoos 9.4% · 12 bilood: kor 4.1%WhatsAppSMSXogta ugu dambeysay ee WFP: 15 Nof 2026. Ma aha qiimaha maanta ee suuqaaga. Xilliyada roobka: Kenya Meteorological Department. Qiimaha: WFP iyada oo maraysa HDX.Arag dhammaan qiimaha"
+      },
+      "pricesRefSample": "Qiimaha suuqyada WFP MA AHA QIIMAHA MAANTA Taariikhda xogta WFP: 15 Nof 2026 Qiimaha suuqyada WFP. Waa ku taariikh, ma aha qiimaha maanta ee suuqaaga. Galley · 90 kg bag · Jumlad Eldoret town (Uasin Gishu) Rift Valley KSh 4,879 Kiish 90 kg kasta Qiyaastii KSh ",
+      "aboutInstallTipVisible": true,
+      "helpTitle": "Qiimaha, xilliyada roobka, lambarrada, lacagta iyo halbeegyada waxay raacaan dalkaaga. Xogta maxalliga ah ee la hubiyay waxaa la muujiyaa kaliya marka aan hubinnay il rasmi ah.",
+      "helpBlock": "Ministry of Agriculture and Livestock Development Xarunta wicitaanka beeraleyda, bilaash: 0800 724 891. Isniin ilaa Jimce, 8 subaxnimo ilaa 5 galabnimo. Iimayl: info@kilimo.go.ke Wac 0800 724 891 info@kilimo.go.ke Fur bogga rasmi ah ↗ KALRO Contact Centre Xarunta xiriirka, bilaash: 0800 721 741. Wac: 0111010100. Iimayl: info@kalro.org Wac 0800 721 741 Wac 0111010100 info@kalro.org Fur bogga rasmi ah ↗",
+      "helpLinks": [
+        {
+          "t": "Wac0800 724 891",
+          "href": "tel:0800724891"
+        },
+        {
+          "t": "info@kilimo.go.ke",
+          "href": "mailto:info@kilimo.go.ke"
+        },
+        {
+          "t": "Fur bogga rasmi ah ↗",
+          "href": "https://kilimo.go.ke/contact-us"
+        },
+        {
+          "t": "Wac0800 721 741",
+          "href": "tel:0800721741"
+        },
+        {
+          "t": "Wac0111010100",
+          "href": "tel:0111010100"
+        },
+        {
+          "t": "info@kalro.org",
+          "href": "mailto:info@kalro.org"
+        },
+        {
+          "t": "Fur bogga rasmi ah ↗",
+          "href": "https://kalro.org/contact-us"
+        }
+      ],
+      "aboutPrices": "Fur xogta WFP ee HDX ↗ Taariikhda xogta WFP: 15 Nof 2026 Isha waa la hubiyay: 20 Dis 2026. Ilo: WFP iyada oo HDX (CC BY-IGO). Tixraac suuq oo keliya, ma aha qiimaha beerta ama kan deegaankaaga."
+    }
+  },
+  "flow": {
+    "homeInstallTipVisibleBefore": true,
+    "homeInstallTipText": "Add Mavuno to your home screen Keep Mavuno on your phone. It opens like an app and works offline. Not now",
+    "homeMonthCard": "THIS MONTH IN KENYA Dec 2026 October to December is the short rains. Rain can come at any time. Check the sky before you harvest or dry. Store only dry grain. Maize KSh 4,940 per 90 kg bag About KSh 54.89 per kg (estimate) Kibuye (Kisumu) · 15 Nov 2026 3 month",
+    "homePriceSummaryBefore": "No price saved on this phone yet.",
+    "afterHeroClick": {
+      "view": [
+        "view-prices"
+      ],
+      "focused": "priceAmount"
+    },
+    "pricesHeading": "Prices",
+    "refDate": "WFP data date: 15 Nov 2026",
+    "refSample": "WFP market prices NOT TODAY'S PRICE Listen WFP data date: 15 Nov 2026 WFP market prices. Dated, not today's price at your market. Maize · 90 kg bag · Wholesale Eldoret town (Uasin Gishu) Rift Valley KSh 4,879 per 90 kg bag About KSh 54.21 per kg (estimate) 15 Nov 2026 3 months: down 22.6% from KSh 6,300 on 15 Aug 2026 12 months: not enough data WhatsApp SMS Show monthly prices (7) Kathonzweni (Makueni) Eastern KSh 4,320 per 90 kg bag About KSh 48 per kg (estimate) 15 Nov 2026 3 months: not enoug",
+    "priceFormLabels": [
+      "Market name",
+      "Price in KSh",
+      ""
+    ],
+    "priceFormControls": [
+      {
+        "t": "Maize",
+        "pressed": "true",
+        "h": 54,
+        "w": 145
+      },
+      {
+        "t": "Tomatoes",
+        "pressed": "false",
+        "h": 54,
+        "w": 145
+      },
+      {
+        "t": "1 kg",
+        "pressed": "false",
+        "h": 57,
+        "w": 95
+      },
+      {
+        "t": "50 kg bag",
+        "pressed": "false",
+        "h": 57,
+        "w": 95
+      },
+      {
+        "t": "90 kg bag",
+        "pressed": "true",
+        "h": 57,
+        "w": 95
+      },
+      {
+        "t": "Save price",
+        "pressed": null,
+        "h": 54,
+        "w": 298
+      }
+    ],
+    "formValues": {
+      "market": "Nakuru",
+      "amount": "4200",
+      "date": "2026-12-21"
+    },
+    "afterOnlineSave": {
+      "status": "Price saved on this phone.",
+      "formError": null,
+      "cardText": "MAIZE Nakuru per 90 kg bag My price KSh 4,200 About KSh 46.67 per kg (estimate) Only price so far for this market. Add a price on another day to see the change. You recorded this: 21 Dec 2026 WhatsApp SMS Delete",
+      "labels": 0,
+      "shareLinks": [
+        {
+          "text": "WhatsApp",
+          "href": "https://wa.me/?text=My%20price%3A%20Maize%2C%20KSh%204%2C200%20per%2090%20kg%20bag%20at%20Nakuru%20(21%20Dec%202026).%20Sent%20from%20Mavuno."
+        },
+        {
+          "text": "SMS",
+          "href": "sms:?body=My%20price%3A%20Maize%2C%20KSh%204%2C200%20per%2090%20kg%20bag%20at%20Nakuru%20(21%20Dec%202026).%20Sent%20from%20Mavuno."
+        }
+      ],
+      "stored": [
+        {
+          "market": "Nakuru",
+          "price": 4200,
+          "crop": "maize",
+          "unit": "bag90"
+        }
+      ]
+    },
+    "shareList": "shareListBtn not visible",
+    "homeAfterSave": {
+      "priceSummary": "Maize: KSh 4,200 per 90 kg bag at Nakuru (21 Dec 2026)",
+      "monthCard": "THIS MONTH IN KENYA Dec 2026 October to December is the short rains. Rain can come at any time. Check the sky before you harvest or dry. Store only dry grain. Maize KSh 4,940 per 90 kg bag About KSh 5"
+    },
+    "aboutHelp": {
+      "heading": "Ministry of Agriculture and Livestock Development Farmer call centre, toll free: 0800 724 891. Monday to Friday, 8 am to 5 pm. Email: info@kilimo.go.ke Call 0800 724 891 info@kilimo.go.ke Open official page ↗ KALRO Contact Centre Contact Centre, toll free: 0800 721 741. Call: 0111010100. Email: info@kalro.org Call 0800 721 741 Call 0111010100 info@kalro.org Open official page ↗",
+      "links": [
+        {
+          "t": "Call0800 724 891",
+          "href": "tel:0800724891"
+        },
+        {
+          "t": "info@kilimo.go.ke",
+          "href": "mailto:info@kilimo.go.ke"
+        },
+        {
+          "t": "Open official page ↗",
+          "href": "https://kilimo.go.ke/contact-us"
+        },
+        {
+          "t": "Call0800 721 741",
+          "href": "tel:0800721741"
+        },
+        {
+          "t": "Call0111010100",
+          "href": "tel:0111010100"
+        },
+        {
+          "t": "info@kalro.org",
+          "href": "mailto:info@kalro.org"
+        },
+        {
+          "t": "Open official page ↗",
+          "href": "https://kalro.org/contact-us"
+        }
+      ],
+      "priceSource": "Open WFP dataset on HDX ↗ WFP data date: 15 Nov 2026 Source checked: 20 Dec 2026. Source: WFP via HDX (CC BY-IGO). Market reference only, not local or farmgate."
+    },
+    "surplusBefore": {
+      "actionsHidden": true,
+      "shareVisible": false,
+      "listTitle": "Food to share"
+    },
+    "surplusFormVisibleBefore": true,
+    "surplusShowBtnVisible": false,
+    "surplusFormVisibleAfter": true,
+    "afterSurplusPost": {
+      "status": "Food posted on this phone.",
+      "formError": null,
+      "validationErrors": [],
+      "listText": "Tomatoes 3 crates Still available Kawangware Ask for: Mary Pickup: today before 6 pm Posted 21 Dec 2026 0712345678 Call SMS Mark as collected Remove",
+      "postShareVisible": true,
+      "postShareLinks": [
+        {
+          "t": "Send on WhatsApp",
+          "href": "https://wa.me/?text=Spare%20food%20on%20Mavuno%20(Kenya)%3A%20Tomatoes%2C%203%20crates.%20"
+        },
+        {
+          "t": "Send by SMS",
+          "href": "sms:?body=Spare%20food%20on%20Mavuno%20(Kenya)%3A%20Tomatoes%2C%203%20crates.%20Place%3A%2"
+        }
+      ],
+      "actionsVisible": true,
+      "shareListBtnText": "Share whole list",
+      "waListHref": "https://wa.me/?text=Food%20to%20share%20on%20Mavuno%20(Kenya)%3A%0A%0A1.%20Tomatoes%20%E2%80%94%203%20crates%0AKawangware%0AAsk%20for%3A%20Mary%0APickup%3A%20today%20before%206%20pm%0A0712345678%0A%0AOpen%20the%20list%3A%20http%3A%2F%2F127.0.0.1%3A4180%2F%23list%3DW3siaSI6InMtZDhlNzZlNTAtN2RjZi00NjBiLTlhMmItMjliOTlhYTRhZjcyIiwiZiI6IlRvbWF0b2VzIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODU4MjA4MDIsImEiOiJNYXJ5IiwidyI6InRvZGF5IGJlZm9yZSA2IHBtIn1d",
+      "smsListHref": "sms:?body=Food%20to%20share%20on%20Mavuno%20(Kenya)%3A%0A%0A1.%20Tomatoes%20%E2%80%94%203%20crates%0AKawangware%0AAsk%20for%3A%20Mary%0APickup%3A%20today%20before%206%20pm%0A0712345678%0A%0AOpen%20the%20list%3A%20http%3A%2F%2F127.0.0.1%3A4180%2F%23list%3DW3siaSI6InMtZDhlNzZlNTAtN2RjZi00NjBiLTlhMmItMjliOTlhYTRhZjcyIiwiZiI6IlRvbWF0b2VzIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODU4MjA4MDIsImEiOiJNYXJ5IiwidyI6InRvZGF5IGJlZm9yZSA2IHBtIn1d",
+      "qrSvgs": 2,
+      "postQrSvgs": 2,
+      "surplusAudit": {
+        "visible": true,
+        "docOverflow": 0,
+        "overflowEls": [],
+        "badText": [],
+        "minBtn": 54,
+        "smallTargets": [],
+        "textSample": "Surplus food board Post spare food so a school, charity or neighbour can call you. No account needed. Mavuno does not find buyers or check posts. A post stays on this phone until you send it. Nothing "
+      }
+    },
+    "copyList": {
+      "toast": "Food list copied. Send it to someone you trust.",
+      "toastType": "toast is-ok"
+    }
+  },
+  "installTip": {
+    "aboutVisible": true,
+    "aboutText": "Add Mavuno to your home screen Keep Mavuno on your phone. It opens like an app and works offline. Not now",
+    "aboutVisibleAfterDismiss": false,
+    "homeVisibleAfterDismiss": false,
+    "stored": "1",
+    "homeVisibleAfterReload": false,
+    "aboutVisibleAfterReload": false
+  },
+  "offline": {
+    "offlineOpen": {
+      "onLine": false,
+      "serverRequests": [],
+      "nav": {
+        "transferSize": 0,
+        "type": "reload"
+      },
+      "bodyStart": "Skip to content Mavuno English Aa You are offline. Mavuno still works. Today Check your price, harvest and spare food. START HERE Today's price Ask two traders what they offer. Then save it here. Reco"
+    },
+    "afterOfflineSave": {
+      "status": "Saved on this phone, not sent yet. It will sync later.",
+      "labels": [
+        "Saved on this phone, not sent yet"
+      ],
+      "listText": "MAIZE Eldoret per 90 kg bag My price KSh 4,300 Saved on this phone, not sent yet About KSh 47.78 per kg (estimate) Only price so far for this market. Add a price on another day to see the change. You recorded this: 21 Dec 2026 WhatsApp SMS Delete MAIZE Nakuru per 90 kg bag My price KSh 4,200 About KSh 46.67 per kg (estimate) Only price so far for this market. Add a price on another day to see the change. You recorded this: 21 Dec 2026 WhatsApp SMS Delete",
+      "queue": 1,
+      "shareLinks": [
+        {
+          "text": "WhatsApp",
+          "href": "https://wa.me/?text=My%20price%3A%20Maize%2C%20KSh%204%2C300%20per%2090%20kg%20b"
+        },
+        {
+          "text": "SMS",
+          "href": "sms:?body=My%20price%3A%20Maize%2C%20KSh%204%2C300%20per%2090%20kg%20bag%20at%20"
+        },
+        {
+          "text": "WhatsApp",
+          "href": "https://wa.me/?text=My%20price%3A%20Maize%2C%20KSh%204%2C200%20per%2090%20kg%20b"
+        },
+        {
+          "text": "SMS",
+          "href": "sms:?body=My%20price%3A%20Maize%2C%20KSh%204%2C200%20per%2090%20kg%20bag%20at%20"
+        }
+      ]
+    },
+    "afterOfflineReload": {
+      "labels": [
+        "Saved on this phone, not sent yet"
+      ],
+      "serverRequests": [],
+      "homeSummary": null
+    },
+    "backOnline": {
+      "labelCleared": true,
+      "toastShown": true,
+      "toastText": "Back online. Your saved items are ready.",
+      "listText": "MAIZE Eldoret per 90 kg bag My price KSh 4,300 About KSh 47.78 per kg (estimate) Only price so far for this market. Add a price on another day to see the change. You recorded this: 21 Dec 2026 WhatsApp SMS Delete MAIZE Nakuru per 90 kg bag My price KSh 4,200 About KSh 46.67 per kg (estimate) Only price so far for this market. Add a price on another day to see the change. You recorded this: 21 Dec 2026 WhatsApp SMS Delete",
+      "queue": 0,
+      "stored": [
+        {
+          "market": "Nakuru",
+          "price": 4200
+        },
+        {
+          "market": "Eldoret",
+          "price": 4300
+        }
+      ]
+    },
+    "homeSummaryEnd": "Maize: KSh 4,300 per 90 kg bag at Eldoret (21 Dec 2026)"
+  }
+}

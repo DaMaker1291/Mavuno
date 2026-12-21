@@ -21,9 +21,11 @@ def main() -> None:
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
     snapshot = (ROOT / "prices-snapshot.js").read_text(encoding="utf-8")
     js = (ROOT / "app.js").read_text(encoding="utf-8")
+    lang_packs = (ROOT / "lang-packs.js").read_text(encoding="utf-8")
 
-    if "</script" in js.lower() or "</script" in snapshot.lower():
-        raise SystemExit("app script contains a closing script tag and cannot be inlined safely")
+    for name, text in (("app.js", js), ("prices-snapshot.js", snapshot), ("lang-packs.js", lang_packs)):
+        if "</script" in text.lower():
+            raise SystemExit(f"{name} contains a closing script tag and cannot be inlined safely")
 
     offline_csp = (
         "default-src 'self' data:; img-src 'self' data:; "
@@ -64,9 +66,11 @@ def main() -> None:
         html,
         count=1,
     )
+    # app.js declares EXTRA_PACKS; lang-packs.js fills it. Both run before
+    # DOMContentLoaded, so draft languages work offline straight from the file.
     html = html.replace(
         "</body>",
-        "  <script>\n" + snapshot + "\n" + js + "\n  </script>\n</body>",
+        "  <script>\n" + snapshot + "\n" + js + "\n" + lang_packs + "\n  </script>\n</body>",
         1,
     )
     html = (
@@ -75,7 +79,7 @@ def main() -> None:
     )
 
     # Sanity checks: no local file dependencies for the app shell remain.
-    for needle in ('href="./styles.css"', 'src="./app.js"', 'src="./prices-snapshot.js"', 'href="./manifest.webmanifest"', 'href="./icons/'):
+    for needle in ('href="./styles.css"', 'src="./app.js"', 'src="./lang-packs.js"', 'src="./prices-snapshot.js"', 'href="./manifest.webmanifest"', 'href="./icons/'):
         if needle in html:
             raise SystemExit(f"External app-shell reference still present: {needle}")
 

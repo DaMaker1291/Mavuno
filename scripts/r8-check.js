@@ -4,7 +4,12 @@
 const path = require('node:path');
 const fs = require('node:fs');
 const crypto = require('node:crypto');
-const { chromium } = require(path.join(process.cwd(), '.test-tools', 'node_modules', 'playwright'));
+let chromium = null;
+try {
+  chromium = require(path.join(process.cwd(), '.test-tools', 'node_modules', 'playwright')).chromium;
+} catch (e) {
+  chromium = null;
+}
 
 const BASE = (process.argv[2] || 'http://localhost:3000/').replace(/\/$/, '') + '/';
 const REGIONS = ['ke', 'ug', 'tz', 'et', 'rw', 'zm', 'mw', 'mz', 'gh', 'ng', 'in'];
@@ -80,6 +85,11 @@ async function main() {
   }
 
   // ---------- 3. Browser: welcome, language, countries, honest states ----------
+  if (!chromium) {
+    out.skipped = 'Browser checks skipped: Playwright is not installed in .test-tools. Snapshot and download checks ran.';
+    console.log(JSON.stringify(out, null, 2));
+    process.exit(out.failures.length ? 1 : 0);
+  }
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 360, height: 640 } });
   const page = await ctx.newPage();
@@ -116,6 +126,12 @@ async function main() {
     await page.waitForTimeout(120);
     await page.locator(`#langList [data-lang="${lang}"]`).click();
     await page.waitForTimeout(200);
+    // Round 10 shows a draft-language notice for the five draft languages; read and dismiss it.
+    const draftOk = page.locator('#draftModalOk');
+    if (await draftOk.isVisible().catch(() => false)) {
+      await draftOk.click();
+      await page.waitForTimeout(200);
+    }
   }
   async function setRegion(code) {
     await page.evaluate((c) => {
