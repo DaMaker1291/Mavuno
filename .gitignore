@@ -6,3 +6,4 @@ reports/shots/
 .vercel
 
 .apk-build/
+.env*
