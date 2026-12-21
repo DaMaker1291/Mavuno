@@ -1,7 +1,7 @@
 {
   "name": "Mavuno — dry, store and share food",
   "short_name": "Mavuno",
-  "description": "Free offline guide for drying and storing maize and tomatoes, a local price board, and a surplus food board. For maize and tomato farmers in Kenya.",
+  "description": "Free offline guide for drying and storing maize and tomatoes, a local price board, and a surplus food board. Verified local data for Kenya, Ethiopia and Malawi. Other countries show a plain no-data state.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

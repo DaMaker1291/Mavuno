@@ -2755,6 +2755,96 @@ html.is-file .http-only {
   }
 }
 
+/* ---------- Round 8: country and market ---------- */
+#welcomeRegions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+#welcomeRegions .lang-choice {
+  min-height: 48px;
+  padding: 6px 5px;
+  justify-content: center;
+  font-size: 14px;
+  text-align: center;
+}
+
+#welcomeRegions .lang-check {
+  display: none;
+}
+
+.region-pill {
+  flex: 1 1 100%;
+  order: 3;
+  padding: 2px 5px;
+  border: 1px solid #aebcae;
+  border-radius: 999px;
+  background: #fff;
+  color: #33473a;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.region-pill.is-verified {
+  background: #e3f3e8;
+  border-color: #7fb08c;
+  color: #14532d;
+}
+
+.region-choice[aria-pressed="true"] .region-pill {
+  background: #fff;
+  border-color: #fff;
+  color: #14532d;
+}
+
+.welcome-market {
+  margin: 6px 0 10px;
+  text-align: left;
+}
+
+.welcome-market label {
+  font-size: 15px;
+}
+
+.welcome-market input {
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.region-note {
+  margin: 0 0 4px;
+}
+
+.region-empty {
+  color: #1c2f23;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.field select {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 11px 13px;
+  border: 2px solid #a5b4a6;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font-size: calc(19px * var(--ts));
+  line-height: 1.3;
+}
+
+.field select:focus {
+  border-color: var(--green-700);
+  outline: 3px solid #ffd166;
+  outline-offset: 1px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -54,6 +54,14 @@
       </ul>
       <p class="welcome-choose" data-i18n="welcome.choose">Choose your language</p>
       <div id="welcomeLangs" class="lang-grid" role="group" data-i18n-aria="langGroup" aria-label="Choose language"></div>
+      <p class="welcome-choose" data-i18n="region.selectLabel">Choose your country</p>
+      <div id="welcomeRegions" class="lang-grid region-grid" role="group" data-i18n-aria="region.selectLabel" aria-label="Choose your country"></div>
+      <p class="welcome-note region-note" id="welcomeRegionNote"></p>
+      <div class="field welcome-market">
+        <label for="welcomeMarket" data-i18n="region.market">Your market (optional)</label>
+        <input id="welcomeMarket" type="text" list="welcomeMarketList" maxlength="60" autocomplete="off" data-i18n-ph="region.marketPh" placeholder="For example: your local market">
+        <datalist id="welcomeMarketList"></datalist>
+      </div>
       <button type="button" id="welcomeStart" class="btn btn-primary btn-block">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5 10 17.5 19.5 7"></path></svg>
         <span data-i18n="welcome.start">Start using Mavuno</span>
@@ -73,7 +81,7 @@
         </span>
         <div class="brand-text">
           <span class="brand-name">Mavuno</span>
-          <span class="brand-tag" data-i18n="brandTagline">Maize &amp; tomatoes · Kenya</span>
+          <span class="brand-tag" id="brandTagline">Maize &amp; tomatoes · Kenya</span>
         </div>
       </div>
       <div class="topbar-actions">
@@ -124,7 +132,7 @@
               <span data-i18n="home.openHarvest">My harvest record</span>
             </button>
           </div>
-          <p class="home-source" data-i18n="home.harvestSource">Advice from KALRO, IITA/Aflasafe, CIMMYT and FAO. See About.</p>
+          <p class="home-source" id="homeHarvestSource">Advice from KALRO, IITA/Aflasafe, CIMMYT and FAO. See About.</p>
         </li>
 
         <li class="card home-card home-price">
@@ -187,22 +195,9 @@
         <p data-i18n="guide.weather">Mavuno does not know this week's weather. Check the sky, listen to the radio forecast or ask your extension officer. Dry and harvest only when rain is not expected.</p>
       </div>
 
-      <section id="seasonCalendar" class="card calendar-card" aria-labelledby="calendarTitle">
-        <div class="calendar-head">
-          <span class="h2-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4M17 3v4M3 10h18"></path><path d="M8 14h2M14 14h2M8 17h2"></path></svg>
-          </span>
-          <h2 id="calendarTitle" data-i18n="calendar.title">Rain seasons in Kenya (for drying and harvest)</h2>
-        </div>
-        <ul class="calendar-list">
-          <li><span data-i18n="calendar.long">Long rains: March to May. Rain makes drying hard. Check the sky before harvest or drying.</span></li>
-          <li><span data-i18n="calendar.short">Short rains: October to December. Check the sky before harvest or drying. Store only dry grain.</span></li>
-          <li><span data-i18n="calendar.other">Some coastal, Lake Victoria and western highland areas also get rain from June to August.</span></li>
-        </ul>
-        <p class="calendar-source" data-i18n="calendar.source">Source: Kenya Meteorological Department, State of the Climate in Kenya 2023. Normal seasons, not this week's forecast.</p>
-        <a class="source-link" href="https://meteo.go.ke/documents/105/SoC_Kenya_2023_final.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="calendar.sourceLink">Open KMD report</span> <span aria-hidden="true">↗</span></a>
-      </section>
+      <section id="seasonCalendar" class="card calendar-card" aria-labelledby="calendarTitle"></section>
 
+      <div id="guideRegionNote" class="notice notice-soft" role="note" hidden></div>
       <div id="guideCards"></div>
 
       <div class="install-card" id="installCard">
@@ -261,8 +256,9 @@
             <button type="button" class="seg-btn" data-unit="kg" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v3"></path><path d="M5 19h14l-2-9H7z"></path><path d="M10 10a2 2 0 0 1 4 0"></path></svg><span data-i18n="units.kg">1 kg</span></button>
             <button type="button" class="seg-btn" data-unit="bag50" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8l-1 4c2 2 3 5 3 8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2c0-3 1-6 3-8z"></path><path d="M9 4h6"></path></svg><span data-i18n="units.bag50">50 kg bag</span></button>
             <button type="button" class="seg-btn" data-unit="bag90" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8l-1 4c2 2 3 5 3 8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2c0-3 1-6 3-8z"></path><path d="M9 4h6"></path></svg><span data-i18n="units.bag90">90 kg bag</span></button>
+            <button type="button" class="seg-btn" data-unit="bag100" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8l-1 4c2 2 3 5 3 8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2c0-3 1-6 3-8z"></path><path d="M9 4h6"></path></svg><span data-i18n="units.bag100">100 kg bag</span></button>
           </div>
-          <p class="help unit-help" data-i18n="prices.unitHelp">Use the same unit each time. A 90 kg bag and a 50 kg bag are not the same.</p>
+          <p class="help unit-help" id="priceUnitHelp">Use the same unit each time. Different bag sizes are not the same.</p>
         </fieldset>
 
         <div class="field">
@@ -272,7 +268,7 @@
         </div>
 
         <div class="field">
-          <label for="priceAmount" data-i18n="prices.priceLabel">Price in KSh</label>
+          <label for="priceAmount" id="priceLabel">Price in KSh</label>
           <input id="priceAmount" name="price" type="text" inputmode="decimal" maxlength="12" autocomplete="off" data-i18n-ph="prices.pricePh" placeholder="For example: 4500" aria-describedby="priceAmountError">
           <p class="error" id="priceAmountError" role="alert" hidden></p>
         </div>
@@ -594,6 +590,27 @@
       </h1>
       <p class="lead" data-i18n="about.lead">Mavuno is a free offline guide for maize and tomato farmers. It is a guide, not a replacement for advice from your extension officer.</p>
 
+      <div class="card about-card region-card">
+        <h2>
+          <span class="h2-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"></path></svg>
+          </span>
+          <span data-i18n="region.aboutTitle">Country and market</span>
+        </h2>
+        <p class="about-text" data-i18n="region.aboutLead">Prices, rain seasons, contacts, currency and units follow your country. Verified local data is shown only where we checked an official source.</p>
+        <div class="field">
+          <label for="regionSelect" data-i18n="region.country">Country</label>
+          <select id="regionSelect"></select>
+        </div>
+        <div class="field">
+          <label for="regionMarket" data-i18n="region.market">Your market (optional)</label>
+          <input id="regionMarket" type="text" list="regionMarketList" maxlength="60" autocomplete="off" data-i18n-ph="region.marketPh" placeholder="For example: your local market">
+          <datalist id="regionMarketList"></datalist>
+          <p class="help" data-i18n="region.marketHelp">Mavuno uses this to suggest markets. You can change it later in About.</p>
+          <p class="success" id="regionSaved" role="status" hidden></p>
+        </div>
+      </div>
+
       <div id="draftNotice" class="notice draft-notice" role="note">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
         <div>
@@ -636,7 +653,7 @@
         </h2>
         <p class="about-text" data-i18n="about.pricesBody">WFP reference prices are wholesale prices collected on the date shown. They are not farmgate prices or today's local price. All other prices are entries made on this phone.</p>
         <p class="about-text" data-i18n="about.noFeed">Mavuno has no live official price feed. Enter the price you were offered or paid.</p>
-        <a class="source-link" href="https://data.humdata.org/dataset/wfp-food-prices-for-kenya" target="_blank" rel="noopener noreferrer"><span data-i18n="prices.refLink">Open WFP dataset on HDX</span> <span aria-hidden="true">↗</span></a>
+        <div id="aboutPriceSource"></div>
       </div>
 
       <div class="card about-card help-card">
@@ -646,35 +663,8 @@
           </span>
           <span data-i18n="about.helpTitle">Get help from the government</span>
         </h2>
-        <p class="about-text" data-i18n="about.helpLead">These are official contacts from Kenyan government pages. Mavuno does not run these lines. If a number does not work, open the source page.</p>
-        <div class="help-contact">
-          <h3>Ministry of Agriculture and Livestock Development</h3>
-          <p data-i18n="about.helpMinistry">Farmer call centre, toll free: 0800 724 891. Monday to Friday, 8 am to 5 pm. Email: info@kilimo.go.ke</p>
-          <div class="help-actions">
-            <a class="btn btn-call btn-small" href="tel:0800724891">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path></svg>
-              <span data-i18n="surplus.call">Call</span><span>0800 724 891</span>
-            </a>
-            <a class="source-link" href="https://kilimo.go.ke/contact-us" target="_blank" rel="noopener noreferrer"><span data-i18n="about.helpSource">Open official page</span> <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="help-contact">
-          <h3>KALRO Contact Centre</h3>
-          <p data-i18n="about.helpKalro">Contact Centre, toll free: 0800 721 741. Call: 0111010100. Email: info@kalro.org</p>
-          <div class="help-actions">
-            <a class="btn btn-call btn-small" href="tel:0800721741">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path></svg>
-              <span data-i18n="surplus.call">Call</span><span>0800 721 741</span>
-            </a>
-            <a class="source-link" href="https://kalro.org/contact-us" target="_blank" rel="noopener noreferrer"><span data-i18n="about.helpSource">Open official page</span> <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="help-actions">
-            <a class="btn btn-secondary btn-small" href="tel:0111010100">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"></path></svg>
-              <span data-i18n="surplus.call">Call</span><span>0111010100</span>
-            </a>
-          </div>
-        </div>
+        <p class="about-text" id="helpLead" data-i18n="about.helpLead">These are official contacts from government pages. Mavuno does not run these lines. If a number does not work, open the source page.</p>
+        <div id="helpContacts"></div>
       </div>
 
       <h2 class="list-title" data-i18n="about.sourcesTitle">Where this advice comes from</h2>
