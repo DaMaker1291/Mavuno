@@ -4,17 +4,17 @@ Both files are free and work with no internet. This folder is included in the we
 
 | File | Size | What it is | How to use it |
 |---|---:|---|---|
-| `mavuno-offline.html` | 482,125 bytes | One file with the whole app inside (HTML, CSS, JS, verified WFP price series for Kenya, Ethiopia and Malawi, and icons). No internet or server needed. | Send it to a phone (WhatsApp, Bluetooth, USB, SD card). Open it from the phone's **Files** app and choose Chrome or another browser. Works straight from the file. |
+| `mavuno-offline.html` | 482,531 bytes | One file with the whole app inside (HTML, CSS, JS, verified WFP price series for Kenya, Ethiopia and Malawi, and icons). No internet or server needed. | Send it to a phone (WhatsApp, Bluetooth, USB, SD card). Open it from the phone's **Files** app and choose Chrome or another browser. Works straight from the file. |
 | `Mavuno.apk` | 164,745 bytes | Real Android app (debug-signed) that wraps the same one-file app in a WebView. Package `com.mavuno.app`, **version 1.3 (versionCode 4)**, Android 5.0+ (API 21–34). **No permissions**, not even internet. | Copy it to an Android phone, tap it, and allow “Install unknown apps” for the app you used to open it. It installs as **Mavuno**. |
 
 ## Checksums (final build, Round 8)
 
 ```text
-SHA-256  mavuno-offline.html  9a045cad82aa58ad1271e77d97f45799c135bf29ff0c93ed337ffacbab0d5624
+SHA-256  mavuno-offline.html  4e0d29d172be54d095e946d9cfb122ff99fd1f52d3718d41dc9af1c1c28851bb
 SHA-256  Mavuno.apk            fabbf6dd9d697d5fe8139798606be68dbf5dbefc72956443465555a03eb8c912
 ```
 
-The copy of `mavuno-offline.html` inside `Mavuno.apk` (`assets/mavuno-offline.html`) has the same SHA-256 as the file above. The APK is signed with the Android debug key (v1, v2 and v3 signature schemes verified). Each APK rebuild creates a new debug key, so the APK checksum changes on every rebuild.
+`Mavuno.apk` still embeds the earlier Round 8 copy of `mavuno-offline.html` (SHA-256 `9a045cad82aa58ad1271e77d97f45799c135bf29ff0c93ed337ffacbab0d5624`). The only difference is the page description text. Rebuild the APK with `scripts/build_apk.sh` (needs a JDK and Android SDK 34) to refresh it. The APK is signed with the Android debug key (v1, v2 and v3 signature schemes verified). Each APK rebuild creates a new debug key, so the APK checksum changes on every rebuild.
 
 ## What changed in Round 8 (20 December 2026)
 
