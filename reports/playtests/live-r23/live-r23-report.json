@@ -1,0 +1,151 @@
+{
+  "base": "https://mavuno-phi.vercel.app/",
+  "startedAt": "2026-12-22T18:12:57.093Z",
+  "checks": 37,
+  "passed": 37,
+  "failures": [],
+  "screenshots": [
+    "reports/playtests/live-r23/sales-tab-390.png",
+    "reports/playtests/live-r23/my-buyers-390.png",
+    "reports/playtests/live-r23/sale-added-390.png",
+    "reports/playtests/live-r23/backup-file-390.png",
+    "reports/playtests/live-r23/sale-delete-dialog-390.png",
+    "reports/playtests/live-r23/sale-deleted-390.png",
+    "reports/playtests/live-r23/restore-confirm-390.png",
+    "reports/playtests/live-r23/restore-done-390.png",
+    "reports/playtests/live-r23/sell-now-or-store-390.png"
+  ],
+  "finishedAt": "2026-12-22T18:13:10.319Z",
+  "details": {
+    "cache": {
+      "keys": [
+        "mavuno-v23"
+      ],
+      "counts": {
+        "mavuno-v23": 11
+      }
+    },
+    "sales": {
+      "open": {
+        "viewVisible": true,
+        "heading": "My sales",
+        "buyersTitle": "My buyers",
+        "buyersVisible": true,
+        "formVisible": true,
+        "overflow": false
+      },
+      "added": {
+        "status": "Sale saved",
+        "list": "Crop\nMaize\nkg\n20\nKES per kg\n62\nTotal KES\n1,240\nDate\n22 Dec 2026\nDelete",
+        "rows": 1,
+        "summary": "All time\n1\t20\t1,240",
+        "overflow": false
+      },
+      "afterDelete": {
+        "rows": 0,
+        "list": "No saved sales yet.\n\nAdd a sale to keep your own record. It stays on this phone.\n\nAdd your first sale",
+        "status": "Sale deleted"
+      },
+      "afterRestore": {
+        "rows": 1,
+        "list": "Crop\nMaize\nkg\n20\nKES per kg\n62\nTotal KES\n1,240\nDate\n22 Dec 2026\nDelete",
+        "buyers": "Mama Njeri\n☎\nCall\n✉\nText\nEdit\nDelete"
+      }
+    },
+    "buyers": {
+      "added": {
+        "status": "Buyer saved",
+        "list": "Mama Njeri\n☎\nCall\n✉\nText\nEdit\nDelete",
+        "count": "1 buyer saved",
+        "saleBuyerOptions": [
+          "No buyer",
+          "Mama Njeri"
+        ]
+      }
+    },
+    "backup": {
+      "about": {
+        "backupVisible": true,
+        "createLabel": "Back up my data",
+        "restoreLabel": "Restore my data"
+      },
+      "file": {
+        "name": "mavuno-backup-2026-12-22.txt",
+        "bytes": 751,
+        "status": "Backup file ready: mavuno-backup-2026-12-22.txt. It holds 2 items. Keep it private.",
+        "matchesTextarea": true
+      },
+      "version": {
+        "app": "Mavuno",
+        "version": 3,
+        "exportedAt": "2026-12-22T18:13:03.450Z",
+        "data": {
+          "prices": [],
+          "posts": [],
+          "harvests": [],
+          "sales": [
+            {
+              "id": "s-4da5e66d-60ab-41a4-9a12-7eca935afebe",
+              "crop": "maize",
+              "kg": 20,
+              "price": 62,
+              "date": "2026-12-22",
+              "at": 1797963182000
+            }
+          ],
+          "plantings": [],
+          "buyers": [
+            {
+              "id": "b-42f2f6b5-4792-431d-a203-23c41951e166",
+              "name": "Mama Njeri",
+              "phone": "0712 345 678",
+              "crop": "",
+              "note": "",
+              "at": 1797963181267
+            }
+          ],
+          "settings": {
+            "lang": "en",
+            "textSize": "normal",
+            "welcome": "1",
+            "region": "ke",
+            "market": ""
+          }
+        }
+      }
+    },
+    "restore": {
+      "inStatus": "Backup merged: 1 items added, 1 were already on this phone.",
+      "inError": "",
+      "dialogStillOpen": false
+    },
+    "sellStore": {
+      "ref": {
+        "refVisible": true,
+        "buttons": [
+          {
+            "crop": "maize",
+            "text": "Sell now or store?"
+          },
+          {
+            "crop": "tomato",
+            "text": "Sell now or store?"
+          }
+        ],
+        "crops": [
+          "maize",
+          "tomato"
+        ]
+      },
+      "panel": {
+        "open": true,
+        "visible": true,
+        "title": "Sell now or store?",
+        "bodyText": "A simple guide for Maize, using only the stored price history in Mavuno.\n\n1. Price today\n\nThe stored price is KSh 4,940 per 90 kg bag at Kibuye (Kisumu). As of 15 Nov 2026.\n\n2. Compared with 4 to 8 weeks ago\nMaize price at Kibuye (Kisumu)\nDate\tPrice\n15 Oct 2026\tKSh 4,700\n15 Nov 2026\tKSh 4,940\n\nHigher than on 15 Oct 2026: up 5.1%.\n\n3. What this suggests\n\nPrices are rising, you may get more by waiting.\n\nThis is only a guide from Mavuno's own past prices. It does not predict the future. You decide.",
+        "overflow": false
+      }
+    },
+    "errors": [],
+    "failedRequests": []
+  }
+}
