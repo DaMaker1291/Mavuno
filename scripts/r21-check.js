@@ -55,7 +55,7 @@ const SHELL = [
 ];
 const SNAPSHOT_BYTES = 11913;
 const SNAPSHOT_SHA = '4807df7207fa7e9dff192745e674498e38e797618a149692577b50467b6fb1fc';
-const APK_SHA = 'fabbf6dd9d697d5fe8139798606be68dbf5dbefc72956443465555a03eb8c912';
+const APK_SHA = 'f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c';
 const CACHE = 'mavuno-v23';
 const OFFLINE_BYTES = 808242;
 const OFFLINE_SHA = '0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b';
@@ -365,7 +365,7 @@ function staticChecks() {
   });
   ok(snapshot.length === SNAPSHOT_BYTES && sha256(snapshot) === SNAPSHOT_SHA, 'prices-snapshot.js must be unchanged (11,913 bytes, SHA ' + SNAPSHOT_SHA.slice(0, 12) + '...)');
   const apk = fs.readFileSync('download/Mavuno.apk');
-  ok(apk.length === 164745 && sha256(apk) === APK_SHA, 'download/Mavuno.apk must be unchanged (164,745 bytes, Round 8 build)');
+  ok(apk.length === 238449 && sha256(apk) === APK_SHA, 'download/Mavuno.apk must be the version 1.3 build (238,449 bytes, versionCode 4)');
   const py = spawnSync('python3', ['scripts/build_offline.py', '--check'], { encoding: 'utf8' });
   ok(py.status === 0 && /is up to date/.test(String(py.stdout)), 'python3 scripts/build_offline.py --check must report the offline file is up to date (' + String(py.stdout || py.stderr).trim().slice(0, 120) + ')');
   const py2 = spawnSync('python3', ['scripts/update_prices.py', '--check'], { encoding: 'utf8' });
@@ -388,7 +388,7 @@ function staticChecks() {
   ['r8 1,558/1,558', 'r9 306/306', 'r10 450/450', 'r11 406/406', 'r12 595/595', 'r14 116/116', 'r15 494/494', 'r16 798/798', 'r17 1,153/1,153', 'r18 2,699/2,699', 'r19 3,272/3,272', 'r20 1,027/1,027'].forEach(function (s) {
     ok(readme.indexOf(s) !== -1, 'download/README.md must keep the earlier count "' + s + '"');
   });
-  ok(/not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(readme), 'download/README.md must say the APK was not rebuilt for Round 9 to 21');
+  ok(/APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(readme), 'download/README.md must state the APK is now version 1.3 (versionCode 4), 238,449 bytes');
   ok(/keyboard/i.test(r21sec) && /screen reader/i.test(r21sec) && /contrast/i.test(r21sec), 'Round 21 section must cover keyboard, screen reader and contrast');
   ok(/320/.test(r21sec) && /seven languages|7 languages/i.test(r21sec) && /x-largest|xlarge/i.test(r21sec), 'Round 21 section must mention 320 px, x-largest text and seven languages');
   ok(/Your farm today/.test(r21sec) && /Nothing needs you today/.test(r21sec) && /14 days/.test(r21sec) && /48 px/.test(r21sec), 'Round 21 section must describe the card, the nothing line, the 14-day window and the 48 px target');

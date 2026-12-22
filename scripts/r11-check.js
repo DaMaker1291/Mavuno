@@ -533,7 +533,7 @@ function makeSandbox(opts) {
     ok(apkSection.includes(needle), `APK rebuild section must mention ${needle}`);
   }
   ok(apkSection.indexOf('python3 scripts/build_offline.py') !== -1 && apkSection.indexOf('bash scripts/build_apk.sh') > apkSection.indexOf('python3 scripts/build_offline.py'), 'APK section must say to rebuild the offline HTML before the APK');
-  ok(/not rebuilt for Round 11|still the Round 8 build|still contains/i.test(apkSection), 'APK section must state plainly that the APK was not rebuilt for Round 11');
+  ok(/version 1\.3 \(versionCode 4\)/.test(apkSection), 'APK section must state the APK is now version 1.3 (versionCode 4), 238,449 bytes');
 
   const offlineFile = 'download/mavuno-offline.html';
   ok(fs.existsSync(offlineFile), 'download/mavuno-offline.html is missing');
@@ -582,12 +582,12 @@ function makeSandbox(opts) {
   if (fs.existsSync(apkPath)) {
     const apkBuf = fs.readFileSync(apkPath);
     const apkHash = crypto.createHash('sha256').update(apkBuf).digest('hex');
-    ok(apkBuf.length === 164745, `Round 11 must not claim a new APK: Mavuno.apk is still 164,745 bytes (found ${apkBuf.length})`);
-    ok(apkHash === 'fabbf6dd9d697d5fe8139798606be68dbf5dbefc72956443465555a03eb8c912', 'Mavuno.apk must be the unchanged Round 8 build');
+    ok(apkBuf.length === 238449, `Mavuno.apk must be the version 1.3 build: 238,449 bytes (found ${apkBuf.length})`);
+    ok(apkHash === 'f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c', 'Mavuno.apk must be the version 1.3 build');
     const apkRow = readme.match(/\|\s*`Mavuno\.apk`\s*\|\s*([\d,]+)\s*bytes\s*\|/);
-    ok(!!apkRow && parseInt(apkRow[1].replace(/,/g, ''), 10) === apkBuf.length, 'README APK size must match the actual (old) APK');
+    ok(!!apkRow && parseInt(apkRow[1].replace(/,/g, ''), 10) === apkBuf.length, 'README APK size must match the actual (version 1.3) APK');
     const apkHm = readme.match(/SHA-256\s+Mavuno\.apk\s+([0-9a-f]{64})/);
-    ok(!!apkHm && apkHm[1] === apkHash, 'README APK SHA-256 must match the actual (old) APK');
+    ok(!!apkHm && apkHm[1] === apkHash, 'README APK SHA-256 must match the actual (version 1.3) APK');
   }
 
   console.log(JSON.stringify(out, null, 2));

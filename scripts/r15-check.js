@@ -58,7 +58,7 @@ const SHELL = [
 ];
 const SNAPSHOT_BYTES = 11913;
 const SNAPSHOT_SHA = '4807df7207fa7e9dff192745e674498e38e797618a149692577b50467b6fb1fc';
-const APK_SHA = 'fabbf6dd9d697d5fe8139798606be68dbf5dbefc72956443465555a03eb8c912';
+const APK_SHA = 'f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c';
 const CACHE = 'mavuno-v23';
 const NATIVE = { en: 'English', sw: 'Kiswahili', ki: 'Gĩkũyũ', luo: 'Dholuo', kam: 'Kikamba', bxk: 'Lubukusu', so: 'Soomaali' };
 const VOICE_LANG = { en: 'en-KE', sw: 'sw-KE', ki: 'ki-KE', luo: 'luo-KE', kam: 'kam-KE', bxk: 'bxk-KE', so: 'so-SO' };
@@ -312,8 +312,8 @@ function staticChecks() {
   const shellList = shellMatch ? (shellMatch[1].match(/'[^']+'/g) || []).map(function (s) { return s.slice(1, -1); }) : [];
   ok(shellList.length === 11 && SHELL.every(function (f) { return shellList.indexOf(f) !== -1; }), 'sw.js: APP_SHELL must keep the same 11 files (got ' + shellList.length + ')');
   ok(snapshot.length === SNAPSHOT_BYTES && sha256(snapshot.toString('utf8')) === SNAPSHOT_SHA, 'prices-snapshot.js must stay unchanged (' + snapshot.length + ' bytes)');
-  ok(readme.indexOf('SHA-256  Mavuno.apk') === -1 || readme.indexOf(APK_SHA) !== -1, 'README APK checksum must stay the Round 8 build');
-  ok(fs.existsSync('download/Mavuno.apk') && fs.statSync('download/Mavuno.apk').size === 164745, 'download/Mavuno.apk must stay the Round 8 build (164,745 bytes, not rebuilt)');
+  ok(readme.indexOf('SHA-256  Mavuno.apk') === -1 || readme.indexOf(APK_SHA) !== -1, 'README APK checksum must be the version 1.3 build');
+  ok(fs.existsSync('download/Mavuno.apk') && fs.statSync('download/Mavuno.apk').size === 238449, 'download/Mavuno.apk must be the version 1.3 build (238,449 bytes, versionCode 4)');
 
   section('offline-file');
   ok((offline.match(/data-page-help="/g) || []).length === 7, 'offline file must contain the 7 "Hear this page" buttons');
@@ -360,7 +360,7 @@ function staticChecks() {
     ok(body.indexOf('Sell now or store?') !== -1 && body.indexOf('Uza sasa au hifadhi?') !== -1, 'README Round 16 section must quote the button words in English and Kiswahili');
     ok(/28[\s\S]*56|56[\s\S]*28/.test(body) && /5%/.test(body), 'README Round 16 section must state the 28-56 day window and 5% threshold');
     ok(/guide only|only a guide|farmer decides|You decide/i.test(body), 'README Round 16 section must state that it is a guide only from the app\'s past prices and the farmer decides');
-    ok(/not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(body) || /not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(readme) || /not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(readme) || /not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(readme), 'README must state plainly that the APK was not rebuilt for Round 16 (and the current note must now cover Round 18)');
+    ok(/APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(body) || /APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(readme) || /APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(readme) || /APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(readme), 'README must state the APK is now version 1.3 (versionCode 4), 238,449 bytes');
     ok(/--check/.test(body) && /r16-check/.test(body), 'README Round 16 section must mention build_offline.py --check and scripts/r16-check.js');
     ok(/r16 (\d[\d,]*)\/\1/.test(body), 'README Round 16 section must record the final r16 check count as r16 N/N');
     ok(/r8 1,558\/1,558/.test(body) && /r9 306\/306/.test(body) && /r10 450\/450/.test(body) && /r11 406\/406/.test(body) && /r12 595\/595/.test(body) && /r14 440\/440/.test(body) && /r15 1,744\/1,744/.test(body), 'README Round 16 final re-run line must keep the earlier counts (r8 1,558; r9 306; r10 450; r11 406; r12 595; r14 437; r15 1,742)');
@@ -375,7 +375,7 @@ function staticChecks() {
   ok(readme.indexOf('mavuno-offline.html` | ' + out.info.offline.bytes.toLocaleString('en-US') + ' bytes') !== -1, 'README top table must show the offline size ' + out.info.offline.bytes.toLocaleString('en-US') + ' bytes');
   ok(readme.indexOf('SHA-256  mavuno-offline.html  ' + out.info.offline.sha256) !== -1, 'README checksum block must show the offline SHA-256');
   ok(readme.indexOf('## Round 14') !== -1 && readme.indexOf('## Round 13') !== -1 && readme.indexOf('## Round 12') !== -1 && readme.indexOf('## What changed in Round 11') !== -1, 'README must keep the Round 11-14 sections');
-  ok(/not rebuilt for Round 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(readme) || /not rebuilt for Round 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(readme) || /not rebuilt for Round 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(readme), 'README build-from-source note must say the APK is not rebuilt for Round 16, 17, 18 or 19');
+  ok(/APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(readme) || /APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(readme) || /APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(readme), 'README build-from-source note must state the APK is now version 1.3 (versionCode 4), 238,449 bytes');
   ok(/r16-check\.js/.test(readme), 'README rebuild-from-source list must include scripts/r16-check.js');
   ok(exportMd.indexOf('scripts/r16-check.js') !== -1 && exportMd.indexOf('reports/draft-review-round16.md') !== -1, 'EXPORT.md must list scripts/r16-check.js and reports/draft-review-round16.md');
   ok(exportMd.indexOf('round16-check.json') !== -1 && exportMd.indexOf('round16-audit.json') !== -1 && exportMd.indexOf('reports/playtests/round16/') !== -1, 'EXPORT.md must list the Round 16 evidence files');

@@ -58,7 +58,7 @@ const SHELL = [
 ];
 const SNAPSHOT_BYTES = 11913;
 const SNAPSHOT_SHA = '4807df7207fa7e9dff192745e674498e38e797618a149692577b50467b6fb1fc';
-const APK_SHA = 'fabbf6dd9d697d5fe8139798606be68dbf5dbefc72956443465555a03eb8c912';
+const APK_SHA = 'f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c';
 const CACHE = 'mavuno-v23';
 const OFFLINE_BYTES = 808242;
 const OFFLINE_SHA = '0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b';
@@ -454,7 +454,7 @@ function staticChecks() {
   const shellList = shellM ? (shellM[1].match(/'[^']+'/g) || []).map(function (s) { return s.slice(1, -1); }) : [];
   ok(shellList.length === 11 && SHELL.every(function (s) { return shellList.indexOf(s) !== -1; }), 'APP_SHELL must keep the same 11 files');
   ok(snapshot.length === SNAPSHOT_BYTES && sha256(snapshot) === SNAPSHOT_SHA, 'prices-snapshot.js must be unchanged (' + snapshot.length + ' bytes, ' + sha256(snapshot).slice(0, 12) + '...)');
-  ok(fs.existsSync('download/Mavuno.apk') && sha256(fs.readFileSync('download/Mavuno.apk')) === APK_SHA, 'download/Mavuno.apk must be unchanged (not rebuilt)');
+  ok(fs.existsSync('download/Mavuno.apk') && sha256(fs.readFileSync('download/Mavuno.apk')) === APK_SHA, 'download/Mavuno.apk must be the version 1.3 build');
   ok(offlineBuf.length === OFFLINE_BYTES, 'download/mavuno-offline.html must be ' + OFFLINE_BYTES + ' bytes (got ' + offlineBuf.length + ')');
   ok(sha256(offlineBuf) === OFFLINE_SHA, 'download/mavuno-offline.html SHA-256 must be ' + OFFLINE_SHA + ' (got ' + sha256(offlineBuf) + ')');
   ok(offline.indexOf('id="buyersTitle"') !== -1 && offline.indexOf('id="buyerEdit"') !== -1 && offline.indexOf('id="buyerDelete"') !== -1 && offline.indexOf('id="saleBuyer"') !== -1, 'the one-file offline app must contain the buyers card, the two buyer sheets and the sale buyer select');
@@ -484,8 +484,8 @@ function staticChecks() {
   ok(readme.indexOf('| `mavuno-offline.html` | 808,242 bytes |') !== -1, 'the README file table must show mavuno-offline.html at 808,242 bytes');
   ok(readme.indexOf('## Checksums (final build, Round 23)') !== -1, 'the README checksum heading must be "## Checksums (final build, Round 23)"');
   ok(readme.indexOf('SHA-256  mavuno-offline.html  ' + OFFLINE_SHA) !== -1, 'the README checksum block must list the new offline SHA-256');
-  ok(/not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(readme), 'the APK note must say not rebuilt for Round 9 ... 21, 22 or 23');
-  ok(readme.indexOf('SHA-256  Mavuno.apk            ' + APK_SHA) !== -1, 'the README checksum block must keep the unchanged APK SHA-256');
+  ok(/APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(readme), 'the APK note must state the APK is now version 1.3 (versionCode 4), 238,449 bytes');
+  ok(readme.indexOf('SHA-256  Mavuno.apk            ' + APK_SHA) !== -1, 'the README checksum block must keep the version 1.3 APK SHA-256');
   ok(exportMd.indexOf('Rounds 9–23') !== -1 || exportMd.indexOf('Rounds 9-23') !== -1, 'EXPORT.md must cover Rounds 9–23');
   ok(exportMd.indexOf('Round 23') !== -1 && exportMd.indexOf('scripts/r23-check.js') !== -1 && exportMd.indexOf('reports/draft-review-round23.md') !== -1, 'EXPORT.md must list the Round 23 script and draft review');
   ok(exportMd.indexOf('round23') !== -1, 'EXPORT.md must mention the round23 evidence folder/files');
