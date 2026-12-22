@@ -10,7 +10,7 @@ BUILD="${MAVUNO_APK_BUILD:-$ROOT/.apk-build}"
 OUT="$ROOT/download/Mavuno.apk"
 
 if [ -z "${ANDROID_HOME:-}" ]; then
-  for candidate in "$HOME/Android/Sdk" "$HOME/Library/Android/sdk" "/usr/local/lib/android/sdk"; do
+  for candidate in "$HOME/android-sdk" "$HOME/Android/Sdk" "$HOME/Library/Android/sdk" "/usr/local/lib/android/sdk"; do
     if [ -d "$candidate/platforms/android-34" ]; then ANDROID_HOME="$candidate"; break; fi
   done
 fi
@@ -69,7 +69,7 @@ echo "3/6 Compile Java"
 echo "4/6 Convert to dex"
 "$D8" --release --lib "$AJAR" --min-api 21 --output "$BUILD/dex" \
   $(find "$BUILD/classes" -name '*.class' -print)
-( cd "$BUILD/dex" && zip -q -u "$BUILD/app-unsigned.apk" classes.dex )
+python3 "$ROOT/scripts/zip_add.py" "$BUILD/app-unsigned.apk" classes.dex "$BUILD/dex/classes.dex"
 
 echo "5/6 Align"
 "$ZIPALIGN" -f -p 4 "$BUILD/app-unsigned.apk" "$BUILD/app-aligned.apk"

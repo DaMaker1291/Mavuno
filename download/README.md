@@ -5,16 +5,16 @@ Both files are free and work with no internet. This folder is included in the we
 | File | Size | What it is | How to use it |
 |---|---:|---|---|
 | `mavuno-offline.html` | 808,242 bytes | One file with the whole app inside (HTML, CSS, JS, verified WFP price series for Kenya, Ethiopia and Malawi, and icons). No internet or server needed. | Send it to a phone (WhatsApp, Bluetooth, USB, SD card). Open it from the phone's **Files** app and choose Chrome or another browser. Works straight from the file. |
-| `Mavuno.apk` | 164,745 bytes | Real Android app (debug-signed) that wraps the same one-file app in a WebView. Package `com.mavuno.app`, **version 1.3 (versionCode 4)**, Android 5.0+ (API 21–34). **No permissions**, not even internet. | Copy it to an Android phone, tap it, and allow “Install unknown apps” for the app you used to open it. It installs as **Mavuno**. |
+| `Mavuno.apk` | 238,449 bytes | Real Android app (debug-signed) that wraps the same one-file app in a WebView. Package `com.mavuno.app`, **version 1.3 (versionCode 4)**, Android 5.0+ (API 21–34). **No permissions**, not even internet. Built on 22 December 2026 from the Round 23 offline file `0c0999bc…`. | Copy it to an Android phone, tap it, and allow “Install unknown apps” for the app you used to open it. It installs as **Mavuno**. |
 
 ## Checksums (final build, Round 23)
 
 ```text
 SHA-256  mavuno-offline.html  0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b
-SHA-256  Mavuno.apk            fabbf6dd9d697d5fe8139798606be68dbf5dbefc72956443465555a03eb8c912
+SHA-256  Mavuno.apk            f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c
 ```
 
-`Mavuno.apk` was **not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23**. It still embeds the Round 8 copy of `mavuno-offline.html` (SHA-256 `9a045cad82aa58ad1271e77d97f45799c135bf29ff0c93ed337ffacbab0d5624`, 482,531 bytes). Round 9 changes (read-aloud, easy text, price sharing, simpler home), Round 10 (draft-language notice and reviewer list), Round 11 (install tip, offline queue, faster first load), Round 13 (fixed offline label styling), Round 14 (stale queue entry fix, dead `#netPill` lookup removed) and Round 15 ("Hear this page" help buttons and visible icon labels) and Round 16 (the "Sell now or store?" guide on Prices and Surplus), Round 17 (the keyboard and screen-reader audit), Round 18 (the "My sales" log), Round 19 ("Share prices"), Round 20 ("Days to harvest" — the harvest countdown), Round 21 ("Your farm today" — the daily summary card on Home) and Round 22 ("Back up my data" / "Restore my data") are in the web app and in the one-file HTML only. Rebuild the APK with `scripts/build_apk.sh` (needs a JDK and Android SDK 34) to refresh it. The APK is signed with the Android debug key (v1, v2 and v3 signature schemes verified). Each APK rebuild creates a new debug key, so the APK checksum changes on every rebuild.
+`Mavuno.apk` is now **version 1.3 (versionCode 4)**, 238,449 bytes, built on **22 December 2026** from the Round 23 offline file (SHA-256 `0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b`), so the APK and the web app are the same Round 23 build. Its `assets/mavuno-offline.html` is byte-identical to `download/mavuno-offline.html`. The APK is signed with the Android debug key (v1, v2 and v3 signature schemes verified with `apksigner`). **It has not been installed or run on a real phone.** Each APK rebuild creates a new debug key, so the APK checksum changes on every rebuild. Rebuild the APK with `scripts/build_apk.sh` (needs a JDK 17 and Android SDK 34); it uses `scripts/zip_add.py` to add `classes.dex` when the `zip` program is not installed, and it checks `$HOME/android-sdk` first when `ANDROID_HOME` is not set.
 
 ## What changed in Round 9 (21 December 2026)
 
@@ -52,13 +52,13 @@ Round 9 makes the app easier to use for farmers who read slowly, use a small pho
 - Service worker cache bumped from `mavuno-v9` to **`mavuno-v10`**, so returning users get the new shell on next online visit. The same 10 app-shell files are cached.
 - `download/mavuno-offline.html` rebuilt: **504,030 bytes**, SHA-256 `38ed91feed7384bef65ddbcfbf4aec52445d76bdb87a4d5b6063f57af1ff6bef`. Contains the new Home, easy-text panel, read-aloud code, share links and CSS.
 - Current raw sizes: `app.js` **375,703 bytes**, `styles.css` **49,818 bytes**, `index.html` **60,684 bytes**, `prices-snapshot.js` **11,913 bytes** (unchanged).
-- `download/Mavuno.apk` unchanged (still Round 8, 164,745 bytes; no JDK/Android SDK in this workspace to rebuild it).
+- `download/Mavuno.apk` at that time was unchanged (still Round 8, 164,745 bytes); it was rebuilt later, on 22 December 2026, as version 1.3 (see the table at the top).
 
 ### 6. Round 9 checks
 
 - **New dependency-free check:** `node scripts/r9-check.js` (no browser, no Playwright). It checks the WFP snapshot invariants (countries, licence, dates, row counts 76/132/92, latest Kibuye values), every `index.html` translation key, all new English/Kiswahili strings, short-sentence limits for read scripts, exactly one primary button on Home, CSS size/tap rules, cache `mavuno-v10` and all 10 shell files, offline HTML markers and README checksum, then loads `app.js` in a Node `vm` sandbox and tests voice selection, spoken money, share texts, month/reference/own-price/guide/home rendering, no-voice and speech-error fallback, the easy-text panel, speech queueing and stopping, and honest no-data read scripts.
 - **Round 8 check made partly runnable without a browser:** `scripts/r8-check.js` now skips only its Playwright browser section (with a clear note) when `.test-tools` is absent, and still runs the snapshot and download/checksum checks. `scripts/r6-check.js` and `scripts/r7-check.js` are historical round checks with stale expectations (for example cache `mavuno-v7`, “no speech or audio code”, retrieved date 17 December 2026); they are not expected to pass after later rounds and were not edited.
-- **Not verified in Round 9:** real-phone speech voices or pronunciation, real WhatsApp/SMS hand-off on a phone, the Android APK (not rebuilt), and native-speaker review of the new Kiswahili wording. Browser screenshots and real-device tests need a browser/device not present in this workspace; the app logic is covered by the sandbox check above.
+- **Not verified in Round 9:** real-phone speech voices or pronunciation, real WhatsApp/SMS hand-off on a phone, the Android APK (at that time not rebuilt), and native-speaker review of the new Kiswahili wording. Browser screenshots and real-device tests need a browser/device not present in this workspace; the app logic is covered by the sandbox check above.
 
 ## What changed in Round 8 (20 December 2026)
 
@@ -264,8 +264,10 @@ farmer's regular buyers on the phone:
   app-shell files), `download/README.md`, `EXPORT.md`, and the earlier check scripts r8–r22 updated
   to expect `mavuno-v23` and the new offline build.
 - **Rebuilt:** `download/mavuno-offline.html` = **808,242 bytes**, SHA-256
-  `0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b`. `prices-snapshot.js` and
-  `download/Mavuno.apk` are unchanged; the APK was not rebuilt for Round 23.
+  `0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b`. `prices-snapshot.js` is
+  unchanged. `download/Mavuno.apk` was rebuilt on 22 December 2026 as version 1.3 (versionCode 4),
+  238,449 bytes, SHA-256 `f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c`, from that
+  Round 23 offline file; see the table at the top.
 - **Checks:** `node scripts/r23-check.js` (flags `--no-browser`, `--lang=<code>`, `--out`,
   `--audit`, `--contrast`, `--shots`, `--port`). Static checks cover the buyer source rules, the
   Sales markup and sheets, CSS sizes and contrast, the strings in seven languages, the draft
@@ -288,8 +290,8 @@ farmer's regular buyers on the phone:
   `reports/playtests/round23/`.
 - **Not verified:** the five draft-language texts need a native speaker; nothing was checked on a
   real phone with a real screen reader; the OS `tel:`/`sms:` hand-off, share sheet and file picker
-  were not exercised headlessly; the APK was not rebuilt; WFP prices were not re-fetched (snapshot
-  date 15 November 2026).
+  were not exercised headlessly; the version 1.3 APK has not been installed or run on a real
+  phone; WFP prices were not re-fetched (snapshot date 15 November 2026).
 
 ## Round 22 (22 December 2026): "Back up my data" and "Restore my data"
 
@@ -863,16 +865,16 @@ In the same headless Chromium: loaded once online (service worker `mavuno-v12` c
 ### Not verified
 
 - Real phone: home-screen install, standalone launch, speech, and the WhatsApp/SMS hand-off into the real apps.
-- The APK was not rebuilt (still the Round 8 build; see below).
+- The APK at that time was not rebuilt (still the Round 8 build); it was rebuilt later, on 22 December 2026, as version 1.3 (see the table at the top).
 - Kiswahili strings are written; the five draft languages are machine drafts and still need a native-speaker check.
 
 ## Rebuild the Android APK
 
-The APK is **not rebuilt for Round 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23**; `download/Mavuno.apk` is still the Round 8 build. To rebuild it on a machine with the Android tools:
+The APK is now **version 1.3 (versionCode 4)**, 238,449 bytes, built on 22 December 2026 from the Round 23 offline file (`0c0999bc…`). Earlier rounds did not rebuild it: it was the Round 8 build until this rebuild. To rebuild it on a machine with the Android tools:
 
-1. Install **JDK 17**, Android SDK platform **android-34**, **build-tools 34.0.0** and **platform-tools**. Set `JAVA_HOME` and `ANDROID_HOME`.
+1. Install **JDK 17**, Android SDK platform **android-34**, **build-tools 34.0.0** and **platform-tools**. Set `JAVA_HOME` and `ANDROID_HOME` (if `ANDROID_HOME` is not set, the script checks `$HOME/android-sdk` first).
 2. Rebuild the offline HTML first: `python3 scripts/build_offline.py`
-3. Build the APK: `bash scripts/build_apk.sh`
+3. Build the APK: `bash scripts/build_apk.sh`. The script adds `classes.dex` with `python3 scripts/zip_add.py`, so it works when the `zip` program is not installed.
 4. Output: `download/Mavuno.apk`. Update its size and SHA-256 in this README, and never claim a new APK until this has actually run.
 
 ## Rebuild from source
@@ -893,7 +895,7 @@ python3 scripts/build_offline.py
 
 # 3. Android debug APK (needs JDK 17+, Android SDK platform 34, build-tools 34.0.0, platform-tools)
 #    Run step 2 first: the APK bundles download/mavuno-offline.html.
-ANDROID_HOME=/path/to/Android/Sdk JAVA_HOME=/path/to/jdk17 bash scripts/build_apk.sh
+ANDROID_HOME=/path/to/Android/Sdk JAVA_HOME=/path/to/jdk17 bash scripts/build_apk.sh   # uses scripts/zip_add.py if `zip` is missing; checks $HOME/android-sdk first
 
 # 4. Automated checks
 node scripts/r9-check.js                     # dependency-free Round 9 checks (snapshot, strings, logic, offline file)
