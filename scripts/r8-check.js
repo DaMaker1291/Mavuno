@@ -243,7 +243,7 @@ async function main() {
   await page.evaluate(() => navigator.serviceWorker && navigator.serviceWorker.ready);
   await page.waitForTimeout(1200);
   const caches = await page.evaluate(async () => { const ks = await caches.keys(); const o = {}; for (const k of ks) o[k] = (await (await caches.open(k)).keys()).length; return o; });
-  const cacheName = 'mavuno-v23';
+  const cacheName = 'mavuno-v24';
   ok(!!caches[cacheName] && caches[cacheName] >= 10, 'service worker must cache the app shell in ' + cacheName + ' (10+ files)');
   out.counts.cache = cacheName + ' ' + caches[cacheName];
   await ctx.setOffline(true);

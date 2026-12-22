@@ -285,7 +285,7 @@ function loadApp() {
 
   // ---------- 6. Service worker and offline HTML ----------
   const sw = fs.readFileSync('sw.js', 'utf8');
-  ok(sw.includes("var CACHE_NAME = 'mavuno-v23';"), 'service worker cache must be mavuno-v23');
+  ok(sw.includes("var CACHE_NAME = 'mavuno-v24';"), 'service worker cache must be mavuno-v24');
   const shellBlock = (sw.match(/var APP_SHELL = \[([\s\S]*?)\];/) || [])[1] || '';
   const shellFiles = (shellBlock.match(/'\.\/[^']*'/g) || []).map(s => s.slice(1, -1));
   ok(shellFiles.length === 11, `service worker must list the 11 app-shell files (found ${shellFiles.length})`);

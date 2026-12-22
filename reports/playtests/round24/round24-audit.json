@@ -1,0 +1,6394 @@
+{
+ "round": 24,
+ "date": "2026-12-22",
+ "base": "http://127.0.0.1:3024/",
+ "preview": {
+  "url": "https://damaker1291-mavuno-sand.freecode.build/",
+  "status": 401
+ },
+ "languages": {
+  "en": {
+   "steps": [
+    {
+     "step": "home-card",
+     "ok": true,
+     "detail": "en home-card: Home must have a My costs card with \"No costs recorded yet\" and the button must open costs (tab bar stays 6 tabs, no costs tab); got {\"text\":\"No costs recorded yet.\",\"btn\":true,\"goto\":\"costs\",\"tabs\":6,\"costsTab\":false,\"textSize\":\"xlarge\"}"
+    },
+    {
+     "step": "open-from-home",
+     "ok": true,
+     "detail": "en open-from-home: clicking the Home My costs button must show #view-costs and hide Home; got {\"view\":true,\"home\":true,\"title\":\"\\n        \\n          \\n        \\n        My costs\\n      \",\"active\":\"costsHeading\"}"
+    },
+    {
+     "step": "empty-state",
+     "ok": true,
+     "detail": "en empty-state: empty My costs must say nothing is recorded yet, show no 0 total and have no rows; got {\"rows\":0,\"summary\":\"No costs recorded yet. Add your first cost to see your totals. Nothing is shown until you record one.\",\"html\":\"<div class=\\\"empty costs-empty\\\"><p class=\\\"empty-title\\\">No costs recorded yet.</p><p>Add your first cost to see your totals. Nothing is shown until you record one.</p></div>\"}"
+    },
+    {
+     "step": "empty-targets",
+     "ok": true,
+     "detail": "en empty-targets: every My costs control must be at least 48 px tall with no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "bad-amount",
+     "ok": true,
+     "detail": "en bad-amount: an amount of \"abc\" must show the amount message, save nothing and announce nothing; got {\"err\":{\"hidden\":false,\"text\":\"Enter a whole amount in KES from 1 to 1,000,000.\"},\"stored\":0,\"status\":\"\"}"
+    },
+    {
+     "step": "future-date",
+     "ok": true,
+     "detail": "en future-date: a date later than today must show the date message and save nothing; got {\"err\":{\"hidden\":false,\"text\":\"Enter a valid date. It cannot be in the future.\"},\"stored\":0}"
+    },
+    {
+     "step": "prices-missing-cost",
+     "ok": true,
+     "detail": "en prices-missing-cost: on Prices, maize (sale, no cost) must show only the missing-cost sentence and tomato (neither side) must show nothing; got {\"maize\":{\"text\":\"Maize No cost recorded for Maize yet, so profit cannot be shown.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"No cost recorded for Maize yet, so profit cannot be shown.\"}}"
+    },
+    {
+     "step": "add-saved",
+     "ok": true,
+     "detail": "en add-saved: saving maize labour 2,500 KES today must store one exact record under mavuno.v1.costs and announce \"Cost saved\"; got {\"stored\":[{\"id\":\"c-8d20a479-48bb-4b36-ba62-58f501fc6c37\",\"crop\":\"maize\",\"type\":\"labour\",\"amount\":2500,\"date\":\"2026-12-22\",\"at\":1797970602322}],\"status\":\"Cost saved\",\"hidden\":false}"
+    },
+    {
+     "step": "home-summary",
+     "ok": true,
+     "detail": "en home-summary: Home must show the all-time costs total of 2,500 KES; got \"All time costs: KES 2,500\""
+    },
+    {
+     "step": "totals-one",
+     "ok": true,
+     "detail": "en totals-one: with one recent cost, Last 30 days and All time must both be 1 cost, 2,500 KES; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Last 30 days Total: KES 2,500 1 cost\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"All time Total: KES 2,500 1 cost\"},\"text\":\"Last 30 days Total: KES 2,500 1 cost All time Total: KES 2,500 1 cost\"}"
+    },
+    {
+     "step": "row-one",
+     "ok": true,
+     "detail": "en row-one: the saved row must show amount, crop, type and date; got [{\"id\":\"c-8d20a479-48bb-4b36-ba62-58f501fc6c37\",\"text\":\"Amount (KES) 2,500 Crop Maize Cost type Labour Date 22 Dec 2026 Delete\"}]"
+    },
+    {
+     "step": "profit-both",
+     "ok": true,
+     "detail": "en profit-both: maize (sale 1,200 ago(10) + cost 2,500 today) must show money in 1,200, money out 2,500, difference -1,300 over the real period; got {\"text\":\"Maize Money in KES 1,200 · Money out KES 2,500 · Difference KES -1,300 Period: 12 Dec 2026 to 22 Dec 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "profit-none-tomato",
+     "ok": true,
+     "detail": "en profit-none-tomato: tomato (no sale, no cost) must show only the plain both-missing sentence; got {\"text\":\"Tomatoes No sale or cost recorded for Tomatoes yet.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"No sale or cost recorded for Tomatoes yet.\"}"
+    },
+    {
+     "step": "status-polite",
+     "ok": true,
+     "detail": "en status-polite: the saved announcement must sit in a polite live region (#costsStatus role=status aria-live=polite)"
+    },
+    {
+     "step": "add-older",
+     "ok": true,
+     "detail": "en add-older: saving a tomato transport cost of 4,000 KES dated 30 days ago must store a second record; got {\"id\":\"c-3c6539bb-9756-4c98-bd21-0182a3735135\",\"crop\":\"tomato\",\"type\":\"transport\",\"amount\":4000,\"date\":\"2026-11-22\",\"at\":1797970602481}"
+    },
+    {
+     "step": "boundary-totals",
+     "ok": true,
+     "detail": "en boundary-totals: Last 30 days must count only today's cost (1 cost, 2,500 KES) and All time both costs (6,500 KES) when the second cost is 30 days old; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Last 30 days Total: KES 2,500 1 cost\"},\"all\":{\"count\":2,\"amount\":\"6500\",\"text\":\"All time Total: KES 6,500 2 costs\"},\"text\":\"Last 30 days Total: KES 2,500 1 cost All time Total: KES 6,500 2 costs\"}"
+    },
+    {
+     "step": "newest-first",
+     "ok": true,
+     "detail": "en newest-first: the cost list must show newest first (today's maize cost above the 30-day-old tomato cost); got [\"c-8d20a479-48bb-4b36-ba62-58f501fc6c37\",\"c-3c6539bb-9756-4c98-bd21-0182a3735135\"]"
+    },
+    {
+     "step": "delete-labels",
+     "ok": true,
+     "detail": "en delete-labels: every row needs a labelled Delete button, all controls at least 48 px tall, no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "profit-missing-sale",
+     "ok": true,
+     "detail": "en profit-missing-sale: tomato (cost only) must show only the missing-sale sentence, maize must keep its full profit line; got {\"text\":\"Tomatoes No sale recorded for Tomatoes yet, so profit cannot be shown.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"No sale recorded for Tomatoes yet, so profit cannot be shown.\"}"
+    },
+    {
+     "step": "profit-aria",
+     "ok": true,
+     "detail": "en profit-aria: profit box is plain content (no live region needed)"
+    },
+    {
+     "step": "help-button",
+     "ok": true,
+     "detail": "en help-button: \"Hear this page\" must be present on My costs"
+    },
+    {
+     "step": "prices-profit-maize",
+     "ok": true,
+     "detail": "en prices-profit-maize: the maize crop price screen must show money in 1,200, money out 2,500, difference -1,300 over 10 days ago to today; got {\"text\":\"Maize Money in KES 1,200 · Money out KES 2,500 · Difference KES -1,300 Period: 12 Dec 2026 to 22 Dec 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "prices-profit-tomato",
+     "ok": true,
+     "detail": "en prices-profit-tomato: the tomato crop price screen must name the missing sale and show no numbers; got {\"text\":\"Tomatoes No sale recorded for Tomatoes yet, so profit cannot be shown.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"No sale recorded for Tomatoes yet, so profit cannot be shown.\"}"
+    },
+    {
+     "step": "sheet-open",
+     "ok": true,
+     "detail": "en sheet-open: Delete must open a confirm sheet naming type, crop, amount and date with \"Keep cost\" focused first; got {\"activeId\":\"costDeleteCancel\",\"body\":\"Delete Transport for Tomatoes, KES 4,000, dated 22 Nov 2026? This cannot be undone.\",\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":118,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":54}],\"fits\":true,\"stored\":2}"
+    },
+    {
+     "step": "sheet-targets",
+     "ok": true,
+     "detail": "en sheet-targets: the delete sheet must fit the 320 px window with 48 px buttons; got {\"fits\":true,\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":118,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":54}]}"
+    },
+    {
+     "step": "escape-returns-focus",
+     "ok": true,
+     "detail": "en escape-returns-focus: Escape must close the sheet, delete nothing and return focus to the Delete button that opened it; got {\"hidden\":true,\"activeDelete\":\"c-3c6539bb-9756-4c98-bd21-0182a3735135\",\"stored\":2}"
+    },
+    {
+     "step": "close-returns-focus",
+     "ok": true,
+     "detail": "en close-returns-focus: Close must close the sheet and return focus to its opener; got {\"hidden\":true,\"activeDelete\":\"c-3c6539bb-9756-4c98-bd21-0182a3735135\"}"
+    },
+    {
+     "step": "confirm-delete",
+     "ok": true,
+     "detail": "en confirm-delete: confirming must delete only the tomato cost, leave one row and announce \"Cost deleted\"; got {\"stored\":1,\"rows\":1,\"status\":\"Cost deleted\"}"
+    },
+    {
+     "step": "after-delete-totals",
+     "ok": true,
+     "detail": "en after-delete-totals: after deleting the tomato cost, totals must fall to 1 cost / 2,500 KES and tomato must go back to both-missing; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Last 30 days Total: KES 2,500 1 cost\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"All time Total: KES 2,500 1 cost\"},\"tomato\":{\"text\":\"Tomatoes No sale or cost recorded for Tomatoes yet.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"No sale or cost recorded for Tomatoes yet.\"}}"
+    },
+    {
+     "step": "empty-again",
+     "ok": true,
+     "detail": "en empty-again: deleting the last cost must bring back the plain empty state on My costs and Home and show no 0 total; got {\"rows\":0,\"summary\":\"No costs recorded yet. Add your first cost to see your totals. Nothing is shown until you record one.\",\"home\":\"No costs recorded yet.\"}"
+    },
+    {
+     "step": "prices-empty-after",
+     "ok": true,
+     "detail": "en prices-empty-after: with no costs left, the Prices maize block (sale, no cost) must go back to only the missing-cost sentence with no numbers, and tomato (nothing recorded) must show no profit element; got {\"maize\":{\"text\":\"Maize No cost recorded for Maize yet, so profit cannot be shown.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"No cost recorded for Maize yet, so profit cannot be shown.\"}}"
+    }
+   ],
+   "flow": {
+    "home": {
+     "text": "No costs recorded yet.",
+     "btn": true,
+     "goto": "costs",
+     "tabs": 6,
+     "costsTab": false,
+     "textSize": "xlarge"
+    },
+    "opened": {
+     "view": true,
+     "home": true,
+     "title": "\n        \n          \n        \n        My costs\n      ",
+     "active": "costsHeading"
+    },
+    "empty": {
+     "summary": "No costs recorded yet. Add your first cost to see your totals. Nothing is shown until you record one.",
+     "list": "No costs recorded yet. Add your first cost to see your totals. Nothing is shown until you record one. Add your first cost",
+     "rows": 0,
+     "recentNone": false,
+     "recent": null,
+     "all": null
+    },
+    "walk1": 25,
+    "pricesBefore": {
+     "maize": {
+      "text": "Maize No cost recorded for Maize yet, so profit cannot be shown.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "No cost recorded for Maize yet, so profit cannot be shown."
+     }
+    },
+    "first": {
+     "stored": [
+      {
+       "id": "c-8d20a479-48bb-4b36-ba62-58f501fc6c37",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970602322
+      }
+     ],
+     "status": "Cost saved",
+     "summary": "Last 30 days Total: KES 2,500 1 cost All time Total: KES 2,500 1 cost"
+    },
+    "second": {
+     "stored": [
+      {
+       "id": "c-8d20a479-48bb-4b36-ba62-58f501fc6c37",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970602322
+      },
+      {
+       "id": "c-3c6539bb-9756-4c98-bd21-0182a3735135",
+       "crop": "tomato",
+       "type": "transport",
+       "amount": 4000,
+       "date": "2026-11-22",
+       "at": 1797970602481
+      }
+     ],
+     "summary": "Last 30 days Total: KES 2,500 1 cost All time Total: KES 6,500 2 costs",
+     "rows": [
+      {
+       "id": "c-8d20a479-48bb-4b36-ba62-58f501fc6c37",
+       "text": "Amount (KES) 2,500 Crop Maize Cost type Labour Date 22 Dec 2026 Delete"
+      },
+      {
+       "id": "c-3c6539bb-9756-4c98-bd21-0182a3735135",
+       "text": "Amount (KES) 4,000 Crop Tomatoes Cost type Transport Date 22 Nov 2026 Delete"
+      }
+     ]
+    },
+    "walk2": 26,
+    "pricesAfter": {
+     "maize": {
+      "text": "Maize Money in KES 1,200 · Money out KES 2,500 · Difference KES -1,300 Period: 12 Dec 2026 to 22 Dec 2026",
+      "in": "1200",
+      "out": "2500",
+      "diff": "-1300",
+      "from": "2026-12-12",
+      "to": "2026-12-22",
+      "missing": null,
+      "missingText": ""
+     },
+     "tomato": {
+      "text": "Tomatoes No sale recorded for Tomatoes yet, so profit cannot be shown.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "sale",
+      "missingText": "No sale recorded for Tomatoes yet, so profit cannot be shown."
+     }
+    },
+    "sheet": {
+     "activeId": "costDeleteCancel",
+     "body": "Delete Transport for Tomatoes, KES 4,000, dated 22 Nov 2026? This cannot be undone.",
+     "buttons": [
+      {
+       "id": "costDeleteClose",
+       "w": 118,
+       "h": 48
+      },
+      {
+       "id": "costDeleteCancel",
+       "w": 288,
+       "h": 54
+      },
+      {
+       "id": "costDeleteConfirm",
+       "w": 288,
+       "h": 54
+      }
+     ],
+     "fits": true,
+     "stored": 2
+    },
+    "esc": {
+     "hidden": true,
+     "activeDelete": "c-3c6539bb-9756-4c98-bd21-0182a3735135",
+     "stored": 2
+    },
+    "deletedOne": {
+     "stored": 1,
+     "rows": 1,
+     "status": "Cost deleted",
+     "summary": "Last 30 days Total: KES 2,500 1 cost All time Total: KES 2,500 1 cost",
+     "profit": {
+      "maize": {
+       "text": "Maize Money in KES 1,200 · Money out KES 2,500 · Difference KES -1,300 Period: 12 Dec 2026 to 22 Dec 2026",
+       "in": "1200",
+       "out": "2500",
+       "diff": "-1300",
+       "from": "2026-12-12",
+       "to": "2026-12-22",
+       "missing": null,
+       "missingText": ""
+      },
+      "tomato": {
+       "text": "Tomatoes No sale or cost recorded for Tomatoes yet.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "No sale or cost recorded for Tomatoes yet."
+      }
+     }
+    },
+    "deletedAll": {
+     "stored": 0,
+     "rows": 0,
+     "summary": "No costs recorded yet. Add your first cost to see your totals. Nothing is shown until you record one.",
+     "home": "No costs recorded yet.",
+     "profit": {
+      "maize": {
+       "text": "Maize No cost recorded for Maize yet, so profit cannot be shown.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "cost",
+       "missingText": "No cost recorded for Maize yet, so profit cannot be shown."
+      },
+      "tomato": {
+       "text": "Tomatoes No sale or cost recorded for Tomatoes yet.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "No sale or cost recorded for Tomatoes yet."
+      }
+     }
+    },
+    "pricesAfterAll": {
+     "maize": {
+      "text": "Maize No cost recorded for Maize yet, so profit cannot be shown.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "No cost recorded for Maize yet, so profit cannot be shown."
+     }
+    }
+   },
+   "pairs": [
+    {
+     "key": "#3f5245|#f6f1e4|N",
+     "where": [
+      "en costs-empty",
+      "en costs-error",
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#f6f1e4",
+     "ratio": 7.44,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Newest first. Only on this p"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#17603a|L",
+     "where": [
+      "en costs-empty",
+      "en costs-error",
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#17603a",
+     "ratio": 7.58,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Maize",
+      "Seed",
+      "Tomatoes"
+     ],
+     "count": 14,
+     "pass": true
+    },
+    {
+     "key": "#3f5245|#ffffff|N",
+     "where": [
+      "en costs-empty",
+      "en costs-error",
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#ffffff",
+     "ratio": 8.39,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Shown only when this phone h"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#14532d|L",
+     "where": [
+      "en costs-empty",
+      "en costs-error",
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#14532d",
+     "ratio": 8.62,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mavuno"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#2f4236|#f6f1e4|L",
+     "where": [
+      "en costs-empty",
+      "en costs-error",
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#2f4236",
+     "bg": "#f6f1e4",
+     "ratio": 9.53,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Record what you spend on mai"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#fffdf7|N",
+     "where": [
+      "en costs-empty",
+      "en costs-error",
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#35483b",
+     "bg": "#fffdf7",
+     "ratio": 9.64,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Home",
+      "Harvest"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|L",
+     "where": [
+      "en costs-empty",
+      "en costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "No costs recorded yet."
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|N",
+     "where": [
+      "en costs-empty",
+      "en costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Add your first cost to see y"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#104425|N",
+     "where": [
+      "en costs-empty",
+      "en costs-error",
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#104425",
+     "ratio": 10.58,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "English",
+      "Aa"
+     ],
+     "count": 12,
+     "pass": true
+    },
+    {
+     "key": "#0f3d24|#ffffff|L",
+     "where": [
+      "en costs-empty",
+      "en costs-error",
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#0f3d24",
+     "bg": "#ffffff",
+     "ratio": 12.26,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Hear this page",
+      "Back to Home"
+     ],
+     "count": 10,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#f6f1e4|L",
+     "where": [
+      "en costs-empty",
+      "en costs-error",
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#f6f1e4",
+     "ratio": 13.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "My costs",
+      "Saved costs"
+     ],
+     "count": 8,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fff4dd|L",
+     "where": [
+      "en costs-empty",
+      "en costs-error",
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fff4dd",
+     "ratio": 13.54,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "No cost recorded for Maize y",
+      "No sale or cost recorded for",
+      "No sale recorded for Tomatoe"
+     ],
+     "count": 6,
+     "pass": true
+    },
+    {
+     "key": "#1c2f23|#ffffff|L",
+     "where": [
+      "en costs-empty",
+      "en costs-error",
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#1c2f23",
+     "bg": "#ffffff",
+     "ratio": 14.19,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Crop",
+      "Tomatoes",
+      "Maize"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#ffffff|L",
+     "where": [
+      "en costs-empty",
+      "en costs-error",
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#ffffff",
+     "ratio": 14.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Cost totals",
+      "Add a cost",
+      "Total: KES 2,500"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#8e1616|#fdecec|L",
+     "where": [
+      "en costs-error"
+     ],
+     "fg": "#8e1616",
+     "bg": "#fdecec",
+     "ratio": 8.08,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Enter a valid date. It canno"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#eaf3e7|L",
+     "where": [
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#eaf3e7",
+     "ratio": 8.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Period: 12 Dec 2026 to 22 De"
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#14532d|#ffffff|L",
+     "where": [
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#14532d",
+     "bg": "#ffffff",
+     "ratio": 9.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "2,500",
+      "4,000"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#ffffff|L",
+     "where": [
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#ffffff",
+     "ratio": 9.99,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Last 30 days",
+      "1 cost"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#7c1a1a|#ffffff|L",
+     "where": [
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#7c1a1a",
+     "bg": "#ffffff",
+     "ratio": 10.4,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Delete"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#eaf3e7|L",
+     "where": [
+      "en costs-filled",
+      "en costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#eaf3e7",
+     "ratio": 13,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Money in KES 1,200 · Money o"
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#0b4f2b|#e4f4e6|L",
+     "where": [
+      "en costs-delete"
+     ],
+     "fg": "#0b4f2b",
+     "bg": "#e4f4e6",
+     "ratio": 8.48,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Cost saved"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#8a1c12|L",
+     "where": [
+      "en costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#8a1c12",
+     "ratio": 9.31,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Yes, delete cost"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fffdf6|L",
+     "where": [
+      "en costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fffdf6",
+     "ratio": 14.52,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Delete this cost?",
+      "Delete Transport for Tomatoe"
+     ],
+     "count": 2,
+     "pass": true
+    }
+   ],
+   "screens": {
+    "mobile": 4,
+    "desktop": 0
+   },
+   "walks": [
+    {
+     "label": "en costs-empty",
+     "count": 25
+    },
+    {
+     "label": "en costs-filled",
+     "count": 26
+    }
+   ],
+   "focusBad": [],
+   "orderBad": [],
+   "headings": [],
+   "imgs": [],
+   "labels": [],
+   "names": [],
+   "overflow": [],
+   "errors": [],
+   "shots": [
+    "costs-empty-en.jpg",
+    "costs-filled-en.jpg",
+    "costs-delete-en.jpg"
+   ]
+  },
+  "sw": {
+   "steps": [
+    {
+     "step": "home-card",
+     "ok": true,
+     "detail": "sw home-card: Home must have a My costs card with \"No costs recorded yet\" and the button must open costs (tab bar stays 6 tabs, no costs tab); got {\"text\":\"Bado hakuna gharama zilizoandikwa.\",\"btn\":true,\"goto\":\"costs\",\"tabs\":6,\"costsTab\":false,\"textSize\":\"xlarge\"}"
+    },
+    {
+     "step": "open-from-home",
+     "ok": true,
+     "detail": "sw open-from-home: clicking the Home My costs button must show #view-costs and hide Home; got {\"view\":true,\"home\":true,\"title\":\"\\n        \\n          \\n        \\n        Gharama zangu\\n      \",\"active\":\"costsHeading\"}"
+    },
+    {
+     "step": "empty-state",
+     "ok": true,
+     "detail": "sw empty-state: empty My costs must say nothing is recorded yet, show no 0 total and have no rows; got {\"rows\":0,\"summary\":\"Bado hakuna gharama zilizoandikwa. Ongeza gharama yako ya kwanza kuona jumla. Hakuna kinachoonyeshwa hadi uandike moja.\",\"html\":\"<div class=\\\"empty costs-empty\\\"><p class=\\\"empty-title\\\">Bado hakuna gharama zilizoandikwa.</p><p>Ongeza gharama yako ya kwanza kuona jumla. Hakuna kinachoonyeshwa hadi uandike moja.</p></div>\"}"
+    },
+    {
+     "step": "empty-targets",
+     "ok": true,
+     "detail": "sw empty-targets: every My costs control must be at least 48 px tall with no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "bad-amount",
+     "ok": true,
+     "detail": "sw bad-amount: an amount of \"abc\" must show the amount message, save nothing and announce nothing; got {\"err\":{\"hidden\":false,\"text\":\"Weka kiasi kamili kwa KES kuanzia 1 hadi 1,000,000.\"},\"stored\":0,\"status\":\"\"}"
+    },
+    {
+     "step": "future-date",
+     "ok": true,
+     "detail": "sw future-date: a date later than today must show the date message and save nothing; got {\"err\":{\"hidden\":false,\"text\":\"Weka tarehe sahihi. Haiwezi kuwa baadaye.\"},\"stored\":0}"
+    },
+    {
+     "step": "prices-missing-cost",
+     "ok": true,
+     "detail": "sw prices-missing-cost: on Prices, maize (sale, no cost) must show only the missing-cost sentence and tomato (neither side) must show nothing; got {\"maize\":{\"text\":\"Mahindi Bado hakuna gharama iliyoandikwa kwa Mahindi, hivyo faida haiwezi kuonyeshwa.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"Bado hakuna gharama iliyoandikwa kwa Mahindi, hivyo faida haiwezi kuonyeshwa.\"}}"
+    },
+    {
+     "step": "add-saved",
+     "ok": true,
+     "detail": "sw add-saved: saving maize labour 2,500 KES today must store one exact record under mavuno.v1.costs and announce \"Cost saved\"; got {\"stored\":[{\"id\":\"c-77d03a14-1dcf-476c-a260-974a69c11dc5\",\"crop\":\"maize\",\"type\":\"labour\",\"amount\":2500,\"date\":\"2026-12-22\",\"at\":1797970803512}],\"status\":\"Gharama imehifadhiwa\",\"hidden\":false}"
+    },
+    {
+     "step": "home-summary",
+     "ok": true,
+     "detail": "sw home-summary: Home must show the all-time costs total of 2,500 KES; got \"Gharama za muda wote: KES 2,500\""
+    },
+    {
+     "step": "totals-one",
+     "ok": true,
+     "detail": "sw totals-one: with one recent cost, Last 30 days and All time must both be 1 cost, 2,500 KES; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Siku 30 zilizopita Jumla: KES 2,500 Gharama 1\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Muda wote Jumla: KES 2,500 Gharama 1\"},\"text\":\"Siku 30 zilizopita Jumla: KES 2,500 Gharama 1 Muda wote Jumla: KES 2,500 Gharama 1\"}"
+    },
+    {
+     "step": "row-one",
+     "ok": true,
+     "detail": "sw row-one: the saved row must show amount, crop, type and date; got [{\"id\":\"c-77d03a14-1dcf-476c-a260-974a69c11dc5\",\"text\":\"Kiasi (KES) 2,500 Zao Mahindi Aina ya gharama Kazi Tarehe 22 Des 2026 Futa\"}]"
+    },
+    {
+     "step": "profit-both",
+     "ok": true,
+     "detail": "sw profit-both: maize (sale 1,200 ago(10) + cost 2,500 today) must show money in 1,200, money out 2,500, difference -1,300 over the real period; got {\"text\":\"Mahindi Pesa zilizoingia KES 1,200 · Pesa zilizotoka KES 2,500 · Tofauti KES -1,300 Kipindi: 12 Des 2026 hadi 22 Des 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "profit-none-tomato",
+     "ok": true,
+     "detail": "sw profit-none-tomato: tomato (no sale, no cost) must show only the plain both-missing sentence; got {\"text\":\"Nyanya Bado hakuna mauzo wala gharama kwa Nyanya.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"Bado hakuna mauzo wala gharama kwa Nyanya.\"}"
+    },
+    {
+     "step": "status-polite",
+     "ok": true,
+     "detail": "sw status-polite: the saved announcement must sit in a polite live region (#costsStatus role=status aria-live=polite)"
+    },
+    {
+     "step": "add-older",
+     "ok": true,
+     "detail": "sw add-older: saving a tomato transport cost of 4,000 KES dated 30 days ago must store a second record; got {\"id\":\"c-6bcfef22-78d9-42f7-a3e7-fdd2380d916b\",\"crop\":\"tomato\",\"type\":\"transport\",\"amount\":4000,\"date\":\"2026-11-22\",\"at\":1797970803654}"
+    },
+    {
+     "step": "boundary-totals",
+     "ok": true,
+     "detail": "sw boundary-totals: Last 30 days must count only today's cost (1 cost, 2,500 KES) and All time both costs (6,500 KES) when the second cost is 30 days old; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Siku 30 zilizopita Jumla: KES 2,500 Gharama 1\"},\"all\":{\"count\":2,\"amount\":\"6500\",\"text\":\"Muda wote Jumla: KES 6,500 Gharama 2\"},\"text\":\"Siku 30 zilizopita Jumla: KES 2,500 Gharama 1 Muda wote Jumla: KES 6,500 Gharama 2\"}"
+    },
+    {
+     "step": "newest-first",
+     "ok": true,
+     "detail": "sw newest-first: the cost list must show newest first (today's maize cost above the 30-day-old tomato cost); got [\"c-77d03a14-1dcf-476c-a260-974a69c11dc5\",\"c-6bcfef22-78d9-42f7-a3e7-fdd2380d916b\"]"
+    },
+    {
+     "step": "delete-labels",
+     "ok": true,
+     "detail": "sw delete-labels: every row needs a labelled Delete button, all controls at least 48 px tall, no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "profit-missing-sale",
+     "ok": true,
+     "detail": "sw profit-missing-sale: tomato (cost only) must show only the missing-sale sentence, maize must keep its full profit line; got {\"text\":\"Nyanya Bado hakuna mauzo yaliyoandikwa kwa Nyanya, hivyo faida haiwezi kuonyeshwa.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"Bado hakuna mauzo yaliyoandikwa kwa Nyanya, hivyo faida haiwezi kuonyeshwa.\"}"
+    },
+    {
+     "step": "profit-aria",
+     "ok": true,
+     "detail": "sw profit-aria: profit box is plain content (no live region needed)"
+    },
+    {
+     "step": "help-button",
+     "ok": true,
+     "detail": "sw help-button: \"Hear this page\" must be present on My costs"
+    },
+    {
+     "step": "prices-profit-maize",
+     "ok": true,
+     "detail": "sw prices-profit-maize: the maize crop price screen must show money in 1,200, money out 2,500, difference -1,300 over 10 days ago to today; got {\"text\":\"Mahindi Pesa zilizoingia KES 1,200 · Pesa zilizotoka KES 2,500 · Tofauti KES -1,300 Kipindi: 12 Des 2026 hadi 22 Des 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "prices-profit-tomato",
+     "ok": true,
+     "detail": "sw prices-profit-tomato: the tomato crop price screen must name the missing sale and show no numbers; got {\"text\":\"Nyanya Bado hakuna mauzo yaliyoandikwa kwa Nyanya, hivyo faida haiwezi kuonyeshwa.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"Bado hakuna mauzo yaliyoandikwa kwa Nyanya, hivyo faida haiwezi kuonyeshwa.\"}"
+    },
+    {
+     "step": "sheet-open",
+     "ok": true,
+     "detail": "sw sheet-open: Delete must open a confirm sheet naming type, crop, amount and date with \"Keep cost\" focused first; got {\"activeId\":\"costDeleteCancel\",\"body\":\"Futa Usafiri kwa Nyanya, KES 4,000, tarehe 22 Nov 2026? Hili haliwezi kurudishwa.\",\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":118,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":83}],\"fits\":true,\"stored\":2}"
+    },
+    {
+     "step": "sheet-targets",
+     "ok": true,
+     "detail": "sw sheet-targets: the delete sheet must fit the 320 px window with 48 px buttons; got {\"fits\":true,\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":118,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":83}]}"
+    },
+    {
+     "step": "escape-returns-focus",
+     "ok": true,
+     "detail": "sw escape-returns-focus: Escape must close the sheet, delete nothing and return focus to the Delete button that opened it; got {\"hidden\":true,\"activeDelete\":\"c-6bcfef22-78d9-42f7-a3e7-fdd2380d916b\",\"stored\":2}"
+    },
+    {
+     "step": "close-returns-focus",
+     "ok": true,
+     "detail": "sw close-returns-focus: Close must close the sheet and return focus to its opener; got {\"hidden\":true,\"activeDelete\":\"c-6bcfef22-78d9-42f7-a3e7-fdd2380d916b\"}"
+    },
+    {
+     "step": "confirm-delete",
+     "ok": true,
+     "detail": "sw confirm-delete: confirming must delete only the tomato cost, leave one row and announce \"Cost deleted\"; got {\"stored\":1,\"rows\":1,\"status\":\"Gharama imefutwa\"}"
+    },
+    {
+     "step": "after-delete-totals",
+     "ok": true,
+     "detail": "sw after-delete-totals: after deleting the tomato cost, totals must fall to 1 cost / 2,500 KES and tomato must go back to both-missing; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Siku 30 zilizopita Jumla: KES 2,500 Gharama 1\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Muda wote Jumla: KES 2,500 Gharama 1\"},\"tomato\":{\"text\":\"Nyanya Bado hakuna mauzo wala gharama kwa Nyanya.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"Bado hakuna mauzo wala gharama kwa Nyanya.\"}}"
+    },
+    {
+     "step": "empty-again",
+     "ok": true,
+     "detail": "sw empty-again: deleting the last cost must bring back the plain empty state on My costs and Home and show no 0 total; got {\"rows\":0,\"summary\":\"Bado hakuna gharama zilizoandikwa. Ongeza gharama yako ya kwanza kuona jumla. Hakuna kinachoonyeshwa hadi uandike moja.\",\"home\":\"Bado hakuna gharama zilizoandikwa.\"}"
+    },
+    {
+     "step": "prices-empty-after",
+     "ok": true,
+     "detail": "sw prices-empty-after: with no costs left, the Prices maize block (sale, no cost) must go back to only the missing-cost sentence with no numbers, and tomato (nothing recorded) must show no profit element; got {\"maize\":{\"text\":\"Mahindi Bado hakuna gharama iliyoandikwa kwa Mahindi, hivyo faida haiwezi kuonyeshwa.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"Bado hakuna gharama iliyoandikwa kwa Mahindi, hivyo faida haiwezi kuonyeshwa.\"}}"
+    }
+   ],
+   "flow": {
+    "dateMonths": [
+     "Jan",
+     "Feb",
+     "Mac",
+     "Apr",
+     "Mei",
+     "Jun",
+     "Jul",
+     "Ago",
+     "Sep",
+     "Okt",
+     "Nov",
+     "Des"
+    ],
+    "home": {
+     "text": "Bado hakuna gharama zilizoandikwa.",
+     "btn": true,
+     "goto": "costs",
+     "tabs": 6,
+     "costsTab": false,
+     "textSize": "xlarge"
+    },
+    "opened": {
+     "view": true,
+     "home": true,
+     "title": "\n        \n          \n        \n        Gharama zangu\n      ",
+     "active": "costsHeading"
+    },
+    "empty": {
+     "summary": "Bado hakuna gharama zilizoandikwa. Ongeza gharama yako ya kwanza kuona jumla. Hakuna kinachoonyeshwa hadi uandike moja.",
+     "list": "Bado hakuna gharama zilizoandikwa. Ongeza gharama yako ya kwanza kuona jumla. Hakuna kinachoonyeshwa hadi uandike moja. Ongeza gharama yako ya kwanza",
+     "rows": 0,
+     "recentNone": false,
+     "recent": null,
+     "all": null
+    },
+    "walk1": 25,
+    "pricesBefore": {
+     "maize": {
+      "text": "Mahindi Bado hakuna gharama iliyoandikwa kwa Mahindi, hivyo faida haiwezi kuonyeshwa.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "Bado hakuna gharama iliyoandikwa kwa Mahindi, hivyo faida haiwezi kuonyeshwa."
+     }
+    },
+    "first": {
+     "stored": [
+      {
+       "id": "c-77d03a14-1dcf-476c-a260-974a69c11dc5",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970803512
+      }
+     ],
+     "status": "Gharama imehifadhiwa",
+     "summary": "Siku 30 zilizopita Jumla: KES 2,500 Gharama 1 Muda wote Jumla: KES 2,500 Gharama 1"
+    },
+    "second": {
+     "stored": [
+      {
+       "id": "c-77d03a14-1dcf-476c-a260-974a69c11dc5",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970803512
+      },
+      {
+       "id": "c-6bcfef22-78d9-42f7-a3e7-fdd2380d916b",
+       "crop": "tomato",
+       "type": "transport",
+       "amount": 4000,
+       "date": "2026-11-22",
+       "at": 1797970803654
+      }
+     ],
+     "summary": "Siku 30 zilizopita Jumla: KES 2,500 Gharama 1 Muda wote Jumla: KES 6,500 Gharama 2",
+     "rows": [
+      {
+       "id": "c-77d03a14-1dcf-476c-a260-974a69c11dc5",
+       "text": "Kiasi (KES) 2,500 Zao Mahindi Aina ya gharama Kazi Tarehe 22 Des 2026 Futa"
+      },
+      {
+       "id": "c-6bcfef22-78d9-42f7-a3e7-fdd2380d916b",
+       "text": "Kiasi (KES) 4,000 Zao Nyanya Aina ya gharama Usafiri Tarehe 22 Nov 2026 Futa"
+      }
+     ]
+    },
+    "walk2": 26,
+    "pricesAfter": {
+     "maize": {
+      "text": "Mahindi Pesa zilizoingia KES 1,200 · Pesa zilizotoka KES 2,500 · Tofauti KES -1,300 Kipindi: 12 Des 2026 hadi 22 Des 2026",
+      "in": "1200",
+      "out": "2500",
+      "diff": "-1300",
+      "from": "2026-12-12",
+      "to": "2026-12-22",
+      "missing": null,
+      "missingText": ""
+     },
+     "tomato": {
+      "text": "Nyanya Bado hakuna mauzo yaliyoandikwa kwa Nyanya, hivyo faida haiwezi kuonyeshwa.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "sale",
+      "missingText": "Bado hakuna mauzo yaliyoandikwa kwa Nyanya, hivyo faida haiwezi kuonyeshwa."
+     }
+    },
+    "sheet": {
+     "activeId": "costDeleteCancel",
+     "body": "Futa Usafiri kwa Nyanya, KES 4,000, tarehe 22 Nov 2026? Hili haliwezi kurudishwa.",
+     "buttons": [
+      {
+       "id": "costDeleteClose",
+       "w": 118,
+       "h": 48
+      },
+      {
+       "id": "costDeleteCancel",
+       "w": 288,
+       "h": 54
+      },
+      {
+       "id": "costDeleteConfirm",
+       "w": 288,
+       "h": 83
+      }
+     ],
+     "fits": true,
+     "stored": 2
+    },
+    "esc": {
+     "hidden": true,
+     "activeDelete": "c-6bcfef22-78d9-42f7-a3e7-fdd2380d916b",
+     "stored": 2
+    },
+    "deletedOne": {
+     "stored": 1,
+     "rows": 1,
+     "status": "Gharama imefutwa",
+     "summary": "Siku 30 zilizopita Jumla: KES 2,500 Gharama 1 Muda wote Jumla: KES 2,500 Gharama 1",
+     "profit": {
+      "maize": {
+       "text": "Mahindi Pesa zilizoingia KES 1,200 · Pesa zilizotoka KES 2,500 · Tofauti KES -1,300 Kipindi: 12 Des 2026 hadi 22 Des 2026",
+       "in": "1200",
+       "out": "2500",
+       "diff": "-1300",
+       "from": "2026-12-12",
+       "to": "2026-12-22",
+       "missing": null,
+       "missingText": ""
+      },
+      "tomato": {
+       "text": "Nyanya Bado hakuna mauzo wala gharama kwa Nyanya.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "Bado hakuna mauzo wala gharama kwa Nyanya."
+      }
+     }
+    },
+    "deletedAll": {
+     "stored": 0,
+     "rows": 0,
+     "summary": "Bado hakuna gharama zilizoandikwa. Ongeza gharama yako ya kwanza kuona jumla. Hakuna kinachoonyeshwa hadi uandike moja.",
+     "home": "Bado hakuna gharama zilizoandikwa.",
+     "profit": {
+      "maize": {
+       "text": "Mahindi Bado hakuna gharama iliyoandikwa kwa Mahindi, hivyo faida haiwezi kuonyeshwa.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "cost",
+       "missingText": "Bado hakuna gharama iliyoandikwa kwa Mahindi, hivyo faida haiwezi kuonyeshwa."
+      },
+      "tomato": {
+       "text": "Nyanya Bado hakuna mauzo wala gharama kwa Nyanya.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "Bado hakuna mauzo wala gharama kwa Nyanya."
+      }
+     }
+    },
+    "pricesAfterAll": {
+     "maize": {
+      "text": "Mahindi Bado hakuna gharama iliyoandikwa kwa Mahindi, hivyo faida haiwezi kuonyeshwa.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "Bado hakuna gharama iliyoandikwa kwa Mahindi, hivyo faida haiwezi kuonyeshwa."
+     }
+    }
+   },
+   "pairs": [
+    {
+     "key": "#3f5245|#f6f1e4|N",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error",
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#f6f1e4",
+     "ratio": 7.44,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Mpya kwanza. Kwenye simu hii"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#17603a|L",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error",
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#17603a",
+     "ratio": 7.58,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mahindi",
+      "Mbegu",
+      "Nyanya"
+     ],
+     "count": 14,
+     "pass": true
+    },
+    {
+     "key": "#3f5245|#ffffff|N",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error",
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#ffffff",
+     "ratio": 8.39,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Huonyeshwa tu wakati simu hi"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#14532d|L",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error",
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#14532d",
+     "ratio": 8.62,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mavuno"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#2f4236|#f6f1e4|L",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error",
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#2f4236",
+     "bg": "#f6f1e4",
+     "ratio": 9.53,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Andika unachotumia kwa mahin"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#fffdf7|N",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error",
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#35483b",
+     "bg": "#fffdf7",
+     "ratio": 9.64,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Nyumbani",
+      "Mavuno"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|L",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Bado hakuna gharama zilizoan"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|N",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Ongeza gharama yako ya kwanz"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#104425|N",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error",
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#104425",
+     "ratio": 10.58,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Kiswahili",
+      "Aa"
+     ],
+     "count": 12,
+     "pass": true
+    },
+    {
+     "key": "#0f3d24|#ffffff|L",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error",
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#0f3d24",
+     "bg": "#ffffff",
+     "ratio": 12.26,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Sikiliza ukurasa huu",
+      "Rudi Nyumbani"
+     ],
+     "count": 10,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#f6f1e4|L",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error",
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#f6f1e4",
+     "ratio": 13.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Gharama zangu",
+      "Gharama zilizohifadhiwa"
+     ],
+     "count": 8,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fff4dd|L",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error",
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fff4dd",
+     "ratio": 13.54,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Bado hakuna gharama iliyoand",
+      "Bado hakuna mauzo wala ghara",
+      "Bado hakuna mauzo yaliyoandi"
+     ],
+     "count": 6,
+     "pass": true
+    },
+    {
+     "key": "#1c2f23|#ffffff|L",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error",
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#1c2f23",
+     "bg": "#ffffff",
+     "ratio": 14.19,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Zao",
+      "Nyanya",
+      "Mahindi"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#ffffff|L",
+     "where": [
+      "sw costs-empty",
+      "sw costs-error",
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#ffffff",
+     "ratio": 14.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Jumla ya gharama",
+      "Ongeza gharama",
+      "Jumla: KES 2,500"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#8e1616|#fdecec|L",
+     "where": [
+      "sw costs-error"
+     ],
+     "fg": "#8e1616",
+     "bg": "#fdecec",
+     "ratio": 8.08,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Weka tarehe sahihi. Haiwezi "
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#eaf3e7|L",
+     "where": [
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#eaf3e7",
+     "ratio": 8.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Kipindi: 12 Des 2026 hadi 22"
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#14532d|#ffffff|L",
+     "where": [
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#14532d",
+     "bg": "#ffffff",
+     "ratio": 9.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "2,500",
+      "4,000"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#ffffff|L",
+     "where": [
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#ffffff",
+     "ratio": 9.99,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Siku 30 zilizopita",
+      "Gharama 1"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#7c1a1a|#ffffff|L",
+     "where": [
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#7c1a1a",
+     "bg": "#ffffff",
+     "ratio": 10.4,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Futa"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#eaf3e7|L",
+     "where": [
+      "sw costs-filled",
+      "sw costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#eaf3e7",
+     "ratio": 13,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Pesa zilizoingia KES 1,200 ·"
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#0b4f2b|#e4f4e6|L",
+     "where": [
+      "sw costs-delete"
+     ],
+     "fg": "#0b4f2b",
+     "bg": "#e4f4e6",
+     "ratio": 8.48,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Gharama imehifadhiwa"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#8a1c12|L",
+     "where": [
+      "sw costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#8a1c12",
+     "ratio": 9.31,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ndiyo, futa gharama"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fffdf6|L",
+     "where": [
+      "sw costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fffdf6",
+     "ratio": 14.52,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Futa gharama hii?",
+      "Futa Usafiri kwa Nyanya, KES"
+     ],
+     "count": 2,
+     "pass": true
+    }
+   ],
+   "screens": {
+    "mobile": 4,
+    "desktop": 0
+   },
+   "walks": [
+    {
+     "label": "sw costs-empty",
+     "count": 25
+    },
+    {
+     "label": "sw costs-filled",
+     "count": 26
+    }
+   ],
+   "focusBad": [],
+   "orderBad": [],
+   "headings": [],
+   "imgs": [],
+   "labels": [],
+   "names": [],
+   "overflow": [],
+   "errors": [],
+   "shots": [
+    "costs-empty-sw.jpg",
+    "costs-filled-sw.jpg",
+    "costs-delete-sw.jpg"
+   ]
+  },
+  "ki": {
+   "steps": [
+    {
+     "step": "home-card",
+     "ok": true,
+     "detail": "ki home-card: Home must have a My costs card with \"No costs recorded yet\" and the button must open costs (tab bar stays 6 tabs, no costs tab); got {\"text\":\"Ndũrĩ na mbeca cia kuharagia ithandĩkĩte.\",\"btn\":true,\"goto\":\"costs\",\"tabs\":6,\"costsTab\":false,\"textSize\":\"xlarge\"}"
+    },
+    {
+     "step": "open-from-home",
+     "ok": true,
+     "detail": "ki open-from-home: clicking the Home My costs button must show #view-costs and hide Home; got {\"view\":true,\"home\":true,\"title\":\"\\n        \\n          \\n        \\n        Mbeca cia kuharagia\\n      \",\"active\":\"costsHeading\"}"
+    },
+    {
+     "step": "empty-state",
+     "ok": true,
+     "detail": "ki empty-state: empty My costs must say nothing is recorded yet, show no 0 total and have no rows; got {\"rows\":0,\"summary\":\"Ndũrĩ na mbeca cia kuharagia ithandĩkĩte. Ongerera kĩharagia gĩaku kĩa mbere nĩguo ũone ciamururu. Gĩtĩkuoneka o na kĩmwe hatarĩ kĩandĩkĩte.\",\"html\":\"<div class=\\\"empty costs-empty\\\"><p class=\\\"empty-title\\\">Ndũrĩ na mbeca cia kuharagia ithandĩkĩte.</p><p>Ongerera kĩharagia gĩaku kĩa mbere nĩguo ũone ciamururu. Gĩtĩkuoneka o na kĩmwe hatarĩ kĩandĩkĩte.\"}"
+    },
+    {
+     "step": "empty-targets",
+     "ok": true,
+     "detail": "ki empty-targets: every My costs control must be at least 48 px tall with no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "bad-amount",
+     "ok": true,
+     "detail": "ki bad-amount: an amount of \"abc\" must show the amount message, save nothing and announce nothing; got {\"err\":{\"hidden\":false,\"text\":\"Andika wĩiyari wothe kwa KES kuuma 1 nginya 1,000,000.\"},\"stored\":0,\"status\":\"\"}"
+    },
+    {
+     "step": "future-date",
+     "ok": true,
+     "detail": "ki future-date: a date later than today must show the date message and save nothing; got {\"err\":{\"hidden\":false,\"text\":\"Andika mũthenya mũrũngaru. Ndũngĩkorwo na mũthenya ũrĩa ũgooka.\"},\"stored\":0}"
+    },
+    {
+     "step": "prices-missing-cost",
+     "ok": true,
+     "detail": "ki prices-missing-cost: on Prices, maize (sale, no cost) must show only the missing-cost sentence and tomato (neither side) must show nothing; got {\"maize\":{\"text\":\"Mbembe Ndũrĩ na kĩharagia kĩandĩkĩte kwa Mbembe, nĩ ũndũ ũcio faida ndĩngĩoneka.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"Ndũrĩ na kĩharagia kĩandĩkĩte kwa Mbembe, nĩ ũndũ ũcio faida ndĩngĩoneka.\"}}"
+    },
+    {
+     "step": "add-saved",
+     "ok": true,
+     "detail": "ki add-saved: saving maize labour 2,500 KES today must store one exact record under mavuno.v1.costs and announce \"Cost saved\"; got {\"stored\":[{\"id\":\"c-509bf861-a301-4460-a7cc-934e483213c9\",\"crop\":\"maize\",\"type\":\"labour\",\"amount\":2500,\"date\":\"2026-12-22\",\"at\":1797970806172}],\"status\":\"Kĩharagia kĩigĩtĩwe\",\"hidden\":false}"
+    },
+    {
+     "step": "home-summary",
+     "ok": true,
+     "detail": "ki home-summary: Home must show the all-time costs total of 2,500 KES; got \"Mbeca cia kuharagia ciothe: KES 2,500\""
+    },
+    {
+     "step": "totals-one",
+     "ok": true,
+     "detail": "ki totals-one: with one recent cost, Last 30 days and All time must both be 1 cost, 2,500 KES; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Mĩthenya 30 mĩthiru Ciamururu: KES 2,500 Kĩharagia 1\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Ihinda rĩothe Ciamururu: KES 2,500 Kĩharagia 1\"},\"text\":\"Mĩthenya 30 mĩthiru Ciamururu: KES 2,500 Kĩharagia 1 Ihinda rĩothe Ciamururu: KES 2,500 Kĩharagia 1\"}"
+    },
+    {
+     "step": "row-one",
+     "ok": true,
+     "detail": "ki row-one: the saved row must show amount, crop, type and date; got [{\"id\":\"c-509bf861-a301-4460-a7cc-934e483213c9\",\"text\":\"Wĩiyari (KES) 2,500 Mũmera Mbembe Mũthemba wa kĩharagia Wĩra Mũthenya 22 Des 2026 Hũra\"}]"
+    },
+    {
+     "step": "profit-both",
+     "ok": true,
+     "detail": "ki profit-both: maize (sale 1,200 ago(10) + cost 2,500 today) must show money in 1,200, money out 2,500, difference -1,300 over the real period; got {\"text\":\"Mbembe Mbeca itũmĩte KES 1,200 · Mbeca itũmĩkĩte KES 2,500 · Ũtũngĩ KES -1,300 Ihinda: kuuma 12 Des 2026 nginya 22 Des 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "profit-none-tomato",
+     "ok": true,
+     "detail": "ki profit-none-tomato: tomato (no sale, no cost) must show only the plain both-missing sentence; got {\"text\":\"Nyanya Ndũrĩ na mauzo kana kĩharagia kwa Nyanya.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"Ndũrĩ na mauzo kana kĩharagia kwa Nyanya.\"}"
+    },
+    {
+     "step": "status-polite",
+     "ok": true,
+     "detail": "ki status-polite: the saved announcement must sit in a polite live region (#costsStatus role=status aria-live=polite)"
+    },
+    {
+     "step": "add-older",
+     "ok": true,
+     "detail": "ki add-older: saving a tomato transport cost of 4,000 KES dated 30 days ago must store a second record; got {\"id\":\"c-23245f91-3a7c-4632-9d9b-70bea353e0e3\",\"crop\":\"tomato\",\"type\":\"transport\",\"amount\":4000,\"date\":\"2026-11-22\",\"at\":1797970806306}"
+    },
+    {
+     "step": "boundary-totals",
+     "ok": true,
+     "detail": "ki boundary-totals: Last 30 days must count only today's cost (1 cost, 2,500 KES) and All time both costs (6,500 KES) when the second cost is 30 days old; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Mĩthenya 30 mĩthiru Ciamururu: KES 2,500 Kĩharagia 1\"},\"all\":{\"count\":2,\"amount\":\"6500\",\"text\":\"Ihinda rĩothe Ciamururu: KES 6,500 Iharagia 2\"},\"text\":\"Mĩthenya 30 mĩthiru Ciamururu: KES 2,500 Kĩharagia 1 Ihinda rĩothe Ciamururu: KES 6,500 Iharagia 2\"}"
+    },
+    {
+     "step": "newest-first",
+     "ok": true,
+     "detail": "ki newest-first: the cost list must show newest first (today's maize cost above the 30-day-old tomato cost); got [\"c-509bf861-a301-4460-a7cc-934e483213c9\",\"c-23245f91-3a7c-4632-9d9b-70bea353e0e3\"]"
+    },
+    {
+     "step": "delete-labels",
+     "ok": true,
+     "detail": "ki delete-labels: every row needs a labelled Delete button, all controls at least 48 px tall, no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "profit-missing-sale",
+     "ok": true,
+     "detail": "ki profit-missing-sale: tomato (cost only) must show only the missing-sale sentence, maize must keep its full profit line; got {\"text\":\"Nyanya Ndũrĩ na mauzo matandĩkĩte kwa Nyanya, nĩ ũndũ ũcio faida ndĩngĩoneka.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"Ndũrĩ na mauzo matandĩkĩte kwa Nyanya, nĩ ũndũ ũcio faida ndĩngĩoneka.\"}"
+    },
+    {
+     "step": "profit-aria",
+     "ok": true,
+     "detail": "ki profit-aria: profit box is plain content (no live region needed)"
+    },
+    {
+     "step": "help-button",
+     "ok": true,
+     "detail": "ki help-button: \"Hear this page\" must be present on My costs"
+    },
+    {
+     "step": "prices-profit-maize",
+     "ok": true,
+     "detail": "ki prices-profit-maize: the maize crop price screen must show money in 1,200, money out 2,500, difference -1,300 over 10 days ago to today; got {\"text\":\"Mbembe Mbeca itũmĩte KES 1,200 · Mbeca itũmĩkĩte KES 2,500 · Ũtũngĩ KES -1,300 Ihinda: kuuma 12 Des 2026 nginya 22 Des 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "prices-profit-tomato",
+     "ok": true,
+     "detail": "ki prices-profit-tomato: the tomato crop price screen must name the missing sale and show no numbers; got {\"text\":\"Nyanya Ndũrĩ na mauzo matandĩkĩte kwa Nyanya, nĩ ũndũ ũcio faida ndĩngĩoneka.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"Ndũrĩ na mauzo matandĩkĩte kwa Nyanya, nĩ ũndũ ũcio faida ndĩngĩoneka.\"}"
+    },
+    {
+     "step": "sheet-open",
+     "ok": true,
+     "detail": "ki sheet-open: Delete must open a confirm sheet naming type, crop, amount and date with \"Keep cost\" focused first; got {\"activeId\":\"costDeleteCancel\",\"body\":\"Hũra Usafiri kĩa Nyanya, KES 4,000, mũthenya 22 Nov 2026? Gĩkĩ gĩtingĩhũrĩka.\",\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":118,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":83}],\"fits\":true,\"stored\":2}"
+    },
+    {
+     "step": "sheet-targets",
+     "ok": true,
+     "detail": "ki sheet-targets: the delete sheet must fit the 320 px window with 48 px buttons; got {\"fits\":true,\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":118,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":83}]}"
+    },
+    {
+     "step": "escape-returns-focus",
+     "ok": true,
+     "detail": "ki escape-returns-focus: Escape must close the sheet, delete nothing and return focus to the Delete button that opened it; got {\"hidden\":true,\"activeDelete\":\"c-23245f91-3a7c-4632-9d9b-70bea353e0e3\",\"stored\":2}"
+    },
+    {
+     "step": "close-returns-focus",
+     "ok": true,
+     "detail": "ki close-returns-focus: Close must close the sheet and return focus to its opener; got {\"hidden\":true,\"activeDelete\":\"c-23245f91-3a7c-4632-9d9b-70bea353e0e3\"}"
+    },
+    {
+     "step": "confirm-delete",
+     "ok": true,
+     "detail": "ki confirm-delete: confirming must delete only the tomato cost, leave one row and announce \"Cost deleted\"; got {\"stored\":1,\"rows\":1,\"status\":\"Kĩharagia kĩhũrĩtwo\"}"
+    },
+    {
+     "step": "after-delete-totals",
+     "ok": true,
+     "detail": "ki after-delete-totals: after deleting the tomato cost, totals must fall to 1 cost / 2,500 KES and tomato must go back to both-missing; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Mĩthenya 30 mĩthiru Ciamururu: KES 2,500 Kĩharagia 1\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Ihinda rĩothe Ciamururu: KES 2,500 Kĩharagia 1\"},\"tomato\":{\"text\":\"Nyanya Ndũrĩ na mauzo kana kĩharagia kwa Nyanya.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"Ndũrĩ na mauzo kana kĩharagia kwa Nyanya.\"}}"
+    },
+    {
+     "step": "empty-again",
+     "ok": true,
+     "detail": "ki empty-again: deleting the last cost must bring back the plain empty state on My costs and Home and show no 0 total; got {\"rows\":0,\"summary\":\"Ndũrĩ na mbeca cia kuharagia ithandĩkĩte. Ongerera kĩharagia gĩaku kĩa mbere nĩguo ũone ciamururu. Gĩtĩkuoneka o na kĩmwe hatarĩ kĩandĩkĩte.\",\"home\":\"Ndũrĩ na mbeca cia kuharagia ithandĩkĩte.\"}"
+    },
+    {
+     "step": "prices-empty-after",
+     "ok": true,
+     "detail": "ki prices-empty-after: with no costs left, the Prices maize block (sale, no cost) must go back to only the missing-cost sentence with no numbers, and tomato (nothing recorded) must show no profit element; got {\"maize\":{\"text\":\"Mbembe Ndũrĩ na kĩharagia kĩandĩkĩte kwa Mbembe, nĩ ũndũ ũcio faida ndĩngĩoneka.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"Ndũrĩ na kĩharagia kĩandĩkĩte kwa Mbembe, nĩ ũndũ ũcio faida ndĩngĩoneka.\"}}"
+    }
+   ],
+   "flow": {
+    "dateMonths": [
+     "Jan",
+     "Feb",
+     "Mac",
+     "Apr",
+     "Mei",
+     "Jun",
+     "Jul",
+     "Ago",
+     "Sep",
+     "Okt",
+     "Nov",
+     "Des"
+    ],
+    "home": {
+     "text": "Ndũrĩ na mbeca cia kuharagia ithandĩkĩte.",
+     "btn": true,
+     "goto": "costs",
+     "tabs": 6,
+     "costsTab": false,
+     "textSize": "xlarge"
+    },
+    "opened": {
+     "view": true,
+     "home": true,
+     "title": "\n        \n          \n        \n        Mbeca cia kuharagia\n      ",
+     "active": "costsHeading"
+    },
+    "empty": {
+     "summary": "Ndũrĩ na mbeca cia kuharagia ithandĩkĩte. Ongerera kĩharagia gĩaku kĩa mbere nĩguo ũone ciamururu. Gĩtĩkuoneka o na kĩmwe hatarĩ kĩandĩkĩte.",
+     "list": "Ndũrĩ na mbeca cia kuharagia ithandĩkĩte. Ongerera kĩharagia gĩaku kĩa mbere nĩguo ũone ciamururu. Gĩtĩkuoneka o na kĩmwe hatarĩ kĩandĩkĩte. Ongerera kĩharagia gĩaku kĩa mbere",
+     "rows": 0,
+     "recentNone": false,
+     "recent": null,
+     "all": null
+    },
+    "walk1": 26,
+    "pricesBefore": {
+     "maize": {
+      "text": "Mbembe Ndũrĩ na kĩharagia kĩandĩkĩte kwa Mbembe, nĩ ũndũ ũcio faida ndĩngĩoneka.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "Ndũrĩ na kĩharagia kĩandĩkĩte kwa Mbembe, nĩ ũndũ ũcio faida ndĩngĩoneka."
+     }
+    },
+    "first": {
+     "stored": [
+      {
+       "id": "c-509bf861-a301-4460-a7cc-934e483213c9",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970806172
+      }
+     ],
+     "status": "Kĩharagia kĩigĩtĩwe",
+     "summary": "Mĩthenya 30 mĩthiru Ciamururu: KES 2,500 Kĩharagia 1 Ihinda rĩothe Ciamururu: KES 2,500 Kĩharagia 1"
+    },
+    "second": {
+     "stored": [
+      {
+       "id": "c-509bf861-a301-4460-a7cc-934e483213c9",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970806172
+      },
+      {
+       "id": "c-23245f91-3a7c-4632-9d9b-70bea353e0e3",
+       "crop": "tomato",
+       "type": "transport",
+       "amount": 4000,
+       "date": "2026-11-22",
+       "at": 1797970806306
+      }
+     ],
+     "summary": "Mĩthenya 30 mĩthiru Ciamururu: KES 2,500 Kĩharagia 1 Ihinda rĩothe Ciamururu: KES 6,500 Iharagia 2",
+     "rows": [
+      {
+       "id": "c-509bf861-a301-4460-a7cc-934e483213c9",
+       "text": "Wĩiyari (KES) 2,500 Mũmera Mbembe Mũthemba wa kĩharagia Wĩra Mũthenya 22 Des 2026 Hũra"
+      },
+      {
+       "id": "c-23245f91-3a7c-4632-9d9b-70bea353e0e3",
+       "text": "Wĩiyari (KES) 4,000 Mũmera Nyanya Mũthemba wa kĩharagia Usafiri Mũthenya 22 Nov 2026 Hũra"
+      }
+     ]
+    },
+    "walk2": 27,
+    "pricesAfter": {
+     "maize": {
+      "text": "Mbembe Mbeca itũmĩte KES 1,200 · Mbeca itũmĩkĩte KES 2,500 · Ũtũngĩ KES -1,300 Ihinda: kuuma 12 Des 2026 nginya 22 Des 2026",
+      "in": "1200",
+      "out": "2500",
+      "diff": "-1300",
+      "from": "2026-12-12",
+      "to": "2026-12-22",
+      "missing": null,
+      "missingText": ""
+     },
+     "tomato": {
+      "text": "Nyanya Ndũrĩ na mauzo matandĩkĩte kwa Nyanya, nĩ ũndũ ũcio faida ndĩngĩoneka.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "sale",
+      "missingText": "Ndũrĩ na mauzo matandĩkĩte kwa Nyanya, nĩ ũndũ ũcio faida ndĩngĩoneka."
+     }
+    },
+    "sheet": {
+     "activeId": "costDeleteCancel",
+     "body": "Hũra Usafiri kĩa Nyanya, KES 4,000, mũthenya 22 Nov 2026? Gĩkĩ gĩtingĩhũrĩka.",
+     "buttons": [
+      {
+       "id": "costDeleteClose",
+       "w": 118,
+       "h": 48
+      },
+      {
+       "id": "costDeleteCancel",
+       "w": 288,
+       "h": 54
+      },
+      {
+       "id": "costDeleteConfirm",
+       "w": 288,
+       "h": 83
+      }
+     ],
+     "fits": true,
+     "stored": 2
+    },
+    "esc": {
+     "hidden": true,
+     "activeDelete": "c-23245f91-3a7c-4632-9d9b-70bea353e0e3",
+     "stored": 2
+    },
+    "deletedOne": {
+     "stored": 1,
+     "rows": 1,
+     "status": "Kĩharagia kĩhũrĩtwo",
+     "summary": "Mĩthenya 30 mĩthiru Ciamururu: KES 2,500 Kĩharagia 1 Ihinda rĩothe Ciamururu: KES 2,500 Kĩharagia 1",
+     "profit": {
+      "maize": {
+       "text": "Mbembe Mbeca itũmĩte KES 1,200 · Mbeca itũmĩkĩte KES 2,500 · Ũtũngĩ KES -1,300 Ihinda: kuuma 12 Des 2026 nginya 22 Des 2026",
+       "in": "1200",
+       "out": "2500",
+       "diff": "-1300",
+       "from": "2026-12-12",
+       "to": "2026-12-22",
+       "missing": null,
+       "missingText": ""
+      },
+      "tomato": {
+       "text": "Nyanya Ndũrĩ na mauzo kana kĩharagia kwa Nyanya.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "Ndũrĩ na mauzo kana kĩharagia kwa Nyanya."
+      }
+     }
+    },
+    "deletedAll": {
+     "stored": 0,
+     "rows": 0,
+     "summary": "Ndũrĩ na mbeca cia kuharagia ithandĩkĩte. Ongerera kĩharagia gĩaku kĩa mbere nĩguo ũone ciamururu. Gĩtĩkuoneka o na kĩmwe hatarĩ kĩandĩkĩte.",
+     "home": "Ndũrĩ na mbeca cia kuharagia ithandĩkĩte.",
+     "profit": {
+      "maize": {
+       "text": "Mbembe Ndũrĩ na kĩharagia kĩandĩkĩte kwa Mbembe, nĩ ũndũ ũcio faida ndĩngĩoneka.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "cost",
+       "missingText": "Ndũrĩ na kĩharagia kĩandĩkĩte kwa Mbembe, nĩ ũndũ ũcio faida ndĩngĩoneka."
+      },
+      "tomato": {
+       "text": "Nyanya Ndũrĩ na mauzo kana kĩharagia kwa Nyanya.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "Ndũrĩ na mauzo kana kĩharagia kwa Nyanya."
+      }
+     }
+    },
+    "pricesAfterAll": {
+     "maize": {
+      "text": "Mbembe Ndũrĩ na kĩharagia kĩandĩkĩte kwa Mbembe, nĩ ũndũ ũcio faida ndĩngĩoneka.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "Ndũrĩ na kĩharagia kĩandĩkĩte kwa Mbembe, nĩ ũndũ ũcio faida ndĩngĩoneka."
+     }
+    }
+   },
+   "pairs": [
+    {
+     "key": "#3f5245|#f6f1e4|N",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#f6f1e4",
+     "ratio": 7.44,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Ihirĩ njerũ mbere. Thĩinĩ wa"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#17603a|L",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#17603a",
+     "ratio": 7.58,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mbembe",
+      "Mbeu",
+      "Nyanya"
+     ],
+     "count": 14,
+     "pass": true
+    },
+    {
+     "key": "#6b4200|#fff1d6|N",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#6b4200",
+     "bg": "#fff1d6",
+     "ratio": 7.82,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Rasimu",
+      "Draft language. It may conta"
+     ],
+     "count": 8,
+     "pass": true
+    },
+    {
+     "key": "#3f5245|#ffffff|N",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#ffffff",
+     "ratio": 8.39,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Ĩĩonekaga gũkĩrĩ na mauzo na"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#14532d|L",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#14532d",
+     "ratio": 8.62,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mavuno"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#2f4236|#f6f1e4|L",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#2f4236",
+     "bg": "#f6f1e4",
+     "ratio": 9.53,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Andika ũrĩa ũharagia mahindi"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#fffdf7|N",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#35483b",
+     "bg": "#fffdf7",
+     "ratio": 9.64,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Mũcii",
+      "Mavuno"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|L",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ndũrĩ na mbeca cia kuharagia"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|N",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Ongerera kĩharagia gĩaku kĩa"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#104425|N",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#104425",
+     "ratio": 10.58,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Gĩkũyũ",
+      "Aa"
+     ],
+     "count": 12,
+     "pass": true
+    },
+    {
+     "key": "#0f3d24|#ffffff|L",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#0f3d24",
+     "bg": "#ffffff",
+     "ratio": 12.26,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Rora ũhoro wa rasimu / Read ",
+      "Thikĩrĩria ukurasa ũyũ"
+     ],
+     "count": 14,
+     "pass": true
+    },
+    {
+     "key": "#3d2a05|#fff1d6|L",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#3d2a05",
+     "bg": "#fff1d6",
+     "ratio": 12.28,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Rũthiomi rũũ nĩ rasimu: ciug"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#f6f1e4|L",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#f6f1e4",
+     "ratio": 13.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mbeca cia kuharagia",
+      "Iharagia ithandĩkĩte"
+     ],
+     "count": 8,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fff4dd|L",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fff4dd",
+     "ratio": 13.54,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ndũrĩ na kĩharagia kĩandĩkĩt",
+      "Ndũrĩ na mauzo kana kĩharagi",
+      "Ndũrĩ na mauzo matandĩkĩte k"
+     ],
+     "count": 6,
+     "pass": true
+    },
+    {
+     "key": "#1c2f23|#ffffff|L",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#1c2f23",
+     "bg": "#ffffff",
+     "ratio": 14.19,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mũmera",
+      "Nyanya",
+      "Mbembe"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#ffffff|L",
+     "where": [
+      "ki costs-empty",
+      "ki costs-error",
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#ffffff",
+     "ratio": 14.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ciamururu cia kuharagia",
+      "Ongerera kĩharagia",
+      "Ciamururu: KES 2,500"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#8e1616|#fdecec|L",
+     "where": [
+      "ki costs-error"
+     ],
+     "fg": "#8e1616",
+     "bg": "#fdecec",
+     "ratio": 8.08,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Andika mũthenya mũrũngaru. N"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#eaf3e7|L",
+     "where": [
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#eaf3e7",
+     "ratio": 8.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ihinda: kuuma 12 Des 2026 ng"
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#14532d|#ffffff|L",
+     "where": [
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#14532d",
+     "bg": "#ffffff",
+     "ratio": 9.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "2,500",
+      "4,000"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#ffffff|L",
+     "where": [
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#ffffff",
+     "ratio": 9.99,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mĩthenya 30 mĩthiru",
+      "Kĩharagia 1"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#7c1a1a|#ffffff|L",
+     "where": [
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#7c1a1a",
+     "bg": "#ffffff",
+     "ratio": 10.4,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Hũra"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#eaf3e7|L",
+     "where": [
+      "ki costs-filled",
+      "ki costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#eaf3e7",
+     "ratio": 13,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mbeca itũmĩte KES 1,200 · Mb"
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#0b4f2b|#e4f4e6|L",
+     "where": [
+      "ki costs-delete"
+     ],
+     "fg": "#0b4f2b",
+     "bg": "#e4f4e6",
+     "ratio": 8.48,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Kĩharagia kĩigĩtĩwe"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#8a1c12|L",
+     "where": [
+      "ki costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#8a1c12",
+     "ratio": 9.31,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ĩĩ, hũra kĩharagia"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fffdf6|L",
+     "where": [
+      "ki costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fffdf6",
+     "ratio": 14.52,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Hũra kĩharagia gĩkĩ?",
+      "Hũra Usafiri kĩa Nyanya, KES"
+     ],
+     "count": 2,
+     "pass": true
+    }
+   ],
+   "screens": {
+    "mobile": 4,
+    "desktop": 0
+   },
+   "walks": [
+    {
+     "label": "ki costs-empty",
+     "count": 26
+    },
+    {
+     "label": "ki costs-filled",
+     "count": 27
+    }
+   ],
+   "focusBad": [],
+   "orderBad": [],
+   "headings": [],
+   "imgs": [],
+   "labels": [],
+   "names": [],
+   "overflow": [],
+   "errors": [],
+   "shots": [
+    "costs-empty-ki.jpg",
+    "costs-filled-ki.jpg",
+    "costs-delete-ki.jpg"
+   ]
+  },
+  "luo": {
+   "steps": [
+    {
+     "step": "home-card",
+     "ok": true,
+     "detail": "luo home-card: Home must have a My costs card with \"No costs recorded yet\" and the button must open costs (tab bar stays 6 tabs, no costs tab); got {\"text\":\"Pod onge kwandrua mondiki.\",\"btn\":true,\"goto\":\"costs\",\"tabs\":6,\"costsTab\":false,\"textSize\":\"xlarge\"}"
+    },
+    {
+     "step": "open-from-home",
+     "ok": true,
+     "detail": "luo open-from-home: clicking the Home My costs button must show #view-costs and hide Home; got {\"view\":true,\"home\":true,\"title\":\"\\n        \\n          \\n        \\n        Kwandrua maga\\n      \",\"active\":\"costsHeading\"}"
+    },
+    {
+     "step": "empty-state",
+     "ok": true,
+     "detail": "luo empty-state: empty My costs must say nothing is recorded yet, show no 0 total and have no rows; got {\"rows\":0,\"summary\":\"Pod onge kwandrua mondiki. Med kwandrua mokwongo mondo ine kajwenge. Onge gima nyisore kapo pod ok indiko achiel.\",\"html\":\"<div class=\\\"empty costs-empty\\\"><p class=\\\"empty-title\\\">Pod onge kwandrua mondiki.</p><p>Med kwandrua mokwongo mondo ine kajwenge. Onge gima nyisore kapo pod ok indiko achiel.</p></div>\"}"
+    },
+    {
+     "step": "empty-targets",
+     "ok": true,
+     "detail": "luo empty-targets: every My costs control must be at least 48 px tall with no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "bad-amount",
+     "ok": true,
+     "detail": "luo bad-amount: an amount of \"abc\" must show the amount message, save nothing and announce nothing; got {\"err\":{\"hidden\":false,\"text\":\"Ndik pesa mang'eny ei KES chakre 1 nyaka 1,000,000.\"},\"stored\":0,\"status\":\"\"}"
+    },
+    {
+     "step": "future-date",
+     "ok": true,
+     "detail": "luo future-date: a date later than today must show the date message and save nothing; got {\"err\":{\"hidden\":false,\"text\":\"Ndik chieng' maber. Ok nyal bedo chieng' mabiro.\"},\"stored\":0}"
+    },
+    {
+     "step": "prices-missing-cost",
+     "ok": true,
+     "detail": "luo prices-missing-cost: on Prices, maize (sale, no cost) must show only the missing-cost sentence and tomato (neither side) must show nothing; got {\"maize\":{\"text\":\"Oduma Pod onge kwandrua mondiki kuom Oduma, omiyo faida ok nyal nyisore.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"Pod onge kwandrua mondiki kuom Oduma, omiyo faida ok nyal nyisore.\"}}"
+    },
+    {
+     "step": "add-saved",
+     "ok": true,
+     "detail": "luo add-saved: saving maize labour 2,500 KES today must store one exact record under mavuno.v1.costs and announce \"Cost saved\"; got {\"stored\":[{\"id\":\"c-76d82da2-eb86-4d71-b546-5d83b0385922\",\"crop\":\"maize\",\"type\":\"labour\",\"amount\":2500,\"date\":\"2026-12-22\",\"at\":1797970808806}],\"status\":\"Kwandrua okane\",\"hidden\":false}"
+    },
+    {
+     "step": "home-summary",
+     "ok": true,
+     "detail": "luo home-summary: Home must show the all-time costs total of 2,500 KES; got \"Kwandrua mar kinde duto: KES 2,500\""
+    },
+    {
+     "step": "totals-one",
+     "ok": true,
+     "detail": "luo totals-one: with one recent cost, Last 30 days and All time must both be 1 cost, 2,500 KES; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Odhiemba 30 mokalo Kajwenge: KES 2,500 Kwandrua 1\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Kinde duto Kajwenge: KES 2,500 Kwandrua 1\"},\"text\":\"Odhiemba 30 mokalo Kajwenge: KES 2,500 Kwandrua 1 Kinde duto Kajwenge: KES 2,500 Kwandrua 1\"}"
+    },
+    {
+     "step": "row-one",
+     "ok": true,
+     "detail": "luo row-one: the saved row must show amount, crop, type and date; got [{\"id\":\"c-76d82da2-eb86-4d71-b546-5d83b0385922\",\"text\":\"Pesa (KES) 2,500 Cham Oduma Lok kwandrua Tich Chieng' 22 Des 2026 Keth\"}]"
+    },
+    {
+     "step": "profit-both",
+     "ok": true,
+     "detail": "luo profit-both: maize (sale 1,200 ago(10) + cost 2,500 today) must show money in 1,200, money out 2,500, difference -1,300 over the real period; got {\"text\":\"Oduma Pesa mokel KES 1,200 · Pesa mowuok KES 2,500 · Diferens KES -1,300 Kinde: chakre 12 Des 2026 nyaka 22 Des 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "profit-none-tomato",
+     "ok": true,
+     "detail": "luo profit-none-tomato: tomato (no sale, no cost) must show only the plain both-missing sentence; got {\"text\":\"Nyanya Pod onge ohala kata kwandrua kuom Nyanya.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"Pod onge ohala kata kwandrua kuom Nyanya.\"}"
+    },
+    {
+     "step": "status-polite",
+     "ok": true,
+     "detail": "luo status-polite: the saved announcement must sit in a polite live region (#costsStatus role=status aria-live=polite)"
+    },
+    {
+     "step": "add-older",
+     "ok": true,
+     "detail": "luo add-older: saving a tomato transport cost of 4,000 KES dated 30 days ago must store a second record; got {\"id\":\"c-11c03b20-63dd-455f-a563-6380ded51a72\",\"crop\":\"tomato\",\"type\":\"transport\",\"amount\":4000,\"date\":\"2026-11-22\",\"at\":1797970808939}"
+    },
+    {
+     "step": "boundary-totals",
+     "ok": true,
+     "detail": "luo boundary-totals: Last 30 days must count only today's cost (1 cost, 2,500 KES) and All time both costs (6,500 KES) when the second cost is 30 days old; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Odhiemba 30 mokalo Kajwenge: KES 2,500 Kwandrua 1\"},\"all\":{\"count\":2,\"amount\":\"6500\",\"text\":\"Kinde duto Kajwenge: KES 6,500 Kwandrua 2\"},\"text\":\"Odhiemba 30 mokalo Kajwenge: KES 2,500 Kwandrua 1 Kinde duto Kajwenge: KES 6,500 Kwandrua 2\"}"
+    },
+    {
+     "step": "newest-first",
+     "ok": true,
+     "detail": "luo newest-first: the cost list must show newest first (today's maize cost above the 30-day-old tomato cost); got [\"c-76d82da2-eb86-4d71-b546-5d83b0385922\",\"c-11c03b20-63dd-455f-a563-6380ded51a72\"]"
+    },
+    {
+     "step": "delete-labels",
+     "ok": true,
+     "detail": "luo delete-labels: every row needs a labelled Delete button, all controls at least 48 px tall, no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "profit-missing-sale",
+     "ok": true,
+     "detail": "luo profit-missing-sale: tomato (cost only) must show only the missing-sale sentence, maize must keep its full profit line; got {\"text\":\"Nyanya Pod onge ohala mondiki kuom Nyanya, omiyo faida ok nyal nyisore.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"Pod onge ohala mondiki kuom Nyanya, omiyo faida ok nyal nyisore.\"}"
+    },
+    {
+     "step": "profit-aria",
+     "ok": true,
+     "detail": "luo profit-aria: profit box is plain content (no live region needed)"
+    },
+    {
+     "step": "help-button",
+     "ok": true,
+     "detail": "luo help-button: \"Hear this page\" must be present on My costs"
+    },
+    {
+     "step": "prices-profit-maize",
+     "ok": true,
+     "detail": "luo prices-profit-maize: the maize crop price screen must show money in 1,200, money out 2,500, difference -1,300 over 10 days ago to today; got {\"text\":\"Oduma Pesa mokel KES 1,200 · Pesa mowuok KES 2,500 · Diferens KES -1,300 Kinde: chakre 12 Des 2026 nyaka 22 Des 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "prices-profit-tomato",
+     "ok": true,
+     "detail": "luo prices-profit-tomato: the tomato crop price screen must name the missing sale and show no numbers; got {\"text\":\"Nyanya Pod onge ohala mondiki kuom Nyanya, omiyo faida ok nyal nyisore.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"Pod onge ohala mondiki kuom Nyanya, omiyo faida ok nyal nyisore.\"}"
+    },
+    {
+     "step": "sheet-open",
+     "ok": true,
+     "detail": "luo sheet-open: Delete must open a confirm sheet naming type, crop, amount and date with \"Keep cost\" focused first; got {\"activeId\":\"costDeleteCancel\",\"body\":\"Keth Usafiri kuom Nyanya, KES 4,000, chieng' 22 Nov 2026? Ma ok nyal gwedhe kendo.\",\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":93,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":54}],\"fits\":true,\"stored\":2}"
+    },
+    {
+     "step": "sheet-targets",
+     "ok": true,
+     "detail": "luo sheet-targets: the delete sheet must fit the 320 px window with 48 px buttons; got {\"fits\":true,\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":93,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":54}]}"
+    },
+    {
+     "step": "escape-returns-focus",
+     "ok": true,
+     "detail": "luo escape-returns-focus: Escape must close the sheet, delete nothing and return focus to the Delete button that opened it; got {\"hidden\":true,\"activeDelete\":\"c-11c03b20-63dd-455f-a563-6380ded51a72\",\"stored\":2}"
+    },
+    {
+     "step": "close-returns-focus",
+     "ok": true,
+     "detail": "luo close-returns-focus: Close must close the sheet and return focus to its opener; got {\"hidden\":true,\"activeDelete\":\"c-11c03b20-63dd-455f-a563-6380ded51a72\"}"
+    },
+    {
+     "step": "confirm-delete",
+     "ok": true,
+     "detail": "luo confirm-delete: confirming must delete only the tomato cost, leave one row and announce \"Cost deleted\"; got {\"stored\":1,\"rows\":1,\"status\":\"Kwandrua oyaki\"}"
+    },
+    {
+     "step": "after-delete-totals",
+     "ok": true,
+     "detail": "luo after-delete-totals: after deleting the tomato cost, totals must fall to 1 cost / 2,500 KES and tomato must go back to both-missing; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Odhiemba 30 mokalo Kajwenge: KES 2,500 Kwandrua 1\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Kinde duto Kajwenge: KES 2,500 Kwandrua 1\"},\"tomato\":{\"text\":\"Nyanya Pod onge ohala kata kwandrua kuom Nyanya.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"Pod onge ohala kata kwandrua kuom Nyanya.\"}}"
+    },
+    {
+     "step": "empty-again",
+     "ok": true,
+     "detail": "luo empty-again: deleting the last cost must bring back the plain empty state on My costs and Home and show no 0 total; got {\"rows\":0,\"summary\":\"Pod onge kwandrua mondiki. Med kwandrua mokwongo mondo ine kajwenge. Onge gima nyisore kapo pod ok indiko achiel.\",\"home\":\"Pod onge kwandrua mondiki.\"}"
+    },
+    {
+     "step": "prices-empty-after",
+     "ok": true,
+     "detail": "luo prices-empty-after: with no costs left, the Prices maize block (sale, no cost) must go back to only the missing-cost sentence with no numbers, and tomato (nothing recorded) must show no profit element; got {\"maize\":{\"text\":\"Oduma Pod onge kwandrua mondiki kuom Oduma, omiyo faida ok nyal nyisore.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"Pod onge kwandrua mondiki kuom Oduma, omiyo faida ok nyal nyisore.\"}}"
+    }
+   ],
+   "flow": {
+    "dateMonths": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "Mei",
+     "Jun",
+     "Jul",
+     "Ago",
+     "Sep",
+     "Okt",
+     "Nov",
+     "Des"
+    ],
+    "home": {
+     "text": "Pod onge kwandrua mondiki.",
+     "btn": true,
+     "goto": "costs",
+     "tabs": 6,
+     "costsTab": false,
+     "textSize": "xlarge"
+    },
+    "opened": {
+     "view": true,
+     "home": true,
+     "title": "\n        \n          \n        \n        Kwandrua maga\n      ",
+     "active": "costsHeading"
+    },
+    "empty": {
+     "summary": "Pod onge kwandrua mondiki. Med kwandrua mokwongo mondo ine kajwenge. Onge gima nyisore kapo pod ok indiko achiel.",
+     "list": "Pod onge kwandrua mondiki. Med kwandrua mokwongo mondo ine kajwenge. Onge gima nyisore kapo pod ok indiko achiel. Med kwandrua mokwongo",
+     "rows": 0,
+     "recentNone": false,
+     "recent": null,
+     "all": null
+    },
+    "walk1": 26,
+    "pricesBefore": {
+     "maize": {
+      "text": "Oduma Pod onge kwandrua mondiki kuom Oduma, omiyo faida ok nyal nyisore.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "Pod onge kwandrua mondiki kuom Oduma, omiyo faida ok nyal nyisore."
+     }
+    },
+    "first": {
+     "stored": [
+      {
+       "id": "c-76d82da2-eb86-4d71-b546-5d83b0385922",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970808806
+      }
+     ],
+     "status": "Kwandrua okane",
+     "summary": "Odhiemba 30 mokalo Kajwenge: KES 2,500 Kwandrua 1 Kinde duto Kajwenge: KES 2,500 Kwandrua 1"
+    },
+    "second": {
+     "stored": [
+      {
+       "id": "c-76d82da2-eb86-4d71-b546-5d83b0385922",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970808806
+      },
+      {
+       "id": "c-11c03b20-63dd-455f-a563-6380ded51a72",
+       "crop": "tomato",
+       "type": "transport",
+       "amount": 4000,
+       "date": "2026-11-22",
+       "at": 1797970808939
+      }
+     ],
+     "summary": "Odhiemba 30 mokalo Kajwenge: KES 2,500 Kwandrua 1 Kinde duto Kajwenge: KES 6,500 Kwandrua 2",
+     "rows": [
+      {
+       "id": "c-76d82da2-eb86-4d71-b546-5d83b0385922",
+       "text": "Pesa (KES) 2,500 Cham Oduma Lok kwandrua Tich Chieng' 22 Des 2026 Keth"
+      },
+      {
+       "id": "c-11c03b20-63dd-455f-a563-6380ded51a72",
+       "text": "Pesa (KES) 4,000 Cham Nyanya Lok kwandrua Usafiri Chieng' 22 Nov 2026 Keth"
+      }
+     ]
+    },
+    "walk2": 27,
+    "pricesAfter": {
+     "maize": {
+      "text": "Oduma Pesa mokel KES 1,200 · Pesa mowuok KES 2,500 · Diferens KES -1,300 Kinde: chakre 12 Des 2026 nyaka 22 Des 2026",
+      "in": "1200",
+      "out": "2500",
+      "diff": "-1300",
+      "from": "2026-12-12",
+      "to": "2026-12-22",
+      "missing": null,
+      "missingText": ""
+     },
+     "tomato": {
+      "text": "Nyanya Pod onge ohala mondiki kuom Nyanya, omiyo faida ok nyal nyisore.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "sale",
+      "missingText": "Pod onge ohala mondiki kuom Nyanya, omiyo faida ok nyal nyisore."
+     }
+    },
+    "sheet": {
+     "activeId": "costDeleteCancel",
+     "body": "Keth Usafiri kuom Nyanya, KES 4,000, chieng' 22 Nov 2026? Ma ok nyal gwedhe kendo.",
+     "buttons": [
+      {
+       "id": "costDeleteClose",
+       "w": 93,
+       "h": 48
+      },
+      {
+       "id": "costDeleteCancel",
+       "w": 288,
+       "h": 54
+      },
+      {
+       "id": "costDeleteConfirm",
+       "w": 288,
+       "h": 54
+      }
+     ],
+     "fits": true,
+     "stored": 2
+    },
+    "esc": {
+     "hidden": true,
+     "activeDelete": "c-11c03b20-63dd-455f-a563-6380ded51a72",
+     "stored": 2
+    },
+    "deletedOne": {
+     "stored": 1,
+     "rows": 1,
+     "status": "Kwandrua oyaki",
+     "summary": "Odhiemba 30 mokalo Kajwenge: KES 2,500 Kwandrua 1 Kinde duto Kajwenge: KES 2,500 Kwandrua 1",
+     "profit": {
+      "maize": {
+       "text": "Oduma Pesa mokel KES 1,200 · Pesa mowuok KES 2,500 · Diferens KES -1,300 Kinde: chakre 12 Des 2026 nyaka 22 Des 2026",
+       "in": "1200",
+       "out": "2500",
+       "diff": "-1300",
+       "from": "2026-12-12",
+       "to": "2026-12-22",
+       "missing": null,
+       "missingText": ""
+      },
+      "tomato": {
+       "text": "Nyanya Pod onge ohala kata kwandrua kuom Nyanya.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "Pod onge ohala kata kwandrua kuom Nyanya."
+      }
+     }
+    },
+    "deletedAll": {
+     "stored": 0,
+     "rows": 0,
+     "summary": "Pod onge kwandrua mondiki. Med kwandrua mokwongo mondo ine kajwenge. Onge gima nyisore kapo pod ok indiko achiel.",
+     "home": "Pod onge kwandrua mondiki.",
+     "profit": {
+      "maize": {
+       "text": "Oduma Pod onge kwandrua mondiki kuom Oduma, omiyo faida ok nyal nyisore.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "cost",
+       "missingText": "Pod onge kwandrua mondiki kuom Oduma, omiyo faida ok nyal nyisore."
+      },
+      "tomato": {
+       "text": "Nyanya Pod onge ohala kata kwandrua kuom Nyanya.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "Pod onge ohala kata kwandrua kuom Nyanya."
+      }
+     }
+    },
+    "pricesAfterAll": {
+     "maize": {
+      "text": "Oduma Pod onge kwandrua mondiki kuom Oduma, omiyo faida ok nyal nyisore.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "Pod onge kwandrua mondiki kuom Oduma, omiyo faida ok nyal nyisore."
+     }
+    }
+   },
+   "pairs": [
+    {
+     "key": "#3f5245|#f6f1e4|N",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#f6f1e4",
+     "ratio": 7.44,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Mabiro mokwongo. E simu ni k"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#17603a|L",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#17603a",
+     "ratio": 7.58,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Oduma",
+      "Kodhi",
+      "Nyanya"
+     ],
+     "count": 14,
+     "pass": true
+    },
+    {
+     "key": "#6b4200|#fff1d6|N",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#6b4200",
+     "bg": "#fff1d6",
+     "ratio": 7.82,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Ranyisi",
+      "Draft language. It may conta"
+     ],
+     "count": 8,
+     "pass": true
+    },
+    {
+     "key": "#3f5245|#ffffff|N",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#ffffff",
+     "ratio": 8.39,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Nyisore kende ka simu ni nig"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#14532d|L",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#14532d",
+     "ratio": 8.62,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mavuno"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#2f4236|#f6f1e4|L",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#2f4236",
+     "bg": "#f6f1e4",
+     "ratio": 9.53,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ndik gima itiyo kuom abirimi"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#fffdf7|N",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#35483b",
+     "bg": "#fffdf7",
+     "ratio": 9.64,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Ot",
+      "Mavuno"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|L",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Pod onge kwandrua mondiki."
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|N",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Med kwandrua mokwongo mondo "
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#104425|N",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#104425",
+     "ratio": 10.58,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Dholuo",
+      "Aa"
+     ],
+     "count": 12,
+     "pass": true
+    },
+    {
+     "key": "#0f3d24|#ffffff|L",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#0f3d24",
+     "bg": "#ffffff",
+     "ratio": 12.26,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ne wach ranyisi / Read the d",
+      "Winj ukurasa ma"
+     ],
+     "count": 14,
+     "pass": true
+    },
+    {
+     "key": "#3d2a05|#fff1d6|L",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#3d2a05",
+     "bg": "#fff1d6",
+     "ratio": 12.28,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Dhok ma en ranyisi: weche mo"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#f6f1e4|L",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#f6f1e4",
+     "ratio": 13.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Kwandrua maga",
+      "Kwandrua mokane"
+     ],
+     "count": 8,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fff4dd|L",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fff4dd",
+     "ratio": 13.54,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Pod onge kwandrua mondiki ku",
+      "Pod onge ohala kata kwandrua",
+      "Pod onge ohala mondiki kuom "
+     ],
+     "count": 6,
+     "pass": true
+    },
+    {
+     "key": "#1c2f23|#ffffff|L",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#1c2f23",
+     "bg": "#ffffff",
+     "ratio": 14.19,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Cham",
+      "Nyanya",
+      "Oduma"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#ffffff|L",
+     "where": [
+      "luo costs-empty",
+      "luo costs-error",
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#ffffff",
+     "ratio": 14.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Kajwenge mar kwandrua",
+      "Med kwandrua",
+      "Kajwenge: KES 2,500"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#8e1616|#fdecec|L",
+     "where": [
+      "luo costs-error"
+     ],
+     "fg": "#8e1616",
+     "bg": "#fdecec",
+     "ratio": 8.08,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ndik chieng' maber. Ok nyal "
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#eaf3e7|L",
+     "where": [
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#eaf3e7",
+     "ratio": 8.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Kinde: chakre 12 Des 2026 ny"
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#14532d|#ffffff|L",
+     "where": [
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#14532d",
+     "bg": "#ffffff",
+     "ratio": 9.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "2,500",
+      "4,000"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#ffffff|L",
+     "where": [
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#ffffff",
+     "ratio": 9.99,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Odhiemba 30 mokalo",
+      "Kwandrua 1"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#7c1a1a|#ffffff|L",
+     "where": [
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#7c1a1a",
+     "bg": "#ffffff",
+     "ratio": 10.4,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Keth"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#eaf3e7|L",
+     "where": [
+      "luo costs-filled",
+      "luo costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#eaf3e7",
+     "ratio": 13,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Pesa mokel KES 1,200 · Pesa "
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#0b4f2b|#e4f4e6|L",
+     "where": [
+      "luo costs-delete"
+     ],
+     "fg": "#0b4f2b",
+     "bg": "#e4f4e6",
+     "ratio": 8.48,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Kwandrua okane"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#8a1c12|L",
+     "where": [
+      "luo costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#8a1c12",
+     "ratio": 9.31,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ee, keth kwandrua"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fffdf6|L",
+     "where": [
+      "luo costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fffdf6",
+     "ratio": 14.52,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Keth kwandrua ma?",
+      "Keth Usafiri kuom Nyanya, KE"
+     ],
+     "count": 2,
+     "pass": true
+    }
+   ],
+   "screens": {
+    "mobile": 4,
+    "desktop": 0
+   },
+   "walks": [
+    {
+     "label": "luo costs-empty",
+     "count": 26
+    },
+    {
+     "label": "luo costs-filled",
+     "count": 27
+    }
+   ],
+   "focusBad": [],
+   "orderBad": [],
+   "headings": [],
+   "imgs": [],
+   "labels": [],
+   "names": [],
+   "overflow": [],
+   "errors": [],
+   "shots": [
+    "costs-empty-luo.jpg",
+    "costs-filled-luo.jpg",
+    "costs-delete-luo.jpg"
+   ]
+  },
+  "kam": {
+   "steps": [
+    {
+     "step": "home-card",
+     "ok": true,
+     "detail": "kam home-card: Home must have a My costs card with \"No costs recorded yet\" and the button must open costs (tab bar stays 6 tabs, no costs tab); got {\"text\":\"Yi sya kũtũmĩa syandĩkĩte bado.\",\"btn\":true,\"goto\":\"costs\",\"tabs\":6,\"costsTab\":false,\"textSize\":\"xlarge\"}"
+    },
+    {
+     "step": "open-from-home",
+     "ok": true,
+     "detail": "kam open-from-home: clicking the Home My costs button must show #view-costs and hide Home; got {\"view\":true,\"home\":true,\"title\":\"\\n        \\n          \\n        \\n        Mbesa sya kũtũmĩa\\n      \",\"active\":\"costsHeading\"}"
+    },
+    {
+     "step": "empty-state",
+     "ok": true,
+     "detail": "kam empty-state: empty My costs must say nothing is recorded yet, show no 0 total and have no rows; got {\"rows\":0,\"summary\":\"Yi sya kũtũmĩa syandĩkĩte bado. Ongea kĩtũmĩo kyaku kya mbee nĩ kana ũone syũmũ. Kĩndũ kĩtyũoneka nginya ũandĩke kĩmwe.\",\"html\":\"<div class=\\\"empty costs-empty\\\"><p class=\\\"empty-title\\\">Yi sya kũtũmĩa syandĩkĩte bado.</p><p>Ongea kĩtũmĩo kyaku kya mbee nĩ kana ũone syũmũ. Kĩndũ kĩtyũoneka nginya ũandĩke kĩmwe.</p></div>\"}"
+    },
+    {
+     "step": "empty-targets",
+     "ok": true,
+     "detail": "kam empty-targets: every My costs control must be at least 48 px tall with no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "bad-amount",
+     "ok": true,
+     "detail": "kam bad-amount: an amount of \"abc\" must show the amount message, save nothing and announce nothing; got {\"err\":{\"hidden\":false,\"text\":\"Ĩandĩka ũthemu wothe kwa KES kuma 1 nginya 1,000,000.\"},\"stored\":0,\"status\":\"\"}"
+    },
+    {
+     "step": "future-date",
+     "ok": true,
+     "detail": "kam future-date: a date later than today must show the date message and save nothing; got {\"err\":{\"hidden\":false,\"text\":\"Ĩandĩka mũthenya mũlungu. Ndũngĩkala mũthenya ũũyu ũtũũku.\"},\"stored\":0}"
+    },
+    {
+     "step": "prices-missing-cost",
+     "ok": true,
+     "detail": "kam prices-missing-cost: on Prices, maize (sale, no cost) must show only the missing-cost sentence and tomato (neither side) must show nothing; got {\"maize\":{\"text\":\"Mbemba Yi kĩtũmĩo kyandĩkĩte kwa Mbemba, nũndũ ũcio faida ndĩngĩoneka.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"Yi kĩtũmĩo kyandĩkĩte kwa Mbemba, nũndũ ũcio faida ndĩngĩoneka.\"}}"
+    },
+    {
+     "step": "add-saved",
+     "ok": true,
+     "detail": "kam add-saved: saving maize labour 2,500 KES today must store one exact record under mavuno.v1.costs and announce \"Cost saved\"; got {\"stored\":[{\"id\":\"c-8180a546-a860-4065-8175-5f7a85cdb7bc\",\"crop\":\"maize\",\"type\":\"labour\",\"amount\":2500,\"date\":\"2026-12-22\",\"at\":1797970836521}],\"status\":\"Kĩtũmĩo kĩtĩĩwe\",\"hidden\":false}"
+    },
+    {
+     "step": "home-summary",
+     "ok": true,
+     "detail": "kam home-summary: Home must show the all-time costs total of 2,500 KES; got \"Mbesa sya kũtũmĩa nthĩ yothe: KES 2,500\""
+    },
+    {
+     "step": "totals-one",
+     "ok": true,
+     "detail": "kam totals-one: with one recent cost, Last 30 days and All time must both be 1 cost, 2,500 KES; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Mĩthenya 30 mĩthiru Syũmũ: KES 2,500 Kĩtũmĩo 1\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Ĩvinda yothe Syũmũ: KES 2,500 Kĩtũmĩo 1\"},\"text\":\"Mĩthenya 30 mĩthiru Syũmũ: KES 2,500 Kĩtũmĩo 1 Ĩvinda yothe Syũmũ: KES 2,500 Kĩtũmĩo 1\"}"
+    },
+    {
+     "step": "row-one",
+     "ok": true,
+     "detail": "kam row-one: the saved row must show amount, crop, type and date; got [{\"id\":\"c-8180a546-a860-4065-8175-5f7a85cdb7bc\",\"text\":\"Ũthemu (KES) 2,500 Ĩmwe Mbemba Mũthemba wa kĩtũmĩo Wĩa Mũthenya 22 Des 2026 Thambia\"}]"
+    },
+    {
+     "step": "profit-both",
+     "ok": true,
+     "detail": "kam profit-both: maize (sale 1,200 ago(10) + cost 2,500 today) must show money in 1,200, money out 2,500, difference -1,300 over the real period; got {\"text\":\"Mbemba Mbesa syaingĩĩe KES 1,200 · Mbesa syatũmĩĩwe KES 2,500 · Mũsyĩ KES -1,300 Ĩvinda: kuma 12 Des 2026 nginya 22 Des 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "profit-none-tomato",
+     "ok": true,
+     "detail": "kam profit-none-tomato: tomato (no sale, no cost) must show only the plain both-missing sentence; got {\"text\":\"Inyaanya Yi mũthambĩo kana kĩtũmĩo kwa Inyaanya bado.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"Yi mũthambĩo kana kĩtũmĩo kwa Inyaanya bado.\"}"
+    },
+    {
+     "step": "status-polite",
+     "ok": true,
+     "detail": "kam status-polite: the saved announcement must sit in a polite live region (#costsStatus role=status aria-live=polite)"
+    },
+    {
+     "step": "add-older",
+     "ok": true,
+     "detail": "kam add-older: saving a tomato transport cost of 4,000 KES dated 30 days ago must store a second record; got {\"id\":\"c-befa0732-9a72-49d3-ac76-d44bf826d571\",\"crop\":\"tomato\",\"type\":\"transport\",\"amount\":4000,\"date\":\"2026-11-22\",\"at\":1797970836820}"
+    },
+    {
+     "step": "boundary-totals",
+     "ok": true,
+     "detail": "kam boundary-totals: Last 30 days must count only today's cost (1 cost, 2,500 KES) and All time both costs (6,500 KES) when the second cost is 30 days old; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Mĩthenya 30 mĩthiru Syũmũ: KES 2,500 Kĩtũmĩo 1\"},\"all\":{\"count\":2,\"amount\":\"6500\",\"text\":\"Ĩvinda yothe Syũmũ: KES 6,500 Itũmĩo 2\"},\"text\":\"Mĩthenya 30 mĩthiru Syũmũ: KES 2,500 Kĩtũmĩo 1 Ĩvinda yothe Syũmũ: KES 6,500 Itũmĩo 2\"}"
+    },
+    {
+     "step": "newest-first",
+     "ok": true,
+     "detail": "kam newest-first: the cost list must show newest first (today's maize cost above the 30-day-old tomato cost); got [\"c-8180a546-a860-4065-8175-5f7a85cdb7bc\",\"c-befa0732-9a72-49d3-ac76-d44bf826d571\"]"
+    },
+    {
+     "step": "delete-labels",
+     "ok": true,
+     "detail": "kam delete-labels: every row needs a labelled Delete button, all controls at least 48 px tall, no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "profit-missing-sale",
+     "ok": true,
+     "detail": "kam profit-missing-sale: tomato (cost only) must show only the missing-sale sentence, maize must keep its full profit line; got {\"text\":\"Inyaanya Yi mũthambĩo wandĩkĩte kwa Inyaanya, nũndũ ũcio faida ndĩngĩoneka.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"Yi mũthambĩo wandĩkĩte kwa Inyaanya, nũndũ ũcio faida ndĩngĩoneka.\"}"
+    },
+    {
+     "step": "profit-aria",
+     "ok": true,
+     "detail": "kam profit-aria: profit box is plain content (no live region needed)"
+    },
+    {
+     "step": "help-button",
+     "ok": true,
+     "detail": "kam help-button: \"Hear this page\" must be present on My costs"
+    },
+    {
+     "step": "prices-profit-maize",
+     "ok": true,
+     "detail": "kam prices-profit-maize: the maize crop price screen must show money in 1,200, money out 2,500, difference -1,300 over 10 days ago to today; got {\"text\":\"Mbemba Mbesa syaingĩĩe KES 1,200 · Mbesa syatũmĩĩwe KES 2,500 · Mũsyĩ KES -1,300 Ĩvinda: kuma 12 Des 2026 nginya 22 Des 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "prices-profit-tomato",
+     "ok": true,
+     "detail": "kam prices-profit-tomato: the tomato crop price screen must name the missing sale and show no numbers; got {\"text\":\"Inyaanya Yi mũthambĩo wandĩkĩte kwa Inyaanya, nũndũ ũcio faida ndĩngĩoneka.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"Yi mũthambĩo wandĩkĩte kwa Inyaanya, nũndũ ũcio faida ndĩngĩoneka.\"}"
+    },
+    {
+     "step": "sheet-open",
+     "ok": true,
+     "detail": "kam sheet-open: Delete must open a confirm sheet naming type, crop, amount and date with \"Keep cost\" focused first; got {\"activeId\":\"costDeleteCancel\",\"body\":\"Thambia Usafiri kya Inyaanya, KES 4,000, mũthenya 22 Nov 2026? Kĩĩ kĩtingĩthambĩka.\",\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":118,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":83}],\"fits\":true,\"stored\":2}"
+    },
+    {
+     "step": "sheet-targets",
+     "ok": true,
+     "detail": "kam sheet-targets: the delete sheet must fit the 320 px window with 48 px buttons; got {\"fits\":true,\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":118,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":83}]}"
+    },
+    {
+     "step": "escape-returns-focus",
+     "ok": true,
+     "detail": "kam escape-returns-focus: Escape must close the sheet, delete nothing and return focus to the Delete button that opened it; got {\"hidden\":true,\"activeDelete\":\"c-befa0732-9a72-49d3-ac76-d44bf826d571\",\"stored\":2}"
+    },
+    {
+     "step": "close-returns-focus",
+     "ok": true,
+     "detail": "kam close-returns-focus: Close must close the sheet and return focus to its opener; got {\"hidden\":true,\"activeDelete\":\"c-befa0732-9a72-49d3-ac76-d44bf826d571\"}"
+    },
+    {
+     "step": "confirm-delete",
+     "ok": true,
+     "detail": "kam confirm-delete: confirming must delete only the tomato cost, leave one row and announce \"Cost deleted\"; got {\"stored\":1,\"rows\":1,\"status\":\"Kĩtũmĩo kĩthambĩwe\"}"
+    },
+    {
+     "step": "after-delete-totals",
+     "ok": true,
+     "detail": "kam after-delete-totals: after deleting the tomato cost, totals must fall to 1 cost / 2,500 KES and tomato must go back to both-missing; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Mĩthenya 30 mĩthiru Syũmũ: KES 2,500 Kĩtũmĩo 1\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Ĩvinda yothe Syũmũ: KES 2,500 Kĩtũmĩo 1\"},\"tomato\":{\"text\":\"Inyaanya Yi mũthambĩo kana kĩtũmĩo kwa Inyaanya bado.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"Yi mũthambĩo kana kĩtũmĩo kwa Inyaanya bado.\"}}"
+    },
+    {
+     "step": "empty-again",
+     "ok": true,
+     "detail": "kam empty-again: deleting the last cost must bring back the plain empty state on My costs and Home and show no 0 total; got {\"rows\":0,\"summary\":\"Yi sya kũtũmĩa syandĩkĩte bado. Ongea kĩtũmĩo kyaku kya mbee nĩ kana ũone syũmũ. Kĩndũ kĩtyũoneka nginya ũandĩke kĩmwe.\",\"home\":\"Yi sya kũtũmĩa syandĩkĩte bado.\"}"
+    },
+    {
+     "step": "prices-empty-after",
+     "ok": true,
+     "detail": "kam prices-empty-after: with no costs left, the Prices maize block (sale, no cost) must go back to only the missing-cost sentence with no numbers, and tomato (nothing recorded) must show no profit element; got {\"maize\":{\"text\":\"Mbemba Yi kĩtũmĩo kyandĩkĩte kwa Mbemba, nũndũ ũcio faida ndĩngĩoneka.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"Yi kĩtũmĩo kyandĩkĩte kwa Mbemba, nũndũ ũcio faida ndĩngĩoneka.\"}}"
+    }
+   ],
+   "flow": {
+    "dateMonths": [
+     "Jan",
+     "Feb",
+     "Mac",
+     "Apr",
+     "Mei",
+     "Jun",
+     "Jul",
+     "Ago",
+     "Sep",
+     "Okt",
+     "Nov",
+     "Des"
+    ],
+    "home": {
+     "text": "Yi sya kũtũmĩa syandĩkĩte bado.",
+     "btn": true,
+     "goto": "costs",
+     "tabs": 6,
+     "costsTab": false,
+     "textSize": "xlarge"
+    },
+    "opened": {
+     "view": true,
+     "home": true,
+     "title": "\n        \n          \n        \n        Mbesa sya kũtũmĩa\n      ",
+     "active": "costsHeading"
+    },
+    "empty": {
+     "summary": "Yi sya kũtũmĩa syandĩkĩte bado. Ongea kĩtũmĩo kyaku kya mbee nĩ kana ũone syũmũ. Kĩndũ kĩtyũoneka nginya ũandĩke kĩmwe.",
+     "list": "Yi sya kũtũmĩa syandĩkĩte bado. Ongea kĩtũmĩo kyaku kya mbee nĩ kana ũone syũmũ. Kĩndũ kĩtyũoneka nginya ũandĩke kĩmwe. Ongea kĩtũmĩo kyaku kya mbee",
+     "rows": 0,
+     "recentNone": false,
+     "recent": null,
+     "all": null
+    },
+    "walk1": 26,
+    "pricesBefore": {
+     "maize": {
+      "text": "Mbemba Yi kĩtũmĩo kyandĩkĩte kwa Mbemba, nũndũ ũcio faida ndĩngĩoneka.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "Yi kĩtũmĩo kyandĩkĩte kwa Mbemba, nũndũ ũcio faida ndĩngĩoneka."
+     }
+    },
+    "first": {
+     "stored": [
+      {
+       "id": "c-8180a546-a860-4065-8175-5f7a85cdb7bc",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970836521
+      }
+     ],
+     "status": "Kĩtũmĩo kĩtĩĩwe",
+     "summary": "Mĩthenya 30 mĩthiru Syũmũ: KES 2,500 Kĩtũmĩo 1 Ĩvinda yothe Syũmũ: KES 2,500 Kĩtũmĩo 1"
+    },
+    "second": {
+     "stored": [
+      {
+       "id": "c-8180a546-a860-4065-8175-5f7a85cdb7bc",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970836521
+      },
+      {
+       "id": "c-befa0732-9a72-49d3-ac76-d44bf826d571",
+       "crop": "tomato",
+       "type": "transport",
+       "amount": 4000,
+       "date": "2026-11-22",
+       "at": 1797970836820
+      }
+     ],
+     "summary": "Mĩthenya 30 mĩthiru Syũmũ: KES 2,500 Kĩtũmĩo 1 Ĩvinda yothe Syũmũ: KES 6,500 Itũmĩo 2",
+     "rows": [
+      {
+       "id": "c-8180a546-a860-4065-8175-5f7a85cdb7bc",
+       "text": "Ũthemu (KES) 2,500 Ĩmwe Mbemba Mũthemba wa kĩtũmĩo Wĩa Mũthenya 22 Des 2026 Thambia"
+      },
+      {
+       "id": "c-befa0732-9a72-49d3-ac76-d44bf826d571",
+       "text": "Ũthemu (KES) 4,000 Ĩmwe Inyaanya Mũthemba wa kĩtũmĩo Usafiri Mũthenya 22 Nov 2026 Thambia"
+      }
+     ]
+    },
+    "walk2": 27,
+    "pricesAfter": {
+     "maize": {
+      "text": "Mbemba Mbesa syaingĩĩe KES 1,200 · Mbesa syatũmĩĩwe KES 2,500 · Mũsyĩ KES -1,300 Ĩvinda: kuma 12 Des 2026 nginya 22 Des 2026",
+      "in": "1200",
+      "out": "2500",
+      "diff": "-1300",
+      "from": "2026-12-12",
+      "to": "2026-12-22",
+      "missing": null,
+      "missingText": ""
+     },
+     "tomato": {
+      "text": "Inyaanya Yi mũthambĩo wandĩkĩte kwa Inyaanya, nũndũ ũcio faida ndĩngĩoneka.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "sale",
+      "missingText": "Yi mũthambĩo wandĩkĩte kwa Inyaanya, nũndũ ũcio faida ndĩngĩoneka."
+     }
+    },
+    "sheet": {
+     "activeId": "costDeleteCancel",
+     "body": "Thambia Usafiri kya Inyaanya, KES 4,000, mũthenya 22 Nov 2026? Kĩĩ kĩtingĩthambĩka.",
+     "buttons": [
+      {
+       "id": "costDeleteClose",
+       "w": 118,
+       "h": 48
+      },
+      {
+       "id": "costDeleteCancel",
+       "w": 288,
+       "h": 54
+      },
+      {
+       "id": "costDeleteConfirm",
+       "w": 288,
+       "h": 83
+      }
+     ],
+     "fits": true,
+     "stored": 2
+    },
+    "esc": {
+     "hidden": true,
+     "activeDelete": "c-befa0732-9a72-49d3-ac76-d44bf826d571",
+     "stored": 2
+    },
+    "deletedOne": {
+     "stored": 1,
+     "rows": 1,
+     "status": "Kĩtũmĩo kĩthambĩwe",
+     "summary": "Mĩthenya 30 mĩthiru Syũmũ: KES 2,500 Kĩtũmĩo 1 Ĩvinda yothe Syũmũ: KES 2,500 Kĩtũmĩo 1",
+     "profit": {
+      "maize": {
+       "text": "Mbemba Mbesa syaingĩĩe KES 1,200 · Mbesa syatũmĩĩwe KES 2,500 · Mũsyĩ KES -1,300 Ĩvinda: kuma 12 Des 2026 nginya 22 Des 2026",
+       "in": "1200",
+       "out": "2500",
+       "diff": "-1300",
+       "from": "2026-12-12",
+       "to": "2026-12-22",
+       "missing": null,
+       "missingText": ""
+      },
+      "tomato": {
+       "text": "Inyaanya Yi mũthambĩo kana kĩtũmĩo kwa Inyaanya bado.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "Yi mũthambĩo kana kĩtũmĩo kwa Inyaanya bado."
+      }
+     }
+    },
+    "deletedAll": {
+     "stored": 0,
+     "rows": 0,
+     "summary": "Yi sya kũtũmĩa syandĩkĩte bado. Ongea kĩtũmĩo kyaku kya mbee nĩ kana ũone syũmũ. Kĩndũ kĩtyũoneka nginya ũandĩke kĩmwe.",
+     "home": "Yi sya kũtũmĩa syandĩkĩte bado.",
+     "profit": {
+      "maize": {
+       "text": "Mbemba Yi kĩtũmĩo kyandĩkĩte kwa Mbemba, nũndũ ũcio faida ndĩngĩoneka.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "cost",
+       "missingText": "Yi kĩtũmĩo kyandĩkĩte kwa Mbemba, nũndũ ũcio faida ndĩngĩoneka."
+      },
+      "tomato": {
+       "text": "Inyaanya Yi mũthambĩo kana kĩtũmĩo kwa Inyaanya bado.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "Yi mũthambĩo kana kĩtũmĩo kwa Inyaanya bado."
+      }
+     }
+    },
+    "pricesAfterAll": {
+     "maize": {
+      "text": "Mbemba Yi kĩtũmĩo kyandĩkĩte kwa Mbemba, nũndũ ũcio faida ndĩngĩoneka.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "Yi kĩtũmĩo kyandĩkĩte kwa Mbemba, nũndũ ũcio faida ndĩngĩoneka."
+     }
+    }
+   },
+   "pairs": [
+    {
+     "key": "#3f5245|#f6f1e4|N",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#f6f1e4",
+     "ratio": 7.44,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Nyaĩ mbele. Ĩno ĩkalaa."
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#17603a|L",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#17603a",
+     "ratio": 7.58,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mbemba",
+      "Mbeyu",
+      "Inyaanya"
+     ],
+     "count": 14,
+     "pass": true
+    },
+    {
+     "key": "#6b4200|#fff1d6|N",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#6b4200",
+     "bg": "#fff1d6",
+     "ratio": 7.82,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Rasimu",
+      "Draft language. It may conta"
+     ],
+     "count": 8,
+     "pass": true
+    },
+    {
+     "key": "#3f5245|#ffffff|N",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#ffffff",
+     "ratio": 8.39,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Ĩĩonekanĩtye kĩlu ĩno ĩkwĩ n"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#14532d|L",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#14532d",
+     "ratio": 8.62,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mavuno"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#2f4236|#f6f1e4|L",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#2f4236",
+     "bg": "#f6f1e4",
+     "ratio": 9.53,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ĩandĩka ũndũ ũtũmĩa kwa mbem"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#fffdf7|N",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#35483b",
+     "bg": "#fffdf7",
+     "ratio": 9.64,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Mũsyi",
+      "Mavuno"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|L",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Yi sya kũtũmĩa syandĩkĩte ba"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|N",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Ongea kĩtũmĩo kyaku kya mbee"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#104425|N",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#104425",
+     "ratio": 10.58,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Kikamba",
+      "Aa"
+     ],
+     "count": 12,
+     "pass": true
+    },
+    {
+     "key": "#0f3d24|#ffffff|L",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#0f3d24",
+     "bg": "#ffffff",
+     "ratio": 12.26,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Tala ũhoro wa rasimu / Read ",
+      "Thikĩlĩsya ukurasa ũũ"
+     ],
+     "count": 14,
+     "pass": true
+    },
+    {
+     "key": "#3d2a05|#fff1d6|L",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#3d2a05",
+     "bg": "#fff1d6",
+     "ratio": 12.28,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ndeto ĩĩ nĩ rasimu: nthimo i"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#f6f1e4|L",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#f6f1e4",
+     "ratio": 13.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mbesa sya kũtũmĩa",
+      "Itũmĩo sya kũtũmĩa"
+     ],
+     "count": 8,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fff4dd|L",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fff4dd",
+     "ratio": 13.54,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Yi kĩtũmĩo kyandĩkĩte kwa Mb",
+      "Yi mũthambĩo kana kĩtũmĩo kw",
+      "Yi mũthambĩo wandĩkĩte kwa I"
+     ],
+     "count": 6,
+     "pass": true
+    },
+    {
+     "key": "#1c2f23|#ffffff|L",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#1c2f23",
+     "bg": "#ffffff",
+     "ratio": 14.19,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ĩmwe",
+      "Inyaanya",
+      "Mbemba"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#ffffff|L",
+     "where": [
+      "kam costs-empty",
+      "kam costs-error",
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#ffffff",
+     "ratio": 14.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Syũmũ sya kũtũmĩa",
+      "Ongea kĩtũmĩo",
+      "Syũmũ: KES 2,500"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#8e1616|#fdecec|L",
+     "where": [
+      "kam costs-error"
+     ],
+     "fg": "#8e1616",
+     "bg": "#fdecec",
+     "ratio": 8.08,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ĩandĩka mũthenya mũlungu. Nd"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#eaf3e7|L",
+     "where": [
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#eaf3e7",
+     "ratio": 8.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ĩvinda: kuma 12 Des 2026 ngi"
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#14532d|#ffffff|L",
+     "where": [
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#14532d",
+     "bg": "#ffffff",
+     "ratio": 9.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "2,500",
+      "4,000"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#ffffff|L",
+     "where": [
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#ffffff",
+     "ratio": 9.99,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mĩthenya 30 mĩthiru",
+      "Kĩtũmĩo 1"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#7c1a1a|#ffffff|L",
+     "where": [
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#7c1a1a",
+     "bg": "#ffffff",
+     "ratio": 10.4,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Thambia"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#eaf3e7|L",
+     "where": [
+      "kam costs-filled",
+      "kam costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#eaf3e7",
+     "ratio": 13,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mbesa syaingĩĩe KES 1,200 · "
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#0b4f2b|#e4f4e6|L",
+     "where": [
+      "kam costs-delete"
+     ],
+     "fg": "#0b4f2b",
+     "bg": "#e4f4e6",
+     "ratio": 8.48,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Kĩtũmĩo kĩtĩĩwe"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#8a1c12|L",
+     "where": [
+      "kam costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#8a1c12",
+     "ratio": 9.31,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ĩĩ, thambia kĩtũmĩo"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fffdf6|L",
+     "where": [
+      "kam costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fffdf6",
+     "ratio": 14.52,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Thambia kĩtũmĩo kĩĩ?",
+      "Thambia Usafiri kya Inyaanya"
+     ],
+     "count": 2,
+     "pass": true
+    }
+   ],
+   "screens": {
+    "mobile": 4,
+    "desktop": 0
+   },
+   "walks": [
+    {
+     "label": "kam costs-empty",
+     "count": 26
+    },
+    {
+     "label": "kam costs-filled",
+     "count": 27
+    }
+   ],
+   "focusBad": [],
+   "orderBad": [],
+   "headings": [],
+   "imgs": [],
+   "labels": [],
+   "names": [],
+   "overflow": [],
+   "errors": [],
+   "shots": [
+    "costs-empty-kam.jpg",
+    "costs-filled-kam.jpg",
+    "costs-delete-kam.jpg"
+   ]
+  },
+  "bxk": {
+   "steps": [
+    {
+     "step": "home-card",
+     "ok": true,
+     "detail": "bxk home-card: Home must have a My costs card with \"No costs recorded yet\" and the button must open costs (tab bar stays 6 tabs, no costs tab); got {\"text\":\"Shibulikho amapesa ke khukhalasa tawe.\",\"btn\":true,\"goto\":\"costs\",\"tabs\":6,\"costsTab\":false,\"textSize\":\"xlarge\"}"
+    },
+    {
+     "step": "open-from-home",
+     "ok": true,
+     "detail": "bxk open-from-home: clicking the Home My costs button must show #view-costs and hide Home; got {\"view\":true,\"home\":true,\"title\":\"\\n        \\n          \\n        \\n        Amapesa ke khukhalasa\\n      \",\"active\":\"costsHeading\"}"
+    },
+    {
+     "step": "empty-state",
+     "ok": true,
+     "detail": "bxk empty-state: empty My costs must say nothing is recorded yet, show no 0 total and have no rows; got {\"rows\":0,\"summary\":\"Shibulikho amapesa ke khukhalasa tawe. Meta amapesa ko kwanza okhumanya embuka. Shiosi shiong’ang’a okhulangwa butswa.\",\"html\":\"<div class=\\\"empty costs-empty\\\"><p class=\\\"empty-title\\\">Shibulikho amapesa ke khukhalasa tawe.</p><p>Meta amapesa ko kwanza okhumanya embuka. Shiosi shiong’ang’a okhulangwa butswa.</p></div>\"}"
+    },
+    {
+     "step": "empty-targets",
+     "ok": true,
+     "detail": "bxk empty-targets: every My costs control must be at least 48 px tall with no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "bad-amount",
+     "ok": true,
+     "detail": "bxk bad-amount: an amount of \"abc\" must show the amount message, save nothing and announce nothing; got {\"err\":{\"hidden\":false,\"text\":\"Andika omuno kwosi mu KES okhurula 1 okhula 1,000,000.\"},\"stored\":0,\"status\":\"\"}"
+    },
+    {
+     "step": "future-date",
+     "ok": true,
+     "detail": "bxk future-date: a date later than today must show the date message and save nothing; got {\"err\":{\"hidden\":false,\"text\":\"Andika omwesi omulayi. Shikulanyala okhuba wa mbele tawe.\"},\"stored\":0}"
+    },
+    {
+     "step": "prices-missing-cost",
+     "ok": true,
+     "detail": "bxk prices-missing-cost: on Prices, maize (sale, no cost) must show only the missing-cost sentence and tomato (neither side) must show nothing; got {\"maize\":{\"text\":\"Kamayindi Shibulikho amapesa ke khukhalasa kakhandikha khu Kamayindi tawe, kho obwami shibulanyala okhulangwa tawe.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"Shibulikho amapesa ke khukhalasa kakhandikha khu Kamayindi tawe, kho obwami shibulanyala okhulangwa tawe.\"}}"
+    },
+    {
+     "step": "add-saved",
+     "ok": true,
+     "detail": "bxk add-saved: saving maize labour 2,500 KES today must store one exact record under mavuno.v1.costs and announce \"Cost saved\"; got {\"stored\":[{\"id\":\"c-c3ed4cf4-cad2-4065-b03a-3d067d4e1e16\",\"crop\":\"maize\",\"type\":\"labour\",\"amount\":2500,\"date\":\"2026-12-22\",\"at\":1797970839221}],\"status\":\"Amapesa kabikhasibwa\",\"hidden\":false}"
+    },
+    {
+     "step": "home-summary",
+     "ok": true,
+     "detail": "bxk home-summary: Home must show the all-time costs total of 2,500 KES; got \"Amapesa ke khukhalasa khu bwosi: KES 2,500\""
+    },
+    {
+     "step": "totals-one",
+     "ok": true,
+     "detail": "bxk totals-one: with one recent cost, Last 30 days and All time must both be 1 cost, 2,500 KES; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Embiaka 30 chakhalasa Embuka: KES 2,500 Amapesa 1\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Ebise biosi Embuka: KES 2,500 Amapesa 1\"},\"text\":\"Embiaka 30 chakhalasa Embuka: KES 2,500 Amapesa 1 Ebise biosi Embuka: KES 2,500 Amapesa 1\"}"
+    },
+    {
+     "step": "row-one",
+     "ok": true,
+     "detail": "bxk row-one: the saved row must show amount, crop, type and date; got [{\"id\":\"c-c3ed4cf4-cad2-4065-b03a-3d067d4e1e16\",\"text\":\"Omuno (KES) 2,500 Ebisindu Kamayindi Embuka ya amapesa Omukanda Omwesi 22 Des 2026 Sirisa\"}]"
+    },
+    {
+     "step": "profit-both",
+     "ok": true,
+     "detail": "bxk profit-both: maize (sale 1,200 ago(10) + cost 2,500 today) must show money in 1,200, money out 2,500, difference -1,300 over the real period; got {\"text\":\"Kamayindi Amapesa ke okhwinjila KES 1,200 · Amapesa ke okhurula KES 2,500 · Obukhari KES -1,300 Ebise: okhurula 12 Des 2026 okhula 22 Des 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "profit-none-tomato",
+     "ok": true,
+     "detail": "bxk profit-none-tomato: tomato (no sale, no cost) must show only the plain both-missing sentence; got {\"text\":\"Enyanya Shibulikho okhugusa no amapesa ke khukhalasa khu Enyanya tawe.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"Shibulikho okhugusa no amapesa ke khukhalasa khu Enyanya tawe.\"}"
+    },
+    {
+     "step": "status-polite",
+     "ok": true,
+     "detail": "bxk status-polite: the saved announcement must sit in a polite live region (#costsStatus role=status aria-live=polite)"
+    },
+    {
+     "step": "add-older",
+     "ok": true,
+     "detail": "bxk add-older: saving a tomato transport cost of 4,000 KES dated 30 days ago must store a second record; got {\"id\":\"c-d6d4190b-78d3-420e-a673-e20778aa67d4\",\"crop\":\"tomato\",\"type\":\"transport\",\"amount\":4000,\"date\":\"2026-11-22\",\"at\":1797970839353}"
+    },
+    {
+     "step": "boundary-totals",
+     "ok": true,
+     "detail": "bxk boundary-totals: Last 30 days must count only today's cost (1 cost, 2,500 KES) and All time both costs (6,500 KES) when the second cost is 30 days old; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Embiaka 30 chakhalasa Embuka: KES 2,500 Amapesa 1\"},\"all\":{\"count\":2,\"amount\":\"6500\",\"text\":\"Ebise biosi Embuka: KES 6,500 Amapesa 2\"},\"text\":\"Embiaka 30 chakhalasa Embuka: KES 2,500 Amapesa 1 Ebise biosi Embuka: KES 6,500 Amapesa 2\"}"
+    },
+    {
+     "step": "newest-first",
+     "ok": true,
+     "detail": "bxk newest-first: the cost list must show newest first (today's maize cost above the 30-day-old tomato cost); got [\"c-c3ed4cf4-cad2-4065-b03a-3d067d4e1e16\",\"c-d6d4190b-78d3-420e-a673-e20778aa67d4\"]"
+    },
+    {
+     "step": "delete-labels",
+     "ok": true,
+     "detail": "bxk delete-labels: every row needs a labelled Delete button, all controls at least 48 px tall, no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "profit-missing-sale",
+     "ok": true,
+     "detail": "bxk profit-missing-sale: tomato (cost only) must show only the missing-sale sentence, maize must keep its full profit line; got {\"text\":\"Enyanya Shibulikho okhugusa khwakhandikha khu Enyanya tawe, kho obwami shibulanyala okhulangwa tawe.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"Shibulikho okhugusa khwakhandikha khu Enyanya tawe, kho obwami shibulanyala okhulangwa tawe.\"}"
+    },
+    {
+     "step": "profit-aria",
+     "ok": true,
+     "detail": "bxk profit-aria: profit box is plain content (no live region needed)"
+    },
+    {
+     "step": "help-button",
+     "ok": true,
+     "detail": "bxk help-button: \"Hear this page\" must be present on My costs"
+    },
+    {
+     "step": "prices-profit-maize",
+     "ok": true,
+     "detail": "bxk prices-profit-maize: the maize crop price screen must show money in 1,200, money out 2,500, difference -1,300 over 10 days ago to today; got {\"text\":\"Kamayindi Amapesa ke okhwinjila KES 1,200 · Amapesa ke okhurula KES 2,500 · Obukhari KES -1,300 Ebise: okhurula 12 Des 2026 okhula 22 Des 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "prices-profit-tomato",
+     "ok": true,
+     "detail": "bxk prices-profit-tomato: the tomato crop price screen must name the missing sale and show no numbers; got {\"text\":\"Enyanya Shibulikho okhugusa khwakhandikha khu Enyanya tawe, kho obwami shibulanyala okhulangwa tawe.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"Shibulikho okhugusa khwakhandikha khu Enyanya tawe, kho obwami shibulanyala okhulangwa tawe.\"}"
+    },
+    {
+     "step": "sheet-open",
+     "ok": true,
+     "detail": "bxk sheet-open: Delete must open a confirm sheet naming type, crop, amount and date with \"Keep cost\" focused first; got {\"activeId\":\"costDeleteCancel\",\"body\":\"Sirisa Usafiri khu Enyanya, KES 4,000, omwesi 22 Nov 2026? Kano shikulanyala okhubuywa tawe.\",\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":118,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":83}],\"fits\":true,\"stored\":2}"
+    },
+    {
+     "step": "sheet-targets",
+     "ok": true,
+     "detail": "bxk sheet-targets: the delete sheet must fit the 320 px window with 48 px buttons; got {\"fits\":true,\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":118,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":83}]}"
+    },
+    {
+     "step": "escape-returns-focus",
+     "ok": true,
+     "detail": "bxk escape-returns-focus: Escape must close the sheet, delete nothing and return focus to the Delete button that opened it; got {\"hidden\":true,\"activeDelete\":\"c-d6d4190b-78d3-420e-a673-e20778aa67d4\",\"stored\":2}"
+    },
+    {
+     "step": "close-returns-focus",
+     "ok": true,
+     "detail": "bxk close-returns-focus: Close must close the sheet and return focus to its opener; got {\"hidden\":true,\"activeDelete\":\"c-d6d4190b-78d3-420e-a673-e20778aa67d4\"}"
+    },
+    {
+     "step": "confirm-delete",
+     "ok": true,
+     "detail": "bxk confirm-delete: confirming must delete only the tomato cost, leave one row and announce \"Cost deleted\"; got {\"stored\":1,\"rows\":1,\"status\":\"Amapesa kasirusibwa\"}"
+    },
+    {
+     "step": "after-delete-totals",
+     "ok": true,
+     "detail": "bxk after-delete-totals: after deleting the tomato cost, totals must fall to 1 cost / 2,500 KES and tomato must go back to both-missing; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Embiaka 30 chakhalasa Embuka: KES 2,500 Amapesa 1\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Ebise biosi Embuka: KES 2,500 Amapesa 1\"},\"tomato\":{\"text\":\"Enyanya Shibulikho okhugusa no amapesa ke khukhalasa khu Enyanya tawe.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"Shibulikho okhugusa no amapesa ke khukhalasa khu Enyanya tawe.\"}}"
+    },
+    {
+     "step": "empty-again",
+     "ok": true,
+     "detail": "bxk empty-again: deleting the last cost must bring back the plain empty state on My costs and Home and show no 0 total; got {\"rows\":0,\"summary\":\"Shibulikho amapesa ke khukhalasa tawe. Meta amapesa ko kwanza okhumanya embuka. Shiosi shiong’ang’a okhulangwa butswa.\",\"home\":\"Shibulikho amapesa ke khukhalasa tawe.\"}"
+    },
+    {
+     "step": "prices-empty-after",
+     "ok": true,
+     "detail": "bxk prices-empty-after: with no costs left, the Prices maize block (sale, no cost) must go back to only the missing-cost sentence with no numbers, and tomato (nothing recorded) must show no profit element; got {\"maize\":{\"text\":\"Kamayindi Shibulikho amapesa ke khukhalasa kakhandikha khu Kamayindi tawe, kho obwami shibulanyala okhulangwa tawe.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"Shibulikho amapesa ke khukhalasa kakhandikha khu Kamayindi tawe, kho obwami shibulanyala okhulangwa tawe.\"}}"
+    }
+   ],
+   "flow": {
+    "dateMonths": [
+     "Jan",
+     "Feb",
+     "Mac",
+     "Apr",
+     "Mei",
+     "Jun",
+     "Jul",
+     "Ago",
+     "Sep",
+     "Okt",
+     "Nov",
+     "Des"
+    ],
+    "home": {
+     "text": "Shibulikho amapesa ke khukhalasa tawe.",
+     "btn": true,
+     "goto": "costs",
+     "tabs": 6,
+     "costsTab": false,
+     "textSize": "xlarge"
+    },
+    "opened": {
+     "view": true,
+     "home": true,
+     "title": "\n        \n          \n        \n        Amapesa ke khukhalasa\n      ",
+     "active": "costsHeading"
+    },
+    "empty": {
+     "summary": "Shibulikho amapesa ke khukhalasa tawe. Meta amapesa ko kwanza okhumanya embuka. Shiosi shiong’ang’a okhulangwa butswa.",
+     "list": "Shibulikho amapesa ke khukhalasa tawe. Meta amapesa ko kwanza okhumanya embuka. Shiosi shiong’ang’a okhulangwa butswa. Meta amapesa ko kwanza",
+     "rows": 0,
+     "recentNone": false,
+     "recent": null,
+     "all": null
+    },
+    "walk1": 26,
+    "pricesBefore": {
+     "maize": {
+      "text": "Kamayindi Shibulikho amapesa ke khukhalasa kakhandikha khu Kamayindi tawe, kho obwami shibulanyala okhulangwa tawe.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "Shibulikho amapesa ke khukhalasa kakhandikha khu Kamayindi tawe, kho obwami shibulanyala okhulangwa tawe."
+     }
+    },
+    "first": {
+     "stored": [
+      {
+       "id": "c-c3ed4cf4-cad2-4065-b03a-3d067d4e1e16",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970839221
+      }
+     ],
+     "status": "Amapesa kabikhasibwa",
+     "summary": "Embiaka 30 chakhalasa Embuka: KES 2,500 Amapesa 1 Ebise biosi Embuka: KES 2,500 Amapesa 1"
+    },
+    "second": {
+     "stored": [
+      {
+       "id": "c-c3ed4cf4-cad2-4065-b03a-3d067d4e1e16",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970839221
+      },
+      {
+       "id": "c-d6d4190b-78d3-420e-a673-e20778aa67d4",
+       "crop": "tomato",
+       "type": "transport",
+       "amount": 4000,
+       "date": "2026-11-22",
+       "at": 1797970839353
+      }
+     ],
+     "summary": "Embiaka 30 chakhalasa Embuka: KES 2,500 Amapesa 1 Ebise biosi Embuka: KES 6,500 Amapesa 2",
+     "rows": [
+      {
+       "id": "c-c3ed4cf4-cad2-4065-b03a-3d067d4e1e16",
+       "text": "Omuno (KES) 2,500 Ebisindu Kamayindi Embuka ya amapesa Omukanda Omwesi 22 Des 2026 Sirisa"
+      },
+      {
+       "id": "c-d6d4190b-78d3-420e-a673-e20778aa67d4",
+       "text": "Omuno (KES) 4,000 Ebisindu Enyanya Embuka ya amapesa Usafiri Omwesi 22 Nov 2026 Sirisa"
+      }
+     ]
+    },
+    "walk2": 27,
+    "pricesAfter": {
+     "maize": {
+      "text": "Kamayindi Amapesa ke okhwinjila KES 1,200 · Amapesa ke okhurula KES 2,500 · Obukhari KES -1,300 Ebise: okhurula 12 Des 2026 okhula 22 Des 2026",
+      "in": "1200",
+      "out": "2500",
+      "diff": "-1300",
+      "from": "2026-12-12",
+      "to": "2026-12-22",
+      "missing": null,
+      "missingText": ""
+     },
+     "tomato": {
+      "text": "Enyanya Shibulikho okhugusa khwakhandikha khu Enyanya tawe, kho obwami shibulanyala okhulangwa tawe.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "sale",
+      "missingText": "Shibulikho okhugusa khwakhandikha khu Enyanya tawe, kho obwami shibulanyala okhulangwa tawe."
+     }
+    },
+    "sheet": {
+     "activeId": "costDeleteCancel",
+     "body": "Sirisa Usafiri khu Enyanya, KES 4,000, omwesi 22 Nov 2026? Kano shikulanyala okhubuywa tawe.",
+     "buttons": [
+      {
+       "id": "costDeleteClose",
+       "w": 118,
+       "h": 48
+      },
+      {
+       "id": "costDeleteCancel",
+       "w": 288,
+       "h": 54
+      },
+      {
+       "id": "costDeleteConfirm",
+       "w": 288,
+       "h": 83
+      }
+     ],
+     "fits": true,
+     "stored": 2
+    },
+    "esc": {
+     "hidden": true,
+     "activeDelete": "c-d6d4190b-78d3-420e-a673-e20778aa67d4",
+     "stored": 2
+    },
+    "deletedOne": {
+     "stored": 1,
+     "rows": 1,
+     "status": "Amapesa kasirusibwa",
+     "summary": "Embiaka 30 chakhalasa Embuka: KES 2,500 Amapesa 1 Ebise biosi Embuka: KES 2,500 Amapesa 1",
+     "profit": {
+      "maize": {
+       "text": "Kamayindi Amapesa ke okhwinjila KES 1,200 · Amapesa ke okhurula KES 2,500 · Obukhari KES -1,300 Ebise: okhurula 12 Des 2026 okhula 22 Des 2026",
+       "in": "1200",
+       "out": "2500",
+       "diff": "-1300",
+       "from": "2026-12-12",
+       "to": "2026-12-22",
+       "missing": null,
+       "missingText": ""
+      },
+      "tomato": {
+       "text": "Enyanya Shibulikho okhugusa no amapesa ke khukhalasa khu Enyanya tawe.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "Shibulikho okhugusa no amapesa ke khukhalasa khu Enyanya tawe."
+      }
+     }
+    },
+    "deletedAll": {
+     "stored": 0,
+     "rows": 0,
+     "summary": "Shibulikho amapesa ke khukhalasa tawe. Meta amapesa ko kwanza okhumanya embuka. Shiosi shiong’ang’a okhulangwa butswa.",
+     "home": "Shibulikho amapesa ke khukhalasa tawe.",
+     "profit": {
+      "maize": {
+       "text": "Kamayindi Shibulikho amapesa ke khukhalasa kakhandikha khu Kamayindi tawe, kho obwami shibulanyala okhulangwa tawe.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "cost",
+       "missingText": "Shibulikho amapesa ke khukhalasa kakhandikha khu Kamayindi tawe, kho obwami shibulanyala okhulangwa tawe."
+      },
+      "tomato": {
+       "text": "Enyanya Shibulikho okhugusa no amapesa ke khukhalasa khu Enyanya tawe.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "Shibulikho okhugusa no amapesa ke khukhalasa khu Enyanya tawe."
+      }
+     }
+    },
+    "pricesAfterAll": {
+     "maize": {
+      "text": "Kamayindi Shibulikho amapesa ke khukhalasa kakhandikha khu Kamayindi tawe, kho obwami shibulanyala okhulangwa tawe.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "Shibulikho amapesa ke khukhalasa kakhandikha khu Kamayindi tawe, kho obwami shibulanyala okhulangwa tawe."
+     }
+    }
+   },
+   "pairs": [
+    {
+     "key": "#3f5245|#f6f1e4|N",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#f6f1e4",
+     "ratio": 7.44,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Eshinjiishilo khale. Khu sim"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#17603a|L",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#17603a",
+     "ratio": 7.58,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Kamayindi",
+      "Bibia",
+      "Enyanya"
+     ],
+     "count": 14,
+     "pass": true
+    },
+    {
+     "key": "#6b4200|#fff1d6|N",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#6b4200",
+     "bg": "#fff1d6",
+     "ratio": 7.82,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Rasimu",
+      "Draft language. It may conta"
+     ],
+     "count": 8,
+     "pass": true
+    },
+    {
+     "key": "#3f5245|#ffffff|N",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#ffffff",
+     "ratio": 8.39,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Kheyesio butswa nga simu yin"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#14532d|L",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#14532d",
+     "ratio": 8.62,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mavuno"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#2f4236|#f6f1e4|L",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#2f4236",
+     "bg": "#f6f1e4",
+     "ratio": 9.53,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Andika shingila okhurasa khu"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#fffdf7|N",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#35483b",
+     "bg": "#fffdf7",
+     "ratio": 9.64,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Enyumba",
+      "Khweya"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|L",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Shibulikho amapesa ke khukha"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|N",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Meta amapesa ko kwanza okhum"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#104425|N",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#104425",
+     "ratio": 10.58,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Lubukusu",
+      "Aa"
+     ],
+     "count": 12,
+     "pass": true
+    },
+    {
+     "key": "#0f3d24|#ffffff|L",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#0f3d24",
+     "bg": "#ffffff",
+     "ratio": 12.26,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Lola amakhuwa ka rasimu / Re",
+      "Wulila ukurasa uno"
+     ],
+     "count": 14,
+     "pass": true
+    },
+    {
+     "key": "#3d2a05|#fff1d6|L",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#3d2a05",
+     "bg": "#fff1d6",
+     "ratio": 12.28,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Lulimi luno ni rasimu: amakh"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#f6f1e4|L",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#f6f1e4",
+     "ratio": 13.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Amapesa ke khukhalasa",
+      "Amapesa kabikhasibwa"
+     ],
+     "count": 8,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fff4dd|L",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fff4dd",
+     "ratio": 13.54,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Shibulikho amapesa ke khukha",
+      "Shibulikho okhugusa no amape",
+      "Shibulikho okhugusa khwakhan"
+     ],
+     "count": 6,
+     "pass": true
+    },
+    {
+     "key": "#1c2f23|#ffffff|L",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#1c2f23",
+     "bg": "#ffffff",
+     "ratio": 14.19,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ebisindu",
+      "Enyanya",
+      "Kamayindi"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#ffffff|L",
+     "where": [
+      "bxk costs-empty",
+      "bxk costs-error",
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#ffffff",
+     "ratio": 14.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Embuka ya amapesa ke khukhal",
+      "Meta amapesa ke khukhalasa",
+      "Embuka: KES 2,500"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#8e1616|#fdecec|L",
+     "where": [
+      "bxk costs-error"
+     ],
+     "fg": "#8e1616",
+     "bg": "#fdecec",
+     "ratio": 8.08,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Andika omwesi omulayi. Shiku"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#eaf3e7|L",
+     "where": [
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#eaf3e7",
+     "ratio": 8.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ebise: okhurula 12 Des 2026 "
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#14532d|#ffffff|L",
+     "where": [
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#14532d",
+     "bg": "#ffffff",
+     "ratio": 9.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "2,500",
+      "4,000"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#ffffff|L",
+     "where": [
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#ffffff",
+     "ratio": 9.99,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Embiaka 30 chakhalasa",
+      "Amapesa 1"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#7c1a1a|#ffffff|L",
+     "where": [
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#7c1a1a",
+     "bg": "#ffffff",
+     "ratio": 10.4,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Sirisa"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#eaf3e7|L",
+     "where": [
+      "bxk costs-filled",
+      "bxk costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#eaf3e7",
+     "ratio": 13,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Amapesa ke okhwinjila KES 1,"
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#0b4f2b|#e4f4e6|L",
+     "where": [
+      "bxk costs-delete"
+     ],
+     "fg": "#0b4f2b",
+     "bg": "#e4f4e6",
+     "ratio": 8.48,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Amapesa kabikhasibwa"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#8a1c12|L",
+     "where": [
+      "bxk costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#8a1c12",
+     "ratio": 9.31,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ee, sirisa amapesa"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fffdf6|L",
+     "where": [
+      "bxk costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fffdf6",
+     "ratio": 14.52,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Sirisa amapesa kano?",
+      "Sirisa Usafiri khu Enyanya, "
+     ],
+     "count": 2,
+     "pass": true
+    }
+   ],
+   "screens": {
+    "mobile": 4,
+    "desktop": 0
+   },
+   "walks": [
+    {
+     "label": "bxk costs-empty",
+     "count": 26
+    },
+    {
+     "label": "bxk costs-filled",
+     "count": 27
+    }
+   ],
+   "focusBad": [],
+   "orderBad": [],
+   "headings": [],
+   "imgs": [],
+   "labels": [],
+   "names": [],
+   "overflow": [],
+   "errors": [],
+   "shots": [
+    "costs-empty-bxk.jpg",
+    "costs-filled-bxk.jpg",
+    "costs-delete-bxk.jpg"
+   ]
+  },
+  "so": {
+   "steps": [
+    {
+     "step": "home-card",
+     "ok": true,
+     "detail": "so home-card: Home must have a My costs card with \"No costs recorded yet\" and the button must open costs (tab bar stays 6 tabs, no costs tab); got {\"text\":\"Weli kharash lama diiwaan gelin.\",\"btn\":true,\"goto\":\"costs\",\"tabs\":6,\"costsTab\":false,\"textSize\":\"xlarge\"}"
+    },
+    {
+     "step": "open-from-home",
+     "ok": true,
+     "detail": "so open-from-home: clicking the Home My costs button must show #view-costs and hide Home; got {\"view\":true,\"home\":true,\"title\":\"\\n        \\n          \\n        \\n        Kharashkayga\\n      \",\"active\":\"costsHeading\"}"
+    },
+    {
+     "step": "empty-state",
+     "ok": true,
+     "detail": "so empty-state: empty My costs must say nothing is recorded yet, show no 0 total and have no rows; got {\"rows\":0,\"summary\":\"Weli kharash lama diiwaan gelin. Ku dar kharashkaaga ugu horreeya si aad u aragto wadarta. Waxba lama muujin ilaa aad diiwaan geliso.\",\"html\":\"<div class=\\\"empty costs-empty\\\"><p class=\\\"empty-title\\\">Weli kharash lama diiwaan gelin.</p><p>Ku dar kharashkaaga ugu horreeya si aad u aragto wadarta. Waxba lama muujin ilaa aad diiwaan geliso.</p></d\"}"
+    },
+    {
+     "step": "empty-targets",
+     "ok": true,
+     "detail": "so empty-targets: every My costs control must be at least 48 px tall with no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "bad-amount",
+     "ok": true,
+     "detail": "so bad-amount: an amount of \"abc\" must show the amount message, save nothing and announce nothing; got {\"err\":{\"hidden\":false,\"text\":\"Geli lacag dhan KES laga bilaabo 1 ilaa 1,000,000.\"},\"stored\":0,\"status\":\"\"}"
+    },
+    {
+     "step": "future-date",
+     "ok": true,
+     "detail": "so future-date: a date later than today must show the date message and save nothing; got {\"err\":{\"hidden\":false,\"text\":\"Geli taariikh sax ah. Ma noqon karto mustaqbalka.\"},\"stored\":0}"
+    },
+    {
+     "step": "prices-missing-cost",
+     "ok": true,
+     "detail": "so prices-missing-cost: on Prices, maize (sale, no cost) must show only the missing-cost sentence and tomato (neither side) must show nothing; got {\"maize\":{\"text\":\"Galley Weli kharash lama diiwaan gelin Galley, sidaas darteed faa lama muujin karo.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"Weli kharash lama diiwaan gelin Galley, sidaas darteed faa lama muujin karo.\"}}"
+    },
+    {
+     "step": "add-saved",
+     "ok": true,
+     "detail": "so add-saved: saving maize labour 2,500 KES today must store one exact record under mavuno.v1.costs and announce \"Cost saved\"; got {\"stored\":[{\"id\":\"c-332ebe4d-7ae5-4d7f-9834-5b573d3e3950\",\"crop\":\"maize\",\"type\":\"labour\",\"amount\":2500,\"date\":\"2026-12-22\",\"at\":1797970841771}],\"status\":\"Kharashka waa la kaydiyay\",\"hidden\":false}"
+    },
+    {
+     "step": "home-summary",
+     "ok": true,
+     "detail": "so home-summary: Home must show the all-time costs total of 2,500 KES; got \"Kharashka wakhti walba: KES 2,500\""
+    },
+    {
+     "step": "totals-one",
+     "ok": true,
+     "detail": "so totals-one: with one recent cost, Last 30 days and All time must both be 1 cost, 2,500 KES; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"30 maalmood ee la soo dhaafay Wadar: KES 2,500 1 kharash\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Wakhti walba Wadar: KES 2,500 1 kharash\"},\"text\":\"30 maalmood ee la soo dhaafay Wadar: KES 2,500 1 kharash Wakhti walba Wadar: KES 2,500 1 kharash\"}"
+    },
+    {
+     "step": "row-one",
+     "ok": true,
+     "detail": "so row-one: the saved row must show amount, crop, type and date; got [{\"id\":\"c-332ebe4d-7ae5-4d7f-9834-5b573d3e3950\",\"text\":\"Qadarka (KES) 2,500 Dalag Galley Nooca kharashka Shaqo Taariikh 22 Dis 2026 Tir\"}]"
+    },
+    {
+     "step": "profit-both",
+     "ok": true,
+     "detail": "so profit-both: maize (sale 1,200 ago(10) + cost 2,500 today) must show money in 1,200, money out 2,500, difference -1,300 over the real period; got {\"text\":\"Galley Lacag soo gashay KES 1,200 · Lacag baxday KES 2,500 · Farqiga KES -1,300 Muddada: 12 Dis 2026 ilaa 22 Dis 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "profit-none-tomato",
+     "ok": true,
+     "detail": "so profit-none-tomato: tomato (no sale, no cost) must show only the plain both-missing sentence; got {\"text\":\"Yaanyo Weli iib ama kharash lama diiwaan gelin Yaanyo.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"Weli iib ama kharash lama diiwaan gelin Yaanyo.\"}"
+    },
+    {
+     "step": "status-polite",
+     "ok": true,
+     "detail": "so status-polite: the saved announcement must sit in a polite live region (#costsStatus role=status aria-live=polite)"
+    },
+    {
+     "step": "add-older",
+     "ok": true,
+     "detail": "so add-older: saving a tomato transport cost of 4,000 KES dated 30 days ago must store a second record; got {\"id\":\"c-a70d6cf1-4474-4d12-9f74-40ab1a2c0f94\",\"crop\":\"tomato\",\"type\":\"transport\",\"amount\":4000,\"date\":\"2026-11-22\",\"at\":1797970841904}"
+    },
+    {
+     "step": "boundary-totals",
+     "ok": true,
+     "detail": "so boundary-totals: Last 30 days must count only today's cost (1 cost, 2,500 KES) and All time both costs (6,500 KES) when the second cost is 30 days old; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"30 maalmood ee la soo dhaafay Wadar: KES 2,500 1 kharash\"},\"all\":{\"count\":2,\"amount\":\"6500\",\"text\":\"Wakhti walba Wadar: KES 6,500 2 kharash\"},\"text\":\"30 maalmood ee la soo dhaafay Wadar: KES 2,500 1 kharash Wakhti walba Wadar: KES 6,500 2 kharash\"}"
+    },
+    {
+     "step": "newest-first",
+     "ok": true,
+     "detail": "so newest-first: the cost list must show newest first (today's maize cost above the 30-day-old tomato cost); got [\"c-332ebe4d-7ae5-4d7f-9834-5b573d3e3950\",\"c-a70d6cf1-4474-4d12-9f74-40ab1a2c0f94\"]"
+    },
+    {
+     "step": "delete-labels",
+     "ok": true,
+     "detail": "so delete-labels: every row needs a labelled Delete button, all controls at least 48 px tall, no horizontal overflow at 320 px; got {\"small\":[],\"docW\":320,\"vw\":320}"
+    },
+    {
+     "step": "profit-missing-sale",
+     "ok": true,
+     "detail": "so profit-missing-sale: tomato (cost only) must show only the missing-sale sentence, maize must keep its full profit line; got {\"text\":\"Yaanyo Weli iib lama diiwaan gelin Yaanyo, sidaas darteed faa lama muujin karo.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"Weli iib lama diiwaan gelin Yaanyo, sidaas darteed faa lama muujin karo.\"}"
+    },
+    {
+     "step": "profit-aria",
+     "ok": true,
+     "detail": "so profit-aria: profit box is plain content (no live region needed)"
+    },
+    {
+     "step": "help-button",
+     "ok": true,
+     "detail": "so help-button: \"Hear this page\" must be present on My costs"
+    },
+    {
+     "step": "prices-profit-maize",
+     "ok": true,
+     "detail": "so prices-profit-maize: the maize crop price screen must show money in 1,200, money out 2,500, difference -1,300 over 10 days ago to today; got {\"text\":\"Galley Lacag soo gashay KES 1,200 · Lacag baxday KES 2,500 · Farqiga KES -1,300 Muddada: 12 Dis 2026 ilaa 22 Dis 2026\",\"in\":\"1200\",\"out\":\"2500\",\"diff\":\"-1300\",\"from\":\"2026-12-12\",\"to\":\"2026-12-22\",\"missing\":null,\"missingText\":\"\"}"
+    },
+    {
+     "step": "prices-profit-tomato",
+     "ok": true,
+     "detail": "so prices-profit-tomato: the tomato crop price screen must name the missing sale and show no numbers; got {\"text\":\"Yaanyo Weli iib lama diiwaan gelin Yaanyo, sidaas darteed faa lama muujin karo.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"sale\",\"missingText\":\"Weli iib lama diiwaan gelin Yaanyo, sidaas darteed faa lama muujin karo.\"}"
+    },
+    {
+     "step": "sheet-open",
+     "ok": true,
+     "detail": "so sheet-open: Delete must open a confirm sheet naming type, crop, amount and date with \"Keep cost\" focused first; got {\"activeId\":\"costDeleteCancel\",\"body\":\"Tir Gaadiid ee Yaanyo, KES 4,000, taariikh 22 Nof 2026? Tan lama soo celin karo.\",\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":93,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":83}],\"fits\":true,\"stored\":2}"
+    },
+    {
+     "step": "sheet-targets",
+     "ok": true,
+     "detail": "so sheet-targets: the delete sheet must fit the 320 px window with 48 px buttons; got {\"fits\":true,\"buttons\":[{\"id\":\"costDeleteClose\",\"w\":93,\"h\":48},{\"id\":\"costDeleteCancel\",\"w\":288,\"h\":54},{\"id\":\"costDeleteConfirm\",\"w\":288,\"h\":83}]}"
+    },
+    {
+     "step": "escape-returns-focus",
+     "ok": true,
+     "detail": "so escape-returns-focus: Escape must close the sheet, delete nothing and return focus to the Delete button that opened it; got {\"hidden\":true,\"activeDelete\":\"c-a70d6cf1-4474-4d12-9f74-40ab1a2c0f94\",\"stored\":2}"
+    },
+    {
+     "step": "close-returns-focus",
+     "ok": true,
+     "detail": "so close-returns-focus: Close must close the sheet and return focus to its opener; got {\"hidden\":true,\"activeDelete\":\"c-a70d6cf1-4474-4d12-9f74-40ab1a2c0f94\"}"
+    },
+    {
+     "step": "confirm-delete",
+     "ok": true,
+     "detail": "so confirm-delete: confirming must delete only the tomato cost, leave one row and announce \"Cost deleted\"; got {\"stored\":1,\"rows\":1,\"status\":\"Kharashka waa la tirtiray\"}"
+    },
+    {
+     "step": "after-delete-totals",
+     "ok": true,
+     "detail": "so after-delete-totals: after deleting the tomato cost, totals must fall to 1 cost / 2,500 KES and tomato must go back to both-missing; got {\"recent\":{\"count\":1,\"amount\":\"2500\",\"text\":\"30 maalmood ee la soo dhaafay Wadar: KES 2,500 1 kharash\"},\"all\":{\"count\":1,\"amount\":\"2500\",\"text\":\"Wakhti walba Wadar: KES 2,500 1 kharash\"},\"tomato\":{\"text\":\"Yaanyo Weli iib ama kharash lama diiwaan gelin Yaanyo.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"both\",\"missingText\":\"Weli iib ama kharash lama diiwaan gelin Yaanyo.\"}}"
+    },
+    {
+     "step": "empty-again",
+     "ok": true,
+     "detail": "so empty-again: deleting the last cost must bring back the plain empty state on My costs and Home and show no 0 total; got {\"rows\":0,\"summary\":\"Weli kharash lama diiwaan gelin. Ku dar kharashkaaga ugu horreeya si aad u aragto wadarta. Waxba lama muujin ilaa aad diiwaan geliso.\",\"home\":\"Weli kharash lama diiwaan gelin.\"}"
+    },
+    {
+     "step": "prices-empty-after",
+     "ok": true,
+     "detail": "so prices-empty-after: with no costs left, the Prices maize block (sale, no cost) must go back to only the missing-cost sentence with no numbers, and tomato (nothing recorded) must show no profit element; got {\"maize\":{\"text\":\"Galley Weli kharash lama diiwaan gelin Galley, sidaas darteed faa lama muujin karo.\",\"in\":null,\"out\":null,\"diff\":null,\"from\":null,\"to\":null,\"missing\":\"cost\",\"missingText\":\"Weli kharash lama diiwaan gelin Galley, sidaas darteed faa lama muujin karo.\"}}"
+    }
+   ],
+   "flow": {
+    "dateMonths": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Abr",
+     "May",
+     "Jun",
+     "Jul",
+     "Ago",
+     "Seb",
+     "Okt",
+     "Nof",
+     "Dis"
+    ],
+    "home": {
+     "text": "Weli kharash lama diiwaan gelin.",
+     "btn": true,
+     "goto": "costs",
+     "tabs": 6,
+     "costsTab": false,
+     "textSize": "xlarge"
+    },
+    "opened": {
+     "view": true,
+     "home": true,
+     "title": "\n        \n          \n        \n        Kharashkayga\n      ",
+     "active": "costsHeading"
+    },
+    "empty": {
+     "summary": "Weli kharash lama diiwaan gelin. Ku dar kharashkaaga ugu horreeya si aad u aragto wadarta. Waxba lama muujin ilaa aad diiwaan geliso.",
+     "list": "Weli kharash lama diiwaan gelin. Ku dar kharashkaaga ugu horreeya si aad u aragto wadarta. Waxba lama muujin ilaa aad diiwaan geliso. Ku dar kharashkaaga ugu horreeya",
+     "rows": 0,
+     "recentNone": false,
+     "recent": null,
+     "all": null
+    },
+    "walk1": 26,
+    "pricesBefore": {
+     "maize": {
+      "text": "Galley Weli kharash lama diiwaan gelin Galley, sidaas darteed faa lama muujin karo.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "Weli kharash lama diiwaan gelin Galley, sidaas darteed faa lama muujin karo."
+     }
+    },
+    "first": {
+     "stored": [
+      {
+       "id": "c-332ebe4d-7ae5-4d7f-9834-5b573d3e3950",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970841771
+      }
+     ],
+     "status": "Kharashka waa la kaydiyay",
+     "summary": "30 maalmood ee la soo dhaafay Wadar: KES 2,500 1 kharash Wakhti walba Wadar: KES 2,500 1 kharash"
+    },
+    "second": {
+     "stored": [
+      {
+       "id": "c-332ebe4d-7ae5-4d7f-9834-5b573d3e3950",
+       "crop": "maize",
+       "type": "labour",
+       "amount": 2500,
+       "date": "2026-12-22",
+       "at": 1797970841771
+      },
+      {
+       "id": "c-a70d6cf1-4474-4d12-9f74-40ab1a2c0f94",
+       "crop": "tomato",
+       "type": "transport",
+       "amount": 4000,
+       "date": "2026-11-22",
+       "at": 1797970841904
+      }
+     ],
+     "summary": "30 maalmood ee la soo dhaafay Wadar: KES 2,500 1 kharash Wakhti walba Wadar: KES 6,500 2 kharash",
+     "rows": [
+      {
+       "id": "c-332ebe4d-7ae5-4d7f-9834-5b573d3e3950",
+       "text": "Qadarka (KES) 2,500 Dalag Galley Nooca kharashka Shaqo Taariikh 22 Dis 2026 Tir"
+      },
+      {
+       "id": "c-a70d6cf1-4474-4d12-9f74-40ab1a2c0f94",
+       "text": "Qadarka (KES) 4,000 Dalag Yaanyo Nooca kharashka Gaadiid Taariikh 22 Nof 2026 Tir"
+      }
+     ]
+    },
+    "walk2": 27,
+    "pricesAfter": {
+     "maize": {
+      "text": "Galley Lacag soo gashay KES 1,200 · Lacag baxday KES 2,500 · Farqiga KES -1,300 Muddada: 12 Dis 2026 ilaa 22 Dis 2026",
+      "in": "1200",
+      "out": "2500",
+      "diff": "-1300",
+      "from": "2026-12-12",
+      "to": "2026-12-22",
+      "missing": null,
+      "missingText": ""
+     },
+     "tomato": {
+      "text": "Yaanyo Weli iib lama diiwaan gelin Yaanyo, sidaas darteed faa lama muujin karo.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "sale",
+      "missingText": "Weli iib lama diiwaan gelin Yaanyo, sidaas darteed faa lama muujin karo."
+     }
+    },
+    "sheet": {
+     "activeId": "costDeleteCancel",
+     "body": "Tir Gaadiid ee Yaanyo, KES 4,000, taariikh 22 Nof 2026? Tan lama soo celin karo.",
+     "buttons": [
+      {
+       "id": "costDeleteClose",
+       "w": 93,
+       "h": 48
+      },
+      {
+       "id": "costDeleteCancel",
+       "w": 288,
+       "h": 54
+      },
+      {
+       "id": "costDeleteConfirm",
+       "w": 288,
+       "h": 83
+      }
+     ],
+     "fits": true,
+     "stored": 2
+    },
+    "esc": {
+     "hidden": true,
+     "activeDelete": "c-a70d6cf1-4474-4d12-9f74-40ab1a2c0f94",
+     "stored": 2
+    },
+    "deletedOne": {
+     "stored": 1,
+     "rows": 1,
+     "status": "Kharashka waa la tirtiray",
+     "summary": "30 maalmood ee la soo dhaafay Wadar: KES 2,500 1 kharash Wakhti walba Wadar: KES 2,500 1 kharash",
+     "profit": {
+      "maize": {
+       "text": "Galley Lacag soo gashay KES 1,200 · Lacag baxday KES 2,500 · Farqiga KES -1,300 Muddada: 12 Dis 2026 ilaa 22 Dis 2026",
+       "in": "1200",
+       "out": "2500",
+       "diff": "-1300",
+       "from": "2026-12-12",
+       "to": "2026-12-22",
+       "missing": null,
+       "missingText": ""
+      },
+      "tomato": {
+       "text": "Yaanyo Weli iib ama kharash lama diiwaan gelin Yaanyo.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "Weli iib ama kharash lama diiwaan gelin Yaanyo."
+      }
+     }
+    },
+    "deletedAll": {
+     "stored": 0,
+     "rows": 0,
+     "summary": "Weli kharash lama diiwaan gelin. Ku dar kharashkaaga ugu horreeya si aad u aragto wadarta. Waxba lama muujin ilaa aad diiwaan geliso.",
+     "home": "Weli kharash lama diiwaan gelin.",
+     "profit": {
+      "maize": {
+       "text": "Galley Weli kharash lama diiwaan gelin Galley, sidaas darteed faa lama muujin karo.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "cost",
+       "missingText": "Weli kharash lama diiwaan gelin Galley, sidaas darteed faa lama muujin karo."
+      },
+      "tomato": {
+       "text": "Yaanyo Weli iib ama kharash lama diiwaan gelin Yaanyo.",
+       "in": null,
+       "out": null,
+       "diff": null,
+       "from": null,
+       "to": null,
+       "missing": "both",
+       "missingText": "Weli iib ama kharash lama diiwaan gelin Yaanyo."
+      }
+     }
+    },
+    "pricesAfterAll": {
+     "maize": {
+      "text": "Galley Weli kharash lama diiwaan gelin Galley, sidaas darteed faa lama muujin karo.",
+      "in": null,
+      "out": null,
+      "diff": null,
+      "from": null,
+      "to": null,
+      "missing": "cost",
+      "missingText": "Weli kharash lama diiwaan gelin Galley, sidaas darteed faa lama muujin karo."
+     }
+    }
+   },
+   "pairs": [
+    {
+     "key": "#3f5245|#f6f1e4|N",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#f6f1e4",
+     "ratio": 7.44,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Kuwa cusub marka hore. Telef"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#17603a|L",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#17603a",
+     "ratio": 7.58,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Galley",
+      "Abuur",
+      "Yaanyo"
+     ],
+     "count": 14,
+     "pass": true
+    },
+    {
+     "key": "#6b4200|#fff1d6|N",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#6b4200",
+     "bg": "#fff1d6",
+     "ratio": 7.82,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Hordhac",
+      "Draft language. It may conta"
+     ],
+     "count": 8,
+     "pass": true
+    },
+    {
+     "key": "#3f5245|#ffffff|N",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#3f5245",
+     "bg": "#ffffff",
+     "ratio": 8.39,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Waxaa la muujiyaa oo keliya "
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#14532d|L",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#14532d",
+     "ratio": 8.62,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mavuno"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#2f4236|#f6f1e4|L",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#2f4236",
+     "bg": "#f6f1e4",
+     "ratio": 9.53,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Diiwaan geli waxaad ku qaada"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#fffdf7|N",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#35483b",
+     "bg": "#fffdf7",
+     "ratio": 9.64,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Guriga",
+      "Dalag"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|L",
+     "where": [
+      "so costs-empty",
+      "so costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Weli kharash lama diiwaan ge"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#ffffff|N",
+     "where": [
+      "so costs-empty",
+      "so costs-error"
+     ],
+     "fg": "#35483b",
+     "bg": "#ffffff",
+     "ratio": 9.81,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Ku dar kharashkaaga ugu horr"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#104425|N",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#104425",
+     "ratio": 10.58,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Soomaali",
+      "Aa"
+     ],
+     "count": 12,
+     "pass": true
+    },
+    {
+     "key": "#0f3d24|#ffffff|L",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#0f3d24",
+     "bg": "#ffffff",
+     "ratio": 12.26,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Akhri ogeysiiska qoraalka / ",
+      "Maqal boggan"
+     ],
+     "count": 14,
+     "pass": true
+    },
+    {
+     "key": "#3d2a05|#fff1d6|L",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#3d2a05",
+     "bg": "#fff1d6",
+     "ratio": 12.28,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Luuqaddan waa qoraal hordhac"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#f6f1e4|L",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#f6f1e4",
+     "ratio": 13.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Kharashkayga",
+      "Kharashada la kaydiyay"
+     ],
+     "count": 8,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fff4dd|L",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fff4dd",
+     "ratio": 13.54,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Weli kharash lama diiwaan ge",
+      "Weli iib ama kharash lama di",
+      "Weli iib lama diiwaan gelin "
+     ],
+     "count": 6,
+     "pass": true
+    },
+    {
+     "key": "#1c2f23|#ffffff|L",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#1c2f23",
+     "bg": "#ffffff",
+     "ratio": 14.19,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Dalag",
+      "Yaanyo",
+      "Galley"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#ffffff|L",
+     "where": [
+      "so costs-empty",
+      "so costs-error",
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#ffffff",
+     "ratio": 14.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Isku gaynta kharashka",
+      "Ku dar kharash",
+      "Wadar: KES 2,500"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#8e1616|#fdecec|L",
+     "where": [
+      "so costs-error"
+     ],
+     "fg": "#8e1616",
+     "bg": "#fdecec",
+     "ratio": 8.08,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Geli taariikh sax ah. Ma noq"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#eaf3e7|L",
+     "where": [
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#eaf3e7",
+     "ratio": 8.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Muddada: 12 Dis 2026 ilaa 22"
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#14532d|#ffffff|L",
+     "where": [
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#14532d",
+     "bg": "#ffffff",
+     "ratio": 9.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "2,500",
+      "4,000"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#ffffff|L",
+     "where": [
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#33473a",
+     "bg": "#ffffff",
+     "ratio": 9.99,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "30 maalmood ee la soo dhaafa",
+      "1 kharash"
+     ],
+     "count": 24,
+     "pass": true
+    },
+    {
+     "key": "#7c1a1a|#ffffff|L",
+     "where": [
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#7c1a1a",
+     "bg": "#ffffff",
+     "ratio": 10.4,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Tir"
+     ],
+     "count": 4,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#eaf3e7|L",
+     "where": [
+      "so costs-filled",
+      "so costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#eaf3e7",
+     "ratio": 13,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Lacag soo gashay KES 1,200 ·"
+     ],
+     "count": 2,
+     "pass": true
+    },
+    {
+     "key": "#0b4f2b|#e4f4e6|L",
+     "where": [
+      "so costs-delete"
+     ],
+     "fg": "#0b4f2b",
+     "bg": "#e4f4e6",
+     "ratio": 8.48,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Kharashka waa la kaydiyay"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#8a1c12|L",
+     "where": [
+      "so costs-delete"
+     ],
+     "fg": "#ffffff",
+     "bg": "#8a1c12",
+     "ratio": 9.31,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Haa, tir kharashka"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fffdf6|L",
+     "where": [
+      "so costs-delete"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fffdf6",
+     "ratio": 14.52,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Ma tirtayaa kharashkan?",
+      "Tir Gaadiid ee Yaanyo, KES 4"
+     ],
+     "count": 2,
+     "pass": true
+    }
+   ],
+   "screens": {
+    "mobile": 4,
+    "desktop": 0
+   },
+   "walks": [
+    {
+     "label": "so costs-empty",
+     "count": 26
+    },
+    {
+     "label": "so costs-filled",
+     "count": 27
+    }
+   ],
+   "focusBad": [],
+   "orderBad": [],
+   "headings": [],
+   "imgs": [],
+   "labels": [],
+   "names": [],
+   "overflow": [],
+   "errors": [],
+   "shots": [
+    "costs-empty-so.jpg",
+    "costs-filled-so.jpg",
+    "costs-delete-so.jpg"
+   ]
+  }
+ },
+ "desktop": {
+  "en": {
+   "viewports": [
+    {
+     "k": "w768",
+     "w": 768,
+     "h": 900,
+     "rows": 2,
+     "profit": true,
+     "docW": 768,
+     "vw": 768,
+     "cardW": 732,
+     "del": {
+      "w": 131,
+      "h": 48
+     }
+    },
+    {
+     "k": "w1280",
+     "w": 1280,
+     "h": 900,
+     "rows": 2,
+     "profit": true,
+     "docW": 1280,
+     "vw": 1280,
+     "cardW": 732,
+     "del": {
+      "w": 131,
+      "h": 48
+     }
+    },
+    {
+     "k": "w1440",
+     "w": 1440,
+     "h": 900,
+     "rows": 2,
+     "profit": true,
+     "docW": 1440,
+     "vw": 1440,
+     "cardW": 732,
+     "del": {
+      "w": 131,
+      "h": 48
+     }
+    }
+   ],
+   "pairs": [
+    {
+     "key": "#d9ead9|#14532d|N",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#d9ead9",
+     "bg": "#14532d",
+     "ratio": 7.25,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Maize & tomatoes · Kenya"
+     ],
+     "count": 3,
+     "pass": true
+    },
+    {
+     "key": "#3f5245|#f6f1e4|N",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#3f5245",
+     "bg": "#f6f1e4",
+     "ratio": 7.44,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Newest first. Only on this p"
+     ],
+     "count": 3,
+     "pass": true
+    },
+    {
+     "key": "#ffffff|#17603a|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#ffffff",
+     "bg": "#17603a",
+     "ratio": 7.58,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Maize",
+      "Seed"
+     ],
+     "count": 9,
+     "pass": true
+    },
+    {
+     "key": "#3f5245|#ffffff|N",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#3f5245",
+     "bg": "#ffffff",
+     "ratio": 8.39,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Shown only when this phone h"
+     ],
+     "count": 3,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#14532d|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#14532d",
+     "ratio": 8.62,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Mavuno"
+     ],
+     "count": 3,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#eaf3e7|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#33473a",
+     "bg": "#eaf3e7",
+     "ratio": 8.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Period: 12 Dec 2026 to 22 De"
+     ],
+     "count": 3,
+     "pass": true
+    },
+    {
+     "key": "#14532d|#ffffff|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#14532d",
+     "bg": "#ffffff",
+     "ratio": 9.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "2,500",
+      "4,000"
+     ],
+     "count": 6,
+     "pass": true
+    },
+    {
+     "key": "#2f4236|#f6f1e4|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#2f4236",
+     "bg": "#f6f1e4",
+     "ratio": 9.53,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Record what you spend on mai"
+     ],
+     "count": 3,
+     "pass": true
+    },
+    {
+     "key": "#35483b|#fffdf7|N",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#35483b",
+     "bg": "#fffdf7",
+     "ratio": 9.64,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "Home",
+      "Harvest"
+     ],
+     "count": 18,
+     "pass": true
+    },
+    {
+     "key": "#33473a|#ffffff|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#33473a",
+     "bg": "#ffffff",
+     "ratio": 9.99,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Last 30 days",
+      "1 cost"
+     ],
+     "count": 36,
+     "pass": true
+    },
+    {
+     "key": "#7c1a1a|#ffffff|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#7c1a1a",
+     "bg": "#ffffff",
+     "ratio": 10.4,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Delete"
+     ],
+     "count": 6,
+     "pass": true
+    },
+    {
+     "key": "#fff8ea|#104425|N",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#fff8ea",
+     "bg": "#104425",
+     "ratio": 10.58,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "English",
+      "Aa"
+     ],
+     "count": 9,
+     "pass": true
+    },
+    {
+     "key": "#0f3d24|#ffffff|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#0f3d24",
+     "bg": "#ffffff",
+     "ratio": 12.26,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Hear this page",
+      "Back to Home"
+     ],
+     "count": 6,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#eaf3e7|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#eaf3e7",
+     "ratio": 13,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Money in KES 1,200 · Money o"
+     ],
+     "count": 3,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#f6f1e4|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#f6f1e4",
+     "ratio": 13.11,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "My costs",
+      "Saved costs"
+     ],
+     "count": 6,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#fff4dd|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#fff4dd",
+     "ratio": 13.54,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "No sale recorded for Tomatoe"
+     ],
+     "count": 3,
+     "pass": true
+    },
+    {
+     "key": "#1c2f23|#ffffff|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#1c2f23",
+     "bg": "#ffffff",
+     "ratio": 14.19,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Crop",
+      "Tomatoes"
+     ],
+     "count": 27,
+     "pass": true
+    },
+    {
+     "key": "#0b2e1b|#ffffff|L",
+     "where": [
+      "w768 costs-filled",
+      "w1280 costs-filled",
+      "w1440 costs-filled"
+     ],
+     "fg": "#0b2e1b",
+     "bg": "#ffffff",
+     "ratio": 14.78,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "Cost totals",
+      "Total: KES 2,500"
+     ],
+     "count": 39,
+     "pass": true
+    }
+   ],
+   "screens": {
+    "mobile": 0,
+    "desktop": 3
+   },
+   "walks": [],
+   "focusBad": [],
+   "orderBad": [],
+   "headings": [],
+   "imgs": [],
+   "labels": [],
+   "names": [],
+   "overflow": [],
+   "errors": [],
+   "shots": [
+    "desktop-costs-en-1440.jpg"
+   ]
+  }
+ }
+}

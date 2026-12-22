@@ -214,6 +214,23 @@
           </div>
         </li>
 
+        <li class="card home-card home-costs">
+          <div class="home-card-head">
+            <span class="home-icon home-icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.7 0-3 1.1-3 2.4 0 3.2 6 1.6 6 4.8 0 1.3-1.3 2.4-3 2.4-1 0-1.9-.4-2.5-1.2"></path><path d="M12 6.5v1.5M12 16v1.5"></path></svg>
+            </span>
+            <h2 data-i18n="costs.homeTitle">My costs</h2>
+          </div>
+          <p class="home-text" data-i18n="costs.homeText">Record what you spend on seed, fertiliser, labour and transport.</p>
+          <p id="homeCostsSummary" class="home-summary"></p>
+          <div class="home-actions">
+            <button type="button" id="openCosts" class="btn btn-secondary" data-goto="costs" aria-label="Open my costs" data-i18n-aria="costs.homeOpenAria">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"></path></svg>
+              <span data-i18n="costs.homeOpen">Open my costs</span>
+            </button>
+          </div>
+        </li>
+
         <li class="card home-card home-share">
           <div class="home-card-head">
             <span class="home-icon home-icon-blue" aria-hidden="true">
@@ -505,6 +522,99 @@
         <p class="help" id="salesShareNote" data-i18n="sales.shareNote">Sends only what you sold: crop, kg, price, total and date.</p>
         <div id="salesShareLinks"></div>
       </section>
+    </section>
+
+    <section id="view-costs" class="view" aria-labelledby="costsHeading" hidden>
+      <h1 id="costsHeading" tabindex="-1">
+        <span class="h1-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.7 0-3 1.1-3 2.4 0 3.2 6 1.6 6 4.8 0 1.3-1.3 2.4-3 2.4-1 0-1.9-.4-2.5-1.2"></path><path d="M12 6.5v1.5M12 16v1.5"></path></svg>
+        </span>
+        <span data-i18n="costs.title">My costs</span>
+      </h1>
+      <p class="lead" data-i18n="costs.lead">Record what you spend on maize and tomato. It stays on this phone.</p>
+      <div class="page-help-row">
+        <button type="button" class="btn btn-secondary btn-page-help" data-page-help="costs" data-i18n-aria="pageHelp.aria" aria-label="Hear this page aloud" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 8.5a5 5 0 0 1 0 7"></path><path d="M19 6a8.5 8.5 0 0 1 0 12"></path></svg>
+          <span class="page-help-label" data-i18n="pageHelp.btn">Hear this page</span>
+        </button>
+      </div>
+      <p class="costs-back">
+        <button type="button" class="btn btn-secondary" data-goto="home">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+          <span data-i18n="costs.backHome">Back to Home</span>
+        </button>
+      </p>
+
+      <section class="card costs-summary-card" aria-labelledby="costsSummaryTitle">
+        <h2 id="costsSummaryTitle" data-i18n="costs.summaryTitle">Cost totals</h2>
+        <div id="costsSummary"></div>
+      </section>
+
+      <section class="card form-card costs-form-card" aria-labelledby="costsFormTitle">
+        <h2 id="costsFormTitle">
+          <span class="h2-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5v14M5 12h14"></path></svg>
+          </span>
+          <span data-i18n="costs.formTitle">Add a cost</span>
+        </h2>
+        <form id="costForm" novalidate>
+          <fieldset class="field">
+            <legend data-i18n="costs.cropLabel">Crop</legend>
+            <div class="seg">
+              <button type="button" class="seg-btn seg-crop" data-cost-crop="maize" aria-pressed="true">
+                <span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26" focusable="false"><path d="M20 5c5 4 7 9 7 15s-2 11-7 15c-5-4-7-9-7-15s2-11 7-15z" fill="#e0a52e"></path><path d="M20 9v20M15 13c2 2 2 5 0 7M25 13c-2 2-2 5 0 7" fill="none" stroke="#8a5300" stroke-width="2" stroke-linecap="round"></path></svg></span>
+                <span data-i18n="crops.maize">Maize</span>
+              </button>
+              <button type="button" class="seg-btn seg-crop" data-cost-crop="tomato" aria-pressed="false">
+                <span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26" focusable="false"><circle cx="20" cy="23" r="12" fill="#d94a32"></circle><path d="M20 12c0-4 2-6 5-7M20 12c-2-4-5-5-8-5M20 12c3-1 6-1 9 1" fill="none" stroke="#2f7d32" stroke-width="2" stroke-linecap="round"></path></svg></span>
+                <span data-i18n="crops.tomato">Tomato</span>
+              </button>
+            </div>
+            <p class="error" id="costCropError" role="alert" hidden></p>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend data-i18n="costs.typeLabel">Cost type</legend>
+            <div class="seg seg-wrap cost-type-seg">
+              <button type="button" class="seg-btn" data-cost-type="seed" aria-pressed="true"><span data-i18n="costs.type.seed">Seed</span></button>
+              <button type="button" class="seg-btn" data-cost-type="fertiliser" aria-pressed="false"><span data-i18n="costs.type.fertiliser">Fertiliser</span></button>
+              <button type="button" class="seg-btn" data-cost-type="labour" aria-pressed="false"><span data-i18n="costs.type.labour">Labour</span></button>
+              <button type="button" class="seg-btn" data-cost-type="transport" aria-pressed="false"><span data-i18n="costs.type.transport">Transport</span></button>
+              <button type="button" class="seg-btn" data-cost-type="other" aria-pressed="false"><span data-i18n="costs.type.other">Other</span></button>
+            </div>
+            <p class="error" id="costTypeError" role="alert" hidden></p>
+          </fieldset>
+
+          <div class="field">
+            <label for="costAmount" data-i18n="costs.amountLabel">Amount in KES</label>
+            <input id="costAmount" name="amount" type="text" inputmode="numeric" maxlength="7" autocomplete="off" data-i18n-ph="costs.amountPh" placeholder="For example: 2500" aria-describedby="costAmountError">
+            <p class="error" id="costAmountError" role="alert" hidden></p>
+          </div>
+
+          <div class="field date-field">
+            <label for="costDate" data-i18n="costs.dateLabel">Date</label>
+            <input id="costDate" name="date" type="date" aria-describedby="costDateError">
+            <p class="error" id="costDateError" role="alert" hidden></p>
+          </div>
+
+          <p class="error" id="costFormError" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5 10 17.5 19.5 7"></path></svg>
+            <span data-i18n="costs.save">Save cost</span>
+          </button>
+          <p class="success" id="costsStatus" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+        </form>
+      </section>
+
+      <section class="card costs-profit-card" aria-labelledby="profitTitle">
+        <h2 id="profitTitle" data-i18n="costs.profitTitle">Profit by crop</h2>
+        <p class="help" data-i18n="costs.profitNote">Only shown when this phone has both a sale and a cost for that crop.</p>
+        <div id="costsProfit" class="costs-profit-list"></div>
+      </section>
+
+      <h2 class="list-title" id="costsListTitle" tabindex="-1" data-i18n="costs.listTitle">Saved costs</h2>
+      <p class="help list-note" data-i18n="costs.listNote">Newest first. Only on this phone.</p>
+      <div id="costsList" class="card-list"></div>
     </section>
 
     <section id="view-countdown" class="view" aria-labelledby="countdownHeading" hidden>
@@ -1081,6 +1191,24 @@
       <div class="sale-delete-actions">
         <button type="button" id="saleDeleteCancel" class="btn btn-secondary btn-block" data-i18n="sales.confirmNo">Keep sale</button>
         <button type="button" id="saleDeleteConfirm" class="btn btn-primary btn-block btn-danger" data-i18n="sales.confirmYes">Yes, delete sale</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="costDelete" class="easy-backdrop sale-delete-backdrop" hidden>
+    <div class="easy-sheet sale-delete-sheet" role="dialog" aria-modal="true" aria-labelledby="costDeleteTitle" aria-describedby="costDeleteBody">
+      <div class="modal-head">
+        <h2 id="costDeleteTitle" data-i18n="costs.confirmTitle">Delete this cost?</h2>
+        <button type="button" id="costDeleteClose" class="icon-btn icon-btn-with-label" aria-label="Close" data-i18n-aria="common.close">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          <span class="icon-btn-label" data-i18n="common.close">Close</span>
+        </button>
+      </div>
+      <p id="costDeleteBody" class="sale-delete-body"></p>
+      <p class="error" id="costDeleteError" role="alert" hidden></p>
+      <div class="sale-delete-actions">
+        <button type="button" id="costDeleteCancel" class="btn btn-secondary btn-block" data-i18n="costs.confirmNo">Keep cost</button>
+        <button type="button" id="costDeleteConfirm" class="btn btn-primary btn-block btn-danger" data-i18n="costs.confirmYes">Yes, delete cost</button>
       </div>
     </div>
   </div>

@@ -1,0 +1,128 @@
+{
+ "round": 24,
+ "checks": 720,
+ "passed": 720,
+ "sections": {
+  "costs-source": {
+   "checks": 53,
+   "passed": 53
+  },
+  "costs-markup": {
+   "checks": 51,
+   "passed": 51
+  },
+  "costs-css": {
+   "checks": 18,
+   "passed": 18
+  },
+  "costs-strings": {
+   "checks": 31,
+   "passed": 31
+  },
+  "costs-drafts": {
+   "checks": 96,
+   "passed": 96
+  },
+  "offline-build": {
+   "checks": 23,
+   "passed": 23
+  },
+  "docs": {
+   "checks": 66,
+   "passed": 66
+  },
+  "sandbox-cost-rules": {
+   "checks": 16,
+   "passed": 16
+  },
+  "sandbox-totals-profit": {
+   "checks": 14,
+   "passed": 14
+  },
+  "sandbox-profit-html": {
+   "checks": 10,
+   "passed": 10
+  },
+  "sandbox-costs-render": {
+   "checks": 29,
+   "passed": 29
+  },
+  "sandbox-costs-storage": {
+   "checks": 2,
+   "passed": 2
+  },
+  "sandbox-costs-delete": {
+   "checks": 8,
+   "passed": 8
+  },
+  "sandbox-backup": {
+   "checks": 17,
+   "passed": 17
+  },
+  "sandbox-costs-views": {
+   "checks": 2,
+   "passed": 2
+  },
+  "browser-costs": {
+   "checks": 217,
+   "passed": 217
+  },
+  "browser-screens": {
+   "checks": 7,
+   "passed": 7
+  },
+  "browser-keyboard": {
+   "checks": 28,
+   "passed": 28
+  },
+  "browser-a11y": {
+   "checks": 21,
+   "passed": 21
+  },
+  "browser-desktop": {
+   "checks": 5,
+   "passed": 5
+  },
+  "browser-contrast": {
+   "checks": 2,
+   "passed": 2
+  },
+  "browser-merged": {
+   "checks": 4,
+   "passed": 4
+  }
+ },
+ "failures": [],
+ "skipped": [],
+ "info": {
+  "browser": {
+   "base": "http://127.0.0.1:3024/",
+   "preview": {
+    "url": "https://damaker1291-mavuno-sand.freecode.build/",
+    "status": 401
+   },
+   "languages": [
+    "en",
+    "sw",
+    "ki",
+    "luo",
+    "kam",
+    "bxk",
+    "so"
+   ],
+   "screens": {
+    "mobile": 28,
+    "desktop": 3
+   },
+   "walks": 14,
+   "walkStops": 367,
+   "contrast": {
+    "total": 26,
+    "passing": 26,
+    "failing": 0
+   },
+   "screenshots": 22,
+   "langSteps": 217
+  }
+ }
+}

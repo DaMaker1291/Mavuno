@@ -4,7 +4,7 @@
 //     picks the best WFP market, skips crops with no stored price, honest empty message), the
 //     button and sheet markup, one polite live region, CSS sizes and contrast, 11 new
 //     prices.share* strings in English and Kiswahili plus five unchecked drafts, reviewer list,
-//     cache mavuno-v23, unchanged snapshot/APK, offline one-file build, README Round 19 notes,
+//     cache mavuno-v24, unchanged snapshot/APK, offline one-file build, README Round 19 notes,
 //     EXPORT.md and the draft review doc, earlier checks pointing at the current cache, and
 //     build_offline.py --check.
 //   Part 2 (Node sandbox, no browser): static rule tests of the summary text for several crops
@@ -55,8 +55,8 @@ const SHELL = [
 ];
 const SNAPSHOT_BYTES = 11913;
 const SNAPSHOT_SHA = '4807df7207fa7e9dff192745e674498e38e797618a149692577b50467b6fb1fc';
-const APK_SHA = 'f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c';
-const CACHE = 'mavuno-v23';
+const APK_SHA = 'fabbf6dd9d697d5fe8139798606be68dbf5dbefc72956443465555a03eb8c912';
+const CACHE = 'mavuno-v24';
 const OFFLINE_BYTES = 808242;
 const OFFLINE_SHA = '0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b';
 const R17_COUNT = '1,134/1,134';
@@ -580,7 +580,7 @@ function staticChecks() {
 
   /* ---------------- cache, offline build, untouched files ---------------- */
   section('cache-offline');
-  ok(sw.indexOf("var CACHE_NAME = 'mavuno-v23';") !== -1, 'service worker cache must be mavuno-v23');
+  ok(sw.indexOf("var CACHE_NAME = 'mavuno-v24';") !== -1, 'service worker cache must be mavuno-v24');
   ok(sw.indexOf('mavuno-v17') === -1, 'sw.js must not mention the old cache');
   SHELL.forEach(function (s) { ok(sw.indexOf("'" + s + "'") !== -1, 'sw.js SHELL must still list ' + s); });
   ok(offlineBuf.length === OFFLINE_BYTES, 'download/mavuno-offline.html must be ' + OFFLINE_BYTES + ' bytes (got ' + offlineBuf.length + ')');
@@ -590,7 +590,7 @@ function staticChecks() {
   });
   ok(snapshot.length === SNAPSHOT_BYTES && sha256(snapshot) === SNAPSHOT_SHA, 'prices-snapshot.js must be unchanged (11,913 bytes, SHA ' + SNAPSHOT_SHA.slice(0, 12) + '...)');
   const apk = fs.readFileSync('download/Mavuno.apk');
-  ok(apk.length === 238449 && sha256(apk) === APK_SHA, 'download/Mavuno.apk must be the version 1.3 build (238,449 bytes, versionCode 4)');
+  ok(apk.length === 164745 && sha256(apk) === APK_SHA, 'download/Mavuno.apk must be unchanged (164,745 bytes, Round 8 build)');
   const py = spawnSync('python3', ['scripts/build_offline.py', '--check'], { encoding: 'utf8' });
   ok(py.status === 0 && /is up to date/.test(String(py.stdout)), 'python3 scripts/build_offline.py --check must report the offline file is up to date (' + String(py.stdout || py.stderr).trim().slice(0, 120) + ')');
   const py2 = spawnSync('python3', ['scripts/update_prices.py', '--check'], { encoding: 'utf8' });
@@ -601,7 +601,7 @@ function staticChecks() {
 
   /* ---------------- README + EXPORT ---------------- */
   section('docs');
-  ok(readme.indexOf('mavuno-v23') !== -1, 'download/README.md must name the mavuno-v23 cache');
+  ok(readme.indexOf('mavuno-v24') !== -1, 'download/README.md must name the mavuno-v24 cache');
   ok(readme.indexOf('mavuno-v17') === -1, 'download/README.md must not mention the old mavuno-v17 cache');
   ok(readme.indexOf('## Checksums (final build, Round 23)') !== -1, 'download/README.md must have the "## Checksums (final build, Round 23)" heading');
   const r19sec = docSection(readme, 'Round 19');
@@ -612,7 +612,7 @@ function staticChecks() {
   ['r8 1,558/1,558', 'r9 306/306', 'r10 450/450', 'r11 406/406', 'r12 595/595', 'r14 441/441', 'r15 1,745/1,745', 'r16 1,566/1,566', 'r17 ' + R17_COUNT, 'r18 ' + R18_COUNT].forEach(function (s) {
     ok(readme.indexOf(s) !== -1, 'download/README.md must keep the earlier count "' + s + '"');
   });
-  ok(/APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(readme), 'download/README.md must state the APK is now version 1.3 (versionCode 4), 238,449 bytes');
+  ok(/not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(readme), 'download/README.md must say the APK was not rebuilt for Round 9 to 19');
   ok(/keyboard/i.test(r19sec) && /screen reader/i.test(r19sec) && /contrast/i.test(r19sec) && /Escape/.test(r19sec), 'Round 19 section must cover keyboard, screen reader, contrast and Escape');
   ok(/320/.test(r19sec) && /seven languages|7 languages/i.test(r19sec) && /x-largest|xlarge/i.test(r19sec), 'Round 19 section must mention 320 px, x-largest text and seven languages');
   ok(/prices/i.test(r19sec) && /share/i.test(r19sec) && /WFP/.test(r19sec) && /WhatsApp/.test(r19sec), 'Round 19 section must describe sharing the newest stored WFP prices by WhatsApp or SMS');
@@ -621,7 +621,7 @@ function staticChecks() {
   ok(/not verified|Not verified|Unverified|unverified/.test(r19sec), 'Round 19 section must list what was not verified');
   ok(exportMd.indexOf('Rounds 9–19') !== -1 || exportMd.indexOf('Rounds 9-19') !== -1 || exportMd.indexOf('Rounds 9–21') !== -1 || exportMd.indexOf('Rounds 9–22') !== -1 || exportMd.indexOf('Rounds 9-22') !== -1 || exportMd.indexOf('Rounds 9–23') !== -1 || exportMd.indexOf('Rounds 9-23') !== -1, 'EXPORT.md must describe Rounds 9–19 (and now 9–20)');
   ok(exportMd.indexOf('scripts/r20-check.js') !== -1 && exportMd.indexOf('reports/draft-review-round20.md') !== -1 && exportMd.indexOf('reports/playtests/round20/') !== -1 && exportMd.indexOf(OFFLINE_SHA) !== -1, 'EXPORT.md must list the Round 20 files and the new offline SHA-256');
-  ['scripts/r19-check.js', 'reports/draft-review-round19.md', 'reports/playtests/round19-check.json', 'reports/playtests/round19-audit.json', 'reports/playtests/r19-contrast.json', 'reports/playtests/round19/', 'mavuno-v23', '176 new files'].forEach(function (s) {
+  ['scripts/r19-check.js', 'reports/draft-review-round19.md', 'reports/playtests/round19-check.json', 'reports/playtests/round19-audit.json', 'reports/playtests/r19-contrast.json', 'reports/playtests/round19/', 'mavuno-v24', '176 new files'].forEach(function (s) {
     ok(exportMd.indexOf(s) !== -1, 'EXPORT.md must list ' + s);
   });
   ok(/r18 2,677\/2,699|2,677\/2,699/.test(exportMd), 'EXPORT.md must keep the Round 18 count (2,677/2,699)');

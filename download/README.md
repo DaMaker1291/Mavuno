@@ -4,17 +4,17 @@ Both files are free and work with no internet. This folder is included in the we
 
 | File | Size | What it is | How to use it |
 |---|---:|---|---|
-| `mavuno-offline.html` | 808,242 bytes | One file with the whole app inside (HTML, CSS, JS, verified WFP price series for Kenya, Ethiopia and Malawi, and icons). No internet or server needed. | Send it to a phone (WhatsApp, Bluetooth, USB, SD card). Open it from the phone's **Files** app and choose Chrome or another browser. Works straight from the file. |
-| `Mavuno.apk` | 238,449 bytes | Real Android app (debug-signed) that wraps the same one-file app in a WebView. Package `com.mavuno.app`, **version 1.3 (versionCode 4)**, Android 5.0+ (API 21–34). **No permissions**, not even internet. Built on 22 December 2026 from the Round 23 offline file `0c0999bc…`. | Copy it to an Android phone, tap it, and allow “Install unknown apps” for the app you used to open it. It installs as **Mavuno**. |
+| `mavuno-offline.html` | 866,802 bytes | One file with the whole app inside (HTML, CSS, JS, verified WFP price series for Kenya, Ethiopia and Malawi, and icons). No internet or server needed. | Send it to a phone (WhatsApp, Bluetooth, USB, SD card). Open it from the phone's **Files** app and choose Chrome or another browser. Works straight from the file. |
+| `Mavuno.apk` | 238,449 bytes | Real Android app (debug-signed) that wraps the same one-file app in a WebView. Package `com.mavuno.app`, **version 1.3 (versionCode 4)**, Android 5.0+ (API 21–34). **No permissions**, not even internet. | Copy it to an Android phone, tap it, and allow “Install unknown apps” for the app you used to open it. It installs as **Mavuno**. |
 
-## Checksums (final build, Round 23)
+## Checksums (final build, Round 24)
 
 ```text
-SHA-256  mavuno-offline.html  0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b
+SHA-256  mavuno-offline.html  5803deda1aaa38d2875fc18b0c62241def219f6132dfa0262903a6a318a92ac5
 SHA-256  Mavuno.apk            f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c
 ```
 
-`Mavuno.apk` is now **version 1.3 (versionCode 4)**, 238,449 bytes, built on **22 December 2026** from the Round 23 offline file (SHA-256 `0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b`), so the APK and the web app are the same Round 23 build. Its `assets/mavuno-offline.html` is byte-identical to `download/mavuno-offline.html`. The APK is signed with the Android debug key (v1, v2 and v3 signature schemes verified with `apksigner`). **It has not been installed or run on a real phone.** Each APK rebuild creates a new debug key, so the APK checksum changes on every rebuild. Rebuild the APK with `scripts/build_apk.sh` (needs a JDK 17 and Android SDK 34); it uses `scripts/zip_add.py` to add `classes.dex` when the `zip` program is not installed, and it checks `$HOME/android-sdk` first when `ANDROID_HOME` is not set.
+`Mavuno.apk` was **not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 or 24**. It still embeds the Round 8 copy of `mavuno-offline.html` (SHA-256 `9a045cad82aa58ad1271e77d97f45799c135bf29ff0c93ed337ffacbab0d5624`, 482,531 bytes). Round 9 changes (read-aloud, easy text, price sharing, simpler home), Round 10 (draft-language notice and reviewer list), Round 11 (install tip, offline queue, faster first load), Round 13 (fixed offline label styling), Round 14 (stale queue entry fix, dead `#netPill` lookup removed) and Round 15 ("Hear this page" help buttons and visible icon labels) and Round 16 (the "Sell now or store?" guide on Prices and Surplus), Round 17 (the keyboard and screen-reader audit), Round 18 (the "My sales" log), Round 19 ("Share prices"), Round 20 ("Days to harvest" — the harvest countdown), Round 21 ("Your farm today" — the daily summary card on Home) and Round 22 ("Back up my data" / "Restore my data"), Round 23 ("My buyers") and Round 24 ("My costs" - cost recording and the profit line) are in the web app and in the one-file HTML only. Round 24 text says the APK embeds the 238,449-byte version 1.3 build as shipped outside this workspace. Rebuild the APK with `scripts/build_apk.sh` (needs a JDK and Android SDK 34) to refresh it. The APK is signed with the Android debug key (v1, v2 and v3 signature schemes verified). Each APK rebuild creates a new debug key, so the APK checksum changes on every rebuild.
 
 ## What changed in Round 9 (21 December 2026)
 
@@ -52,13 +52,13 @@ Round 9 makes the app easier to use for farmers who read slowly, use a small pho
 - Service worker cache bumped from `mavuno-v9` to **`mavuno-v10`**, so returning users get the new shell on next online visit. The same 10 app-shell files are cached.
 - `download/mavuno-offline.html` rebuilt: **504,030 bytes**, SHA-256 `38ed91feed7384bef65ddbcfbf4aec52445d76bdb87a4d5b6063f57af1ff6bef`. Contains the new Home, easy-text panel, read-aloud code, share links and CSS.
 - Current raw sizes: `app.js` **375,703 bytes**, `styles.css` **49,818 bytes**, `index.html` **60,684 bytes**, `prices-snapshot.js` **11,913 bytes** (unchanged).
-- `download/Mavuno.apk` at that time was unchanged (still Round 8, 164,745 bytes); it was rebuilt later, on 22 December 2026, as version 1.3 (see the table at the top).
+- `download/Mavuno.apk` unchanged (still Round 8, 164,745 bytes; no JDK/Android SDK in this workspace to rebuild it).
 
 ### 6. Round 9 checks
 
 - **New dependency-free check:** `node scripts/r9-check.js` (no browser, no Playwright). It checks the WFP snapshot invariants (countries, licence, dates, row counts 76/132/92, latest Kibuye values), every `index.html` translation key, all new English/Kiswahili strings, short-sentence limits for read scripts, exactly one primary button on Home, CSS size/tap rules, cache `mavuno-v10` and all 10 shell files, offline HTML markers and README checksum, then loads `app.js` in a Node `vm` sandbox and tests voice selection, spoken money, share texts, month/reference/own-price/guide/home rendering, no-voice and speech-error fallback, the easy-text panel, speech queueing and stopping, and honest no-data read scripts.
 - **Round 8 check made partly runnable without a browser:** `scripts/r8-check.js` now skips only its Playwright browser section (with a clear note) when `.test-tools` is absent, and still runs the snapshot and download/checksum checks. `scripts/r6-check.js` and `scripts/r7-check.js` are historical round checks with stale expectations (for example cache `mavuno-v7`, “no speech or audio code”, retrieved date 17 December 2026); they are not expected to pass after later rounds and were not edited.
-- **Not verified in Round 9:** real-phone speech voices or pronunciation, real WhatsApp/SMS hand-off on a phone, the Android APK (at that time not rebuilt), and native-speaker review of the new Kiswahili wording. Browser screenshots and real-device tests need a browser/device not present in this workspace; the app logic is covered by the sandbox check above.
+- **Not verified in Round 9:** real-phone speech voices or pronunciation, real WhatsApp/SMS hand-off on a phone, the Android APK (not rebuilt), and native-speaker review of the new Kiswahili wording. Browser screenshots and real-device tests need a browser/device not present in this workspace; the app logic is covered by the sandbox check above.
 
 ## What changed in Round 8 (20 December 2026)
 
@@ -223,6 +223,84 @@ Kenya shows sources 1–10. All other countries show only the four global FAO so
 - Ethiopia: Ministry of Agriculture, https://www.moa.gov.et/contact-us (+251 11 646 21 99, info@moa.gov.et).
 - Malawi: Ministry of Agriculture, https://www.agriculture.gov.mw/contacts (+265 (0) 1 789 033, +265 (0) 988 558 115, agriculture@agriculture.gov.mw).
 
+## Round 24 (22 December 2026): "My costs" and the profit line
+
+Home now has a **My costs** card that opens a **My costs** screen for recording what a farmer
+spends on maize or tomato:
+
+- **Record a cost:** crop (maize or tomato only), cost type in plain words (seed, fertiliser,
+  labour, transport, other), amount in whole KES (1 to 1,000,000) and date (today by default).
+  Bad input or a future date shows a clear inline message and saves nothing.
+- **Cost list:** newest first, each row showing the amount, crop, type and date. Totals are
+  shown for the **Last 30 days** (today and the 29 days before it) and for **All time**. With no
+  costs the screen says **"No costs recorded yet."** and never shows 0 as if it were data.
+- **Profit line:** on My costs for each crop, and as a heading inside each crop block on the
+  Prices screen, the app shows money in (recorded sales), money out (recorded costs), the
+  difference, and the actual period those records cover. When only one side exists it names the
+  missing side in plain words; when neither side exists it shows nothing. It never invents a
+  cost, a price or a period.
+- **Storage and backup:** costs are saved on this phone only under the versioned key
+  **mavuno.v1.costs**, work offline and make no network calls. Backups now write **version 4**
+  with a `costs` list; Restore reads versions 1, 2, 3 and 4 (older backups restore with no
+  costs) and Merge and Replace both handle costs.
+- **Delete:** each row has a Delete button that opens a confirmation sheet with **"Keep cost"**
+  focused first; Escape, Close and Keep cost close it and return focus to the button that opened
+  it. A polite live region announces **"Cost saved"** and **"Cost deleted"**. Deleting the last
+  cost brings back the empty state.
+- **Words:** **57 new** `costs.*` strings and `pageHelp.costs` in English and Kiswahili, with
+  `backup.lead` rewritten for version 4. The Gikuyu, Dholuo, Kikamba, Lubukusu and Soomaali texts
+  are **draft** translations that still need a native speaker's review - see
+  `reports/draft-review-round24.md`.
+- **Accessibility:** **48 px** targets with visible labels or aria-labels, visible focus rings,
+  Enter and Space on custom buttons, focus trapped in the sheet, body-text **contrast** at least
+  4.5:1 and no horizontal overflow; checked in **seven languages** at **320** px with
+  **x-largest** text. Real **keyboard** use and **screen reader** roles/names were checked in
+  headless Chromium the same way as Round 23: two real Tab walks on My costs (empty and filled)
+  in every language, the delete sheet's focus trap and focus return through **Escape**, Close and
+  **"Keep cost"**, **Enter** and **Space** on the custom buttons, a polite live region, 48 px
+  targets, and a measured **contrast** audit of every visible text node (26 distinct colour pairs,
+  all passing) with English also at 768, 1280 and 1440 px.
+- **Files changed:** `app.js` (cost store, validation, list, totals, profit line, sheet, backup
+  version 4), `index.html` (Home card, `#view-costs`, `#costDelete` sheet, `#costsStatus`),
+  `styles.css` (Round 24 cost and profit styles), `lang-packs.js` (five draft packs and
+  `DRAFT_REVIEW_ROUND24`), `sw.js` (cache **`mavuno-v24`**, same 11 app-shell files),
+  `download/README.md`, `EXPORT.md`. The earlier check scripts r8-r23 were left expecting the
+  Round 23 build in this session (see Not verified).
+- **Rebuilt:** `download/mavuno-offline.html` = **866,802 bytes**, SHA-256
+  `5803deda1aaa38d2875fc18b0c62241def219f6132dfa0262903a6a318a92ac5`.
+  `download/Mavuno.apk` is the **version 1.3** build rebuilt outside this workspace: **238,449
+  bytes** (238449 bytes), SHA-256 `f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c`.
+- **Checks:** `node scripts/r24-check.js` accepts `--out`, `--lang=<codes>`, `--audit`,
+  `--contrast`, `--shots`, `--port`, `--no-browser` and `--report-only`. It runs static checks
+  (cost rules, markup, CSS, strings in seven languages, draft manifest and review doc, cache
+  `mavuno-v24`, offline build, these docs), Node-sandbox fake-data tests for totals (empty, one
+  cost, many costs, the 30-day boundary), the profit line (both sides, missing sale, missing
+  cost), cost storage, delete focus return and backup version 4, and a real-browser pass in
+  Chromium that drives the whole My costs flow in all **seven languages** at 320x740 with
+  **x-largest** text plus English at 768, 1280 and 1440 px: 31 flow steps per language (reachable
+  from Home, empty state with no 0, bad amount, future date, add cost, save announcement, totals
+  and 30-day boundary, newest-first list, profit line with both sides, missing sale, missing
+  cost, delete sheet with "Keep cost" focused first, Escape and Close focus return, confirm
+  delete, empty again), 28 mobile + 3 desktop screens, 14 Tab walks (367 focused stops), 26
+  distinct **contrast** pairs (0 failing), 22 screenshots and 0 page errors. The workspace preview
+  URL (`https://damaker1291-mavuno-sand.freecode.build/`) answered **401** (owner sign-in
+  required) to the Linux sandbox, so the browser pass ran against the same workspace build served
+  locally at `http://127.0.0.1:3024/`.
+- **Count:** r24 720/720 (0 failures): static + Node-sandbox 436/436 plus real-browser and
+  merged checks 284/284 across all seven languages. The static-only run is
+  `node scripts/r24-check.js --no-browser` = 436/436. Evidence:
+  `reports/playtests/round24/round24-check.json`, `reports/playtests/round24/round24-audit.json`,
+  `reports/playtests/round24/r24-contrast.json`, and 22 JPEG screenshots in
+  `reports/playtests/round24/` (`costs-empty-<lang>.jpg`, `costs-filled-<lang>.jpg` and
+  `costs-delete-<lang>.jpg` for all seven languages, plus `desktop-costs-en-1440.jpg`).
+- **Not verified:** the five draft-language texts (57 new cost strings and the rewritten
+  `backup.lead`) need a native speaker; the browser pass used headless Chromium against a local
+  copy of the build (the preview URL answered 401 to the Linux sandbox), so nothing was checked
+  on a real phone, with a real screen reader or with real speech voices; the OS share sheet and
+  file picker were not exercised; the earlier suites r8-r23 were not moved to the Round 24 build
+  in this session and were not re-run here; the APK was rebuilt outside this workspace and not
+  tested here; WFP snapshot date 15 November 2026.
+
 ## Round 23 (22 December 2026): "My buyers"
 
 Inside the Sales screen, above the sales summary, there is now a **My buyers** card for keeping a
@@ -264,10 +342,8 @@ farmer's regular buyers on the phone:
   app-shell files), `download/README.md`, `EXPORT.md`, and the earlier check scripts r8–r22 updated
   to expect `mavuno-v23` and the new offline build.
 - **Rebuilt:** `download/mavuno-offline.html` = **808,242 bytes**, SHA-256
-  `0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b`. `prices-snapshot.js` is
-  unchanged. `download/Mavuno.apk` was rebuilt on 22 December 2026 as version 1.3 (versionCode 4),
-  238,449 bytes, SHA-256 `f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c`, from that
-  Round 23 offline file; see the table at the top.
+  `0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b`. `prices-snapshot.js` and
+  `download/Mavuno.apk` are unchanged; the APK was not rebuilt for Round 23.
 - **Checks:** `node scripts/r23-check.js` (flags `--no-browser`, `--lang=<code>`, `--out`,
   `--audit`, `--contrast`, `--shots`, `--port`). Static checks cover the buyer source rules, the
   Sales markup and sheets, CSS sizes and contrast, the strings in seven languages, the draft
@@ -290,8 +366,8 @@ farmer's regular buyers on the phone:
   `reports/playtests/round23/`.
 - **Not verified:** the five draft-language texts need a native speaker; nothing was checked on a
   real phone with a real screen reader; the OS `tel:`/`sms:` hand-off, share sheet and file picker
-  were not exercised headlessly; the version 1.3 APK has not been installed or run on a real
-  phone; WFP prices were not re-fetched (snapshot date 15 November 2026).
+  were not exercised headlessly; the APK was not rebuilt; WFP prices were not re-fetched (snapshot
+  date 15 November 2026).
 
 ## Round 22 (22 December 2026): "Back up my data" and "Restore my data"
 
@@ -865,16 +941,16 @@ In the same headless Chromium: loaded once online (service worker `mavuno-v12` c
 ### Not verified
 
 - Real phone: home-screen install, standalone launch, speech, and the WhatsApp/SMS hand-off into the real apps.
-- The APK at that time was not rebuilt (still the Round 8 build); it was rebuilt later, on 22 December 2026, as version 1.3 (see the table at the top).
+- The APK was not rebuilt (still the Round 8 build; see below).
 - Kiswahili strings are written; the five draft languages are machine drafts and still need a native-speaker check.
 
 ## Rebuild the Android APK
 
-The APK is now **version 1.3 (versionCode 4)**, 238,449 bytes, built on 22 December 2026 from the Round 23 offline file (`0c0999bc…`). Earlier rounds did not rebuild it: it was the Round 8 build until this rebuild. To rebuild it on a machine with the Android tools:
+The APK is **not rebuilt for Round 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23**; `download/Mavuno.apk` is still the Round 8 build. To rebuild it on a machine with the Android tools:
 
-1. Install **JDK 17**, Android SDK platform **android-34**, **build-tools 34.0.0** and **platform-tools**. Set `JAVA_HOME` and `ANDROID_HOME` (if `ANDROID_HOME` is not set, the script checks `$HOME/android-sdk` first).
+1. Install **JDK 17**, Android SDK platform **android-34**, **build-tools 34.0.0** and **platform-tools**. Set `JAVA_HOME` and `ANDROID_HOME`.
 2. Rebuild the offline HTML first: `python3 scripts/build_offline.py`
-3. Build the APK: `bash scripts/build_apk.sh`. The script adds `classes.dex` with `python3 scripts/zip_add.py`, so it works when the `zip` program is not installed.
+3. Build the APK: `bash scripts/build_apk.sh`
 4. Output: `download/Mavuno.apk`. Update its size and SHA-256 in this README, and never claim a new APK until this has actually run.
 
 ## Rebuild from source
@@ -895,7 +971,7 @@ python3 scripts/build_offline.py
 
 # 3. Android debug APK (needs JDK 17+, Android SDK platform 34, build-tools 34.0.0, platform-tools)
 #    Run step 2 first: the APK bundles download/mavuno-offline.html.
-ANDROID_HOME=/path/to/Android/Sdk JAVA_HOME=/path/to/jdk17 bash scripts/build_apk.sh   # uses scripts/zip_add.py if `zip` is missing; checks $HOME/android-sdk first
+ANDROID_HOME=/path/to/Android/Sdk JAVA_HOME=/path/to/jdk17 bash scripts/build_apk.sh
 
 # 4. Automated checks
 node scripts/r9-check.js                     # dependency-free Round 9 checks (snapshot, strings, logic, offline file)

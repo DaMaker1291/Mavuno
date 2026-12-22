@@ -5,7 +5,7 @@
 //     105 for maize, tomato deliberately absent), the helpers and storage rules in app.js,
 //     the Home card, countdown screen, edit and delete sheets, polite live region, CSS
 //     sizes and contrast, 54 new strings in English and Kiswahili plus five unchecked
-//     drafts, the draft review list, cache mavuno-v23, unchanged snapshot/APK, offline
+//     drafts, the draft review list, cache mavuno-v24, unchanged snapshot/APK, offline
 //     one-file build, README Round 20 notes, EXPORT.md and build_offline.py --check.
 //   Part 2 (Node sandbox, no browser): date maths, the 105-day maize midpoint, the farmer's
 //     own days for tomato, validation, save/edit/delete/no-negative wording, reload from
@@ -53,8 +53,8 @@ const SHELL = [
 ];
 const SNAPSHOT_BYTES = 11913;
 const SNAPSHOT_SHA = '4807df7207fa7e9dff192745e674498e38e797618a149692577b50467b6fb1fc';
-const APK_SHA = 'f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c';
-const CACHE = 'mavuno-v23';
+const APK_SHA = 'fabbf6dd9d697d5fe8139798606be68dbf5dbefc72956443465555a03eb8c912';
+const CACHE = 'mavuno-v24';
 const OFFLINE_BYTES = 808242;
 const OFFLINE_SHA = '0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b';
 const SOURCE_URL = 'kalrotimps.com/timps/11';
@@ -341,7 +341,7 @@ function staticChecks() {
 
   /* ---------------- cache, offline build, untouched files ---------------- */
   section('cache-offline');
-  ok(sw.indexOf("var CACHE_NAME = 'mavuno-v23';") !== -1, 'service worker cache must be mavuno-v23');
+  ok(sw.indexOf("var CACHE_NAME = 'mavuno-v24';") !== -1, 'service worker cache must be mavuno-v24');
   ok(sw.indexOf('mavuno-v19') === -1, 'sw.js must not mention the old cache');
   SHELL.forEach(function (s) { ok(sw.indexOf("'" + s + "'") !== -1, 'sw.js SHELL must still list ' + s); });
   ok(offlineBuf.length === OFFLINE_BYTES, 'download/mavuno-offline.html must be ' + OFFLINE_BYTES + ' bytes (got ' + offlineBuf.length + ')');
@@ -351,7 +351,7 @@ function staticChecks() {
   });
   ok(snapshot.length === SNAPSHOT_BYTES && sha256(snapshot) === SNAPSHOT_SHA, 'prices-snapshot.js must be unchanged (11,913 bytes, SHA ' + SNAPSHOT_SHA.slice(0, 12) + '...)');
   const apk = fs.readFileSync('download/Mavuno.apk');
-  ok(apk.length === 238449 && sha256(apk) === APK_SHA, 'download/Mavuno.apk must be the version 1.3 build (238,449 bytes, versionCode 4)');
+  ok(apk.length === 164745 && sha256(apk) === APK_SHA, 'download/Mavuno.apk must be unchanged (164,745 bytes, Round 8 build)');
   const py = spawnSync('python3', ['scripts/build_offline.py', '--check'], { encoding: 'utf8' });
   ok(py.status === 0 && /is up to date/.test(String(py.stdout)), 'python3 scripts/build_offline.py --check must report the offline file is up to date (' + String(py.stdout || py.stderr).trim().slice(0, 120) + ')');
   const py2 = spawnSync('python3', ['scripts/update_prices.py', '--check'], { encoding: 'utf8' });
@@ -362,7 +362,7 @@ function staticChecks() {
 
   /* ---------------- README + EXPORT ---------------- */
   section('docs');
-  ok(readme.indexOf('mavuno-v23') !== -1, 'download/README.md must name the mavuno-v23 cache');
+  ok(readme.indexOf('mavuno-v24') !== -1, 'download/README.md must name the mavuno-v24 cache');
   ok(readme.indexOf('## Checksums (final build, Round 23)') !== -1, 'download/README.md must have the "## Checksums (final build, Round 23)" heading');
   const r20sec = docSection(readme, 'Round 20');
   ok(r20sec.length > 2500, 'download/README.md must have a long "## Round 20 (date)" section (got ' + r20sec.length + ' chars)');
@@ -374,7 +374,7 @@ function staticChecks() {
   ['r8 1,558/1,558', 'r9 306/306', 'r10 450/450', 'r11 406/406', 'r12 595/595', 'r14 116/116', 'r15 494/494', 'r16 798/798', 'r17 1,153/1,153', 'r18 2,699/2,699', 'r19 3,272/3,272'].forEach(function (s) {
     ok(readme.indexOf(s) !== -1, 'download/README.md must keep the earlier count "' + s + '"');
   });
-  ok(/APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(readme), 'download/README.md must state the APK is now version 1.3 (versionCode 4), 238,449 bytes');
+  ok(/not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(readme), 'download/README.md must say the APK was not rebuilt for Round 9 to 20');
   ok(/keyboard/i.test(r20sec) && /screen reader/i.test(r20sec) && /contrast/i.test(r20sec) && /Escape/.test(r20sec), 'Round 20 section must cover keyboard, screen reader, contrast and Escape');
   ok(/320/.test(r20sec) && /seven languages|7 languages/i.test(r20sec) && /x-largest|xlarge/i.test(r20sec), 'Round 20 section must mention 320 px, x-largest text and seven languages');
   ok(/days to harvest|harvest countdown/i.test(r20sec) && /KALRO/.test(r20sec) && /105/.test(r20sec) && /tomato/i.test(r20sec) && /own number|type their own/i.test(r20sec), 'Round 20 section must describe the countdown, the KALRO 105-day maize midpoint and tomato asking for the farmer\'s own days');

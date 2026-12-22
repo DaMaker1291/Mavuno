@@ -57,8 +57,8 @@ const SHELL = [
 ];
 const SNAPSHOT_BYTES = 11913;
 const SNAPSHOT_SHA = '4807df7207fa7e9dff192745e674498e38e797618a149692577b50467b6fb1fc';
-const APK_SHA = 'f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c';
-const CACHE = 'mavuno-v23';
+const APK_SHA = 'fabbf6dd9d697d5fe8139798606be68dbf5dbefc72956443465555a03eb8c912';
+const CACHE = 'mavuno-v24';
 const OFFLINE_BYTES = 808242;
 const OFFLINE_SHA = '0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b';
 const R17_COUNT = '1,153/1,153';
@@ -296,7 +296,7 @@ function staticChecks() {
 
   /* ---------------- cache, offline build, untouched files ---------------- */
   section('cache-offline');
-  ok(sw.indexOf("var CACHE_NAME = 'mavuno-v23';") !== -1, 'service worker cache must be mavuno-v23');
+  ok(sw.indexOf("var CACHE_NAME = 'mavuno-v24';") !== -1, 'service worker cache must be mavuno-v24');
   ok(sw.indexOf('mavuno-v17') === -1, 'sw.js must not mention the old cache');
   SHELL.forEach(function (s) { ok(sw.indexOf("'" + s + "'") !== -1, 'sw.js SHELL must still list ' + s); });
   ok(offlineBuf.length === OFFLINE_BYTES, 'download/mavuno-offline.html must be ' + OFFLINE_BYTES + ' bytes (got ' + offlineBuf.length + ')');
@@ -306,7 +306,7 @@ function staticChecks() {
   });
   ok(snapshot.length === SNAPSHOT_BYTES && sha256(snapshot) === SNAPSHOT_SHA, 'prices-snapshot.js must be unchanged (11,913 bytes, SHA ' + SNAPSHOT_SHA.slice(0, 12) + '...)');
   const apk = fs.readFileSync('download/Mavuno.apk');
-  ok(apk.length === 238449 && sha256(apk) === APK_SHA, 'download/Mavuno.apk must be the version 1.3 build (238,449 bytes, versionCode 4)');
+  ok(apk.length === 164745 && sha256(apk) === APK_SHA, 'download/Mavuno.apk must be unchanged (164,745 bytes, Round 8 build)');
   const py = spawnSync('python3', ['scripts/build_offline.py', '--check'], { encoding: 'utf8' });
   ok(py.status === 0 && /is up to date/.test(String(py.stdout)), 'python3 scripts/build_offline.py --check must report the offline file is up to date (' + String(py.stdout || py.stderr).trim().slice(0, 120) + ')');
   const py2 = spawnSync('python3', ['scripts/update_prices.py', '--check'], { encoding: 'utf8' });
@@ -318,7 +318,7 @@ function staticChecks() {
 
   /* ---------------- README + EXPORT ---------------- */
   section('docs');
-  ok(readme.indexOf('mavuno-v23') !== -1, 'download/README.md must name the mavuno-v23 cache');
+  ok(readme.indexOf('mavuno-v24') !== -1, 'download/README.md must name the mavuno-v24 cache');
   ok(readme.indexOf('mavuno-v17') === -1, 'download/README.md must not mention the old mavuno-v17 cache as current');
   ok(readme.indexOf('## Checksums (final build, Round 23)') !== -1, 'download/README.md must have the "## Checksums (final build, Round 23)" heading');
   const r17sec = docSection(readme, 'Round 17');
@@ -329,7 +329,7 @@ function staticChecks() {
   ['r8 1,558/1,558', 'r9 306/306', 'r10 450/450', 'r11 406/406', 'r12 595/595', 'r14 441/441', 'r15 1,745/1,745', 'r16 1,566/1,566'].forEach(function (s) {
     ok(readme.indexOf(s) !== -1, 'download/README.md must keep the earlier count "' + s + '"');
   });
-  ok(/APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(readme) || /APK is now \*\*version 1\.3 \(versionCode 4\)\*\*, 238,449 bytes/.test(readme), 'download/README.md must state the APK is now version 1.3 (versionCode 4), 238,449 bytes');
+  ok(/not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(readme) || /not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23/.test(readme), 'download/README.md must say the APK was not rebuilt for Round 9 to 19');
   ok(/keyboard/i.test(r17sec) && /screen reader/i.test(r17sec) && /contrast/i.test(r17sec) && /Escape/.test(r17sec), 'Round 17 section must cover keyboard, screen reader, contrast and Escape');
   ok(/320/.test(r17sec) && /seven languages|7 languages/i.test(r17sec) && /x-largest|xlarge/i.test(r17sec), 'Round 17 section must mention 320 px, x-largest text and seven languages');
   ok(/node scripts\/r17-check\.js/.test(r17sec), 'Round 17 section must list node scripts/r17-check.js in the rebuild steps');

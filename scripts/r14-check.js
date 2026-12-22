@@ -50,7 +50,7 @@ const SHELL = [
 ];
 const SNAPSHOT_BYTES = 11913;
 const SNAPSHOT_SHA = '4807df7207fa7e9dff192745e674498e38e797618a149692577b50467b6fb1fc';
-const CACHE = 'mavuno-v23';
+const CACHE = 'mavuno-v24';
 
 /* ------------------------------------------------------------------ */
 /* Part 1: static checks and Node sandbox                              */
@@ -204,7 +204,7 @@ function staticChecks() {
   }
   ok(readme.indexOf('mavuno-offline.html` | ' + out.info.offline.bytes.toLocaleString('en-US') + ' bytes') !== -1, 'README top table must show the new offline size ' + out.info.offline.bytes.toLocaleString('en-US') + ' bytes');
   ok(readme.indexOf('SHA-256  mavuno-offline.html  ' + out.info.offline.sha256) !== -1, 'README checksum block must show the new offline SHA-256');
-  ok(readme.indexOf('SHA-256  Mavuno.apk') === -1 || /f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c/.test(readme), 'README APK checksum must be the version 1.3 build');
+  ok(readme.indexOf('SHA-256  Mavuno.apk') === -1 || /fabbf6dd9d697d5fe8139798606be68dbf5dbefc72956443465555a03eb8c912/.test(readme), 'README APK checksum must stay the Round 8 build');
   ok(readme.indexOf('## Round 15') !== -1 && readme.indexOf('## Round 14') !== -1 && readme.indexOf('## Round 13') !== -1 && readme.indexOf('## Round 12') !== -1 && readme.indexOf('## What changed in Round 11') !== -1, 'README must keep the Round 11–15 sections');
   ok(exportMd.indexOf('scripts/r14-check.js') !== -1, 'EXPORT.md must list scripts/r14-check.js');
   ok(exportMd.indexOf('scripts/r15-check.js') !== -1, 'EXPORT.md must list scripts/r15-check.js');
