@@ -1,0 +1,2036 @@
+{
+ "mode": "ui",
+ "widths": [
+  768,
+  1280
+ ],
+ "langs": [
+  "en",
+  "sw",
+  "ki",
+  "luo",
+  "kam",
+  "bxk",
+  "so"
+ ],
+ "runs": [
+  {
+   "lang": "en",
+   "width": 768,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Price saved on this phone.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market en",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Price saved on this phone.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      35,
+      351,
+      643,
+      407
+     ],
+     "pillRect": [
+      651,
+      330,
+      733,
+      355
+     ],
+     "overlap": false,
+     "shareText": "My price: Maize, KSh 5,400 per 90 kg bag at Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Dec 2026). Sent from Mavuno."
+    },
+    "mangoPost": {
+     "status": "Food posted on this phone.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 372,
+     "listText": "Food to share on Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nOpen the list: http://127.0.0.1:3014/#list=W3siaSI6InMtMTE0ZmMxOWYtNGZmNy00ZTM2LTgzYTctYjAwZTQ5ODg3M2UyIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODkzOTMwOTF9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Food posted on this phone.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 832,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      35,
+      933,
+      733,
+      993
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      35,
+      999,
+      441,
+      1033
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 1005,
+     "smsLen": 995,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "sw",
+   "width": 768,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Bei imehifadhiwa kwenye simu hii.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market sw",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Bei imehifadhiwa kwenye simu hii.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      35,
+      351,
+      635,
+      406
+     ],
+     "pillRect": [
+      643,
+      329,
+      733,
+      354
+     ],
+     "overlap": false,
+     "shareText": "Bei yangu: Mahindi, KSh 5,400 kwa gunia la kilo 90 huko Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Des 2026). Imetumwa kutoka Mavuno."
+    },
+    "mangoPost": {
+     "status": "Chakula kimetangazwa kwenye simu hii.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 383,
+     "listText": "Chakula cha kushiriki kwenye Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nFungua orodha: http://127.0.0.1:3014/#list=W3siaSI6InMtNDM4YzE3MDMtMTk0My00NmU5LTk5ODUtNDc4MTQwZTY0Y2RlIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODkzOTcxMDd9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Chakula kimetangazwa kwenye simu hii.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 843,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      35,
+      933,
+      733,
+      993
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      35,
+      999,
+      441,
+      1033
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 1015,
+     "smsLen": 1005,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "ki",
+   "width": 768,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Thogora nĩ ũigĩtĩre thimũ-inĩ ĩĩ.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market ki",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Thogora nĩ ũigĩtĩre thimũ-inĩ ĩĩ.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      35,
+      351,
+      604,
+      407
+     ],
+     "pillRect": [
+      612,
+      330,
+      733,
+      355
+     ],
+     "overlap": false,
+     "shareText": "Thogora wakwa: Mbembe, KSh 5,400 kwa kĩondo kĩa kilo 90 ndunyu-inĩ ya Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Des 2026). Ũtũmĩtwo kuuma Mavuno."
+    },
+    "mangoPost": {
+     "status": "Irio ciandĩkĩtĩre thimũ-inĩ ĩĩ.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 411,
+     "listText": "Irio cia kũgawana kũrĩ Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nFungura mũtaratara: http://127.0.0.1:3014/#list=W3siaSI6InMtYmZjYmRlMDEtODljNi00YjIyLTk4NTctYWMwYjg2NDg4OTgxIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODk0MDExMjN9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Irio ciandĩkĩtĩre thimũ-inĩ ĩĩ.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 843,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      35,
+      932,
+      733,
+      992
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      35,
+      998,
+      441,
+      1032
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 1034,
+     "smsLen": 1024,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "luo",
+   "width": 768,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Nengo okane e simu ma.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market luo",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Nengo okane e simu ma.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      35,
+      351,
+      627,
+      406
+     ],
+     "pillRect": [
+      635,
+      330,
+      733,
+      354
+     ],
+     "overlap": false,
+     "shareText": "Nengo mara: Oduma, KSh 5,400 kuom gunia mar kilo 90 e Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Des 2026). Oor kuom Mavuno."
+    },
+    "mangoPost": {
+     "status": "Chiemo ondiki e simu ma.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 366,
+     "listText": "Chiemo mar pogo e Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nFung list: http://127.0.0.1:3014/#list=W3siaSI6InMtYjEwOTgxOTYtMTgxMS00MWEzLWJiYTItMTdmMjRiYTZjNTBmIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODk0MDUxNTd9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Chiemo ondiki e simu ma.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 828,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      35,
+      922,
+      733,
+      982
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      35,
+      988,
+      441,
+      1022
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 1000,
+     "smsLen": 990,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "kam",
+   "width": 768,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Bei nĩĩĩkĩtwe simu-inĩ ĩĩ.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market kam",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Bei nĩĩĩkĩtwe simu-inĩ ĩĩ.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      35,
+      351,
+      635,
+      406
+     ],
+     "pillRect": [
+      643,
+      329,
+      733,
+      354
+     ],
+     "overlap": false,
+     "shareText": "Bei yakwa: Mbemba, KSh 5,400 kwa kyondo kĩa kilo 90 ndunyu-inĩ ya Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Des 2026). Ĩtũmĩtwe kuuma Mavuno."
+    },
+    "mangoPost": {
+     "status": "Lĩu nĩsyandĩkĩtwe simu-inĩ ĩĩ.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 403,
+     "listText": "Lĩu sya kũgawana Mavuno-inĩ (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nŨlũla odosha: http://127.0.0.1:3014/#list=W3siaSI6InMtMGIyNDU0OWMtODJjMS00NDU4LWFmNTUtMThmOGUyM2E0YjUwIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODk0MDkyMDZ9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Lĩu nĩsyandĩkĩtwe simu-inĩ ĩĩ.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 835,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      35,
+      933,
+      733,
+      993
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      35,
+      999,
+      441,
+      1033
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 1029,
+     "smsLen": 1019,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "bxk",
+   "width": 768,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Pei shiirindwe khu simu ino.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market bxk",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Pei shiirindwe khu simu ino.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      35,
+      351,
+      627,
+      407
+     ],
+     "pillRect": [
+      635,
+      330,
+      733,
+      355
+     ],
+     "overlap": false,
+     "shareText": "Pei shakho: Kamayindi, KSh 5,400 khu gunia ya kilo 90 khu Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Des 2026). Khoerwa khukhwama Mavuno."
+    },
+    "mangoPost": {
+     "status": "Khulia khwiandikwe khu simu ino.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 382,
+     "listText": "Khulia khwa khukabana khu Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nYula orodha: http://127.0.0.1:3014/#list=W3siaSI6InMtZGYyMDM3ZGItZDBmMS00YjRlLWEyOWQtYjExMDAwYTgzYWU3IiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODk0MTMyOTF9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Khulia khwiandikwe khu simu ino.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 842,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      35,
+      932,
+      733,
+      992
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      35,
+      998,
+      441,
+      1032
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 1010,
+     "smsLen": 1000,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "so",
+   "width": 768,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Qiimaha waa la kaydiyay taleefankan.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market so",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Qiimaha waa la kaydiyay taleefankan.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      35,
+      351,
+      627,
+      406
+     ],
+     "pillRect": [
+      635,
+      329,
+      733,
+      354
+     ],
+     "overlap": false,
+     "shareText": "Qiimahayga: Galley, KSh 5,400 kiish 90 kg suuqa Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Dis 2026). Waxaa laga soo diray Mavuno."
+    },
+    "mangoPost": {
+     "status": "Cuntada waa la dhejiyay taleefankan.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 375,
+     "listText": "Cunto la wadaago Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nFur liiska: http://127.0.0.1:3014/#list=W3siaSI6InMtNjZiMDVjMDMtOWEzZi00NDdhLWI0NjEtYzBmZGQ1M2JkODExIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODk0MTczMjR9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Cuntada waa la dhejiyay taleefankan.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 837,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      35,
+      944,
+      733,
+      1004
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      35,
+      1010,
+      441,
+      1044
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 998,
+     "smsLen": 988,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "en",
+   "width": 1280,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Price saved on this phone.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market en",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Price saved on this phone.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      291,
+      239,
+      899,
+      295
+     ],
+     "pillRect": [
+      907,
+      218,
+      989,
+      243
+     ],
+     "overlap": false,
+     "shareText": "My price: Maize, KSh 5,400 per 90 kg bag at Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Dec 2026). Sent from Mavuno."
+    },
+    "mangoPost": {
+     "status": "Food posted on this phone.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 372,
+     "listText": "Food to share on Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nOpen the list: http://127.0.0.1:3014/#list=W3siaSI6InMtMjM2MjMxZWQtNzYwMi00OGUzLWE4MGEtZGIxZGVmMjkzNjMyIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODk0MjEwNzJ9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Food posted on this phone.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 832,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      291,
+      821,
+      989,
+      881
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      291,
+      887,
+      697,
+      921
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 1005,
+     "smsLen": 995,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "sw",
+   "width": 1280,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Bei imehifadhiwa kwenye simu hii.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market sw",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Bei imehifadhiwa kwenye simu hii.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      291,
+      239,
+      891,
+      294
+     ],
+     "pillRect": [
+      899,
+      217,
+      989,
+      242
+     ],
+     "overlap": false,
+     "shareText": "Bei yangu: Mahindi, KSh 5,400 kwa gunia la kilo 90 huko Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Des 2026). Imetumwa kutoka Mavuno."
+    },
+    "mangoPost": {
+     "status": "Chakula kimetangazwa kwenye simu hii.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 383,
+     "listText": "Chakula cha kushiriki kwenye Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nFungua orodha: http://127.0.0.1:3014/#list=W3siaSI6InMtMDY5NjBhMmYtNzIwOS00M2VjLWFiZTctMDIwNzhjMzA4ZjM1IiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODk0MjQ4NzJ9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Chakula kimetangazwa kwenye simu hii.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 843,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      291,
+      821,
+      989,
+      881
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      291,
+      887,
+      697,
+      921
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 1015,
+     "smsLen": 1005,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "ki",
+   "width": 1280,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Thogora nĩ ũigĩtĩre thimũ-inĩ ĩĩ.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market ki",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Thogora nĩ ũigĩtĩre thimũ-inĩ ĩĩ.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      291,
+      239,
+      860,
+      295
+     ],
+     "pillRect": [
+      868,
+      218,
+      989,
+      243
+     ],
+     "overlap": false,
+     "shareText": "Thogora wakwa: Mbembe, KSh 5,400 kwa kĩondo kĩa kilo 90 ndunyu-inĩ ya Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Des 2026). Ũtũmĩtwo kuuma Mavuno."
+    },
+    "mangoPost": {
+     "status": "Irio ciandĩkĩtĩre thimũ-inĩ ĩĩ.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 411,
+     "listText": "Irio cia kũgawana kũrĩ Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nFungura mũtaratara: http://127.0.0.1:3014/#list=W3siaSI6InMtNzgyMDkxMmQtMDQwNC00OWMyLTllNTctNDEwYWY2OTBmNjhmIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODk0Mjg4MjN9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Irio ciandĩkĩtĩre thimũ-inĩ ĩĩ.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 843,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      291,
+      820,
+      989,
+      880
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      291,
+      886,
+      697,
+      920
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 1034,
+     "smsLen": 1024,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "luo",
+   "width": 1280,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Nengo okane e simu ma.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market luo",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Nengo okane e simu ma.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      291,
+      239,
+      883,
+      294
+     ],
+     "pillRect": [
+      891,
+      218,
+      989,
+      242
+     ],
+     "overlap": false,
+     "shareText": "Nengo mara: Oduma, KSh 5,400 kuom gunia mar kilo 90 e Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Des 2026). Oor kuom Mavuno."
+    },
+    "mangoPost": {
+     "status": "Chiemo ondiki e simu ma.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 366,
+     "listText": "Chiemo mar pogo e Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nFung list: http://127.0.0.1:3014/#list=W3siaSI6InMtMmZjZTQ3YzktNDgxNC00ZjYzLTkyOTktNjkzZWZjODAyNjJkIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODk0MzI3ODl9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Chiemo ondiki e simu ma.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 828,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      291,
+      810,
+      989,
+      870
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      291,
+      876,
+      697,
+      910
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 1000,
+     "smsLen": 990,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "kam",
+   "width": 1280,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Bei nĩĩĩkĩtwe simu-inĩ ĩĩ.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market kam",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Bei nĩĩĩkĩtwe simu-inĩ ĩĩ.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      291,
+      239,
+      891,
+      294
+     ],
+     "pillRect": [
+      899,
+      217,
+      989,
+      242
+     ],
+     "overlap": false,
+     "shareText": "Bei yakwa: Mbemba, KSh 5,400 kwa kyondo kĩa kilo 90 ndunyu-inĩ ya Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Des 2026). Ĩtũmĩtwe kuuma Mavuno."
+    },
+    "mangoPost": {
+     "status": "Lĩu nĩsyandĩkĩtwe simu-inĩ ĩĩ.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 403,
+     "listText": "Lĩu sya kũgawana Mavuno-inĩ (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nŨlũla odosha: http://127.0.0.1:3014/#list=W3siaSI6InMtMmUwMGI2ZDEtZGNlYy00ZTYyLThjOGYtMzFlY2FiZGEyM2VhIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODk0MzY3MjJ9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Lĩu nĩsyandĩkĩtwe simu-inĩ ĩĩ.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 835,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      291,
+      821,
+      989,
+      881
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      291,
+      887,
+      697,
+      921
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 1029,
+     "smsLen": 1019,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "bxk",
+   "width": 1280,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Pei shiirindwe khu simu ino.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market bxk",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Pei shiirindwe khu simu ino.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      291,
+      239,
+      883,
+      295
+     ],
+     "pillRect": [
+      891,
+      218,
+      989,
+      243
+     ],
+     "overlap": false,
+     "shareText": "Pei shakho: Kamayindi, KSh 5,400 khu gunia ya kilo 90 khu Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Des 2026). Khoerwa khukhwama Mavuno."
+    },
+    "mangoPost": {
+     "status": "Khulia khwiandikwe khu simu ino.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 382,
+     "listText": "Khulia khwa khukabana khu Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nYula orodha: http://127.0.0.1:3014/#list=W3siaSI6InMtMzlkODRiZDQtNGVkYS00ZDI1LWI0MzItZTQ5ZTM2ZGFmNjc3IiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODk0NDA3MDZ9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Khulia khwiandikwe khu simu ino.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 842,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      291,
+      820,
+      989,
+      880
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      291,
+      886,
+      697,
+      920
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 1010,
+     "smsLen": 1000,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "so",
+   "width": 1280,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": []
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": []
+    },
+    {
+     "step": "prices-long-market",
+     "issues": []
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": []
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Qiimaha waa la kaydiyay taleefankan.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market so",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Qiimaha waa la kaydiyay taleefankan.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Pxyz",
+     "titleRect": [
+      291,
+      239,
+      883,
+      294
+     ],
+     "pillRect": [
+      891,
+      217,
+      989,
+      242
+     ],
+     "overlap": false,
+     "shareText": "Qiimahayga: Galley, KSh 5,400 kiish 90 kg suuqa Kariobangi South Market Stage Seven Next To The Big Bus Pxyz (21 Dis 2026). Waxaa laga soo diray Mavuno."
+    },
+    "mangoPost": {
+     "status": "Cuntada waa la dhejiyay taleefankan.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 375,
+     "listText": "Cunto la wadaago Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nFur liiska: http://127.0.0.1:3014/#list=W3siaSI6InMtZGEyYzdiN2QtNTQ0NC00NGQzLTg5YTItYmU5ZThjNjM4MzQ1IiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODk0NDQ3MDd9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Cuntada waa la dhejiyay taleefankan.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 575,
+     "foodLen": 60,
+     "shareTextLen": 837,
+     "foodEscaped": true,
+     "cardW": 732,
+     "titleRect": [
+      291,
+      832,
+      989,
+      892
+     ],
+     "titleScrollW": 698,
+     "titleClientW": 698,
+     "badgeRect": [
+      291,
+      898,
+      697,
+      932
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz"
+    },
+    "listLinks": {
+     "waLen": 998,
+     "smsLen": 988,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  }
+ ],
+ "startedAt": "2026-12-21T21:43:09.637Z",
+ "finishedAt": "2026-12-21T21:44:06.913Z"
+}

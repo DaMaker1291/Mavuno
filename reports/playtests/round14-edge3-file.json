@@ -1,0 +1,54 @@
+{
+ "cases": {
+  "file": {
+   "file": {
+    "start": {
+     "lang": "so",
+     "title": "Mavuno — qallaji, kaydi oo wadaag cunto",
+     "heading": "Maanta",
+     "ready": true
+    },
+    "savedOnline": {
+     "status": "Qiimaha waa la kaydiyay taleefankan.",
+     "pending": 0,
+     "queue": 0
+    },
+    "netOffline": {
+     "online": false,
+     "bannerHidden": false
+    },
+    "savedOffline": {
+     "status": "Waxaa lagu kaydiyay taleefankan, wali lama dirin. Waa la isku waafajin doonaa hadhow.",
+     "expected": "Waxaa lagu kaydiyay taleefankan, wali lama dirin. Waa la isku waafajin doonaa hadhow.",
+     "pending": 1,
+     "queue": 1,
+     "pills": 1
+    },
+    "afterReloadOffline": {
+     "online": false,
+     "lang": "so",
+     "prices": 2,
+     "pending": 1,
+     "queue": 1,
+     "pills": 1
+    },
+    "afterReconnect": {
+     "online": true,
+     "pending": 0,
+     "queue": 0,
+     "pills": 0,
+     "toast": "Waad ku soo noqotay internet. Waxyaabahaaga kaydsan hadda waa diyaar.",
+     "expectedToast": "Waad ku soo noqotay internet. Waxyaabahaaga kaydsan hadda waa diyaar."
+    },
+    "layout": {
+     "docScrollW": 320,
+     "vw": 320,
+     "bad": []
+    },
+    "logs": []
+   }
+  }
+ },
+ "startedAt": "2026-12-21T22:10:20.991Z",
+ "finishedAt": "2026-12-21T22:10:23.840Z"
+}

@@ -2,13 +2,25 @@
 """Build download/mavuno-offline.html: one file with HTML, CSS, JS and icons inside.
 
 The result works when opened straight from a phone's Files app with no internet.
+
+Usage:
+  python3 scripts/build_offline.py           rewrites download/mavuno-offline.html
+  python3 scripts/build_offline.py --check   exits 1 if the file is stale (does not write)
+
+The offline file is generated from index.html, styles.css, prices-snapshot.js,
+app.js, lang-packs.js and the icons. Editing any of those without rebuilding
+makes --check fail.
 """
+import argparse
 import base64
+import hashlib
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "download" / "mavuno-offline.html"
+SOURCES = ("index.html", "styles.css", "prices-snapshot.js", "app.js", "lang-packs.js")
 
 
 def data_uri(path: Path, mime: str) -> str:
@@ -16,7 +28,7 @@ def data_uri(path: Path, mime: str) -> str:
     return f"data:{mime};base64,{encoded}"
 
 
-def main() -> None:
+def build_text() -> str:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
     snapshot = (ROOT / "prices-snapshot.js").read_text(encoding="utf-8")
@@ -82,10 +94,43 @@ def main() -> None:
     for needle in ('href="./styles.css"', 'src="./app.js"', 'src="./lang-packs.js"', 'src="./prices-snapshot.js"', 'href="./manifest.webmanifest"', 'href="./icons/'):
         if needle in html:
             raise SystemExit(f"External app-shell reference still present: {needle}")
+    return html
 
+
+def digest(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def check() -> int:
+    expected = build_text()
+    if not OUT.exists():
+        print(f"STALE: {OUT} is missing. Run: python3 scripts/build_offline.py")
+        return 1
+    current = OUT.read_text(encoding="utf-8")
+    if current != expected:
+        stale = [name for name in SOURCES]
+        print(
+            "STALE: download/mavuno-offline.html does not match the current source files "
+            f"({', '.join(stale)}).\n"
+            f"  offline file: {len(current.encode('utf-8'))} bytes, SHA-256 {digest(current)}\n"
+            f"  fresh build:  {len(expected.encode('utf-8'))} bytes, SHA-256 {digest(expected)}\n"
+            "Run: python3 scripts/build_offline.py"
+        )
+        return 1
+    print(f"OK: download/mavuno-offline.html is up to date ({OUT.stat().st_size} bytes, SHA-256 {digest(expected)})")
+    return 0
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build or check download/mavuno-offline.html")
+    parser.add_argument("--check", action="store_true", help="exit 1 if the offline file is stale; do not write")
+    args = parser.parse_args()
+    if args.check:
+        sys.exit(check())
+    html = build_text()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
-    print(f"Wrote {OUT} ({OUT.stat().st_size} bytes)")
+    print(f"Wrote {OUT} ({OUT.stat().st_size} bytes, SHA-256 {digest(html)})")
 
 
 if __name__ == "__main__":

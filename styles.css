@@ -23,6 +23,7 @@
   --blue-line: #bfd6ef;
   --blue-ink: #14385a;
   --focus: #0b63ce;
+  --focus-on-dark: #ffd166;
   --ts: 1;
   --radius: 18px;
   --shadow: 0 2px 0 rgba(20, 83, 45, 0.05), 0 8px 22px rgba(20, 83, 45, 0.04);
@@ -82,21 +83,36 @@ input {
   -webkit-tap-highlight-color: rgba(23, 96, 58, 0.16);
 }
 
+/* Round 17: one visible focus ring everywhere. Dark blue (#0b63ce) clears 3:1 on the
+   cream "wooden" page, white cards and the light tab bar; the dark green top bar uses
+   yellow (#ffd166), which clears 3:1 on green-800. */
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
-.topbar :focus-visible,
-.tabbar :focus-visible,
-.welcome :focus-visible,
-.modal-sheet :focus-visible {
-  outline-color: #ffd166;
+.topbar :focus-visible {
+  outline-color: var(--focus-on-dark);
 }
 
 .welcome :focus-visible,
-.modal-sheet :focus-visible {
+.modal-sheet :focus-visible,
+.easy-sheet :focus-visible {
   outline-color: var(--focus);
+}
+
+/* Off-screen helper for screen-reader-only live announcements. */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .skip-link {
@@ -313,7 +329,7 @@ input {
   color: var(--green-800);
   font-size: 14px;
   font-weight: 900;
-  opacity: 0;
+  visibility: hidden;
 }
 
 .lang-choice[aria-pressed="true"] {
@@ -325,7 +341,7 @@ input {
 .lang-choice[aria-pressed="true"] .lang-check {
   background: #fff;
   color: var(--green-800);
-  opacity: 1;
+  visibility: visible;
 }
 
 .welcome-note {
@@ -454,9 +470,24 @@ input {
 
 .text-size-toggle {
   flex: none;
-  width: 48px;
-  padding: 0;
+  width: auto;
+  min-width: 48px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 15px;
+}
+
+.text-size-glyph {
   font-size: 17px;
+  line-height: 1;
+}
+
+.text-size-label {
+  line-height: 1;
+  white-space: nowrap;
 }
 
 @media (hover: hover) {
@@ -560,8 +591,47 @@ input {
   }
 
   .text-size-toggle {
-    width: 46px;
+    min-width: 46px;
+    width: auto;
+    padding: 0 6px;
+    gap: 3px;
+    font-size: 13px;
+  }
+
+  .text-size-glyph {
     font-size: 16px;
+  }
+
+  /* Round 15: on very narrow phones the language name and the "Aa Text" button need
+     the room, so the decorative brand mark and the globe icon step aside. The words
+     stay and the language name is shown in full (no ellipsis). */
+  .brand-mark,
+  .lang-toggle svg {
+    display: none;
+  }
+
+  .brand {
+    flex: 0 0 auto;
+    gap: 0;
+  }
+
+  .brand-name {
+    white-space: nowrap;
+  }
+
+  .topbar-actions {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  .lang-toggle {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .text-size-toggle {
+    flex: 0 0 auto;
   }
 }
 
@@ -1015,9 +1085,10 @@ h2 {
   opacity: 1;
 }
 
-.field input:focus {
+.field input:focus,
+.field input.kb-focus {
   border-color: var(--green-700);
-  outline: 3px solid #ffd166;
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -1931,7 +2002,8 @@ html.is-file .http-only {
   max-width: 760px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* Round 18: six tabs (home, harvest, prices, sales, surplus, about). At 320 px each tab is about 53 px wide. */
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
 .tab {
@@ -2062,6 +2134,26 @@ html.is-file .http-only {
   background: #fff;
   color: var(--green-900);
   cursor: pointer;
+}
+
+/* Round 15: close buttons show the word "Close" next to the X icon. */
+.icon-btn.icon-btn-with-label {
+  width: auto;
+  height: auto;
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: calc(16px * var(--ts));
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.icon-btn-label {
+  white-space: nowrap;
 }
 
 @media (min-width: 520px) {
@@ -2675,7 +2767,7 @@ html.is-file .http-only {
 
 .backup-card textarea:focus {
   border-color: var(--green-700);
-  outline: 3px solid #ffd166;
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -2842,7 +2934,7 @@ html.is-file .http-only {
 
 .field select:focus {
   border-color: var(--green-700);
-  outline: 3px solid #ffd166;
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -2940,6 +3032,23 @@ body {
 }
 
 .btn-listen.is-reading {
+  background: #14385a;
+  border-color: #14385a;
+  color: #fff;
+}
+
+/* Round 15: "Hear this page" button on each screen. */
+.page-help-row {
+  margin: 0 0 14px;
+}
+
+.btn-page-help {
+  width: 100%;
+  min-height: 52px;
+  justify-content: center;
+}
+
+.btn-page-help.is-reading {
   background: #14385a;
   border-color: #14385a;
   color: #fff;
@@ -3355,4 +3464,923 @@ body {
 
 .history-list li {
   flex-wrap: wrap;
+}
+
+/* ---------- Round 16: "Sell now or store?" guide ---------- */
+.ref-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ref-group-head h3 {
+  flex: 1 1 180px;
+  margin: 0;
+}
+
+.btn-sell-store {
+  flex: 0 1 auto;
+  min-height: 48px;
+  padding: 8px 12px;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.surplus-foot .btn-sell-store {
+  flex: 1 1 180px;
+}
+
+.sell-store-backdrop {
+  z-index: 85;
+}
+
+.sell-store-sheet {
+  max-width: 600px;
+}
+
+.sell-store-body {
+  display: grid;
+  gap: 12px;
+}
+
+.sell-store-intro {
+  margin: 0;
+  color: #33473a;
+  font-size: calc(18px * var(--ts));
+  line-height: 1.45;
+}
+
+.sell-store-section {
+  padding-top: 10px;
+  border-top: 1px dashed #d8cdb6;
+}
+
+.sell-store-section h3 {
+  margin: 0 0 6px;
+  color: var(--green-950);
+  font-size: calc(19px * var(--ts));
+  line-height: 1.3;
+}
+
+.sell-store-section p {
+  margin: 0 0 8px;
+  font-size: calc(17px * var(--ts));
+  line-height: 1.45;
+}
+
+.sell-store-table {
+  width: 100%;
+  margin: 4px 0 8px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.sell-store-table caption {
+  caption-side: top;
+  padding: 0 0 6px;
+  color: #33473a;
+  font-size: calc(16px * var(--ts));
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.sell-store-table th,
+.sell-store-table td {
+  padding: 6px 8px;
+  border: 1px solid #d8cdb6;
+  font-size: calc(16px * var(--ts));
+  line-height: 1.35;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.sell-store-table th {
+  background: var(--green-50);
+  color: var(--green-950);
+  font-weight: 800;
+}
+
+.sell-store-table th:first-child,
+.sell-store-table td:first-child {
+  width: 52%;
+}
+
+.sell-store-table td:last-child {
+  font-weight: 800;
+}
+
+.sell-store-section .sell-store-result {
+  color: var(--green-950);
+  font-weight: 800;
+}
+
+.sell-store-section .sell-store-result.is-falling {
+  color: #8a1c12;
+}
+
+.sell-store-section .sell-store-advice {
+  padding: 10px 12px;
+  border: 1px solid var(--amber-line);
+  border-radius: 12px;
+  background: var(--amber-soft);
+  color: #5a3600;
+  font-size: calc(18px * var(--ts));
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.sell-store-section .sell-store-advice.is-rising {
+  border-color: #b9d6ae;
+  background: var(--green-50);
+  color: var(--green-950);
+}
+
+.sell-store-section .sell-store-advice.is-falling {
+  border-color: #e3b7b7;
+  background: #fdecec;
+  color: #6f1515;
+}
+
+.sell-store-section .sell-store-advice.is-none {
+  border-color: #d8cdb6;
+  background: #f6f3e9;
+  color: #33473a;
+}
+
+.sell-store-body .sell-store-guide {
+  margin: 0;
+  color: #33473a;
+  font-size: calc(16px * var(--ts));
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+@media (max-width: 359px) {
+  .ref-group-head {
+    align-items: stretch;
+  }
+
+  .ref-group-head .btn-sell-store,
+  .surplus-foot .btn-sell-store {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+
+/* ---------- Round 18: My sales ---------- */
+.sales-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sales-summary-card h2,
+.sales-share-card h2 {
+  margin: 0;
+  color: var(--green-950);
+  font-size: calc(21px * var(--ts));
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.sales-summary-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: calc(17px * var(--ts));
+  line-height: 1.35;
+}
+
+.sales-summary-table th,
+.sales-summary-table td {
+  padding: 7px 6px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.sales-summary-table th:first-child,
+.sales-summary-table td:first-child {
+  padding-left: 0;
+}
+
+.sales-summary-table th:last-child,
+.sales-summary-table td:last-child {
+  padding-right: 0;
+}
+
+.sales-summary-table thead th {
+  border-bottom: 2px solid var(--line);
+  color: #33473a;
+  font-size: calc(15px * var(--ts));
+  font-weight: 800;
+}
+
+.sales-summary-table .sales-period-row th {
+  padding-top: 12px;
+  color: #33473a;
+  font-size: calc(15px * var(--ts));
+  font-weight: 800;
+}
+
+.sales-summary-table .sales-values-row td {
+  color: var(--green-950);
+  font-size: calc(19px * var(--ts));
+  font-weight: 800;
+}
+
+.sale-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sale-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 0;
+}
+
+.sale-cell {
+  min-width: 0;
+}
+
+.sale-cell-crop {
+  grid-column: 1 / -1;
+}
+
+.sale-col-label {
+  display: block;
+  color: #33473a;
+  font-size: calc(14.5px * var(--ts));
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.sale-val {
+  display: block;
+  margin: 2px 0 0;
+  color: var(--green-950);
+  font-size: calc(19px * var(--ts));
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.sale-cell-total .sale-val {
+  color: var(--green-800);
+}
+
+.sale-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sale-delete-btn {
+  min-height: 48px;
+}
+
+.sales-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sales-empty .btn {
+  margin-top: 4px;
+}
+
+.sales-share-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sales-share-card .help {
+  margin: 0;
+}
+
+.sales-share-none {
+  color: #33473a;
+  font-weight: 700;
+}
+
+.sales-compare {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #b9d6ae;
+  border-radius: 12px;
+  background: var(--green-50);
+}
+
+.sales-compare-line {
+  margin: 0;
+  color: var(--green-950);
+  font-size: calc(17px * var(--ts));
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.sales-compare-note {
+  margin: 4px 0 0;
+  color: #33473a;
+  font-size: calc(15px * var(--ts));
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.sale-delete-backdrop {
+  z-index: 86;
+}
+
+.sale-delete-body {
+  margin: 4px 0 10px;
+  color: var(--green-950);
+  font-size: calc(18px * var(--ts));
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.sale-delete-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn-danger {
+  background: #8a1c12;
+  border-color: #8a1c12;
+  color: #fff;
+  box-shadow: 0 3px 0 #5c110c;
+}
+
+.btn-danger:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #5c110c;
+}
+
+@media (min-width: 560px) {
+  .sale-grid {
+    grid-template-columns: 1.3fr 0.8fr 1fr 1fr 1.2fr;
+  }
+
+  .sale-cell-crop {
+    grid-column: auto;
+  }
+
+  .sale-delete-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Round 19: Share prices ---------- */
+.price-share-row {
+  margin: 0 0 14px;
+}
+
+.btn-share-prices {
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+}
+
+.price-share-backdrop {
+  z-index: 87;
+}
+
+.price-share-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.price-share-intro {
+  margin: 0;
+  color: #33473a;
+  font-size: calc(16px * var(--ts));
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.price-share-label {
+  margin: 4px 0 0;
+  color: var(--green-950);
+  font-size: calc(19px * var(--ts));
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.price-share-summary {
+  margin: 0;
+}
+
+.price-share-text,
+.price-share-none {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: calc(17px * var(--ts));
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.price-share-text {
+  background: var(--green-50);
+  border: 1px solid #b9d6ae;
+  color: var(--green-950);
+  font-weight: 700;
+  white-space: pre-wrap;
+}
+
+.price-share-none {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-line);
+  color: #5a3600;
+  font-weight: 700;
+}
+
+.price-share-links .share-row {
+  margin-top: 2px;
+}
+
+.price-share-links:empty {
+  display: none;
+}
+
+/* ---------- Round 20: Harvest countdown ---------- */
+.home-countdown .btn-countdown {
+  min-height: 56px;
+}
+
+.home-countdown .home-line {
+  overflow-wrap: anywhere;
+}
+
+.countdown-crop-note {
+  margin: 8px 0 0;
+  color: #33473a;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+#plantingDaysField .help {
+  margin-top: 4px;
+}
+
+.planting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left: 6px solid var(--green-700);
+}
+
+.planting-row.is-ready {
+  border-left-color: #8a5a00;
+}
+
+.planting-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.planting-icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--green-50);
+  border: 1px solid #d6e6d0;
+}
+
+.planting-headtext {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.planting-crop {
+  margin: 0;
+  color: var(--green-950);
+  font-size: calc(22px * var(--ts));
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.planting-status {
+  margin: 4px 0 0;
+  padding: 6px 10px;
+  display: inline-block;
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid #b9d6ae;
+  background: var(--green-50);
+  color: var(--green-950);
+  font-size: calc(17px * var(--ts));
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.planting-row.is-ready .planting-status {
+  border-color: var(--amber-line);
+  background: var(--amber-soft);
+  color: #5a3600;
+}
+
+.planting-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0;
+}
+
+.planting-foot {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.planting-action {
+  flex: 1 1 140px;
+  min-height: 48px;
+}
+
+.planting-delete-btn {
+  justify-content: center;
+}
+
+.countdown-source-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.countdown-source-card h2 {
+  margin: 0;
+  color: var(--green-950);
+  font-size: calc(21px * var(--ts));
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.countdown-source-card .help {
+  margin: 0;
+}
+
+.countdown-source-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.countdown-source-item {
+  padding: 10px 12px;
+  border: 1px solid #d6e6d0;
+  border-radius: 12px;
+  background: var(--green-25);
+}
+
+.countdown-source-item strong,
+.countdown-source-item span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.countdown-source-item strong {
+  color: var(--green-950);
+  font-size: calc(17px * var(--ts));
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.countdown-source-item span {
+  margin-top: 3px;
+  color: #33473a;
+  font-size: calc(15.5px * var(--ts));
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.planting-sheet-backdrop {
+  z-index: 86;
+}
+
+#plantingEditForm .field {
+  margin-bottom: 10px;
+}
+
+@media (min-width: 560px) {
+  .planting-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Round 21: Your farm today ---------- */
+.today-card {
+  border-left: 6px solid var(--green-700);
+}
+
+.today-title {
+  margin: 0 0 10px;
+  color: var(--green-950);
+  font-size: calc(21px * var(--ts));
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.today-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.today-item {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.today-line {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 2px solid var(--green-700);
+  border-radius: 14px;
+  background: var(--green-25);
+  color: var(--green-950);
+  font-family: inherit;
+  font-size: calc(18px * var(--ts));
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.today-line:hover {
+  background: var(--green-50);
+}
+
+.today-line-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.today-line-arrow {
+  flex: 0 0 auto;
+}
+
+.today-empty {
+  margin: 0;
+  color: var(--green-950);
+  font-size: calc(18px * var(--ts));
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Round 22: backup and restore */
+.backup-subtitle {
+  margin: 1.35rem 0 0.35rem;
+  font-size: calc(1.08rem * var(--ts));
+  line-height: 1.35;
+}
+.backup-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.backup-card .btn-block {
+  margin-top: 0.6rem;
+}
+.restore-modes {
+  border: 0;
+  padding: 0;
+  margin: 0.75rem 0 0.4rem;
+  min-inline-size: 0;
+}
+.restore-modes legend {
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 0.45rem;
+}
+.restore-mode-option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  min-height: 48px;
+  padding: 0.55rem 0.65rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  background: var(--paper);
+  color: var(--ink);
+}
+.restore-mode-option input {
+  width: 24px;
+  height: 24px;
+  margin: 0.15rem 0 0;
+  flex: none;
+  accent-color: var(--focus);
+}
+.restore-mode-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.restore-mode-text .help {
+  margin: 0;
+}
+.restore-mode-option.is-checked {
+  border-color: var(--focus);
+}
+
+.restore-mode-option:has(input:checked) {
+  border-color: var(--focus);
+}
+
+/* Round 23: my buyers */
+.buyers-card {
+  display: grid;
+  gap: 10px;
+}
+
+.buyers-count {
+  margin: 0;
+  color: var(--green-950);
+  font-size: calc(18px * var(--ts));
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.buyer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.buyers-empty-item {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.buyer-row {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 14px;
+  border: 2px solid var(--green-700);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--green-950);
+  min-width: 0;
+}
+
+.buyer-name {
+  margin: 0;
+  color: var(--green-950);
+  font-size: calc(20px * var(--ts));
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.buyer-crop,
+.buyer-note,
+.buyer-nophone {
+  margin: 0;
+  color: var(--green-950);
+  font-size: calc(17px * var(--ts));
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.buyer-note {
+  padding: 8px 10px;
+  border-left: 4px solid var(--green-700);
+  border-radius: 8px;
+  background: var(--green-25);
+}
+
+.buyer-nophone {
+  font-weight: 700;
+  padding: 8px 10px;
+  border: 2px dashed var(--green-700);
+  border-radius: 10px;
+}
+
+.buyer-contact,
+.buyer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.buyer-action {
+  flex: 1 1 130px;
+  min-height: 48px;
+  min-width: 48px;
+  margin: 0;
+  padding: 10px 14px;
+  font-size: calc(17px * var(--ts));
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+}
+
+.buyer-action-icon {
+  flex: 0 0 auto;
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+a.buyer-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.buyer-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 2px solid var(--green-100, #d8e8dc);
+}
+
+.buyer-form-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green-950);
+  font-size: calc(19px * var(--ts));
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.buyer-sheet {
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.buyer-sheet .field input,
+.buyer-sheet .field select,
+.buyer-form .field input,
+.buyer-form .field select {
+  min-height: 48px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: calc(18px * var(--ts));
+}
+
+.buyer-sheet .btn,
+.buyer-form .btn {
+  min-height: 48px;
 }

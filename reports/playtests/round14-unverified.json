@@ -1,0 +1,197 @@
+{
+ "mode": "unverified",
+ "widths": [
+  320,
+  768,
+  1280
+ ],
+ "langs": [
+  "en",
+  "sw",
+  "ki",
+  "luo",
+  "kam",
+  "bxk",
+  "so"
+ ],
+ "runs": [
+  {
+   "lang": "en",
+   "width": 320,
+   "region": "ug",
+   "steps": [
+    {
+     "step": "ug-home",
+     "issues": []
+    },
+    {
+     "step": "ug-prices",
+     "issues": []
+    },
+    {
+     "step": "ug-prices-own",
+     "issues": []
+    },
+    {
+     "step": "ug-surplus",
+     "issues": []
+    },
+    {
+     "step": "ug-harvest",
+     "issues": []
+    },
+    {
+     "step": "ug-about",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "ugPriceRef": "WFP market prices\nNOT TODAY'S PRICE\n\nNo verified local data yet. Record your own prices.",
+    "ugPriceSave": {
+     "status": "Price saved on this phone.",
+     "cards": 1,
+     "card": "MAIZE\n\nKampala\n\nper 90 kg bag\n\nMy price\n\nUSh 2,500\n\nAbout USh 27.78 per kg (estimate)\n\nOnly price so far for this market. Add a price on another day to see the change.\n\nYou recorded this: 21 Dec 2026\n\nWhatsApp\nSMS\nDelete"
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "so",
+   "width": 320,
+   "region": "ug",
+   "steps": [
+    {
+     "step": "ug-home",
+     "issues": []
+    },
+    {
+     "step": "ug-prices",
+     "issues": []
+    },
+    {
+     "step": "ug-prices-own",
+     "issues": []
+    },
+    {
+     "step": "ug-surplus",
+     "issues": []
+    },
+    {
+     "step": "ug-harvest",
+     "issues": []
+    },
+    {
+     "step": "ug-about",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "ugPriceRef": "Qiimaha suuqyada WFP\nMA AHA QIIMAHA MAANTA\n\nWeli ma jiraan xog maxalli ah oo la hubiyay. Diiwaangeli qiimayaashaaga.",
+    "ugPriceSave": {
+     "status": "Qiimaha waa la kaydiyay taleefankan.",
+     "cards": 1,
+     "card": "GALLEY\n\nKampala\n\nkiish 90 kg\n\nQiimahayga\n\nUSh 2,500\n\nQiyaastii USh 27.78 kg kasta\n\nKani waa qiimaha kaliya ee suuqan ilaa hadda. Ku dar qiimo maalin kale si aad u aragto isbeddelka.\n\nWaxaad qortay: 21 Dis 2026\n\nWhatsApp\nSMS\nTirtir"
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "en",
+   "width": 1280,
+   "region": "ug",
+   "steps": [
+    {
+     "step": "ug-home",
+     "issues": []
+    },
+    {
+     "step": "ug-prices",
+     "issues": []
+    },
+    {
+     "step": "ug-prices-own",
+     "issues": []
+    },
+    {
+     "step": "ug-surplus",
+     "issues": []
+    },
+    {
+     "step": "ug-harvest",
+     "issues": []
+    },
+    {
+     "step": "ug-about",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "ugPriceRef": "WFP market prices\nNOT TODAY'S PRICE\n\nNo verified local data yet. Record your own prices.",
+    "ugPriceSave": {
+     "status": "Price saved on this phone.",
+     "cards": 1,
+     "card": "MAIZE\n\nKampala\n\nper 90 kg bag\n\nMy price\n\nUSh 2,500\n\nAbout USh 27.78 per kg (estimate)\n\nOnly price so far for this market. Add a price on another day to see the change.\n\nYou recorded this: 21 Dec 2026\n\nWhatsApp\nSMS\nDelete"
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "so",
+   "width": 1280,
+   "region": "ug",
+   "steps": [
+    {
+     "step": "ug-home",
+     "issues": []
+    },
+    {
+     "step": "ug-prices",
+     "issues": []
+    },
+    {
+     "step": "ug-prices-own",
+     "issues": []
+    },
+    {
+     "step": "ug-surplus",
+     "issues": []
+    },
+    {
+     "step": "ug-harvest",
+     "issues": []
+    },
+    {
+     "step": "ug-about",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "ugPriceRef": "Qiimaha suuqyada WFP\nMA AHA QIIMAHA MAANTA\n\nWeli ma jiraan xog maxalli ah oo la hubiyay. Diiwaangeli qiimayaashaaga.",
+    "ugPriceSave": {
+     "status": "Qiimaha waa la kaydiyay taleefankan.",
+     "cards": 1,
+     "card": "GALLEY\n\nKampala\n\nkiish 90 kg\n\nQiimahayga\n\nUSh 2,500\n\nQiyaastii USh 27.78 kg kasta\n\nKani waa qiimaha kaliya ee suuqan ilaa hadda. Ku dar qiimo maalin kale si aad u aragto isbeddelka.\n\nWaxaad qortay: 21 Dis 2026\n\nWhatsApp\nSMS\nTirtir"
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  }
+ ],
+ "startedAt": "2026-12-21T22:10:41.442Z",
+ "finishedAt": "2026-12-21T22:10:52.037Z"
+}

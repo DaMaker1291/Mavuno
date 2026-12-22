@@ -1,0 +1,1186 @@
+{
+ "round": 22,
+ "mode": "per-language",
+ "languages": {
+  "en": {
+   "checks": 1267,
+   "passed": 1267,
+   "failures": [],
+   "sections": {
+    "backup-source": {
+     "checks": 68,
+     "passed": 68
+    },
+    "backup-html": {
+     "checks": 48,
+     "passed": 48
+    },
+    "backup-css": {
+     "checks": 22,
+     "passed": 22
+    },
+    "backup-strings": {
+     "checks": 875,
+     "passed": 875
+    },
+    "backup-drafts": {
+     "checks": 42,
+     "passed": 42
+    },
+    "offline-build": {
+     "checks": 14,
+     "passed": 14
+    },
+    "docs": {
+     "checks": 55,
+     "passed": 55
+    },
+    "sandbox-build": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-check": {
+     "checks": 30,
+     "passed": 30
+    },
+    "sandbox-v1": {
+     "checks": 5,
+     "passed": 5
+    },
+    "sandbox-rows": {
+     "checks": 3,
+     "passed": 3
+    },
+    "sandbox-invalid": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-dialog": {
+     "checks": 24,
+     "passed": 24
+    },
+    "sandbox-storage": {
+     "checks": 8,
+     "passed": 8
+    },
+    "sandbox-file": {
+     "checks": 14,
+     "passed": 14
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-backup": {
+     "checks": 19,
+     "passed": 19
+    },
+    "browser-desktop": {
+     "checks": 7,
+     "passed": 7
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 5,
+      "desktop": 6
+     },
+     "screenshotsThisRun": 6,
+     "walkStopsThisRun": 76,
+     "minPairThisRun": {
+      "key": "#d9ead9|#14532d|N",
+      "where": [
+       "w768 about-backup",
+       "w768 about-backup-dialog",
+       "w1280 about-backup",
+       "w1280 about-backup-dialog",
+       "w1440 about-backup",
+       "w1440 about-backup-dialog"
+      ],
+      "fg": "#d9ead9",
+      "bg": "#14532d",
+      "ratio": 7.25,
+      "need": 4.5,
+      "large": false,
+      "samples": [
+       "Maize & tomatoes · Kenya"
+      ],
+      "count": 6,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en"
+      ],
+      "screens": {
+       "mobile": 5,
+       "desktop": 6
+      },
+      "contrast": {
+       "total": 34,
+       "passing": 34,
+       "failing": 0
+      },
+      "walks": 2,
+      "walkStops": 76,
+      "screenshots": 6
+     }
+    },
+    "offline": {
+     "bytes": 757201,
+     "sha256": "28f01e868b011e2598eb81f57d879e6cf1a1d3674868a954207634743164a52f",
+     "cache": "mavuno-v22"
+    }
+   },
+   "skipped": []
+  },
+  "sw": {
+   "checks": 1261,
+   "passed": 1261,
+   "failures": [],
+   "sections": {
+    "backup-source": {
+     "checks": 68,
+     "passed": 68
+    },
+    "backup-html": {
+     "checks": 48,
+     "passed": 48
+    },
+    "backup-css": {
+     "checks": 22,
+     "passed": 22
+    },
+    "backup-strings": {
+     "checks": 875,
+     "passed": 875
+    },
+    "backup-drafts": {
+     "checks": 42,
+     "passed": 42
+    },
+    "offline-build": {
+     "checks": 14,
+     "passed": 14
+    },
+    "docs": {
+     "checks": 55,
+     "passed": 55
+    },
+    "sandbox-build": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-check": {
+     "checks": 30,
+     "passed": 30
+    },
+    "sandbox-v1": {
+     "checks": 5,
+     "passed": 5
+    },
+    "sandbox-rows": {
+     "checks": 3,
+     "passed": 3
+    },
+    "sandbox-invalid": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-dialog": {
+     "checks": 24,
+     "passed": 24
+    },
+    "sandbox-storage": {
+     "checks": 8,
+     "passed": 8
+    },
+    "sandbox-file": {
+     "checks": 14,
+     "passed": 14
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-backup": {
+     "checks": 19,
+     "passed": 19
+    },
+    "browser-desktop": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 5,
+      "desktop": 0
+     },
+     "screenshotsThisRun": 4,
+     "walkStopsThisRun": 76,
+     "minPairThisRun": {
+      "key": "#3f5245|#f6f1e4|N",
+      "where": [
+       "sw about-backup",
+       "sw about-backup-error",
+       "sw about-backup-dialog",
+       "sw about-backup-merged",
+       "sw about-backup-replaced"
+      ],
+      "fg": "#3f5245",
+      "bg": "#f6f1e4",
+      "ratio": 7.44,
+      "need": 4.5,
+      "large": false,
+      "samples": [
+       "Kila namba ndani ya Mavuno i",
+       "Majina ya nyaraka yako kama "
+      ],
+      "count": 10,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en",
+       "sw"
+      ],
+      "screens": {
+       "mobile": 10,
+       "desktop": 6
+      },
+      "contrast": {
+       "total": 34,
+       "passing": 34,
+       "failing": 0
+      },
+      "walks": 4,
+      "walkStops": 152,
+      "screenshots": 10
+     }
+    },
+    "offline": {
+     "bytes": 757201,
+     "sha256": "28f01e868b011e2598eb81f57d879e6cf1a1d3674868a954207634743164a52f",
+     "cache": "mavuno-v22"
+    }
+   },
+   "skipped": []
+  },
+  "ki": {
+   "checks": 1261,
+   "passed": 1261,
+   "failures": [],
+   "sections": {
+    "backup-source": {
+     "checks": 68,
+     "passed": 68
+    },
+    "backup-html": {
+     "checks": 48,
+     "passed": 48
+    },
+    "backup-css": {
+     "checks": 22,
+     "passed": 22
+    },
+    "backup-strings": {
+     "checks": 875,
+     "passed": 875
+    },
+    "backup-drafts": {
+     "checks": 42,
+     "passed": 42
+    },
+    "offline-build": {
+     "checks": 14,
+     "passed": 14
+    },
+    "docs": {
+     "checks": 55,
+     "passed": 55
+    },
+    "sandbox-build": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-check": {
+     "checks": 30,
+     "passed": 30
+    },
+    "sandbox-v1": {
+     "checks": 5,
+     "passed": 5
+    },
+    "sandbox-rows": {
+     "checks": 3,
+     "passed": 3
+    },
+    "sandbox-invalid": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-dialog": {
+     "checks": 24,
+     "passed": 24
+    },
+    "sandbox-storage": {
+     "checks": 8,
+     "passed": 8
+    },
+    "sandbox-file": {
+     "checks": 14,
+     "passed": 14
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-backup": {
+     "checks": 19,
+     "passed": 19
+    },
+    "browser-desktop": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 5,
+      "desktop": 0
+     },
+     "screenshotsThisRun": 4,
+     "walkStopsThisRun": 80,
+     "minPairThisRun": {
+      "key": "#3f5245|#f6f1e4|N",
+      "where": [
+       "ki about-backup",
+       "ki about-backup-error",
+       "ki about-backup-dialog",
+       "ki about-backup-merged",
+       "ki about-backup-replaced"
+      ],
+      "fg": "#3f5245",
+      "bg": "#f6f1e4",
+      "ratio": 7.44,
+      "need": 4.5,
+      "large": false,
+      "samples": [
+       "Kila namba ndani ya Mavuno ĩ",
+       "Mĩtwe ya nyaraka ĩbaki rũthi"
+      ],
+      "count": 10,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en",
+       "sw",
+       "ki"
+      ],
+      "screens": {
+       "mobile": 15,
+       "desktop": 6
+      },
+      "contrast": {
+       "total": 37,
+       "passing": 37,
+       "failing": 0
+      },
+      "walks": 6,
+      "walkStops": 232,
+      "screenshots": 14
+     }
+    },
+    "offline": {
+     "bytes": 757201,
+     "sha256": "28f01e868b011e2598eb81f57d879e6cf1a1d3674868a954207634743164a52f",
+     "cache": "mavuno-v22"
+    }
+   },
+   "skipped": []
+  },
+  "luo": {
+   "checks": 1261,
+   "passed": 1261,
+   "failures": [],
+   "sections": {
+    "backup-source": {
+     "checks": 68,
+     "passed": 68
+    },
+    "backup-html": {
+     "checks": 48,
+     "passed": 48
+    },
+    "backup-css": {
+     "checks": 22,
+     "passed": 22
+    },
+    "backup-strings": {
+     "checks": 875,
+     "passed": 875
+    },
+    "backup-drafts": {
+     "checks": 42,
+     "passed": 42
+    },
+    "offline-build": {
+     "checks": 14,
+     "passed": 14
+    },
+    "docs": {
+     "checks": 55,
+     "passed": 55
+    },
+    "sandbox-build": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-check": {
+     "checks": 30,
+     "passed": 30
+    },
+    "sandbox-v1": {
+     "checks": 5,
+     "passed": 5
+    },
+    "sandbox-rows": {
+     "checks": 3,
+     "passed": 3
+    },
+    "sandbox-invalid": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-dialog": {
+     "checks": 24,
+     "passed": 24
+    },
+    "sandbox-storage": {
+     "checks": 8,
+     "passed": 8
+    },
+    "sandbox-file": {
+     "checks": 14,
+     "passed": 14
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-backup": {
+     "checks": 19,
+     "passed": 19
+    },
+    "browser-desktop": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 5,
+      "desktop": 0
+     },
+     "screenshotsThisRun": 4,
+     "walkStopsThisRun": 80,
+     "minPairThisRun": {
+      "key": "#3f5245|#f6f1e4|N",
+      "where": [
+       "luo about-backup",
+       "luo about-backup-error",
+       "luo about-backup-dialog",
+       "luo about-backup-merged",
+       "luo about-backup-replaced"
+      ],
+      "fg": "#3f5245",
+      "bg": "#f6f1e4",
+      "ratio": 7.44,
+      "need": 4.5,
+      "large": false,
+      "samples": [
+       "Namba moro amora e Mavuno oa",
+       "Tik mag dokumente odong’ e d"
+      ],
+      "count": 10,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en",
+       "sw",
+       "ki",
+       "luo"
+      ],
+      "screens": {
+       "mobile": 20,
+       "desktop": 6
+      },
+      "contrast": {
+       "total": 37,
+       "passing": 37,
+       "failing": 0
+      },
+      "walks": 8,
+      "walkStops": 312,
+      "screenshots": 18
+     }
+    },
+    "offline": {
+     "bytes": 757201,
+     "sha256": "28f01e868b011e2598eb81f57d879e6cf1a1d3674868a954207634743164a52f",
+     "cache": "mavuno-v22"
+    }
+   },
+   "skipped": []
+  },
+  "kam": {
+   "checks": 1261,
+   "passed": 1261,
+   "failures": [],
+   "sections": {
+    "backup-source": {
+     "checks": 68,
+     "passed": 68
+    },
+    "backup-html": {
+     "checks": 48,
+     "passed": 48
+    },
+    "backup-css": {
+     "checks": 22,
+     "passed": 22
+    },
+    "backup-strings": {
+     "checks": 875,
+     "passed": 875
+    },
+    "backup-drafts": {
+     "checks": 42,
+     "passed": 42
+    },
+    "offline-build": {
+     "checks": 14,
+     "passed": 14
+    },
+    "docs": {
+     "checks": 55,
+     "passed": 55
+    },
+    "sandbox-build": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-check": {
+     "checks": 30,
+     "passed": 30
+    },
+    "sandbox-v1": {
+     "checks": 5,
+     "passed": 5
+    },
+    "sandbox-rows": {
+     "checks": 3,
+     "passed": 3
+    },
+    "sandbox-invalid": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-dialog": {
+     "checks": 24,
+     "passed": 24
+    },
+    "sandbox-storage": {
+     "checks": 8,
+     "passed": 8
+    },
+    "sandbox-file": {
+     "checks": 14,
+     "passed": 14
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-backup": {
+     "checks": 19,
+     "passed": 19
+    },
+    "browser-desktop": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 5,
+      "desktop": 0
+     },
+     "screenshotsThisRun": 4,
+     "walkStopsThisRun": 80,
+     "minPairThisRun": {
+      "key": "#3f5245|#f6f1e4|N",
+      "where": [
+       "kam about-backup",
+       "kam about-backup-error",
+       "kam about-backup-dialog",
+       "kam about-backup-merged",
+       "kam about-backup-replaced"
+      ],
+      "fg": "#3f5245",
+      "bg": "#f6f1e4",
+      "ratio": 7.44,
+      "need": 4.5,
+      "large": false,
+      "samples": [
+       "Kila namba ĩlĩ Mavuno ĩtoka ",
+       "Mĩtwe ya nyaraka ĩbaki ĩndet"
+      ],
+      "count": 10,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en",
+       "sw",
+       "ki",
+       "luo",
+       "kam"
+      ],
+      "screens": {
+       "mobile": 25,
+       "desktop": 6
+      },
+      "contrast": {
+       "total": 37,
+       "passing": 37,
+       "failing": 0
+      },
+      "walks": 10,
+      "walkStops": 392,
+      "screenshots": 22
+     }
+    },
+    "offline": {
+     "bytes": 757201,
+     "sha256": "28f01e868b011e2598eb81f57d879e6cf1a1d3674868a954207634743164a52f",
+     "cache": "mavuno-v22"
+    }
+   },
+   "skipped": []
+  },
+  "bxk": {
+   "checks": 1261,
+   "passed": 1261,
+   "failures": [],
+   "sections": {
+    "backup-source": {
+     "checks": 68,
+     "passed": 68
+    },
+    "backup-html": {
+     "checks": 48,
+     "passed": 48
+    },
+    "backup-css": {
+     "checks": 22,
+     "passed": 22
+    },
+    "backup-strings": {
+     "checks": 875,
+     "passed": 875
+    },
+    "backup-drafts": {
+     "checks": 42,
+     "passed": 42
+    },
+    "offline-build": {
+     "checks": 14,
+     "passed": 14
+    },
+    "docs": {
+     "checks": 55,
+     "passed": 55
+    },
+    "sandbox-build": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-check": {
+     "checks": 30,
+     "passed": 30
+    },
+    "sandbox-v1": {
+     "checks": 5,
+     "passed": 5
+    },
+    "sandbox-rows": {
+     "checks": 3,
+     "passed": 3
+    },
+    "sandbox-invalid": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-dialog": {
+     "checks": 24,
+     "passed": 24
+    },
+    "sandbox-storage": {
+     "checks": 8,
+     "passed": 8
+    },
+    "sandbox-file": {
+     "checks": 14,
+     "passed": 14
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-backup": {
+     "checks": 19,
+     "passed": 19
+    },
+    "browser-desktop": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 5,
+      "desktop": 0
+     },
+     "screenshotsThisRun": 4,
+     "walkStopsThisRun": 80,
+     "minPairThisRun": {
+      "key": "#3f5245|#f6f1e4|N",
+      "where": [
+       "bxk about-backup",
+       "bxk about-backup-error",
+       "bxk about-backup-dialog",
+       "bxk about-backup-merged",
+       "bxk about-backup-replaced"
+      ],
+      "fg": "#3f5245",
+      "bg": "#f6f1e4",
+      "ratio": 7.44,
+      "need": 4.5,
+      "large": false,
+      "samples": [
+       "Buli namba shiili mu Mavuno ",
+       "Amadiira ka dokumente kali m"
+      ],
+      "count": 10,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en",
+       "sw",
+       "ki",
+       "luo",
+       "kam",
+       "bxk"
+      ],
+      "screens": {
+       "mobile": 30,
+       "desktop": 6
+      },
+      "contrast": {
+       "total": 37,
+       "passing": 37,
+       "failing": 0
+      },
+      "walks": 12,
+      "walkStops": 472,
+      "screenshots": 26
+     }
+    },
+    "offline": {
+     "bytes": 757201,
+     "sha256": "28f01e868b011e2598eb81f57d879e6cf1a1d3674868a954207634743164a52f",
+     "cache": "mavuno-v22"
+    }
+   },
+   "skipped": []
+  },
+  "so": {
+   "checks": 1261,
+   "passed": 1261,
+   "failures": [],
+   "sections": {
+    "backup-source": {
+     "checks": 68,
+     "passed": 68
+    },
+    "backup-html": {
+     "checks": 48,
+     "passed": 48
+    },
+    "backup-css": {
+     "checks": 22,
+     "passed": 22
+    },
+    "backup-strings": {
+     "checks": 875,
+     "passed": 875
+    },
+    "backup-drafts": {
+     "checks": 42,
+     "passed": 42
+    },
+    "offline-build": {
+     "checks": 14,
+     "passed": 14
+    },
+    "docs": {
+     "checks": 55,
+     "passed": 55
+    },
+    "sandbox-build": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-check": {
+     "checks": 30,
+     "passed": 30
+    },
+    "sandbox-v1": {
+     "checks": 5,
+     "passed": 5
+    },
+    "sandbox-rows": {
+     "checks": 3,
+     "passed": 3
+    },
+    "sandbox-invalid": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-dialog": {
+     "checks": 24,
+     "passed": 24
+    },
+    "sandbox-storage": {
+     "checks": 8,
+     "passed": 8
+    },
+    "sandbox-file": {
+     "checks": 14,
+     "passed": 14
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-backup": {
+     "checks": 19,
+     "passed": 19
+    },
+    "browser-desktop": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 5,
+      "desktop": 0
+     },
+     "screenshotsThisRun": 4,
+     "walkStopsThisRun": 80,
+     "minPairThisRun": {
+      "key": "#3f5245|#f6f1e4|N",
+      "where": [
+       "so about-backup",
+       "so about-backup-error",
+       "so about-backup-dialog",
+       "so about-backup-merged",
+       "so about-backup-replaced"
+      ],
+      "fg": "#3f5245",
+      "bg": "#f6f1e4",
+      "ratio": 7.44,
+      "need": 4.5,
+      "large": false,
+      "samples": [
+       "Nambar kasta oo Mavuno ku ji",
+       "Cinwaannada waxay ku sii jir"
+      ],
+      "count": 10,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en",
+       "sw",
+       "ki",
+       "luo",
+       "kam",
+       "bxk",
+       "so"
+      ],
+      "screens": {
+       "mobile": 35,
+       "desktop": 6
+      },
+      "contrast": {
+       "total": 37,
+       "passing": 37,
+       "failing": 0
+      },
+      "walks": 14,
+      "walkStops": 552,
+      "screenshots": 30
+     }
+    },
+    "offline": {
+     "bytes": 757201,
+     "sha256": "28f01e868b011e2598eb81f57d879e6cf1a1d3674868a954207634743164a52f",
+     "cache": "mavuno-v22"
+    }
+   },
+   "skipped": []
+  }
+ },
+ "sections": {
+  "backup-source": {
+   "checks": 68,
+   "passed": 68
+  },
+  "backup-html": {
+   "checks": 48,
+   "passed": 48
+  },
+  "backup-css": {
+   "checks": 22,
+   "passed": 22
+  },
+  "backup-strings": {
+   "checks": 875,
+   "passed": 875
+  },
+  "backup-drafts": {
+   "checks": 42,
+   "passed": 42
+  },
+  "offline-build": {
+   "checks": 14,
+   "passed": 14
+  },
+  "docs": {
+   "checks": 55,
+   "passed": 55
+  },
+  "sandbox-build": {
+   "checks": 10,
+   "passed": 10
+  },
+  "sandbox-check": {
+   "checks": 30,
+   "passed": 30
+  },
+  "sandbox-v1": {
+   "checks": 5,
+   "passed": 5
+  },
+  "sandbox-rows": {
+   "checks": 3,
+   "passed": 3
+  },
+  "sandbox-invalid": {
+   "checks": 11,
+   "passed": 11
+  },
+  "sandbox-dialog": {
+   "checks": 24,
+   "passed": 24
+  },
+  "sandbox-storage": {
+   "checks": 8,
+   "passed": 8
+  },
+  "sandbox-file": {
+   "checks": 14,
+   "passed": 14
+  },
+  "browser-screens": {
+   "checks": 21,
+   "passed": 21
+  },
+  "browser-contrast": {
+   "checks": 14,
+   "passed": 14
+  },
+  "browser-keyboard": {
+   "checks": 28,
+   "passed": 28
+  },
+  "browser-a11y": {
+   "checks": 21,
+   "passed": 21
+  },
+  "browser-backup": {
+   "checks": 133,
+   "passed": 133
+  },
+  "browser-desktop": {
+   "checks": 13,
+   "passed": 13
+  },
+  "merged": {
+   "checks": 10,
+   "passed": 10
+  }
+ },
+ "checks": 1469,
+ "passed": 1469,
+ "failures": [],
+ "skipped": [],
+ "runs": [
+  "en",
+  "sw",
+  "ki",
+  "luo",
+  "kam",
+  "bxk",
+  "so"
+ ],
+ "info": {
+  "languages": [
+   "en",
+   "sw",
+   "ki",
+   "luo",
+   "kam",
+   "bxk",
+   "so"
+  ],
+  "mergedSoFar": {
+   "contrast": {
+    "total": 37,
+    "passing": 37,
+    "failing": 0
+   },
+   "screens": {
+    "mobile": 35,
+    "desktop": 6
+   },
+   "walks": 14,
+   "walkStops": 552,
+   "screenshots": 30,
+   "langsWithBackup": [
+    "en",
+    "sw",
+    "ki",
+    "luo",
+    "kam",
+    "bxk",
+    "so"
+   ]
+  }
+ }
+}

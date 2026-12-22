@@ -1,0 +1,5879 @@
+{
+ "round": 20,
+ "date": "2026-12-22",
+ "browser": "Chromium (headless) via playwright-core",
+ "viewports": [
+  "320x740 mobile, x-largest text (all 7 languages)",
+  "768x900 and 1280x900 desktop with seeded plantings (en)"
+ ],
+ "langs": [
+  "en",
+  "sw",
+  "ki",
+  "luo",
+  "kam",
+  "bxk",
+  "so"
+ ],
+ "runs": {
+  "en": {
+   "mobileScreens": 12,
+   "desktopScreens": 4,
+   "walks": 3,
+   "walkStops": 56,
+   "dialogs": 4,
+   "screenshots": 6
+  },
+  "sw": {
+   "mobileScreens": 12,
+   "desktopScreens": 0,
+   "walks": 3,
+   "walkStops": 56,
+   "dialogs": 4,
+   "screenshots": 5
+  },
+  "ki": {
+   "mobileScreens": 12,
+   "desktopScreens": 0,
+   "walks": 3,
+   "walkStops": 59,
+   "dialogs": 4,
+   "screenshots": 5
+  },
+  "luo": {
+   "mobileScreens": 12,
+   "desktopScreens": 0,
+   "walks": 3,
+   "walkStops": 59,
+   "dialogs": 4,
+   "screenshots": 5
+  },
+  "kam": {
+   "mobileScreens": 12,
+   "desktopScreens": 0,
+   "walks": 3,
+   "walkStops": 59,
+   "dialogs": 4,
+   "screenshots": 5
+  },
+  "bxk": {
+   "mobileScreens": 12,
+   "desktopScreens": 0,
+   "walks": 3,
+   "walkStops": 59,
+   "dialogs": 4,
+   "screenshots": 5
+  },
+  "so": {
+   "mobileScreens": 12,
+   "desktopScreens": 0,
+   "walks": 3,
+   "walkStops": 59,
+   "dialogs": 4,
+   "screenshots": 5
+  }
+ },
+ "screensAudited": {
+  "mobile": 84,
+  "desktop": 4
+ },
+ "contrast": {
+  "total": 43,
+  "passing": 43,
+  "failing": 0
+ },
+ "pairs": [
+  {
+   "key": "#ffffff|#0f6b3a|L",
+   "fg": "#ffffff",
+   "bg": "#0f6b3a",
+   "ratio": 6.59,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "WhatsApp"
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#d9ead9|#14532d|N",
+   "fg": "#d9ead9",
+   "bg": "#14532d",
+   "ratio": 7.25,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Maize & tomatoes · Kenya"
+   ],
+   "where": [
+    "w768 home",
+    "w768 countdown",
+    "w1280 home",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#3f5245|#f3efe4|N",
+   "fg": "#3f5245",
+   "bg": "#f3efe4",
+   "ratio": 7.3,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "No plantings saved yet. Open",
+    "No price saved on this phone",
+    "No spare food posted on this"
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#3f5245|#f6f1e4|N",
+   "fg": "#3f5245",
+   "bg": "#f6f1e4",
+   "ratio": 7.44,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Soonest harvest first. Saved",
+    "Yanayokaribia mavuno kwanza.",
+    "Ma makũrĩmo ma mbere mbere. "
+   ],
+   "where": [
+    "en countdown-empty",
+    "en countdown-maize",
+    "en countdown-tomato",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw countdown-tomato",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki countdown-tomato",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo countdown-tomato",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam countdown-tomato",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk countdown-tomato",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so countdown-tomato",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 countdown",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#ffffff|#17603a|L",
+   "fg": "#ffffff",
+   "bg": "#17603a",
+   "ratio": 7.58,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Record today's price",
+    "Maize",
+    "Save planting"
+   ],
+   "where": [
+    "en home-empty",
+    "en countdown-empty",
+    "en countdown-maize",
+    "en home-one",
+    "en countdown-tomato",
+    "en home-two",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw home-empty",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw home-one",
+    "sw countdown-tomato",
+    "sw home-two",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 home",
+    "w768 countdown",
+    "w1280 home",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#6b4200|#fff1d6|N",
+   "fg": "#6b4200",
+   "bg": "#fff1d6",
+   "ratio": 7.82,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Rasimu",
+    "Draft language. It may conta",
+    "Ranyisi"
+   ],
+   "where": [
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final"
+   ]
+  },
+  {
+   "key": "#3f5245|#fff7e2|N",
+   "fg": "#3f5245",
+   "bg": "#fff7e2",
+   "ratio": 7.85,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Saved only on this phone. Wo",
+    "Huhifadhiwa kwenye simu hii ",
+    "Nĩ ũigĩtĩre thimũ-inĩ ĩĩ tu."
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#6b4200|#fff7e2|N",
+   "fg": "#6b4200",
+   "bg": "#fff7e2",
+   "ratio": 8.17,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Start here",
+    "Anza hapa",
+    "Ambĩrĩria haha"
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#6b4200|#fff8e6|L",
+   "fg": "#6b4200",
+   "bg": "#fff8e6",
+   "ratio": 8.24,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Add Mavuno to your home scre",
+    "Ongeza Mavuno kwenye skrini ",
+    "Ongerera Mavuno kũrĩ skrini "
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#3f5245|#fffdf6|N",
+   "fg": "#3f5245",
+   "bg": "#fffdf6",
+   "ratio": 8.24,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Latest WFP data: 15 Nov 2026",
+    "Data ya hivi karibuni ya WFP",
+    "Data ya hĩndĩ ya WFP: 15 Nov"
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#3f5245|#ffffff|N",
+   "fg": "#3f5245",
+   "bg": "#ffffff",
+   "ratio": 8.39,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Advice from KALRO, IITA/Afla",
+    "Today is already filled in. ",
+    "Only crops with a published "
+   ],
+   "where": [
+    "en home-empty",
+    "en countdown-empty",
+    "en countdown-maize",
+    "en home-one",
+    "en countdown-tomato",
+    "en home-two",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw home-empty",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw home-one",
+    "sw countdown-tomato",
+    "sw home-two",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 home",
+    "w768 countdown",
+    "w1280 home",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#0b4f2b|#e4f4e6|L",
+   "fg": "#0b4f2b",
+   "bg": "#e4f4e6",
+   "ratio": 8.48,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Planting saved",
+    "Planting date changed",
+    "Planting deleted"
+   ],
+   "where": [
+    "en countdown-maize",
+    "en countdown-tomato",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw countdown-maize",
+    "sw countdown-tomato",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki countdown-maize",
+    "ki countdown-tomato",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo countdown-maize",
+    "luo countdown-tomato",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam countdown-maize",
+    "kam countdown-tomato",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk countdown-maize",
+    "bxk countdown-tomato",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so countdown-maize",
+    "so countdown-tomato",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final"
+   ]
+  },
+  {
+   "key": "#6b4200|#fffdf6|N",
+   "fg": "#6b4200",
+   "bg": "#fffdf6",
+   "ratio": 8.58,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "This month in Kenya",
+    "Mwezi huu nchini Kenya",
+    "Mweri ũyũ kũrĩ Kenya"
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#fff8ea|#14532d|L",
+   "fg": "#fff8ea",
+   "bg": "#14532d",
+   "ratio": 8.62,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Mavuno"
+   ],
+   "where": [
+    "en home-empty",
+    "en countdown-empty",
+    "en countdown-maize",
+    "en home-one",
+    "en countdown-tomato",
+    "en home-two",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw home-empty",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw home-one",
+    "sw countdown-tomato",
+    "sw home-two",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 home",
+    "w768 countdown",
+    "w1280 home",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#33473a|#f3f8f0|N",
+   "fg": "#33473a",
+   "bg": "#f3f8f0",
+   "ratio": 9.27,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Kibuye (Kisumu) · 15 Nov 202",
+    "Source: KALRO TIMPs, Varieti",
+    "Tomato is not in the table: "
+   ],
+   "where": [
+    "en home-empty",
+    "en countdown-empty",
+    "en countdown-maize",
+    "en home-one",
+    "en countdown-tomato",
+    "en home-two",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw home-empty",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw home-one",
+    "sw countdown-tomato",
+    "sw home-two",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 home",
+    "w768 countdown",
+    "w1280 home",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#33473a|#f3f8f0|L",
+   "fg": "#33473a",
+   "bg": "#f3f8f0",
+   "ratio": 9.27,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "3 months: up 7.4% · 12 month",
+    "3 months: down 9.4% · 12 mon",
+    "Miezi 3: juu 7.4% · Miezi 12"
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#ffffff|#8a1c12|L",
+   "fg": "#ffffff",
+   "bg": "#8a1c12",
+   "ratio": 9.31,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Yes, delete planting",
+    "Ndiyo, futa upandaji",
+    "Ĩĩ, thĩnia kũhanda"
+   ],
+   "where": [
+    "en countdown-delete-sheet",
+    "sw countdown-delete-sheet",
+    "ki countdown-delete-sheet",
+    "luo countdown-delete-sheet",
+    "kam countdown-delete-sheet",
+    "bxk countdown-delete-sheet",
+    "so countdown-delete-sheet"
+   ]
+  },
+  {
+   "key": "#2f4236|#f6f1e4|L",
+   "fg": "#2f4236",
+   "bg": "#f6f1e4",
+   "ratio": 9.53,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Check your price, harvest an",
+    "Know how many days are left ",
+    "Angalia bei, mavuno na chaku"
+   ],
+   "where": [
+    "en home-empty",
+    "en countdown-empty",
+    "en countdown-maize",
+    "en home-one",
+    "en countdown-tomato",
+    "en home-two",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw home-empty",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw home-one",
+    "sw countdown-tomato",
+    "sw home-two",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 home",
+    "w768 countdown",
+    "w1280 home",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#35483b|#fffdf7|N",
+   "fg": "#35483b",
+   "bg": "#fffdf7",
+   "ratio": 9.64,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Harvest",
+    "Prices",
+    "Home"
+   ],
+   "where": [
+    "en home-empty",
+    "en countdown-empty",
+    "en countdown-maize",
+    "en home-one",
+    "en countdown-tomato",
+    "en home-two",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw home-empty",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw home-one",
+    "sw countdown-tomato",
+    "sw home-two",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 home",
+    "w768 countdown",
+    "w1280 home",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#5a3600|#fff4dd|L",
+   "fg": "#5a3600",
+   "bg": "#fff4dd",
+   "ratio": 9.8,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Ready to harvest — due 38 da",
+    "Tayari kuvuna — ilipaswa kuv",
+    "Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire"
+   ],
+   "where": [
+    "en countdown-maize",
+    "en countdown-tomato",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "sw countdown-maize",
+    "sw countdown-tomato",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "ki countdown-maize",
+    "ki countdown-tomato",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "luo countdown-maize",
+    "luo countdown-tomato",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "kam countdown-maize",
+    "kam countdown-tomato",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "bxk countdown-maize",
+    "bxk countdown-tomato",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "so countdown-maize",
+    "so countdown-tomato",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "w768 countdown",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#35483b|#ffffff|L",
+   "fg": "#35483b",
+   "bg": "#ffffff",
+   "ratio": 9.81,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "No plantings saved yet",
+    "Hakuna upandaji uliohifadhiw",
+    "Gũtirĩ mahanda maigĩtĩwe"
+   ],
+   "where": [
+    "en countdown-empty",
+    "en countdown-empty-final",
+    "sw countdown-empty",
+    "sw countdown-empty-final",
+    "ki countdown-empty",
+    "ki countdown-empty-final",
+    "luo countdown-empty",
+    "luo countdown-empty-final",
+    "kam countdown-empty",
+    "kam countdown-empty-final",
+    "bxk countdown-empty",
+    "bxk countdown-empty-final",
+    "so countdown-empty",
+    "so countdown-empty-final"
+   ]
+  },
+  {
+   "key": "#35483b|#ffffff|N",
+   "fg": "#35483b",
+   "bg": "#ffffff",
+   "ratio": 9.81,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Tap Maize or Tomatoes above,",
+    "Gusa Mahindi au Nyanya hapo ",
+    "Kanda Mbembe kana Nyanya igũ"
+   ],
+   "where": [
+    "en countdown-empty",
+    "en countdown-empty-final",
+    "sw countdown-empty",
+    "sw countdown-empty-final",
+    "ki countdown-empty",
+    "ki countdown-empty-final",
+    "luo countdown-empty",
+    "luo countdown-empty-final",
+    "kam countdown-empty",
+    "kam countdown-empty-final",
+    "bxk countdown-empty",
+    "bxk countdown-empty-final",
+    "so countdown-empty",
+    "so countdown-empty-final"
+   ]
+  },
+  {
+   "key": "#33473a|#ffffff|N",
+   "fg": "#33473a",
+   "bg": "#ffffff",
+   "ratio": 9.99,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Maize uses 105 days to harve",
+    "Mavuno does not have one tru",
+    "Mahindi hutumia siku 105 had"
+   ],
+   "where": [
+    "en countdown-empty",
+    "en countdown-maize",
+    "en countdown-tomato",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw countdown-tomato",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki countdown-tomato",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo countdown-tomato",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam countdown-tomato",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk countdown-tomato",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so countdown-tomato",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 countdown",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#33473a|#ffffff|L",
+   "fg": "#33473a",
+   "bg": "#ffffff",
+   "ratio": 9.99,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Planted",
+    "Harvest day",
+    "Ulipanda"
+   ],
+   "where": [
+    "en countdown-maize",
+    "en countdown-tomato",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "sw countdown-maize",
+    "sw countdown-tomato",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "ki countdown-maize",
+    "ki countdown-tomato",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "luo countdown-maize",
+    "luo countdown-tomato",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "kam countdown-maize",
+    "kam countdown-tomato",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "bxk countdown-maize",
+    "bxk countdown-tomato",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "so countdown-maize",
+    "so countdown-tomato",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "w768 countdown",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#2e4235|#f3f8f0|L",
+   "fg": "#2e4235",
+   "bg": "#f3f8f0",
+   "ratio": 10.01,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "About KSh 54.89 per kg (esti",
+    "About KSh 132 per kg (estima",
+    "Takriban KSh 54.89 kwa kilo "
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#7c1a1a|#ffffff|L",
+   "fg": "#7c1a1a",
+   "bg": "#ffffff",
+   "ratio": 10.4,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Delete",
+    "Futa",
+    "Thĩnia"
+   ],
+   "where": [
+    "en countdown-maize",
+    "en countdown-tomato",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "sw countdown-maize",
+    "sw countdown-tomato",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "ki countdown-maize",
+    "ki countdown-tomato",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "luo countdown-maize",
+    "luo countdown-tomato",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "kam countdown-maize",
+    "kam countdown-tomato",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "bxk countdown-maize",
+    "bxk countdown-tomato",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "so countdown-maize",
+    "so countdown-tomato",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "w768 countdown",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#fff8ea|#104425|N",
+   "fg": "#fff8ea",
+   "bg": "#104425",
+   "ratio": 10.58,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "English",
+    "Aa",
+    "Kiswahili"
+   ],
+   "where": [
+    "en home-empty",
+    "en countdown-empty",
+    "en countdown-maize",
+    "en home-one",
+    "en countdown-tomato",
+    "en home-two",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw home-empty",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw home-one",
+    "sw countdown-tomato",
+    "sw home-two",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 home",
+    "w768 countdown",
+    "w1280 home",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#0f3d24|#eaf3e7|N",
+   "fg": "#0f3d24",
+   "bg": "#eaf3e7",
+   "ratio": 10.78,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Home",
+    "Nyumbani",
+    "Mũcii"
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#0f3d24|#ffffff|L",
+   "fg": "#0f3d24",
+   "bg": "#ffffff",
+   "ratio": 12.26,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Hear this page",
+    "Not now",
+    "Change date"
+   ],
+   "where": [
+    "en home-empty",
+    "en countdown-maize",
+    "en home-one",
+    "en countdown-tomato",
+    "en home-two",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "sw home-empty",
+    "sw countdown-maize",
+    "sw home-one",
+    "sw countdown-tomato",
+    "sw home-two",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 home",
+    "w768 countdown",
+    "w1280 home",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#3d2a05|#fff1d6|L",
+   "fg": "#3d2a05",
+   "bg": "#fff1d6",
+   "ratio": 12.28,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Rũthiomi rũũ nĩ rasimu: ciug",
+    "Dhok ma en ranyisi: weche mo",
+    "Ndeto ĩĩ nĩ rasimu: nthimo i"
+   ],
+   "where": [
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final"
+   ]
+  },
+  {
+   "key": "#0b2e1b|#eaf3e7|L",
+   "fg": "#0b2e1b",
+   "bg": "#eaf3e7",
+   "ratio": 13,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "70 days to harvest",
+    "105 days to harvest",
+    "Siku 70 hadi mavuno"
+   ],
+   "where": [
+    "en countdown-tomato",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "sw countdown-tomato",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "ki countdown-tomato",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "luo countdown-tomato",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "kam countdown-tomato",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "bxk countdown-tomato",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "so countdown-tomato",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "w768 countdown",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#0b2e1b|#f6f1e4|L",
+   "fg": "#0b2e1b",
+   "bg": "#f6f1e4",
+   "ratio": 13.11,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Today",
+    "Harvest countdown",
+    "My plantings"
+   ],
+   "where": [
+    "en home-empty",
+    "en countdown-empty",
+    "en countdown-maize",
+    "en home-one",
+    "en countdown-tomato",
+    "en home-two",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw home-empty",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw home-one",
+    "sw countdown-tomato",
+    "sw home-two",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 home",
+    "w768 countdown",
+    "w1280 home",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#0b2e1b|#f3f8f0|L",
+   "fg": "#0b2e1b",
+   "bg": "#f3f8f0",
+   "ratio": 13.72,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Maize",
+    "KSh 4,940 per 90 kg bag",
+    "Maize: 105 days"
+   ],
+   "where": [
+    "en home-empty",
+    "en countdown-empty",
+    "en countdown-maize",
+    "en home-one",
+    "en countdown-tomato",
+    "en home-two",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw home-empty",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw home-one",
+    "sw countdown-tomato",
+    "sw home-two",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 home",
+    "w768 countdown",
+    "w1280 home",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#0b2e1b|#fff7e2|L",
+   "fg": "#0b2e1b",
+   "bg": "#fff7e2",
+   "ratio": 13.83,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Today's price",
+    "Bei ya leo",
+    "Thogora wa ũmũthĩ"
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#1c2f23|#fffdf6|L",
+   "fg": "#1c2f23",
+   "bg": "#fffdf6",
+   "ratio": 13.94,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "New planting date",
+    "Tarehe mpya ya kupanda",
+    "Tarĩki njerũ ya kũhanda"
+   ],
+   "where": [
+    "en countdown-edit-sheet",
+    "sw countdown-edit-sheet",
+    "ki countdown-edit-sheet",
+    "luo countdown-edit-sheet",
+    "kam countdown-edit-sheet",
+    "bxk countdown-edit-sheet",
+    "so countdown-edit-sheet"
+   ]
+  },
+  {
+   "key": "#1c2f23|#ffffff|L",
+   "fg": "#1c2f23",
+   "bg": "#ffffff",
+   "ratio": 14.19,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Crop",
+    "Tomatoes",
+    "Maize"
+   ],
+   "where": [
+    "en countdown-empty",
+    "en countdown-maize",
+    "en countdown-tomato",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw countdown-tomato",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki countdown-tomato",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo countdown-tomato",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam countdown-tomato",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk countdown-tomato",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so countdown-tomato",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 countdown",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#0b2e1b|#fffdf6|L",
+   "fg": "#0b2e1b",
+   "bg": "#fffdf6",
+   "ratio": 14.52,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Dec 2026",
+    "Change planting date",
+    "Maize. The crop and days sta"
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "en countdown-edit-sheet",
+    "en countdown-delete-sheet",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "sw countdown-edit-sheet",
+    "sw countdown-delete-sheet",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "ki countdown-edit-sheet",
+    "ki countdown-delete-sheet",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "luo countdown-edit-sheet",
+    "luo countdown-delete-sheet",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "kam countdown-edit-sheet",
+    "kam countdown-delete-sheet",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-delete-sheet",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "so countdown-edit-sheet",
+    "so countdown-delete-sheet",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#0b2e1b|#ffffff|L",
+   "fg": "#0b2e1b",
+   "bg": "#ffffff",
+   "ratio": 14.78,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Harvest countdown",
+    "Store or sell?",
+    "Add a planting"
+   ],
+   "where": [
+    "en home-empty",
+    "en countdown-empty",
+    "en countdown-maize",
+    "en home-one",
+    "en countdown-tomato",
+    "en home-two",
+    "en countdown-reloaded",
+    "en countdown-edit-sheet",
+    "en countdown-after-edit",
+    "en countdown-delete-sheet",
+    "en countdown-after-one-delete",
+    "en countdown-empty-final",
+    "sw home-empty",
+    "sw countdown-empty",
+    "sw countdown-maize",
+    "sw home-one",
+    "sw countdown-tomato",
+    "sw home-two",
+    "sw countdown-reloaded",
+    "sw countdown-edit-sheet",
+    "sw countdown-after-edit",
+    "sw countdown-delete-sheet",
+    "sw countdown-after-one-delete",
+    "sw countdown-empty-final",
+    "ki home-empty",
+    "ki countdown-empty",
+    "ki countdown-maize",
+    "ki home-one",
+    "ki countdown-tomato",
+    "ki home-two",
+    "ki countdown-reloaded",
+    "ki countdown-edit-sheet",
+    "ki countdown-after-edit",
+    "ki countdown-delete-sheet",
+    "ki countdown-after-one-delete",
+    "ki countdown-empty-final",
+    "luo home-empty",
+    "luo countdown-empty",
+    "luo countdown-maize",
+    "luo home-one",
+    "luo countdown-tomato",
+    "luo home-two",
+    "luo countdown-reloaded",
+    "luo countdown-edit-sheet",
+    "luo countdown-after-edit",
+    "luo countdown-delete-sheet",
+    "luo countdown-after-one-delete",
+    "luo countdown-empty-final",
+    "kam home-empty",
+    "kam countdown-empty",
+    "kam countdown-maize",
+    "kam home-one",
+    "kam countdown-tomato",
+    "kam home-two",
+    "kam countdown-reloaded",
+    "kam countdown-edit-sheet",
+    "kam countdown-after-edit",
+    "kam countdown-delete-sheet",
+    "kam countdown-after-one-delete",
+    "kam countdown-empty-final",
+    "bxk home-empty",
+    "bxk countdown-empty",
+    "bxk countdown-maize",
+    "bxk home-one",
+    "bxk countdown-tomato",
+    "bxk home-two",
+    "bxk countdown-reloaded",
+    "bxk countdown-edit-sheet",
+    "bxk countdown-after-edit",
+    "bxk countdown-delete-sheet",
+    "bxk countdown-after-one-delete",
+    "bxk countdown-empty-final",
+    "so home-empty",
+    "so countdown-empty",
+    "so countdown-maize",
+    "so home-one",
+    "so countdown-tomato",
+    "so home-two",
+    "so countdown-reloaded",
+    "so countdown-edit-sheet",
+    "so countdown-after-edit",
+    "so countdown-delete-sheet",
+    "so countdown-after-one-delete",
+    "so countdown-empty-final",
+    "w768 home",
+    "w768 countdown",
+    "w1280 home",
+    "w1280 countdown"
+   ]
+  },
+  {
+   "key": "#18241d|#f3f8f0|L",
+   "fg": "#18241d",
+   "bg": "#f3f8f0",
+   "ratio": 14.89,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Maize: Ready to harvest — du",
+    "Mahindi: Tayari kuvuna — ili",
+    "Mbembe: Ĩrĩ tayari kũrĩa — ĩ"
+   ],
+   "where": [
+    "en home-one",
+    "en home-two",
+    "sw home-one",
+    "sw home-two",
+    "ki home-one",
+    "ki home-two",
+    "luo home-one",
+    "luo home-two",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#18241d|#fff7e2|L",
+   "fg": "#18241d",
+   "bg": "#fff7e2",
+   "ratio": 15.02,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Ask two traders what they of",
+    "Uliza wafanyabiashara wawili",
+    "Ũũrie arĩa kũhũrũra thogora "
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#18241d|#fff8e6|N",
+   "fg": "#18241d",
+   "bg": "#fff8e6",
+   "ratio": 15.14,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Keep Mavuno on your phone. I",
+    "Weka Mavuno kwenye simu yako",
+    "Iga Mavuno thimu-ini yaku. Ĩ"
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#18241d|#fffdf6|N",
+   "fg": "#18241d",
+   "bg": "#fffdf6",
+   "ratio": 15.76,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "October to December is the s",
+    "Oktoba hadi Desemba ni mvua ",
+    "Oktoba nginya Desemba nĩ ihi"
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  },
+  {
+   "key": "#18241d|#ffffff|N",
+   "fg": "#18241d",
+   "bg": "#ffffff",
+   "ratio": 16.04,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Record the day you planted. ",
+    "Dry maize to 13% moisture or",
+    "Andika siku uliyopanda. Mavu"
+   ],
+   "where": [
+    "en home-empty",
+    "en home-one",
+    "en home-two",
+    "sw home-empty",
+    "sw home-one",
+    "sw home-two",
+    "ki home-empty",
+    "ki home-one",
+    "ki home-two",
+    "luo home-empty",
+    "luo home-one",
+    "luo home-two",
+    "kam home-empty",
+    "kam home-one",
+    "kam home-two",
+    "bxk home-empty",
+    "bxk home-one",
+    "bxk home-two",
+    "so home-empty",
+    "so home-one",
+    "so home-two",
+    "w768 home",
+    "w1280 home"
+   ]
+  }
+ ],
+ "walks": [
+  {
+   "label": "en countdown-after-edit",
+   "count": 20,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "en countdown-empty",
+   "count": 16,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "en countdown-reloaded",
+   "count": 20,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "sw countdown-after-edit",
+   "count": 20,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "sw countdown-empty",
+   "count": 16,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "sw countdown-reloaded",
+   "count": 20,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "ki countdown-after-edit",
+   "count": 21,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "ki countdown-empty",
+   "count": 17,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "ki countdown-reloaded",
+   "count": 21,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "luo countdown-after-edit",
+   "count": 21,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "luo countdown-empty",
+   "count": 17,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "luo countdown-reloaded",
+   "count": 21,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "kam countdown-after-edit",
+   "count": 21,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "kam countdown-empty",
+   "count": 17,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "kam countdown-reloaded",
+   "count": 21,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "bxk countdown-after-edit",
+   "count": 21,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "bxk countdown-empty",
+   "count": 17,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "bxk countdown-reloaded",
+   "count": 21,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "so countdown-after-edit",
+   "count": 21,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "so countdown-empty",
+   "count": 17,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  },
+  {
+   "label": "so countdown-reloaded",
+   "count": 21,
+   "stops": [
+    "a.skip-link",
+    "button#langToggle",
+    "button#textSizeToggle",
+    "button#draftBarBtn",
+    "button.seg-btn",
+    "button.seg-btn",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "input#plantingDate",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.btn",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab",
+    "button.tab"
+   ]
+  }
+ ],
+ "focusRingFailures": [],
+ "tabOrderFailures": [],
+ "headingFailures": [],
+ "imageFailures": [],
+ "labelFailures": [],
+ "nameFailures": [],
+ "overflowFailures": [],
+ "dialogs": [
+  {
+   "lang": "en",
+   "name": "delete",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Tomatoes planted on 12 Dec 2026. This cannot be undone.",
+    "rows": 2,
+    "closeAria": "Close"
+   }
+  },
+  {
+   "lang": "en",
+   "name": "delete-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "en",
+   "name": "edit",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Maize. The crop and days stay the same.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Close"
+   }
+  },
+  {
+   "lang": "en",
+   "name": "edit-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "sw",
+   "name": "delete",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Nyanya iliyopandwa tarehe 12 Des 2026. Hii haiwezi kurudishwa.",
+    "rows": 2,
+    "closeAria": "Funga"
+   }
+  },
+  {
+   "lang": "sw",
+   "name": "delete-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "sw",
+   "name": "edit",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Mahindi. Zao na siku hazibadiliki.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Funga"
+   }
+  },
+  {
+   "lang": "sw",
+   "name": "edit-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "ki",
+   "name": "delete",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Nyanya yahandĩtwo tarĩki 12 Des 2026. Gũkũ gũtingĩhĩndũrĩka.",
+    "rows": 2,
+    "closeAria": "Funga"
+   }
+  },
+  {
+   "lang": "ki",
+   "name": "delete-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "ki",
+   "name": "edit",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Mbembe. Mũmera na mĩthenya biũthĩte o biũ.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Funga"
+   }
+  },
+  {
+   "lang": "ki",
+   "name": "edit-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "luo",
+   "name": "delete",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Nyanya nopidhi odiechieng' 12 Des 2026. Ma ok nyal loki.",
+    "rows": 2,
+    "closeAria": "Lor"
+   }
+  },
+  {
+   "lang": "luo",
+   "name": "delete-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "luo",
+   "name": "edit",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Oduma. Cham gi ndalo odong' kaka machalo.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Lor"
+   }
+  },
+  {
+   "lang": "luo",
+   "name": "edit-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "kam",
+   "name": "delete",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Inyaanya yavandĩtwe tarĩki 12 Des 2026. Kũũ kũtingĩtiniwa.",
+    "rows": 2,
+    "closeAria": "Funga"
+   }
+  },
+  {
+   "lang": "kam",
+   "name": "delete-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "kam",
+   "name": "edit",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Mbemba. Mũmela na mĩthenya ĩtigĩte ĩtĩ mbingĩ.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Funga"
+   }
+  },
+  {
+   "lang": "kam",
+   "name": "edit-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "bxk",
+   "name": "delete",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Enyanya yabyalisiwe tariki 12 Des 2026. Shino shindakhakhalakhwo tawe.",
+    "rows": 2,
+    "closeAria": "Funga"
+   }
+  },
+  {
+   "lang": "bxk",
+   "name": "delete-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "bxk",
+   "name": "edit",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Kamayindi. Ebisaa nende tsinyanga bikhala nga bili.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Funga"
+   }
+  },
+  {
+   "lang": "bxk",
+   "name": "edit-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "so",
+   "name": "delete",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Yaanyo oo la beeray 12 Dis 2026. Tan lama celin karo.",
+    "rows": 2,
+    "closeAria": "Xir"
+   }
+  },
+  {
+   "lang": "so",
+   "name": "delete-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  },
+  {
+   "lang": "so",
+   "name": "edit",
+   "trap": [],
+   "open": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Galley. Dalagga iyo maalmahu sidoo kale ayay ahaanayaan.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Xir"
+   }
+  },
+  {
+   "lang": "so",
+   "name": "edit-esc",
+   "trap": [],
+   "esc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   }
+  }
+ ],
+ "countdown": {
+  "en": {
+   "swReady": true,
+   "dates": {
+    "today": "2026-12-22",
+    "plantedMaize": "2026-08-01",
+    "harvestMaize": "2026-11-14",
+    "plantedTom": "2026-12-12",
+    "harvestTom": "2027-03-02"
+   },
+   "fmt": {
+    "plantedMaize": "1 Aug 2026",
+    "harvestMaize": "14 Nov 2026",
+    "plantedTom": "12 Dec 2026",
+    "harvestTom": "2 Mar 2027",
+    "today": "22 Dec 2026"
+   },
+   "homeEmpty": {
+    "textSize": "xlarge",
+    "view": true,
+    "btnW": 258,
+    "btnH": 83,
+    "aria": "Open harvest countdown",
+    "label": "Open harvest countdown",
+    "summary": "No plantings saved yet. Open the countdown to add one."
+   },
+   "openEnter": true,
+   "empty": {
+    "heading": "Harvest countdown",
+    "lead": "Know how many days are left until harvest.",
+    "dateValue": "2026-12-22",
+    "dateMax": "2026-12-22",
+    "maizePressed": "true",
+    "tomatoPressed": "false",
+    "daysHidden": true,
+    "daysRequired": null,
+    "cropNote": "Maize uses 105 days to harvest. Source: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Medium-maturity hybrids take 90–120 days; 105 is the midpoint.",
+    "listText": "No plantings saved yet Tap Maize or Tomatoes above, check the date, then tap Save planting.",
+    "rows": 0,
+    "sourcesText": "Maize: 105 days Source: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Medium-maturity hybrids take 90–120 days; 105 is the midpoint. Tomatoes Tomato is not in the table: varieties and growing conditions change the days, so Mavuno asks you to type your own number.",
+    "emptyClass": true
+   },
+   "cropSpace": {
+    "pressed": "true",
+    "maize": "false",
+    "daysHidden": false,
+    "daysRequired": "true",
+    "note": "Mavuno does not have one trusted days-to-harvest figure for tomatoes: varieties differ. Type the number of days from your seed packet or extension officer instead of guessing."
+   },
+   "cropEnter": {
+    "pressed": "true",
+    "tomato": "false",
+    "daysHidden": true,
+    "note": "Maize uses 105 days to harvest. Source: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Medium-maturity hybrids take 90–120 days; 105 is the midpoint."
+   },
+   "maize": {
+    "rows": 1,
+    "status": "Ready to harvest — due 38 days ago",
+    "readyClass": true,
+    "dataReady": "true",
+    "statusBorder": "solid 1px",
+    "statusBg": "rgb(255, 244, 221)",
+    "statusText": "rgb(90, 54, 0)",
+    "cells": [
+     "1 Aug 2026",
+     "14 Nov 2026",
+     "105 days"
+    ],
+    "ariaSummary": "Maize, planted 1 Aug 2026. Harvest day 14 Nov 2026. Ready to harvest — due 38 days ago.",
+    "editAria": "Change planting date for Maize planted 1 Aug 2026",
+    "deleteAria": "Delete Maize planting planted 1 Aug 2026",
+    "editH": 48,
+    "deleteH": 48,
+    "editText": "Change date",
+    "deleteText": "Delete",
+    "live": "Planting saved",
+    "savedText": "Planting saved",
+    "savedHidden": false,
+    "homeSummary": "Maize: Ready to harvest — due 38 days ago. Harvest day 14 Nov 2026.",
+    "stored": [
+     {
+      "id": "p-4f2ccc4b-bc3f-48ed-80fe-ad136c8812b7",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930246436
+     }
+    ],
+    "dateAfter": "2026-12-22",
+    "daysAfter": ""
+   },
+   "tomatoZero": {
+    "rows": 1,
+    "err": "Type a whole number of days from 1 to 730.",
+    "errHidden": false,
+    "live": "Planting saved"
+   },
+   "tomatoMax": {
+    "rows": 1,
+    "err": "Type a whole number of days from 1 to 730.",
+    "errHidden": false
+   },
+   "tomato": {
+    "rows": 2,
+    "rowText": [
+     "Maize Ready to harvest — due 38 days ago Planted 1 Aug 2026 Harvest day 14 Nov 2026 Days to harvest 105 days Maize, planted 1 Aug 2026. Harvest day 14 Nov 2026. Ready to harvest — due 38 days ago. Change date Delete",
+     "Tomatoes 70 days to harvest Planted 12 Dec 2026 Harvest day 2 Mar 2027 Days to harvest 80 days (your figure) Tomatoes, planted 12 Dec 2026. Harvest day 2 Mar 2027. 70 days to harvest. Change date Delete"
+    ],
+    "statuses": [
+     "Ready to harvest — due 38 days ago",
+     "70 days to harvest"
+    ],
+    "cells": [
+     [
+      "1 Aug 2026",
+      "14 Nov 2026",
+      "105 days"
+     ],
+     [
+      "12 Dec 2026",
+      "2 Mar 2027",
+      "80 days (your figure)"
+     ]
+    ],
+    "ariaSummaries": [
+     "Maize, planted 1 Aug 2026. Harvest day 14 Nov 2026. Ready to harvest — due 38 days ago.",
+     "Tomatoes, planted 12 Dec 2026. Harvest day 2 Mar 2027. 70 days to harvest."
+    ],
+    "editArias": [
+     "Change planting date for Maize planted 1 Aug 2026",
+     "Change planting date for Tomatoes planted 12 Dec 2026"
+    ],
+    "deleteArias": [
+     "Delete Maize planting planted 1 Aug 2026",
+     "Delete Tomatoes planting planted 12 Dec 2026"
+    ],
+    "ready": [
+     true,
+     false
+    ],
+    "live": "Planting saved",
+    "savedText": "Planting saved",
+    "homeSummary": "Maize: Ready to harvest — due 38 days ago. Harvest day 14 Nov 2026.",
+    "stored": [
+     {
+      "id": "p-4f2ccc4b-bc3f-48ed-80fe-ad136c8812b7",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930246436
+     },
+     {
+      "id": "p-795a8414-a316-4058-a025-955059019b36",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930247301
+     }
+    ],
+    "daysHidden": false,
+    "errHidden": true
+   },
+   "homeTwo": {
+    "summary": "Maize: Ready to harvest — due 38 days ago. Harvest day 14 Nov 2026.",
+    "view": true,
+    "rowsInHiddenList": 2
+   },
+   "offline": {
+    "error": "",
+    "home": {
+     "summary": "Maize: Ready to harvest — due 38 days ago. Harvest day 14 Nov 2026.",
+     "banner": false,
+     "title": "Mavuno — dry, store and share food"
+    },
+    "openSpace": true,
+    "rows": [
+     "Ready to harvest — due 38 days ago",
+     "70 days to harvest"
+    ]
+   },
+   "openSpace": true,
+   "reloaded": {
+    "rows": 2,
+    "statuses": [
+     "Ready to harvest — due 38 days ago",
+     "70 days to harvest"
+    ],
+    "texts": [
+     "Maize Ready to harvest — due 38 days ago Planted 1 Aug 2026 Harvest day 14 Nov 2026 Days to harvest 105 days Maize, planted 1 Aug 2026. Harvest day 14 Nov 2026. Ready to harvest — due 38 days ago. Change date Delete",
+     "Tomatoes 70 days to harvest Planted 12 Dec 2026 Harvest day 2 Mar 2027 Days to harvest 80 days (your figure) Tomatoes, planted 12 Dec 2026. Harvest day 2 Mar 2027. 70 days to harvest. Change date Delete"
+    ],
+    "stored": [
+     {
+      "id": "p-4f2ccc4b-bc3f-48ed-80fe-ad136c8812b7",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930246436
+     },
+     {
+      "id": "p-795a8414-a316-4058-a025-955059019b36",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930247301
+     }
+    ],
+    "heading": "Harvest countdown"
+   },
+   "ids": [
+    "p-4f2ccc4b-bc3f-48ed-80fe-ad136c8812b7",
+    "p-795a8414-a316-4058-a025-955059019b36"
+   ],
+   "editOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Maize. The crop and days stay the same.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Close"
+   },
+   "editFuture": {
+    "hidden": false,
+    "err": "Choose a planting date that is today or earlier.",
+    "errHidden": false,
+    "dates": [
+     "2026-08-01",
+     "2026-12-12"
+    ]
+   },
+   "edited": {
+    "sheetHidden": true,
+    "rows": 2,
+    "statuses": [
+     "70 days to harvest",
+     "105 days to harvest"
+    ],
+    "cells": [
+     [
+      "12 Dec 2026",
+      "2 Mar 2027",
+      "80 days (your figure)"
+     ],
+     [
+      "22 Dec 2026",
+      "6 Apr 2027",
+      "105 days"
+     ]
+    ],
+    "stored": [
+     {
+      "id": "p-4f2ccc4b-bc3f-48ed-80fe-ad136c8812b7",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930246436
+     },
+     {
+      "id": "p-795a8414-a316-4058-a025-955059019b36",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930247301
+     }
+    ],
+    "status": "Planting date changed",
+    "live": "Planting date changed",
+    "homeSummary": "Tomatoes: 70 days to harvest. Harvest day 2 Mar 2027.",
+    "focusId": "countdownListTitle"
+   },
+   "editEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "deleteOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Tomatoes planted on 12 Dec 2026. This cannot be undone.",
+    "rows": 2,
+    "closeAria": "Close"
+   },
+   "deleteEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "afterOneDelete": {
+    "sheetHidden": true,
+    "rows": 1,
+    "texts": [
+     "Maize 105 days to harvest Planted 22 Dec 2026 Harvest day 6 Apr 2027 Days to harvest 105 days Maize, planted 22 Dec 2026. Harvest day 6 Apr 2027. 105 days to harvest. Change date Delete"
+    ],
+    "status": "Planting deleted",
+    "live": "Planting deleted",
+    "stored": [
+     {
+      "id": "p-4f2ccc4b-bc3f-48ed-80fe-ad136c8812b7",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930246436
+     }
+    ],
+    "homeSummary": "Maize: 105 days to harvest. Harvest day 6 Apr 2027."
+   },
+   "finalEmpty": {
+    "rows": 0,
+    "listText": "No plantings saved yet Tap Maize or Tomatoes above, check the date, then tap Save planting.",
+    "hasEmptyClass": true,
+    "status": "Planting deleted",
+    "live": "Planting deleted",
+    "stored": [],
+    "homeSummary": "No plantings saved yet. Open the countdown to add one.",
+    "active": "countdownListTitle"
+   }
+  },
+  "sw": {
+   "swReady": true,
+   "dates": {
+    "today": "2026-12-22",
+    "plantedMaize": "2026-08-01",
+    "harvestMaize": "2026-11-14",
+    "plantedTom": "2026-12-12",
+    "harvestTom": "2027-03-02"
+   },
+   "fmt": {
+    "plantedMaize": "1 Ago 2026",
+    "harvestMaize": "14 Nov 2026",
+    "plantedTom": "12 Des 2026",
+    "harvestTom": "2 Mac 2027",
+    "today": "22 Des 2026"
+   },
+   "homeEmpty": {
+    "textSize": "xlarge",
+    "view": true,
+    "btnW": 258,
+    "btnH": 83,
+    "aria": "Fungua hesabu ya siku za mavuno",
+    "label": "Fungua hesabu ya mavuno",
+    "summary": "Hakuna upandaji uliohifadhiwa bado. Fungua hesabu ya mavuno ili kuongeza mmoja."
+   },
+   "openEnter": true,
+   "empty": {
+    "heading": "Hesabu ya siku za mavuno",
+    "lead": "Jua siku ngapi zimebaki hadi kuvuna.",
+    "dateValue": "2026-12-22",
+    "dateMax": "2026-12-22",
+    "maizePressed": "true",
+    "tomatoPressed": "false",
+    "daysHidden": true,
+    "daysRequired": null,
+    "cropNote": "Mahindi hutumia siku 105 hadi mavuno. Chanzo: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Mahibridi ya ukomavu wa kati huchukua siku 90–120; siku 105 ni katikati.",
+    "listText": "Hakuna upandaji uliohifadhiwa bado Gusa Mahindi au Nyanya hapo juu, angalia tarehe, kisha gusa Hifadhi upandaji.",
+    "rows": 0,
+    "sourcesText": "Mahindi: siku 105 Chanzo: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Mahibridi ya ukomavu wa kati huchukua siku 90–120; siku 105 ni katikati. Nyanya Nyanya haiko kwenye jedwali: aina na hali ya kilimo hubadilisha siku, kwa hiyo Mavuno inakuomba uandike namba yako mwenyewe.",
+    "emptyClass": true
+   },
+   "cropSpace": {
+    "pressed": "true",
+    "maize": "false",
+    "daysHidden": false,
+    "daysRequired": "true",
+    "note": "Mavuno haina namba moja ya kuaminika ya siku za mavuno kwa nyanya: aina zinatofautiana. Andika idadi ya siku kutoka kwenye pakiti ya mbegu au kwa afisa wa ugani badala ya kukisia."
+   },
+   "cropEnter": {
+    "pressed": "true",
+    "tomato": "false",
+    "daysHidden": true,
+    "note": "Mahindi hutumia siku 105 hadi mavuno. Chanzo: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Mahibridi ya ukomavu wa kati huchukua siku 90–120; siku 105 ni katikati."
+   },
+   "maize": {
+    "rows": 1,
+    "status": "Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita",
+    "readyClass": true,
+    "dataReady": "true",
+    "statusBorder": "solid 1px",
+    "statusBg": "rgb(255, 244, 221)",
+    "statusText": "rgb(90, 54, 0)",
+    "cells": [
+     "1 Ago 2026",
+     "14 Nov 2026",
+     "siku 105"
+    ],
+    "ariaSummary": "Mahindi, ilipandwa 1 Ago 2026. Siku ya mavuno 14 Nov 2026. Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita.",
+    "editAria": "Badilisha tarehe ya kupanda kwa Mahindi iliyopandwa 1 Ago 2026",
+    "deleteAria": "Futa upandaji wa Mahindi uliopandwa 1 Ago 2026",
+    "editH": 48,
+    "deleteH": 48,
+    "editText": "Badilisha tarehe",
+    "deleteText": "Futa",
+    "live": "Upandaji umehifadhiwa",
+    "savedText": "Upandaji umehifadhiwa",
+    "savedHidden": false,
+    "homeSummary": "Mahindi: Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita. Siku ya mavuno 14 Nov 2026.",
+    "stored": [
+     {
+      "id": "p-60e2c557-8f71-44ef-add5-5cf016f657ce",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930258836
+     }
+    ],
+    "dateAfter": "2026-12-22",
+    "daysAfter": ""
+   },
+   "tomatoZero": {
+    "rows": 1,
+    "err": "Andika namba kamili ya siku kuanzia 1 hadi 730.",
+    "errHidden": false,
+    "live": "Upandaji umehifadhiwa"
+   },
+   "tomatoMax": {
+    "rows": 1,
+    "err": "Andika namba kamili ya siku kuanzia 1 hadi 730.",
+    "errHidden": false
+   },
+   "tomato": {
+    "rows": 2,
+    "rowText": [
+     "Mahindi Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita Ulipanda 1 Ago 2026 Siku ya mavuno 14 Nov 2026 Siku hadi mavuno siku 105 Mahindi, ilipandwa 1 Ago 2026. Siku ya mavuno 14 Nov 2026. Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita. Badilisha tarehe Futa",
+     "Nyanya Siku 70 hadi mavuno Ulipanda 12 Des 2026 Siku ya mavuno 2 Mac 2027 Siku hadi mavuno siku 80 (namba yako) Nyanya, ilipandwa 12 Des 2026. Siku ya mavuno 2 Mac 2027. Siku 70 hadi mavuno. Badilisha tarehe Futa"
+    ],
+    "statuses": [
+     "Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita",
+     "Siku 70 hadi mavuno"
+    ],
+    "cells": [
+     [
+      "1 Ago 2026",
+      "14 Nov 2026",
+      "siku 105"
+     ],
+     [
+      "12 Des 2026",
+      "2 Mac 2027",
+      "siku 80 (namba yako)"
+     ]
+    ],
+    "ariaSummaries": [
+     "Mahindi, ilipandwa 1 Ago 2026. Siku ya mavuno 14 Nov 2026. Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita.",
+     "Nyanya, ilipandwa 12 Des 2026. Siku ya mavuno 2 Mac 2027. Siku 70 hadi mavuno."
+    ],
+    "editArias": [
+     "Badilisha tarehe ya kupanda kwa Mahindi iliyopandwa 1 Ago 2026",
+     "Badilisha tarehe ya kupanda kwa Nyanya iliyopandwa 12 Des 2026"
+    ],
+    "deleteArias": [
+     "Futa upandaji wa Mahindi uliopandwa 1 Ago 2026",
+     "Futa upandaji wa Nyanya uliopandwa 12 Des 2026"
+    ],
+    "ready": [
+     true,
+     false
+    ],
+    "live": "Upandaji umehifadhiwa",
+    "savedText": "Upandaji umehifadhiwa",
+    "homeSummary": "Mahindi: Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita. Siku ya mavuno 14 Nov 2026.",
+    "stored": [
+     {
+      "id": "p-60e2c557-8f71-44ef-add5-5cf016f657ce",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930258836
+     },
+     {
+      "id": "p-16378b95-45a6-4c2a-b4bd-7d6b5614ee0c",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930259717
+     }
+    ],
+    "daysHidden": false,
+    "errHidden": true
+   },
+   "homeTwo": {
+    "summary": "Mahindi: Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita. Siku ya mavuno 14 Nov 2026.",
+    "view": true,
+    "rowsInHiddenList": 2
+   },
+   "offline": {
+    "error": "",
+    "home": {
+     "summary": "Mahindi: Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita. Siku ya mavuno 14 Nov 2026.",
+     "banner": false,
+     "title": "Mavuno — kausha, hifadhi na shiriki chakula"
+    },
+    "openSpace": true,
+    "rows": [
+     "Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita",
+     "Siku 70 hadi mavuno"
+    ]
+   },
+   "openSpace": true,
+   "reloaded": {
+    "rows": 2,
+    "statuses": [
+     "Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita",
+     "Siku 70 hadi mavuno"
+    ],
+    "texts": [
+     "Mahindi Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita Ulipanda 1 Ago 2026 Siku ya mavuno 14 Nov 2026 Siku hadi mavuno siku 105 Mahindi, ilipandwa 1 Ago 2026. Siku ya mavuno 14 Nov 2026. Tayari kuvuna — ilipaswa kuvunwa siku 38 zilizopita. Badilisha tarehe Futa",
+     "Nyanya Siku 70 hadi mavuno Ulipanda 12 Des 2026 Siku ya mavuno 2 Mac 2027 Siku hadi mavuno siku 80 (namba yako) Nyanya, ilipandwa 12 Des 2026. Siku ya mavuno 2 Mac 2027. Siku 70 hadi mavuno. Badilisha tarehe Futa"
+    ],
+    "stored": [
+     {
+      "id": "p-60e2c557-8f71-44ef-add5-5cf016f657ce",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930258836
+     },
+     {
+      "id": "p-16378b95-45a6-4c2a-b4bd-7d6b5614ee0c",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930259717
+     }
+    ],
+    "heading": "Hesabu ya siku za mavuno"
+   },
+   "ids": [
+    "p-60e2c557-8f71-44ef-add5-5cf016f657ce",
+    "p-16378b95-45a6-4c2a-b4bd-7d6b5614ee0c"
+   ],
+   "editOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Mahindi. Zao na siku hazibadiliki.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Funga"
+   },
+   "editFuture": {
+    "hidden": false,
+    "err": "Chagua tarehe ya kupanda ambayo ni ya leo au mapema zaidi.",
+    "errHidden": false,
+    "dates": [
+     "2026-08-01",
+     "2026-12-12"
+    ]
+   },
+   "edited": {
+    "sheetHidden": true,
+    "rows": 2,
+    "statuses": [
+     "Siku 70 hadi mavuno",
+     "Siku 105 hadi mavuno"
+    ],
+    "cells": [
+     [
+      "12 Des 2026",
+      "2 Mac 2027",
+      "siku 80 (namba yako)"
+     ],
+     [
+      "22 Des 2026",
+      "6 Apr 2027",
+      "siku 105"
+     ]
+    ],
+    "stored": [
+     {
+      "id": "p-60e2c557-8f71-44ef-add5-5cf016f657ce",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930258836
+     },
+     {
+      "id": "p-16378b95-45a6-4c2a-b4bd-7d6b5614ee0c",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930259717
+     }
+    ],
+    "status": "Tarehe ya kupanda imebadilishwa",
+    "live": "Tarehe ya kupanda imebadilishwa",
+    "homeSummary": "Nyanya: Siku 70 hadi mavuno. Siku ya mavuno 2 Mac 2027.",
+    "focusId": "countdownListTitle"
+   },
+   "editEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "deleteOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Nyanya iliyopandwa tarehe 12 Des 2026. Hii haiwezi kurudishwa.",
+    "rows": 2,
+    "closeAria": "Funga"
+   },
+   "deleteEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "afterOneDelete": {
+    "sheetHidden": true,
+    "rows": 1,
+    "texts": [
+     "Mahindi Siku 105 hadi mavuno Ulipanda 22 Des 2026 Siku ya mavuno 6 Apr 2027 Siku hadi mavuno siku 105 Mahindi, ilipandwa 22 Des 2026. Siku ya mavuno 6 Apr 2027. Siku 105 hadi mavuno. Badilisha tarehe Futa"
+    ],
+    "status": "Upandaji umefutwa",
+    "live": "Upandaji umefutwa",
+    "stored": [
+     {
+      "id": "p-60e2c557-8f71-44ef-add5-5cf016f657ce",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930258836
+     }
+    ],
+    "homeSummary": "Mahindi: Siku 105 hadi mavuno. Siku ya mavuno 6 Apr 2027."
+   },
+   "finalEmpty": {
+    "rows": 0,
+    "listText": "Hakuna upandaji uliohifadhiwa bado Gusa Mahindi au Nyanya hapo juu, angalia tarehe, kisha gusa Hifadhi upandaji.",
+    "hasEmptyClass": true,
+    "status": "Upandaji umefutwa",
+    "live": "Upandaji umefutwa",
+    "stored": [],
+    "homeSummary": "Hakuna upandaji uliohifadhiwa bado. Fungua hesabu ya mavuno ili kuongeza mmoja.",
+    "active": "countdownListTitle"
+   }
+  },
+  "ki": {
+   "swReady": true,
+   "dates": {
+    "today": "2026-12-22",
+    "plantedMaize": "2026-08-01",
+    "harvestMaize": "2026-11-14",
+    "plantedTom": "2026-12-12",
+    "harvestTom": "2027-03-02"
+   },
+   "fmt": {
+    "plantedMaize": "1 Ago 2026",
+    "harvestMaize": "14 Nov 2026",
+    "plantedTom": "12 Des 2026",
+    "harvestTom": "2 Mac 2027",
+    "today": "22 Des 2026"
+   },
+   "homeEmpty": {
+    "textSize": "xlarge",
+    "view": true,
+    "btnW": 258,
+    "btnH": 112,
+    "aria": "Tegũra kũbara mĩthenya ya makũrĩmo",
+    "label": "Tegũra kũbara mĩthenya ya makũrĩmo",
+    "summary": "Gũtirĩ mahanda maigĩtĩwe. Tegũra kũbara mĩthenya nĩguo ũongererere kĩmwe."
+   },
+   "openEnter": true,
+   "empty": {
+    "heading": "Kũbara mĩthenya ya makũrĩmo",
+    "lead": "Ũmenye mĩthenya ĩrĩa ĩgĩtigaire nginya makũrĩmo.",
+    "dateValue": "2026-12-22",
+    "dateMax": "2026-12-22",
+    "maizePressed": "true",
+    "tomatoPressed": "false",
+    "daysHidden": true,
+    "daysRequired": null,
+    "cropNote": "Mbembe ĩhũthagĩra mĩthenya 105 nginya makũrĩmo. Kĩhunĩro: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Mahibridi ma ũkũrũ wa gatagatĩ mathũthagĩra mĩthenya 90–120; 105 nĩ gatagatĩ.",
+    "listText": "Gũtirĩ mahanda maigĩtĩwe Kanda Mbembe kana Nyanya igũrũ, cũthĩrĩria tarĩki, na hĩndĩ kanda Iga kũhanda.",
+    "rows": 0,
+    "sourcesText": "Mbembe: mĩthenya 105 Kĩhunĩro: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Mahibridi ma ũkũrũ wa gatagatĩ mathũthagĩra mĩthenya 90–120; 105 nĩ gatagatĩ. Nyanya Nyanya ndĩrĩ harĩ ũrũbũrũ-inĩ: mĩthemba na mĩhaka ya kũrĩma ĩcokanagia mĩthenya, nĩ ũndũ Mavuno ĩkũũranaga ũandĩke namba yaku mwene.",
+    "emptyClass": true
+   },
+   "cropSpace": {
+    "pressed": "true",
+    "maize": "false",
+    "daysHidden": false,
+    "daysRequired": "true",
+    "note": "Mavuno ndĩrĩ na namba ĩmwe ya kwĩhokeka ya mĩthenya ya makũrĩmo ya nyanya: mĩthemba itiganĩte. Andĩka namba ya mĩthenya kuuma kĩhũrũ-inĩ kĩa mbeũ kana kũrĩ mũtaratara wa ũgĩmi."
+   },
+   "cropEnter": {
+    "pressed": "true",
+    "tomato": "false",
+    "daysHidden": true,
+    "note": "Mbembe ĩhũthagĩra mĩthenya 105 nginya makũrĩmo. Kĩhunĩro: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Mahibridi ma ũkũrũ wa gatagatĩ mathũthagĩra mĩthenya 90–120; 105 nĩ gatagatĩ."
+   },
+   "maize": {
+    "rows": 1,
+    "status": "Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru",
+    "readyClass": true,
+    "dataReady": "true",
+    "statusBorder": "solid 1px",
+    "statusBg": "rgb(255, 244, 221)",
+    "statusText": "rgb(90, 54, 0)",
+    "cells": [
+     "1 Ago 2026",
+     "14 Nov 2026",
+     "mĩthenya 105"
+    ],
+    "ariaSummary": "Mbembe, yahandĩtwo 1 Ago 2026. Mũthenya wa makũrĩmo 14 Nov 2026. Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru.",
+    "editAria": "Hĩndũra tarĩki ya kũhanda ya Mbembe yahandĩtwo 1 Ago 2026",
+    "deleteAria": "Thĩnia kũhanda kwa Mbembe kwahandĩtwo 1 Ago 2026",
+    "editH": 48,
+    "deleteH": 48,
+    "editText": "Hĩndũra tarĩki",
+    "deleteText": "Thĩnia",
+    "live": "Kũhanda kũigĩtĩwe",
+    "savedText": "Kũhanda kũigĩtĩwe",
+    "savedHidden": false,
+    "homeSummary": "Mbembe: Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru. Mũthenya wa makũrĩmo 14 Nov 2026.",
+    "stored": [
+     {
+      "id": "p-7d6f87ba-f006-41bb-b883-501da04a8a8a",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930291203
+     }
+    ],
+    "dateAfter": "2026-12-22",
+    "daysAfter": ""
+   },
+   "tomatoZero": {
+    "rows": 1,
+    "err": "Andĩka namba ĩothe ya mĩthenya kuma 1 nginya 730.",
+    "errHidden": false,
+    "live": "Kũhanda kũigĩtĩwe"
+   },
+   "tomatoMax": {
+    "rows": 1,
+    "err": "Andĩka namba ĩothe ya mĩthenya kuma 1 nginya 730.",
+    "errHidden": false
+   },
+   "tomato": {
+    "rows": 2,
+    "rowText": [
+     "Mbembe Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru Wahandire 1 Ago 2026 Mũthenya wa makũrĩmo 14 Nov 2026 Mĩthenya nginya makũrĩmo mĩthenya 105 Mbembe, yahandĩtwo 1 Ago 2026. Mũthenya wa makũrĩmo 14 Nov 2026. Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru. Hĩndũra tarĩki Thĩnia",
+     "Nyanya Mĩthenya 70 nginya makũrĩmo Wahandire 12 Des 2026 Mũthenya wa makũrĩmo 2 Mac 2027 Mĩthenya nginya makũrĩmo mĩthenya 80 (namba yaku) Nyanya, yahandĩtwo 12 Des 2026. Mũthenya wa makũrĩmo 2 Mac 2027. Mĩthenya 70 nginya makũrĩmo. Hĩndũra tarĩki Thĩnia"
+    ],
+    "statuses": [
+     "Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru",
+     "Mĩthenya 70 nginya makũrĩmo"
+    ],
+    "cells": [
+     [
+      "1 Ago 2026",
+      "14 Nov 2026",
+      "mĩthenya 105"
+     ],
+     [
+      "12 Des 2026",
+      "2 Mac 2027",
+      "mĩthenya 80 (namba yaku)"
+     ]
+    ],
+    "ariaSummaries": [
+     "Mbembe, yahandĩtwo 1 Ago 2026. Mũthenya wa makũrĩmo 14 Nov 2026. Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru.",
+     "Nyanya, yahandĩtwo 12 Des 2026. Mũthenya wa makũrĩmo 2 Mac 2027. Mĩthenya 70 nginya makũrĩmo."
+    ],
+    "editArias": [
+     "Hĩndũra tarĩki ya kũhanda ya Mbembe yahandĩtwo 1 Ago 2026",
+     "Hĩndũra tarĩki ya kũhanda ya Nyanya yahandĩtwo 12 Des 2026"
+    ],
+    "deleteArias": [
+     "Thĩnia kũhanda kwa Mbembe kwahandĩtwo 1 Ago 2026",
+     "Thĩnia kũhanda kwa Nyanya kwahandĩtwo 12 Des 2026"
+    ],
+    "ready": [
+     true,
+     false
+    ],
+    "live": "Kũhanda kũigĩtĩwe",
+    "savedText": "Kũhanda kũigĩtĩwe",
+    "homeSummary": "Mbembe: Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru. Mũthenya wa makũrĩmo 14 Nov 2026.",
+    "stored": [
+     {
+      "id": "p-7d6f87ba-f006-41bb-b883-501da04a8a8a",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930291203
+     },
+     {
+      "id": "p-921f02b2-188d-4da6-b975-dbfd74b4f103",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930292064
+     }
+    ],
+    "daysHidden": false,
+    "errHidden": true
+   },
+   "homeTwo": {
+    "summary": "Mbembe: Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru. Mũthenya wa makũrĩmo 14 Nov 2026.",
+    "view": true,
+    "rowsInHiddenList": 2
+   },
+   "offline": {
+    "error": "",
+    "home": {
+     "summary": "Mbembe: Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru. Mũthenya wa makũrĩmo 14 Nov 2026.",
+     "banner": false,
+     "title": "Mavuno — kũuma, kũiga na kũgawana irio"
+    },
+    "openSpace": true,
+    "rows": [
+     "Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru",
+     "Mĩthenya 70 nginya makũrĩmo"
+    ]
+   },
+   "openSpace": true,
+   "reloaded": {
+    "rows": 2,
+    "statuses": [
+     "Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru",
+     "Mĩthenya 70 nginya makũrĩmo"
+    ],
+    "texts": [
+     "Mbembe Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru Wahandire 1 Ago 2026 Mũthenya wa makũrĩmo 14 Nov 2026 Mĩthenya nginya makũrĩmo mĩthenya 105 Mbembe, yahandĩtwo 1 Ago 2026. Mũthenya wa makũrĩmo 14 Nov 2026. Ĩrĩ tayari kũrĩa — ĩgĩĩrĩire kũrĩa mĩthenya 38 mĩthiru. Hĩndũra tarĩki Thĩnia",
+     "Nyanya Mĩthenya 70 nginya makũrĩmo Wahandire 12 Des 2026 Mũthenya wa makũrĩmo 2 Mac 2027 Mĩthenya nginya makũrĩmo mĩthenya 80 (namba yaku) Nyanya, yahandĩtwo 12 Des 2026. Mũthenya wa makũrĩmo 2 Mac 2027. Mĩthenya 70 nginya makũrĩmo. Hĩndũra tarĩki Thĩnia"
+    ],
+    "stored": [
+     {
+      "id": "p-7d6f87ba-f006-41bb-b883-501da04a8a8a",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930291203
+     },
+     {
+      "id": "p-921f02b2-188d-4da6-b975-dbfd74b4f103",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930292064
+     }
+    ],
+    "heading": "Kũbara mĩthenya ya makũrĩmo"
+   },
+   "ids": [
+    "p-7d6f87ba-f006-41bb-b883-501da04a8a8a",
+    "p-921f02b2-188d-4da6-b975-dbfd74b4f103"
+   ],
+   "editOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Mbembe. Mũmera na mĩthenya biũthĩte o biũ.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Funga"
+   },
+   "editFuture": {
+    "hidden": false,
+    "err": "Chagua tarĩki ya kũhanda ĩrĩ ya ũmũthĩ kana mbere.",
+    "errHidden": false,
+    "dates": [
+     "2026-08-01",
+     "2026-12-12"
+    ]
+   },
+   "edited": {
+    "sheetHidden": true,
+    "rows": 2,
+    "statuses": [
+     "Mĩthenya 70 nginya makũrĩmo",
+     "Mĩthenya 105 nginya makũrĩmo"
+    ],
+    "cells": [
+     [
+      "12 Des 2026",
+      "2 Mac 2027",
+      "mĩthenya 80 (namba yaku)"
+     ],
+     [
+      "22 Des 2026",
+      "6 Apr 2027",
+      "mĩthenya 105"
+     ]
+    ],
+    "stored": [
+     {
+      "id": "p-7d6f87ba-f006-41bb-b883-501da04a8a8a",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930291203
+     },
+     {
+      "id": "p-921f02b2-188d-4da6-b975-dbfd74b4f103",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930292064
+     }
+    ],
+    "status": "Tarĩki ya kũhanda ĩhĩndũrĩtwe",
+    "live": "Tarĩki ya kũhanda ĩhĩndũrĩtwe",
+    "homeSummary": "Nyanya: Mĩthenya 70 nginya makũrĩmo. Mũthenya wa makũrĩmo 2 Mac 2027.",
+    "focusId": "countdownListTitle"
+   },
+   "editEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "deleteOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Nyanya yahandĩtwo tarĩki 12 Des 2026. Gũkũ gũtingĩhĩndũrĩka.",
+    "rows": 2,
+    "closeAria": "Funga"
+   },
+   "deleteEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "afterOneDelete": {
+    "sheetHidden": true,
+    "rows": 1,
+    "texts": [
+     "Mbembe Mĩthenya 105 nginya makũrĩmo Wahandire 22 Des 2026 Mũthenya wa makũrĩmo 6 Apr 2027 Mĩthenya nginya makũrĩmo mĩthenya 105 Mbembe, yahandĩtwo 22 Des 2026. Mũthenya wa makũrĩmo 6 Apr 2027. Mĩthenya 105 nginya makũrĩmo. Hĩndũra tarĩki Thĩnia"
+    ],
+    "status": "Kũhanda kũthĩnĩtwe",
+    "live": "Kũhanda kũthĩnĩtwe",
+    "stored": [
+     {
+      "id": "p-7d6f87ba-f006-41bb-b883-501da04a8a8a",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930291203
+     }
+    ],
+    "homeSummary": "Mbembe: Mĩthenya 105 nginya makũrĩmo. Mũthenya wa makũrĩmo 6 Apr 2027."
+   },
+   "finalEmpty": {
+    "rows": 0,
+    "listText": "Gũtirĩ mahanda maigĩtĩwe Kanda Mbembe kana Nyanya igũrũ, cũthĩrĩria tarĩki, na hĩndĩ kanda Iga kũhanda.",
+    "hasEmptyClass": true,
+    "status": "Kũhanda kũthĩnĩtwe",
+    "live": "Kũhanda kũthĩnĩtwe",
+    "stored": [],
+    "homeSummary": "Gũtirĩ mahanda maigĩtĩwe. Tegũra kũbara mĩthenya nĩguo ũongererere kĩmwe.",
+    "active": "countdownListTitle"
+   }
+  },
+  "luo": {
+   "swReady": true,
+   "dates": {
+    "today": "2026-12-22",
+    "plantedMaize": "2026-08-01",
+    "harvestMaize": "2026-11-14",
+    "plantedTom": "2026-12-12",
+    "harvestTom": "2027-03-02"
+   },
+   "fmt": {
+    "plantedMaize": "1 Ago 2026",
+    "harvestMaize": "14 Nov 2026",
+    "plantedTom": "12 Des 2026",
+    "harvestTom": "2 Mar 2027",
+    "today": "22 Des 2026"
+   },
+   "homeEmpty": {
+    "textSize": "xlarge",
+    "view": true,
+    "btnW": 258,
+    "btnH": 112,
+    "aria": "Yawo loyo ndalo nyaka keyo",
+    "label": "Yawo loyo ndalo nyaka keyo",
+    "summary": "Pod onge pidho mokane. Yawo loyo ndalo mondo imed achiel."
+   },
+   "openEnter": true,
+   "empty": {
+    "heading": "Loyo ndalo nyaka keyo",
+    "lead": "Ng'ey ndalo adi mabiro nyaka keyo.",
+    "dateValue": "2026-12-22",
+    "dateMax": "2026-12-22",
+    "maizePressed": "true",
+    "tomatoPressed": "false",
+    "daysHidden": true,
+    "daysRequired": null,
+    "cropNote": "Oduma tiyo gi ndalo 105 nyaka keyo. Kama oa: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Oduma ma hibrid mar nyalo matin ka matin kawo ndalo 90–120; 105 en e dier.",
+    "listText": "Pod onge pidho mokane Dii Oduma kata Nyanya malo, rang odiechieng', bang' ndi Kan pidho.",
+    "rows": 0,
+    "sourcesText": "Oduma: ndalo 105 Kama oa: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Oduma ma hibrid mar nyalo matin ka matin kawo ndalo 90–120; 105 en e dier. Nyanya Nyanya onge ei mesa: kweche kod yore mag pur opogore kendo lok ndalo, emomiyo Mavuno penji mondo indik kwan mari in iwuon.",
+    "emptyClass": true
+   },
+   "cropSpace": {
+    "pressed": "true",
+    "maize": "false",
+    "daysHidden": false,
+    "daysRequired": "true",
+    "note": "Mavuno onge gi kwano achiel ma igeny nyaka ndalo keyo mar nyanya: kweche mopogore opogore. Ndik kwan ndalo moa e pakiti mar kodhi kata iri jathidh ekeyo kar pwodho."
+   },
+   "cropEnter": {
+    "pressed": "true",
+    "tomato": "false",
+    "daysHidden": true,
+    "note": "Oduma tiyo gi ndalo 105 nyaka keyo. Kama oa: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Oduma ma hibrid mar nyalo matin ka matin kawo ndalo 90–120; 105 en e dier."
+   },
+   "maize": {
+    "rows": 1,
+    "status": "Ikruok keyo — onego okiy kane ndalo 38 mokalo",
+    "readyClass": true,
+    "dataReady": "true",
+    "statusBorder": "solid 1px",
+    "statusBg": "rgb(255, 244, 221)",
+    "statusText": "rgb(90, 54, 0)",
+    "cells": [
+     "1 Ago 2026",
+     "14 Nov 2026",
+     "ndalo 105"
+    ],
+    "ariaSummary": "Oduma, nopidhi 1 Ago 2026. Odiechieng' keyo 14 Nov 2026. Ikruok keyo — onego okiy kane ndalo 38 mokalo.",
+    "editAria": "Lok odiechieng' pidho mar Oduma ma nopidhi 1 Ago 2026",
+    "deleteAria": "Gol pidho mar Oduma ma nopidhi 1 Ago 2026",
+    "editH": 48,
+    "deleteH": 48,
+    "editText": "Lok odiechieng'",
+    "deleteText": "Golo",
+    "live": "Pidho okane",
+    "savedText": "Pidho okane",
+    "savedHidden": false,
+    "homeSummary": "Oduma: Ikruok keyo — onego okiy kane ndalo 38 mokalo. Chieng' keyo 14 Nov 2026.",
+    "stored": [
+     {
+      "id": "p-3947bb42-44cf-4c2c-a805-ce479c64cb3c",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930302797
+     }
+    ],
+    "dateAfter": "2026-12-22",
+    "daysAfter": ""
+   },
+   "tomatoZero": {
+    "rows": 1,
+    "err": "Ndik kwan opong' mar ndalo moa 1 nyaka 730.",
+    "errHidden": false,
+    "live": "Pidho okane"
+   },
+   "tomatoMax": {
+    "rows": 1,
+    "err": "Ndik kwan opong' mar ndalo moa 1 nyaka 730.",
+    "errHidden": false
+   },
+   "tomato": {
+    "rows": 2,
+    "rowText": [
+     "Oduma Ikruok keyo — onego okiy kane ndalo 38 mokalo Ipidhoe 1 Ago 2026 Odiechieng' keyo 14 Nov 2026 Ndalo nyaka keyo ndalo 105 Oduma, nopidhi 1 Ago 2026. Odiechieng' keyo 14 Nov 2026. Ikruok keyo — onego okiy kane ndalo 38 mokalo. Lok odiechieng' Golo",
+     "Nyanya Ndalo 70 nyaka keyo Ipidhoe 12 Des 2026 Odiechieng' keyo 2 Mar 2027 Ndalo nyaka keyo ndalo 80 (kwan mari) Nyanya, nopidhi 12 Des 2026. Odiechieng' keyo 2 Mar 2027. Ndalo 70 nyaka keyo. Lok odiechieng' Golo"
+    ],
+    "statuses": [
+     "Ikruok keyo — onego okiy kane ndalo 38 mokalo",
+     "Ndalo 70 nyaka keyo"
+    ],
+    "cells": [
+     [
+      "1 Ago 2026",
+      "14 Nov 2026",
+      "ndalo 105"
+     ],
+     [
+      "12 Des 2026",
+      "2 Mar 2027",
+      "ndalo 80 (kwan mari)"
+     ]
+    ],
+    "ariaSummaries": [
+     "Oduma, nopidhi 1 Ago 2026. Odiechieng' keyo 14 Nov 2026. Ikruok keyo — onego okiy kane ndalo 38 mokalo.",
+     "Nyanya, nopidhi 12 Des 2026. Odiechieng' keyo 2 Mar 2027. Ndalo 70 nyaka keyo."
+    ],
+    "editArias": [
+     "Lok odiechieng' pidho mar Oduma ma nopidhi 1 Ago 2026",
+     "Lok odiechieng' pidho mar Nyanya ma nopidhi 12 Des 2026"
+    ],
+    "deleteArias": [
+     "Gol pidho mar Oduma ma nopidhi 1 Ago 2026",
+     "Gol pidho mar Nyanya ma nopidhi 12 Des 2026"
+    ],
+    "ready": [
+     true,
+     false
+    ],
+    "live": "Pidho okane",
+    "savedText": "Pidho okane",
+    "homeSummary": "Oduma: Ikruok keyo — onego okiy kane ndalo 38 mokalo. Chieng' keyo 14 Nov 2026.",
+    "stored": [
+     {
+      "id": "p-3947bb42-44cf-4c2c-a805-ce479c64cb3c",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930302797
+     },
+     {
+      "id": "p-5f0258c0-8609-4fa6-b0f1-a39db3eecf3e",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930303695
+     }
+    ],
+    "daysHidden": false,
+    "errHidden": true
+   },
+   "homeTwo": {
+    "summary": "Oduma: Ikruok keyo — onego okiy kane ndalo 38 mokalo. Chieng' keyo 14 Nov 2026.",
+    "view": true,
+    "rowsInHiddenList": 2
+   },
+   "offline": {
+    "error": "",
+    "home": {
+     "summary": "Oduma: Ikruok keyo — onego okiy kane ndalo 38 mokalo. Chieng' keyo 14 Nov 2026.",
+     "banner": false,
+     "title": "Mavuno — chodo, kano kendo pogo chiemo"
+    },
+    "openSpace": true,
+    "rows": [
+     "Ikruok keyo — onego okiy kane ndalo 38 mokalo",
+     "Ndalo 70 nyaka keyo"
+    ]
+   },
+   "openSpace": true,
+   "reloaded": {
+    "rows": 2,
+    "statuses": [
+     "Ikruok keyo — onego okiy kane ndalo 38 mokalo",
+     "Ndalo 70 nyaka keyo"
+    ],
+    "texts": [
+     "Oduma Ikruok keyo — onego okiy kane ndalo 38 mokalo Ipidhoe 1 Ago 2026 Odiechieng' keyo 14 Nov 2026 Ndalo nyaka keyo ndalo 105 Oduma, nopidhi 1 Ago 2026. Odiechieng' keyo 14 Nov 2026. Ikruok keyo — onego okiy kane ndalo 38 mokalo. Lok odiechieng' Golo",
+     "Nyanya Ndalo 70 nyaka keyo Ipidhoe 12 Des 2026 Odiechieng' keyo 2 Mar 2027 Ndalo nyaka keyo ndalo 80 (kwan mari) Nyanya, nopidhi 12 Des 2026. Odiechieng' keyo 2 Mar 2027. Ndalo 70 nyaka keyo. Lok odiechieng' Golo"
+    ],
+    "stored": [
+     {
+      "id": "p-3947bb42-44cf-4c2c-a805-ce479c64cb3c",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930302797
+     },
+     {
+      "id": "p-5f0258c0-8609-4fa6-b0f1-a39db3eecf3e",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930303695
+     }
+    ],
+    "heading": "Loyo ndalo nyaka keyo"
+   },
+   "ids": [
+    "p-3947bb42-44cf-4c2c-a805-ce479c64cb3c",
+    "p-5f0258c0-8609-4fa6-b0f1-a39db3eecf3e"
+   ],
+   "editOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Oduma. Cham gi ndalo odong' kaka machalo.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Lor"
+   },
+   "editFuture": {
+    "hidden": false,
+    "err": "Yier odiechieng' pidho ma en kawuono kata mokwongo.",
+    "errHidden": false,
+    "dates": [
+     "2026-08-01",
+     "2026-12-12"
+    ]
+   },
+   "edited": {
+    "sheetHidden": true,
+    "rows": 2,
+    "statuses": [
+     "Ndalo 70 nyaka keyo",
+     "Ndalo 105 nyaka keyo"
+    ],
+    "cells": [
+     [
+      "12 Des 2026",
+      "2 Mar 2027",
+      "ndalo 80 (kwan mari)"
+     ],
+     [
+      "22 Des 2026",
+      "6 Apr 2027",
+      "ndalo 105"
+     ]
+    ],
+    "stored": [
+     {
+      "id": "p-3947bb42-44cf-4c2c-a805-ce479c64cb3c",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930302797
+     },
+     {
+      "id": "p-5f0258c0-8609-4fa6-b0f1-a39db3eecf3e",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930303695
+     }
+    ],
+    "status": "Odiechieng' pidho oseloki",
+    "live": "Odiechieng' pidho oseloki",
+    "homeSummary": "Nyanya: Ndalo 70 nyaka keyo. Chieng' keyo 2 Mar 2027.",
+    "focusId": "countdownListTitle"
+   },
+   "editEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "deleteOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Nyanya nopidhi odiechieng' 12 Des 2026. Ma ok nyal loki.",
+    "rows": 2,
+    "closeAria": "Lor"
+   },
+   "deleteEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "afterOneDelete": {
+    "sheetHidden": true,
+    "rows": 1,
+    "texts": [
+     "Oduma Ndalo 105 nyaka keyo Ipidhoe 22 Des 2026 Odiechieng' keyo 6 Apr 2027 Ndalo nyaka keyo ndalo 105 Oduma, nopidhi 22 Des 2026. Odiechieng' keyo 6 Apr 2027. Ndalo 105 nyaka keyo. Lok odiechieng' Golo"
+    ],
+    "status": "Pidho osegol",
+    "live": "Pidho osegol",
+    "stored": [
+     {
+      "id": "p-3947bb42-44cf-4c2c-a805-ce479c64cb3c",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930302797
+     }
+    ],
+    "homeSummary": "Oduma: Ndalo 105 nyaka keyo. Chieng' keyo 6 Apr 2027."
+   },
+   "finalEmpty": {
+    "rows": 0,
+    "listText": "Pod onge pidho mokane Dii Oduma kata Nyanya malo, rang odiechieng', bang' ndi Kan pidho.",
+    "hasEmptyClass": true,
+    "status": "Pidho osegol",
+    "live": "Pidho osegol",
+    "stored": [],
+    "homeSummary": "Pod onge pidho mokane. Yawo loyo ndalo mondo imed achiel.",
+    "active": "countdownListTitle"
+   }
+  },
+  "kam": {
+   "swReady": true,
+   "dates": {
+    "today": "2026-12-22",
+    "plantedMaize": "2026-08-01",
+    "harvestMaize": "2026-11-14",
+    "plantedTom": "2026-12-12",
+    "harvestTom": "2027-03-02"
+   },
+   "fmt": {
+    "plantedMaize": "1 Ago 2026",
+    "harvestMaize": "14 Nov 2026",
+    "plantedTom": "12 Des 2026",
+    "harvestTom": "2 Mac 2027",
+    "today": "22 Des 2026"
+   },
+   "homeEmpty": {
+    "textSize": "xlarge",
+    "view": true,
+    "btnW": 258,
+    "btnH": 112,
+    "aria": "Tegũla kũbala mĩthenya ya mavuno",
+    "label": "Tegũla kũbala mĩthenya ya mavuno",
+    "summary": "Gũtirĩ mĩvando ila ikĩtwe. Tegũla kũbala mĩthenya nĩguo ũonge ĩmwe."
+   },
+   "openEnter": true,
+   "empty": {
+    "heading": "Kũbala mĩthenya ya mavuno",
+    "lead": "Manya mĩthenya ĩngĩ ĩtigĩte nginya mavuno.",
+    "dateValue": "2026-12-22",
+    "dateMax": "2026-12-22",
+    "maizePressed": "true",
+    "tomatoPressed": "false",
+    "daysHidden": true,
+    "daysRequired": null,
+    "cropNote": "Mbemba ĩtũmĩaga mĩthenya 105 nginya mavuno. Kĩhunĩlo: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Mahibridi ma ũkũlũ wa gatagati matũmĩaga mĩthenya 90–120; 105 nĩ gatagati.",
+    "listText": "Gũtirĩ mĩvando ĩkĩtwe Kanda Mbemba kana Inyaanya yĩlũ, ĩtĩa tarĩki, ĩngĩ kanda Ĩka kũvanda.",
+    "rows": 0,
+    "sourcesText": "Mbemba: mĩthenya 105 Kĩhunĩlo: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Mahibridi ma ũkũlũ wa gatagati matũmĩaga mĩthenya 90–120; 105 nĩ gatagati. Inyaanya Inyaanya ndĩĩ vala nthĩnĩ wa ũtala: mĩthemba na mĩtambĩko ya ũmĩmi mbĩtini mĩthenya, nũndũ Mavuno ĩkũũlaga ũandĩke namba yaku mwene.",
+    "emptyClass": true
+   },
+   "cropSpace": {
+    "pressed": "true",
+    "maize": "false",
+    "daysHidden": false,
+    "daysRequired": "true",
+    "note": "Mavuno ĩna namba ĩmwe ya ũngĩmanyĩka ya mĩthenya ya mavuno ya inyaanya: mĩthemba itenganĩte. Andĩka namba ya mĩthenya kuuma kĩhũrũ kya mbeũ kana kwa mũtala wa ũmĩmi."
+   },
+   "cropEnter": {
+    "pressed": "true",
+    "tomato": "false",
+    "daysHidden": true,
+    "note": "Mbemba ĩtũmĩaga mĩthenya 105 nginya mavuno. Kĩhunĩlo: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Mahibridi ma ũkũlũ wa gatagati matũmĩaga mĩthenya 90–120; 105 nĩ gatagati."
+   },
+   "maize": {
+    "rows": 1,
+    "status": "Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ",
+    "readyClass": true,
+    "dataReady": "true",
+    "statusBorder": "solid 1px",
+    "statusBg": "rgb(255, 244, 221)",
+    "statusText": "rgb(90, 54, 0)",
+    "cells": [
+     "1 Ago 2026",
+     "14 Nov 2026",
+     "mĩthenya 105"
+    ],
+    "ariaSummary": "Mbemba, yavandĩtwe 1 Ago 2026. Mũthenya wa mavuno 14 Nov 2026. Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ.",
+    "editAria": "Tini tarĩki ya kũvanda ya Mbemba yavandĩtwe 1 Ago 2026",
+    "deleteAria": "Thĩnia kũvanda kwa Mbemba kwavandĩtwe 1 Ago 2026",
+    "editH": 48,
+    "deleteH": 48,
+    "editText": "Tini tarĩki",
+    "deleteText": "Thĩnia",
+    "live": "Kũvanda kwĩkĩtwe",
+    "savedText": "Kũvanda kwĩkĩtwe",
+    "savedHidden": false,
+    "homeSummary": "Mbemba: Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ. Mũthenya wa mavuno 14 Nov 2026.",
+    "stored": [
+     {
+      "id": "p-925e76c7-e32b-4e9d-a8f6-0c80041d6798",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930334621
+     }
+    ],
+    "dateAfter": "2026-12-22",
+    "daysAfter": ""
+   },
+   "tomatoZero": {
+    "rows": 1,
+    "err": "Andĩka namba yothe ya mĩthenya kuma 1 nginya 730.",
+    "errHidden": false,
+    "live": "Kũvanda kwĩkĩtwe"
+   },
+   "tomatoMax": {
+    "rows": 1,
+    "err": "Andĩka namba yothe ya mĩthenya kuma 1 nginya 730.",
+    "errHidden": false
+   },
+   "tomato": {
+    "rows": 2,
+    "rowText": [
+     "Mbemba Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ Wavandie 1 Ago 2026 Mũthenya wa mavuno 14 Nov 2026 Mĩthenya nginya mavuno mĩthenya 105 Mbemba, yavandĩtwe 1 Ago 2026. Mũthenya wa mavuno 14 Nov 2026. Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ. Tini tarĩki Thĩnia",
+     "Inyaanya Mĩthenya 70 nginya mavuno Wavandie 12 Des 2026 Mũthenya wa mavuno 2 Mac 2027 Mĩthenya nginya mavuno mĩthenya 80 (namba yaku) Inyaanya, yavandĩtwe 12 Des 2026. Mũthenya wa mavuno 2 Mac 2027. Mĩthenya 70 nginya mavuno. Tini tarĩki Thĩnia"
+    ],
+    "statuses": [
+     "Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ",
+     "Mĩthenya 70 nginya mavuno"
+    ],
+    "cells": [
+     [
+      "1 Ago 2026",
+      "14 Nov 2026",
+      "mĩthenya 105"
+     ],
+     [
+      "12 Des 2026",
+      "2 Mac 2027",
+      "mĩthenya 80 (namba yaku)"
+     ]
+    ],
+    "ariaSummaries": [
+     "Mbemba, yavandĩtwe 1 Ago 2026. Mũthenya wa mavuno 14 Nov 2026. Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ.",
+     "Inyaanya, yavandĩtwe 12 Des 2026. Mũthenya wa mavuno 2 Mac 2027. Mĩthenya 70 nginya mavuno."
+    ],
+    "editArias": [
+     "Tini tarĩki ya kũvanda ya Mbemba yavandĩtwe 1 Ago 2026",
+     "Tini tarĩki ya kũvanda ya Inyaanya yavandĩtwe 12 Des 2026"
+    ],
+    "deleteArias": [
+     "Thĩnia kũvanda kwa Mbemba kwavandĩtwe 1 Ago 2026",
+     "Thĩnia kũvanda kwa Inyaanya kwavandĩtwe 12 Des 2026"
+    ],
+    "ready": [
+     true,
+     false
+    ],
+    "live": "Kũvanda kwĩkĩtwe",
+    "savedText": "Kũvanda kwĩkĩtwe",
+    "homeSummary": "Mbemba: Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ. Mũthenya wa mavuno 14 Nov 2026.",
+    "stored": [
+     {
+      "id": "p-925e76c7-e32b-4e9d-a8f6-0c80041d6798",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930334621
+     },
+     {
+      "id": "p-fdb929e4-efe9-4cec-8d7f-d7369021ae1f",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930335402
+     }
+    ],
+    "daysHidden": false,
+    "errHidden": true
+   },
+   "homeTwo": {
+    "summary": "Mbemba: Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ. Mũthenya wa mavuno 14 Nov 2026.",
+    "view": true,
+    "rowsInHiddenList": 2
+   },
+   "offline": {
+    "error": "",
+    "home": {
+     "summary": "Mbemba: Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ. Mũthenya wa mavuno 14 Nov 2026.",
+     "banner": false,
+     "title": "Mavuno — kũuma, kũĩka na kũgawana lĩu"
+    },
+    "openSpace": true,
+    "rows": [
+     "Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ",
+     "Mĩthenya 70 nginya mavuno"
+    ]
+   },
+   "openSpace": true,
+   "reloaded": {
+    "rows": 2,
+    "statuses": [
+     "Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ",
+     "Mĩthenya 70 nginya mavuno"
+    ],
+    "texts": [
+     "Mbemba Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ Wavandie 1 Ago 2026 Mũthenya wa mavuno 14 Nov 2026 Mĩthenya nginya mavuno mĩthenya 105 Mbemba, yavandĩtwe 1 Ago 2026. Mũthenya wa mavuno 14 Nov 2026. Ĩĩ tayari kũĩta — ĩfĩdĩte kũĩta mĩthenya 38 mĩtukũ. Tini tarĩki Thĩnia",
+     "Inyaanya Mĩthenya 70 nginya mavuno Wavandie 12 Des 2026 Mũthenya wa mavuno 2 Mac 2027 Mĩthenya nginya mavuno mĩthenya 80 (namba yaku) Inyaanya, yavandĩtwe 12 Des 2026. Mũthenya wa mavuno 2 Mac 2027. Mĩthenya 70 nginya mavuno. Tini tarĩki Thĩnia"
+    ],
+    "stored": [
+     {
+      "id": "p-925e76c7-e32b-4e9d-a8f6-0c80041d6798",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930334621
+     },
+     {
+      "id": "p-fdb929e4-efe9-4cec-8d7f-d7369021ae1f",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930335402
+     }
+    ],
+    "heading": "Kũbala mĩthenya ya mavuno"
+   },
+   "ids": [
+    "p-925e76c7-e32b-4e9d-a8f6-0c80041d6798",
+    "p-fdb929e4-efe9-4cec-8d7f-d7369021ae1f"
+   ],
+   "editOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Mbemba. Mũmela na mĩthenya ĩtigĩte ĩtĩ mbingĩ.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Funga"
+   },
+   "editFuture": {
+    "hidden": false,
+    "err": "Chagua tarĩki ya kũvanda ĩĩ ya ũmũnthĩ kana mbele.",
+    "errHidden": false,
+    "dates": [
+     "2026-08-01",
+     "2026-12-12"
+    ]
+   },
+   "edited": {
+    "sheetHidden": true,
+    "rows": 2,
+    "statuses": [
+     "Mĩthenya 70 nginya mavuno",
+     "Mĩthenya 105 nginya mavuno"
+    ],
+    "cells": [
+     [
+      "12 Des 2026",
+      "2 Mac 2027",
+      "mĩthenya 80 (namba yaku)"
+     ],
+     [
+      "22 Des 2026",
+      "6 Apr 2027",
+      "mĩthenya 105"
+     ]
+    ],
+    "stored": [
+     {
+      "id": "p-925e76c7-e32b-4e9d-a8f6-0c80041d6798",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930334621
+     },
+     {
+      "id": "p-fdb929e4-efe9-4cec-8d7f-d7369021ae1f",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930335402
+     }
+    ],
+    "status": "Tarĩki ya kũvanda ĩtiniwe",
+    "live": "Tarĩki ya kũvanda ĩtiniwe",
+    "homeSummary": "Inyaanya: Mĩthenya 70 nginya mavuno. Mũthenya wa mavuno 2 Mac 2027.",
+    "focusId": "countdownListTitle"
+   },
+   "editEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "deleteOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Inyaanya yavandĩtwe tarĩki 12 Des 2026. Kũũ kũtingĩtiniwa.",
+    "rows": 2,
+    "closeAria": "Funga"
+   },
+   "deleteEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "afterOneDelete": {
+    "sheetHidden": true,
+    "rows": 1,
+    "texts": [
+     "Mbemba Mĩthenya 105 nginya mavuno Wavandie 22 Des 2026 Mũthenya wa mavuno 6 Apr 2027 Mĩthenya nginya mavuno mĩthenya 105 Mbemba, yavandĩtwe 22 Des 2026. Mũthenya wa mavuno 6 Apr 2027. Mĩthenya 105 nginya mavuno. Tini tarĩki Thĩnia"
+    ],
+    "status": "Kũvanda kũthĩnĩtwe",
+    "live": "Kũvanda kũthĩnĩtwe",
+    "stored": [
+     {
+      "id": "p-925e76c7-e32b-4e9d-a8f6-0c80041d6798",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930334621
+     }
+    ],
+    "homeSummary": "Mbemba: Mĩthenya 105 nginya mavuno. Mũthenya wa mavuno 6 Apr 2027."
+   },
+   "finalEmpty": {
+    "rows": 0,
+    "listText": "Gũtirĩ mĩvando ĩkĩtwe Kanda Mbemba kana Inyaanya yĩlũ, ĩtĩa tarĩki, ĩngĩ kanda Ĩka kũvanda.",
+    "hasEmptyClass": true,
+    "status": "Kũvanda kũthĩnĩtwe",
+    "live": "Kũvanda kũthĩnĩtwe",
+    "stored": [],
+    "homeSummary": "Gũtirĩ mĩvando ila ikĩtwe. Tegũla kũbala mĩthenya nĩguo ũonge ĩmwe.",
+    "active": "countdownListTitle"
+   }
+  },
+  "bxk": {
+   "swReady": true,
+   "dates": {
+    "today": "2026-12-22",
+    "plantedMaize": "2026-08-01",
+    "harvestMaize": "2026-11-14",
+    "plantedTom": "2026-12-12",
+    "harvestTom": "2027-03-02"
+   },
+   "fmt": {
+    "plantedMaize": "1 Ago 2026",
+    "harvestMaize": "14 Nov 2026",
+    "plantedTom": "12 Des 2026",
+    "harvestTom": "2 Mac 2027",
+    "today": "22 Des 2026"
+   },
+   "homeEmpty": {
+    "textSize": "xlarge",
+    "view": true,
+    "btnW": 258,
+    "btnH": 141,
+    "aria": "Kungula khubala tsinyanga tsa khuseka",
+    "label": "Kungula khubala tsinyanga tsa khuseka",
+    "summary": "Nabula ebyaliso birindiwe. Kungula khubala tsinyanga kho wongele endala."
+   },
+   "openEnter": true,
+   "empty": {
+    "heading": "Khubala tsinyanga tsa khuseka",
+    "lead": "Manya tsinyanga tsinga tsikhakhala khukhwoola khuseka.",
+    "dateValue": "2026-12-22",
+    "dateMax": "2026-12-22",
+    "maizePressed": "true",
+    "tomatoPressed": "false",
+    "daysHidden": true,
+    "daysRequired": null,
+    "cropNote": "Kamayindi ikholesia tsinyanga 105 khukhwoola khuseka. Achikhurira: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Amahibridi ka khukhula khagati kakholesia tsinyanga 90–120; 105 ni khagati.",
+    "listText": "Nabula ebyaliso birindiwe Kanda Kamayindi no Enyanya aakha, lola tariki, kho kanda Rinda ebyaliso.",
+    "rows": 0,
+    "sourcesText": "Kamayindi: tsinyanga 105 Achikhurira: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Amahibridi ka khukhula khagati kakholesia tsinyanga 90–120; 105 ni khagati. Enyanya Enyanya ili mu shitali tawe: ebibyalo nende ebeeyi bya obulimi bilokha tsinyanga, kho Mavuno ikhusaba wandike bukali bwawe mwene.",
+    "emptyClass": true
+   },
+   "cropSpace": {
+    "pressed": "true",
+    "maize": "false",
+    "daysHidden": false,
+    "daysRequired": "true",
+    "note": "Mavuno ina olukali lulala lwa khufwanilwa lwa tsinyanga tsa khuseka khu enyanya tawe: ebibyalo bikabukhana. Andika bukali bwa tsinyanga okhurula mu pakiti ya imbutsa no khu ofisa wa obulimi karani khufwana."
+   },
+   "cropEnter": {
+    "pressed": "true",
+    "tomato": "false",
+    "daysHidden": true,
+    "note": "Kamayindi ikholesia tsinyanga 105 khukhwoola khuseka. Achikhurira: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Amahibridi ka khukhula khagati kakholesia tsinyanga 90–120; 105 ni khagati."
+   },
+   "maize": {
+    "rows": 1,
+    "status": "Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare",
+    "readyClass": true,
+    "dataReady": "true",
+    "statusBorder": "solid 1px",
+    "statusBg": "rgb(255, 244, 221)",
+    "statusText": "rgb(90, 54, 0)",
+    "cells": [
+     "1 Ago 2026",
+     "14 Nov 2026",
+     "tsinyanga 105"
+    ],
+    "ariaSummary": "Kamayindi, yabyalisiwe 1 Ago 2026. Olwa lwa khuseka 14 Nov 2026. Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare.",
+    "editAria": "Galua tariki ya khubyalisa khu Kamayindi yabyalisiwe 1 Ago 2026",
+    "deleteAria": "Futa ebyaliso bia Kamayindi bialyabisiwe 1 Ago 2026",
+    "editH": 48,
+    "deleteH": 48,
+    "editText": "Galua tariki",
+    "deleteText": "Futa",
+    "live": "Ebyaliso birindiwe",
+    "savedText": "Ebyaliso birindiwe",
+    "savedHidden": false,
+    "homeSummary": "Kamayindi: Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare. Olwa lwa khuseka 14 Nov 2026.",
+    "stored": [
+     {
+      "id": "p-41855f56-a3a3-4203-8259-2d2ffe55afb6",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930345186
+     }
+    ],
+    "dateAfter": "2026-12-22",
+    "daysAfter": ""
+   },
+   "tomatoZero": {
+    "rows": 1,
+    "err": "Andika bukali bwosi bwa tsinyanga okhurula 1 khukhwoola 730.",
+    "errHidden": false,
+    "live": "Ebyaliso birindiwe"
+   },
+   "tomatoMax": {
+    "rows": 1,
+    "err": "Andika bukali bwosi bwa tsinyanga okhurula 1 khukhwoola 730.",
+    "errHidden": false
+   },
+   "tomato": {
+    "rows": 2,
+    "rowText": [
+     "Kamayindi Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare Wabyalisa 1 Ago 2026 Olwa lwa khuseka 14 Nov 2026 Tsinyanga khukhwoola khuseka tsinyanga 105 Kamayindi, yabyalisiwe 1 Ago 2026. Olwa lwa khuseka 14 Nov 2026. Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare. Galua tariki Futa",
+     "Enyanya Tsinyanga 70 khukhwoola khuseka Wabyalisa 12 Des 2026 Olwa lwa khuseka 2 Mac 2027 Tsinyanga khukhwoola khuseka tsinyanga 80 (bukali bwawe) Enyanya, yabyalisiwe 12 Des 2026. Olwa lwa khuseka 2 Mac 2027. Tsinyanga 70 khukhwoola khuseka. Galua tariki Futa"
+    ],
+    "statuses": [
+     "Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare",
+     "Tsinyanga 70 khukhwoola khuseka"
+    ],
+    "cells": [
+     [
+      "1 Ago 2026",
+      "14 Nov 2026",
+      "tsinyanga 105"
+     ],
+     [
+      "12 Des 2026",
+      "2 Mac 2027",
+      "tsinyanga 80 (bukali bwawe)"
+     ]
+    ],
+    "ariaSummaries": [
+     "Kamayindi, yabyalisiwe 1 Ago 2026. Olwa lwa khuseka 14 Nov 2026. Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare.",
+     "Enyanya, yabyalisiwe 12 Des 2026. Olwa lwa khuseka 2 Mac 2027. Tsinyanga 70 khukhwoola khuseka."
+    ],
+    "editArias": [
+     "Galua tariki ya khubyalisa khu Kamayindi yabyalisiwe 1 Ago 2026",
+     "Galua tariki ya khubyalisa khu Enyanya yabyalisiwe 12 Des 2026"
+    ],
+    "deleteArias": [
+     "Futa ebyaliso bia Kamayindi bialyabisiwe 1 Ago 2026",
+     "Futa ebyaliso bia Enyanya bialyabisiwe 12 Des 2026"
+    ],
+    "ready": [
+     true,
+     false
+    ],
+    "live": "Ebyaliso birindiwe",
+    "savedText": "Ebyaliso birindiwe",
+    "homeSummary": "Kamayindi: Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare. Olwa lwa khuseka 14 Nov 2026.",
+    "stored": [
+     {
+      "id": "p-41855f56-a3a3-4203-8259-2d2ffe55afb6",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930345186
+     },
+     {
+      "id": "p-ad88e691-bb2c-49e5-88f7-4e88e685b296",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930346002
+     }
+    ],
+    "daysHidden": false,
+    "errHidden": true
+   },
+   "homeTwo": {
+    "summary": "Kamayindi: Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare. Olwa lwa khuseka 14 Nov 2026.",
+    "view": true,
+    "rowsInHiddenList": 2
+   },
+   "offline": {
+    "error": "",
+    "home": {
+     "summary": "Kamayindi: Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare. Olwa lwa khuseka 14 Nov 2026.",
+     "banner": false,
+     "title": "Mavuno — khukoma, khurinda nende khukabana khulia"
+    },
+    "openSpace": true,
+    "rows": [
+     "Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare",
+     "Tsinyanga 70 khukhwoola khuseka"
+    ]
+   },
+   "openSpace": true,
+   "reloaded": {
+    "rows": 2,
+    "statuses": [
+     "Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare",
+     "Tsinyanga 70 khukhwoola khuseka"
+    ],
+    "texts": [
+     "Kamayindi Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare Wabyalisa 1 Ago 2026 Olwa lwa khuseka 14 Nov 2026 Tsinyanga khukhwoola khuseka tsinyanga 105 Kamayindi, yabyalisiwe 1 Ago 2026. Olwa lwa khuseka 14 Nov 2026. Buli butswa khuseka — bwakholekha khuseka tsinyanga 38 tsia kare. Galua tariki Futa",
+     "Enyanya Tsinyanga 70 khukhwoola khuseka Wabyalisa 12 Des 2026 Olwa lwa khuseka 2 Mac 2027 Tsinyanga khukhwoola khuseka tsinyanga 80 (bukali bwawe) Enyanya, yabyalisiwe 12 Des 2026. Olwa lwa khuseka 2 Mac 2027. Tsinyanga 70 khukhwoola khuseka. Galua tariki Futa"
+    ],
+    "stored": [
+     {
+      "id": "p-41855f56-a3a3-4203-8259-2d2ffe55afb6",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930345186
+     },
+     {
+      "id": "p-ad88e691-bb2c-49e5-88f7-4e88e685b296",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930346002
+     }
+    ],
+    "heading": "Khubala tsinyanga tsa khuseka"
+   },
+   "ids": [
+    "p-41855f56-a3a3-4203-8259-2d2ffe55afb6",
+    "p-ad88e691-bb2c-49e5-88f7-4e88e685b296"
+   ],
+   "editOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Kamayindi. Ebisaa nende tsinyanga bikhala nga bili.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Funga"
+   },
+   "editFuture": {
+    "hidden": false,
+    "err": "Londa tariki ya khubyalisa iya lero no kare.",
+    "errHidden": false,
+    "dates": [
+     "2026-08-01",
+     "2026-12-12"
+    ]
+   },
+   "edited": {
+    "sheetHidden": true,
+    "rows": 2,
+    "statuses": [
+     "Tsinyanga 70 khukhwoola khuseka",
+     "Tsinyanga 105 khukhwoola khuseka"
+    ],
+    "cells": [
+     [
+      "12 Des 2026",
+      "2 Mac 2027",
+      "tsinyanga 80 (bukali bwawe)"
+     ],
+     [
+      "22 Des 2026",
+      "6 Apr 2027",
+      "tsinyanga 105"
+     ]
+    ],
+    "stored": [
+     {
+      "id": "p-41855f56-a3a3-4203-8259-2d2ffe55afb6",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930345186
+     },
+     {
+      "id": "p-ad88e691-bb2c-49e5-88f7-4e88e685b296",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930346002
+     }
+    ],
+    "status": "Tariki ya khubyalisa igalukhwe",
+    "live": "Tariki ya khubyalisa igalukhwe",
+    "homeSummary": "Enyanya: Tsinyanga 70 khukhwoola khuseka. Olwa lwa khuseka 2 Mac 2027.",
+    "focusId": "countdownListTitle"
+   },
+   "editEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "deleteOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Enyanya yabyalisiwe tariki 12 Des 2026. Shino shindakhakhalakhwo tawe.",
+    "rows": 2,
+    "closeAria": "Funga"
+   },
+   "deleteEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "afterOneDelete": {
+    "sheetHidden": true,
+    "rows": 1,
+    "texts": [
+     "Kamayindi Tsinyanga 105 khukhwoola khuseka Wabyalisa 22 Des 2026 Olwa lwa khuseka 6 Apr 2027 Tsinyanga khukhwoola khuseka tsinyanga 105 Kamayindi, yabyalisiwe 22 Des 2026. Olwa lwa khuseka 6 Apr 2027. Tsinyanga 105 khukhwoola khuseka. Galua tariki Futa"
+    ],
+    "status": "Ebyaliso bifutwe",
+    "live": "Ebyaliso bifutwe",
+    "stored": [
+     {
+      "id": "p-41855f56-a3a3-4203-8259-2d2ffe55afb6",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930345186
+     }
+    ],
+    "homeSummary": "Kamayindi: Tsinyanga 105 khukhwoola khuseka. Olwa lwa khuseka 6 Apr 2027."
+   },
+   "finalEmpty": {
+    "rows": 0,
+    "listText": "Nabula ebyaliso birindiwe Kanda Kamayindi no Enyanya aakha, lola tariki, kho kanda Rinda ebyaliso.",
+    "hasEmptyClass": true,
+    "status": "Ebyaliso bifutwe",
+    "live": "Ebyaliso bifutwe",
+    "stored": [],
+    "homeSummary": "Nabula ebyaliso birindiwe. Kungula khubala tsinyanga kho wongele endala.",
+    "active": "countdownListTitle"
+   }
+  },
+  "so": {
+   "swReady": true,
+   "dates": {
+    "today": "2026-12-22",
+    "plantedMaize": "2026-08-01",
+    "harvestMaize": "2026-11-14",
+    "plantedTom": "2026-12-12",
+    "harvestTom": "2027-03-02"
+   },
+   "fmt": {
+    "plantedMaize": "1 Ago 2026",
+    "harvestMaize": "14 Nof 2026",
+    "plantedTom": "12 Dis 2026",
+    "harvestTom": "2 Mar 2027",
+    "today": "22 Dis 2026"
+   },
+   "homeEmpty": {
+    "textSize": "xlarge",
+    "view": true,
+    "btnW": 258,
+    "btnH": 112,
+    "aria": "Fur tirada maalmaha goosashada",
+    "label": "Fur tirada maalmaha goosashada",
+    "summary": "Weli beerasho lama kaydin. Fur tirada goosashada si aad mid ugu darto."
+   },
+   "openEnter": true,
+   "empty": {
+    "heading": "Tirada maalmaha goosashada",
+    "lead": "Ogow inta maalmood ee ka hadhay ilaa goosashada.",
+    "dateValue": "2026-12-22",
+    "dateMax": "2026-12-22",
+    "maizePressed": "true",
+    "tomatoPressed": "false",
+    "daysHidden": true,
+    "daysRequired": null,
+    "cropNote": "Galley waxay isticmaashaa 105 maalmood ilaa goosashada. Isha: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Hybrid-ka bislaashadiisa dhexdhexaad ah wuxuu qaataa 90–120 maalmood; 105 waa dhexdhexaadka.",
+    "listText": "Weli beerasho lama kaydin Taabo Galley ama Yaanyo korka, hubi taariikhda, kadib taabo Kaydi beerashada.",
+    "rows": 0,
+    "sourcesText": "Galley: 105 maalmood Isha: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Hybrid-ka bislaashadiisa dhexdhexaad ah wuxuu qaataa 90–120 maalmood; 105 waa dhexdhexaadka. Yaanyo Yaanyada kuma jirto shaxda: noocyada iyo xaaladaha beerashada ayaa maalmaha beddela, sidaas darteed Mavuno waxay kusoo jeedisaa inaad qorto tiradaada.",
+    "emptyClass": true
+   },
+   "cropSpace": {
+    "pressed": "true",
+    "maize": "false",
+    "daysHidden": false,
+    "daysRequired": "true",
+    "note": "Mavuno ma haysato hal tiro la aamini karo oo maalmaha goosashada yaanyada ah: noocyadu way kala duwan yihiin. Qor tirada maalmood ee ku qoran baakadda abuurka ama ka weydii sarkaalka fidinta beeraha halkii aad qiyaasi lahayd."
+   },
+   "cropEnter": {
+    "pressed": "true",
+    "tomato": "false",
+    "daysHidden": true,
+    "note": "Galley waxay isticmaashaa 105 maalmood ilaa goosashada. Isha: KALRO TIMPs, Varieties in Maize TIMPs (kalrotimps.com/timps/11). Hybrid-ka bislaashadiisa dhexdhexaad ah wuxuu qaataa 90–120 maalmood; 105 waa dhexdhexaadka."
+   },
+   "maize": {
+    "rows": 1,
+    "status": "Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor",
+    "readyClass": true,
+    "dataReady": "true",
+    "statusBorder": "solid 1px",
+    "statusBg": "rgb(255, 244, 221)",
+    "statusText": "rgb(90, 54, 0)",
+    "cells": [
+     "1 Ago 2026",
+     "14 Nof 2026",
+     "105 maalmood"
+    ],
+    "ariaSummary": "Galley, waxaa la beeray 1 Ago 2026. Maalinta goosashada 14 Nof 2026. Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor.",
+    "editAria": "Beddel taariikhda beerashada Galley oo la beeray 1 Ago 2026",
+    "deleteAria": "Tirtir beerashada Galley oo la beeray 1 Ago 2026",
+    "editH": 48,
+    "deleteH": 48,
+    "editText": "Beddel taariikhda",
+    "deleteText": "Tirtir",
+    "live": "Beerashada waa la kaydiyay",
+    "savedText": "Beerashada waa la kaydiyay",
+    "savedHidden": false,
+    "homeSummary": "Galley: Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor. Maalinta goosashada 14 Nof 2026.",
+    "stored": [
+     {
+      "id": "p-f5ceb0f1-b694-411f-aedc-cc880894daae",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930374025
+     }
+    ],
+    "dateAfter": "2026-12-22",
+    "daysAfter": ""
+   },
+   "tomatoZero": {
+    "rows": 1,
+    "err": "Qor tiro dhan oo maalmood ah oo u dhaxaysa 1 iyo 730.",
+    "errHidden": false,
+    "live": "Beerashada waa la kaydiyay"
+   },
+   "tomatoMax": {
+    "rows": 1,
+    "err": "Qor tiro dhan oo maalmood ah oo u dhaxaysa 1 iyo 730.",
+    "errHidden": false
+   },
+   "tomato": {
+    "rows": 2,
+    "rowText": [
+     "Galley Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor La beeray 1 Ago 2026 Maalinta goosashada 14 Nof 2026 Maalmaha ilaa goosashada 105 maalmood Galley, waxaa la beeray 1 Ago 2026. Maalinta goosashada 14 Nof 2026. Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor. Beddel taariikhda Tirtir",
+     "Yaanyo 70 maalmood ilaa goosashada La beeray 12 Dis 2026 Maalinta goosashada 2 Mar 2027 Maalmaha ilaa goosashada 80 maalmood (tiradaada) Yaanyo, waxaa la beeray 12 Dis 2026. Maalinta goosashada 2 Mar 2027. 70 maalmood ilaa goosashada. Beddel taariikhda Tirtir"
+    ],
+    "statuses": [
+     "Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor",
+     "70 maalmood ilaa goosashada"
+    ],
+    "cells": [
+     [
+      "1 Ago 2026",
+      "14 Nof 2026",
+      "105 maalmood"
+     ],
+     [
+      "12 Dis 2026",
+      "2 Mar 2027",
+      "80 maalmood (tiradaada)"
+     ]
+    ],
+    "ariaSummaries": [
+     "Galley, waxaa la beeray 1 Ago 2026. Maalinta goosashada 14 Nof 2026. Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor.",
+     "Yaanyo, waxaa la beeray 12 Dis 2026. Maalinta goosashada 2 Mar 2027. 70 maalmood ilaa goosashada."
+    ],
+    "editArias": [
+     "Beddel taariikhda beerashada Galley oo la beeray 1 Ago 2026",
+     "Beddel taariikhda beerashada Yaanyo oo la beeray 12 Dis 2026"
+    ],
+    "deleteArias": [
+     "Tirtir beerashada Galley oo la beeray 1 Ago 2026",
+     "Tirtir beerashada Yaanyo oo la beeray 12 Dis 2026"
+    ],
+    "ready": [
+     true,
+     false
+    ],
+    "live": "Beerashada waa la kaydiyay",
+    "savedText": "Beerashada waa la kaydiyay",
+    "homeSummary": "Galley: Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor. Maalinta goosashada 14 Nof 2026.",
+    "stored": [
+     {
+      "id": "p-f5ceb0f1-b694-411f-aedc-cc880894daae",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930374025
+     },
+     {
+      "id": "p-3fe67a48-1ee7-4490-9cf8-2f18935d9108",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930374806
+     }
+    ],
+    "daysHidden": false,
+    "errHidden": true
+   },
+   "homeTwo": {
+    "summary": "Galley: Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor. Maalinta goosashada 14 Nof 2026.",
+    "view": true,
+    "rowsInHiddenList": 2
+   },
+   "offline": {
+    "error": "",
+    "home": {
+     "summary": "Galley: Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor. Maalinta goosashada 14 Nof 2026.",
+     "banner": false,
+     "title": "Mavuno — qallaji, kaydi oo wadaag cunto"
+    },
+    "openSpace": true,
+    "rows": [
+     "Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor",
+     "70 maalmood ilaa goosashada"
+    ]
+   },
+   "openSpace": true,
+   "reloaded": {
+    "rows": 2,
+    "statuses": [
+     "Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor",
+     "70 maalmood ilaa goosashada"
+    ],
+    "texts": [
+     "Galley Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor La beeray 1 Ago 2026 Maalinta goosashada 14 Nof 2026 Maalmaha ilaa goosashada 105 maalmood Galley, waxaa la beeray 1 Ago 2026. Maalinta goosashada 14 Nof 2026. Diyaar u tahay goosashada — waqtigeedu wuxuu ahaa 38 maalmood kahor. Beddel taariikhda Tirtir",
+     "Yaanyo 70 maalmood ilaa goosashada La beeray 12 Dis 2026 Maalinta goosashada 2 Mar 2027 Maalmaha ilaa goosashada 80 maalmood (tiradaada) Yaanyo, waxaa la beeray 12 Dis 2026. Maalinta goosashada 2 Mar 2027. 70 maalmood ilaa goosashada. Beddel taariikhda Tirtir"
+    ],
+    "stored": [
+     {
+      "id": "p-f5ceb0f1-b694-411f-aedc-cc880894daae",
+      "crop": "maize",
+      "date": "2026-08-01",
+      "customDays": null,
+      "at": 1797930374025
+     },
+     {
+      "id": "p-3fe67a48-1ee7-4490-9cf8-2f18935d9108",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930374806
+     }
+    ],
+    "heading": "Tirada maalmaha goosashada"
+   },
+   "ids": [
+    "p-f5ceb0f1-b694-411f-aedc-cc880894daae",
+    "p-3fe67a48-1ee7-4490-9cf8-2f18935d9108"
+   ],
+   "editOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingEditDate",
+    "lead": "Galley. Dalagga iyo maalmahu sidoo kale ayay ahaanayaan.",
+    "dateValue": "2026-08-01",
+    "dateMax": "2026-12-22",
+    "closeAria": "Xir"
+   },
+   "editFuture": {
+    "hidden": false,
+    "err": "Dooro taariikh beerasho oo maanta ama ka horeysa.",
+    "errHidden": false,
+    "dates": [
+     "2026-08-01",
+     "2026-12-12"
+    ]
+   },
+   "edited": {
+    "sheetHidden": true,
+    "rows": 2,
+    "statuses": [
+     "70 maalmood ilaa goosashada",
+     "105 maalmood ilaa goosashada"
+    ],
+    "cells": [
+     [
+      "12 Dis 2026",
+      "2 Mar 2027",
+      "80 maalmood (tiradaada)"
+     ],
+     [
+      "22 Dis 2026",
+      "6 Abr 2027",
+      "105 maalmood"
+     ]
+    ],
+    "stored": [
+     {
+      "id": "p-f5ceb0f1-b694-411f-aedc-cc880894daae",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930374025
+     },
+     {
+      "id": "p-3fe67a48-1ee7-4490-9cf8-2f18935d9108",
+      "crop": "tomato",
+      "date": "2026-12-12",
+      "customDays": 80,
+      "at": 1797930374806
+     }
+    ],
+    "status": "Taariikhda beerashada waa la beddelay",
+    "live": "Taariikhda beerashada waa la beddelay",
+    "homeSummary": "Yaanyo: 70 maalmood ilaa goosashada. Maalinta goosashada 2 Mar 2027.",
+    "focusId": "countdownListTitle"
+   },
+   "editEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "deleteOpen": {
+    "hidden": false,
+    "focusIn": true,
+    "active": "plantingDeleteCancel",
+    "body": "Yaanyo oo la beeray 12 Dis 2026. Tan lama celin karo.",
+    "rows": 2,
+    "closeAria": "Xir"
+   },
+   "deleteEsc": {
+    "hidden": true,
+    "onTrigger": true,
+    "rows": 2,
+    "active": "BUTTON"
+   },
+   "afterOneDelete": {
+    "sheetHidden": true,
+    "rows": 1,
+    "texts": [
+     "Galley 105 maalmood ilaa goosashada La beeray 22 Dis 2026 Maalinta goosashada 6 Abr 2027 Maalmaha ilaa goosashada 105 maalmood Galley, waxaa la beeray 22 Dis 2026. Maalinta goosashada 6 Abr 2027. 105 maalmood ilaa goosashada. Beddel taariikhda Tirtir"
+    ],
+    "status": "Beerashada waa la tirtiray",
+    "live": "Beerashada waa la tirtiray",
+    "stored": [
+     {
+      "id": "p-f5ceb0f1-b694-411f-aedc-cc880894daae",
+      "crop": "maize",
+      "date": "2026-12-22",
+      "customDays": null,
+      "at": 1797930374025
+     }
+    ],
+    "homeSummary": "Galley: 105 maalmood ilaa goosashada. Maalinta goosashada 6 Abr 2027."
+   },
+   "finalEmpty": {
+    "rows": 0,
+    "listText": "Weli beerasho lama kaydin Taabo Galley ama Yaanyo korka, hubi taariikhda, kadib taabo Kaydi beerashada.",
+    "hasEmptyClass": true,
+    "status": "Beerashada waa la tirtiray",
+    "live": "Beerashada waa la tirtiray",
+    "stored": [],
+    "homeSummary": "Weli beerasho lama kaydin. Fur tirada goosashada si aad mid ugu darto.",
+    "active": "countdownListTitle"
+   }
+  }
+ },
+ "screenshots": [
+  "countdown-delete-bxk.png",
+  "countdown-delete-en.png",
+  "countdown-delete-kam.png",
+  "countdown-delete-ki.png",
+  "countdown-delete-luo.png",
+  "countdown-delete-so.png",
+  "countdown-delete-sw.png",
+  "countdown-edit-bxk.png",
+  "countdown-edit-en.png",
+  "countdown-edit-kam.png",
+  "countdown-edit-ki.png",
+  "countdown-edit-luo.png",
+  "countdown-edit-so.png",
+  "countdown-edit-sw.png",
+  "countdown-empty-bxk.png",
+  "countdown-empty-en.png",
+  "countdown-empty-kam.png",
+  "countdown-empty-ki.png",
+  "countdown-empty-luo.png",
+  "countdown-empty-so.png",
+  "countdown-empty-sw.png",
+  "countdown-maize-bxk.png",
+  "countdown-maize-en.png",
+  "countdown-maize-kam.png",
+  "countdown-maize-ki.png",
+  "countdown-maize-luo.png",
+  "countdown-maize-so.png",
+  "countdown-maize-sw.png",
+  "countdown-tomato-bxk.png",
+  "countdown-tomato-en.png",
+  "countdown-tomato-kam.png",
+  "countdown-tomato-ki.png",
+  "countdown-tomato-luo.png",
+  "countdown-tomato-so.png",
+  "countdown-tomato-sw.png",
+  "desktop-countdown-en-1280.png"
+ ],
+ "pageErrors": [],
+ "notes": []
+}

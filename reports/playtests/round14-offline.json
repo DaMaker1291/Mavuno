@@ -1,0 +1,312 @@
+{
+ "mode": "offline",
+ "widths": [
+  320,
+  768,
+  1280
+ ],
+ "langs": [
+  "en",
+  "sw",
+  "ki",
+  "luo",
+  "kam",
+  "bxk",
+  "so"
+ ],
+ "runs": [
+  {
+   "case": "returning-so",
+   "steps": [
+    {
+     "step": "offline-reload-home",
+     "issues": []
+    },
+    {
+     "step": "offline-price-saved",
+     "issues": []
+    },
+    {
+     "step": "offline-post-saved",
+     "issues": []
+    },
+    {
+     "step": "offline-reload-with-queue",
+     "issues": []
+    },
+    {
+     "step": "after-reconnect",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "controlledOnline": true,
+    "offlineReload": {
+     "online": false,
+     "controlled": true,
+     "lang": "so",
+     "title": "Mavuno — qallaji, kaydi oo wadaag cunto",
+     "heading": "\n        \n          \n        \n        Maanta\n      ",
+     "netBannerHidden": false,
+     "netBanner": "Internet ma jiro. Mavuno way sii shaqeynaysaa.",
+     "langReady": true,
+     "serverRequestsDuringReload": 0,
+     "resourcesFromSw": [
+      {
+       "n": "styles.css",
+       "ws": 16
+      },
+      {
+       "n": "prices-snapshot.js",
+       "ws": 16
+      },
+      {
+       "n": "app.js",
+       "ws": 16
+      },
+      {
+       "n": "lang-packs.js",
+       "ws": 24
+      }
+     ],
+     "serverRequests": 0
+    },
+    "afterOfflineSave": {
+     "status": "Waxaa lagu kaydiyay taleefankan, wali lama dirin. Waa la isku waafajin doonaa hadhow.",
+     "statusHidden": false,
+     "pills": [
+      "Waxaa lagu kaydiyay taleefankan, wali lama dirin"
+     ],
+     "queue": 1,
+     "stateQueue": 1,
+     "expectedStatus": "Waxaa lagu kaydiyay taleefankan, wali lama dirin. Waa la isku waafajin doonaa hadhow.",
+     "expectedPill": "Waxaa lagu kaydiyay taleefankan, wali lama dirin"
+    },
+    "afterOfflinePost": {
+     "status": "Waxaa lagu kaydiyay taleefankan, wali lama dirin. Waa la isku waafajin doonaa hadhow.",
+     "pills": [
+      "Waxaa lagu kaydiyay taleefankan, wali lama dirin"
+     ],
+     "queue": 2
+    },
+    "serverRequestsDuringReload2": 0,
+    "afterOfflineReload": {
+     "online": false,
+     "lang": "so",
+     "langReady": true,
+     "netBannerHidden": false,
+     "prices": 1,
+     "posts": 1,
+     "queue": 2,
+     "pricePills": [
+      "Waxaa lagu kaydiyay taleefankan, wali lama dirin"
+     ],
+     "postPills": [
+      "Waxaa lagu kaydiyay taleefankan, wali lama dirin"
+     ],
+     "pendingCount": 2
+    },
+    "priceCardsAfterReload": [
+     {
+      "h3": "Eldoret",
+      "text": "GALLEY Eldoret kiish 90 kg Qiimahayga KSh 4,300 Waxaa lagu kaydiyay taleefankan, wali lama dirin Qiyaastii KSh 47.78 kg kasta Kani waa qiimaha kaliya ee suuqan "
+     }
+    ],
+    "afterReconnect": {
+     "online": true,
+     "onlineEvents": 1,
+     "netBannerHidden": true,
+     "queue": 0,
+     "queueStored": 0,
+     "pendingCount": 0,
+     "pills": 0,
+     "toastHidden": false,
+     "toast": "Waad ku soo noqotay internet. Waxyaabahaaga kaydsan hadda waa diyaar.",
+     "expectedToast": "Waad ku soo noqotay internet. Waxyaabahaaga kaydsan hadda waa diyaar.",
+     "prices": 1,
+     "posts": 1
+    },
+    "afterReconnectReload": {
+     "prices": 1,
+     "posts": 1,
+     "queue": 0,
+     "pendingCount": 0,
+     "pills": 0,
+     "toastHidden": true,
+     "toast": ""
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "case": "returning-en",
+   "steps": [
+    {
+     "step": "offline-reload-home",
+     "issues": []
+    },
+    {
+     "step": "offline-price-saved",
+     "issues": []
+    },
+    {
+     "step": "offline-post-saved",
+     "issues": []
+    },
+    {
+     "step": "offline-reload-with-queue",
+     "issues": []
+    },
+    {
+     "step": "after-reconnect",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "controlledOnline": true,
+    "offlineReload": {
+     "online": false,
+     "controlled": true,
+     "lang": "en",
+     "title": "Mavuno — dry, store and share food",
+     "heading": "\n        \n          \n        \n        Today\n      ",
+     "netBannerHidden": false,
+     "netBanner": "You are offline. Mavuno still works.",
+     "langReady": false,
+     "serverRequestsDuringReload": 0,
+     "resourcesFromSw": [
+      {
+       "n": "styles.css",
+       "ws": 13
+      },
+      {
+       "n": "prices-snapshot.js",
+       "ws": 14
+      },
+      {
+       "n": "app.js",
+       "ws": 14
+      }
+     ],
+     "serverRequests": 0
+    },
+    "afterOfflineSave": {
+     "status": "Saved on this phone, not sent yet. It will sync later.",
+     "statusHidden": false,
+     "pills": [
+      "Saved on this phone, not sent yet"
+     ],
+     "queue": 1,
+     "stateQueue": 1,
+     "expectedStatus": "Saved on this phone, not sent yet. It will sync later.",
+     "expectedPill": "Saved on this phone, not sent yet"
+    },
+    "afterOfflinePost": {
+     "status": "Saved on this phone, not sent yet. It will sync later.",
+     "pills": [
+      "Saved on this phone, not sent yet"
+     ],
+     "queue": 2
+    },
+    "serverRequestsDuringReload2": 0,
+    "afterOfflineReload": {
+     "online": false,
+     "lang": "en",
+     "langReady": false,
+     "netBannerHidden": false,
+     "prices": 1,
+     "posts": 1,
+     "queue": 2,
+     "pricePills": [
+      "Saved on this phone, not sent yet"
+     ],
+     "postPills": [
+      "Saved on this phone, not sent yet"
+     ],
+     "pendingCount": 2
+    },
+    "priceCardsAfterReload": [
+     {
+      "h3": "Eldoret",
+      "text": "MAIZE Eldoret per 90 kg bag My price KSh 4,300 Saved on this phone, not sent yet About KSh 47.78 per kg (estimate) Only price so far for this market. Add a pric"
+     }
+    ],
+    "afterReconnect": {
+     "online": true,
+     "onlineEvents": 1,
+     "netBannerHidden": true,
+     "queue": 0,
+     "queueStored": 0,
+     "pendingCount": 0,
+     "pills": 0,
+     "toastHidden": false,
+     "toast": "Back online. Your saved items are ready.",
+     "expectedToast": "Back online. Your saved items are ready.",
+     "prices": 1,
+     "posts": 1
+    },
+    "afterReconnectReload": {
+     "prices": 1,
+     "posts": 1,
+     "queue": 0,
+     "pendingCount": 0,
+     "pills": 0,
+     "toastHidden": true,
+     "toast": ""
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "case": "fresh-welcome-offline-so",
+   "steps": [
+    {
+     "step": "fresh-offline-welcome",
+     "issues": []
+    },
+    {
+     "step": "fresh-offline-home-en",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "firstLoad": {
+     "lang": "so",
+     "controlled": true,
+     "langReady": true
+    },
+    "offlineWelcome": {
+     "online": false,
+     "lang": "so",
+     "langReady": true,
+     "title": "Ku soo dhawoow Mavuno",
+     "start": "Ka bilow Mavuno",
+     "langChoices": 7,
+     "regionChoices": 11,
+     "swControlled": true,
+     "serverRequests": 0
+    },
+    "offlineStartEnglish": {
+     "lang": "en",
+     "heading": "\n        \n          \n        \n        Today\n      ",
+     "netBannerHidden": false
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  }
+ ],
+ "startedAt": "2026-12-21T21:42:11.857Z",
+ "finishedAt": "2026-12-21T21:42:37.527Z"
+}

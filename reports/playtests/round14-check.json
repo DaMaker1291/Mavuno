@@ -1,0 +1,137 @@
+{
+ "round": 14,
+ "checks": 441,
+ "passed": 441,
+ "sections": {
+  "general": {
+   "checks": 0,
+   "passed": 0
+  },
+  "service-worker": {
+   "checks": 3,
+   "passed": 3
+  },
+  "stale-queue-static": {
+   "checks": 9,
+   "passed": 9
+  },
+  "net-pill": {
+   "checks": 5,
+   "passed": 5
+  },
+  "offline-file-static": {
+   "checks": 19,
+   "passed": 19
+  },
+  "offline-file-command": {
+   "checks": 11,
+   "passed": 11
+  },
+  "docs": {
+   "checks": 26,
+   "passed": 26
+  },
+  "stale-queue-sandbox-1": {
+   "checks": 11,
+   "passed": 11
+  },
+  "stale-queue-sandbox-2": {
+   "checks": 7,
+   "passed": 7
+  },
+  "stale-queue-sandbox-3": {
+   "checks": 7,
+   "passed": 7
+  },
+  "stale-queue-sandbox-4": {
+   "checks": 8,
+   "passed": 8
+  },
+  "net-pill-sandbox": {
+   "checks": 4,
+   "passed": 4
+  },
+  "sandbox-strings": {
+   "checks": 3,
+   "passed": 3
+  },
+  "lang-en-320": {
+   "checks": 32,
+   "passed": 32
+  },
+  "lang-sw-320": {
+   "checks": 32,
+   "passed": 32
+  },
+  "lang-ki-320": {
+   "checks": 32,
+   "passed": 32
+  },
+  "lang-luo-320": {
+   "checks": 32,
+   "passed": 32
+  },
+  "lang-kam-320": {
+   "checks": 32,
+   "passed": 32
+  },
+  "lang-bxk-320": {
+   "checks": 32,
+   "passed": 32
+  },
+  "lang-so-320": {
+   "checks": 32,
+   "passed": 32
+  },
+  "width-768": {
+   "checks": 7,
+   "passed": 7
+  },
+  "width-1280": {
+   "checks": 7,
+   "passed": 7
+  },
+  "sw-first-load-offline": {
+   "checks": 7,
+   "passed": 7
+  },
+  "offline-queue": {
+   "checks": 17,
+   "passed": 17
+  },
+  "offline-delete-pending": {
+   "checks": 7,
+   "passed": 7
+  },
+  "offline-delete-one-of-two": {
+   "checks": 4,
+   "passed": 4
+  },
+  "offline-file": {
+   "checks": 9,
+   "passed": 9
+  },
+  "no-snapshot-country": {
+   "checks": 11,
+   "passed": 11
+  },
+  "shared-list-import": {
+   "checks": 7,
+   "passed": 7
+  },
+  "xlarge-text": {
+   "checks": 28,
+   "passed": 28
+  }
+ },
+ "failures": [],
+ "skipped": [],
+ "info": {
+  "offline": {
+   "bytes": 594539,
+   "sha256": "141d4c0dfd86de5bc0423f7edb2bfdaf01067dca8b0c9a07964d2cf38ed5904f"
+  },
+  "browserSeconds": 36.15
+ },
+ "finishedAt": "2026-12-22T04:15:38.729Z"
+}

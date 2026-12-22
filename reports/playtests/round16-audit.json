@@ -1,0 +1,629 @@
+{
+ "generatedAt": "2026-12-22T04:16:53.257Z",
+ "viewport": 320,
+ "textSize": "xlarge",
+ "note": "Headless Chromium at 320 px with x-largest text. Prices come from the bundled WFP snapshot (as of 2026-11-15) and the test posts are saved on the test phone only.",
+ "languages": {
+  "en": {
+   "btn": "Sell now or store?",
+   "panels": {
+    "maize": {
+     "open": true,
+     "direction": "rising",
+     "pct": "5.1",
+     "oldDate": "15 Oct 2026",
+     "newDate": "15 Nov 2026",
+     "oldPrice": "KSh 4,700",
+     "price": "KSh 4,940",
+     "tableRows": [
+      [
+       "15 Oct 2026",
+       "KSh 4,700"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 4,940"
+      ]
+     ],
+     "text": "A simple guide for Maize, using only the stored price history in Mavuno. 1. Price today The stored price is KSh 4,940 per 90 kg bag at Kibuye (Kisumu). As of 15 Nov 2026. 2. Compared with 4 to 8 weeks ago Maize price at Kibuye (Kisumu) Date Price 15 Oct 2026 KSh 4,700 15 Nov 2026 KSh 4,940 Higher than on 15 Oct 2026: up 5.1%. 3. What this suggests Prices are rising, you may get more by waiting. This is only a guide from Mavuno's own past prices. It does not predict the future. You decide.",
+     "result": "Higher than on 15 Oct 2026: up 5.1%.",
+     "advice": "Prices are rising, you may get more by waiting."
+    },
+    "tomato": {
+     "open": true,
+     "direction": "falling",
+     "pct": "5.7",
+     "oldDate": "15 Oct 2026",
+     "newDate": "15 Nov 2026",
+     "oldPrice": "KSh 8,960",
+     "price": "KSh 8,448",
+     "tableRows": [
+      [
+       "15 Oct 2026",
+       "KSh 8,960"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 8,448"
+      ]
+     ],
+     "text": "A simple guide for Tomatoes, using only the stored price history in Mavuno. 1. Price today The stored price is KSh 8,448 per 64 kg crate at Kibuye (Kisumu). As of 15 Nov 2026. 2. Compared with 4 to 8 weeks ago Tomatoes price at Kibuye (Kisumu) Date Price 15 Oct 2026 KSh 8,960 15 Nov 2026 KSh 8,448 Lower than on 15 Oct 2026: down 5.7%. 3. What this suggests Prices are falling, selling soon may be safer. This is only a guide from Mavuno's own past prices. It does not predict the future. You decide.",
+     "result": "Lower than on 15 Oct 2026: down 5.7%.",
+     "advice": "Prices are falling, selling soon may be safer."
+    }
+   },
+   "surplus": {
+    "cards": [
+     {
+      "food": "Mango",
+      "hasBtn": true,
+      "attr": "Mango",
+      "text": "Sell now or store?",
+      "aria": "Sell now or store? Check what you posted: Mango",
+      "w": 258,
+      "h": 48,
+      "left": 31,
+      "right": 289,
+      "clipped": false
+     },
+     {
+      "food": "Maize",
+      "hasBtn": true,
+      "attr": "Maize",
+      "text": "Sell now or store?",
+      "aria": "Sell now or store? Check what you posted: Maize",
+      "w": 258,
+      "h": 48,
+      "left": 31,
+      "right": 289,
+      "clipped": false
+     }
+    ],
+    "maize": {
+     "text": "A simple guide for Maize, using only the stored price history in Mavuno. 1. Price today The stored price is KSh 4,940 per 90 kg bag at Kibuye (Kisumu). As of 15 Nov 2026. 2. Compared with 4 to 8 weeks ago Maize price at Kibuye (Kisumu) Date Price 15 Oct 2026 KSh 4,700 15 Nov 2026 KSh 4,940 Higher than on 15 Oct 2026: up 5.1%. 3. What this suggests Prices are rising, you may get more by waiting. This is only a guide from Mavuno's own past prices. It does not predict the future. You decide.",
+     "rows": [
+      [
+       "15 Oct 2026",
+       "KSh 4,700"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 4,940"
+      ]
+     ],
+     "direction": "rising",
+     "pct": "5.1"
+    },
+    "mango": {
+     "text": "Mavuno has no stored price history for \"Mango\". This guide only covers maize and tomatoes. No price is shown and no suggestion is given.",
+     "rows": [],
+     "hasTable": false
+    }
+   },
+   "btnState": {
+    "count": 2,
+    "groups": [
+     {
+      "crop": "maize",
+      "attr": "maize",
+      "text": "Sell now or store?",
+      "aria": "Sell now or store? Check prices for Maize",
+      "w": 256,
+      "h": 48,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     },
+     {
+      "crop": "tomato",
+      "attr": "tomato",
+      "text": "Sell now or store?",
+      "aria": "Sell now or store? Check prices for Tomatoes",
+      "w": 256,
+      "h": 48,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     }
+    ],
+    "vw": 320
+   },
+   "requests": 4
+  },
+  "sw": {
+   "btn": "Uza sasa au hifadhi?",
+   "panels": {
+    "maize": {
+     "open": true,
+     "direction": "rising",
+     "pct": "5.1",
+     "oldDate": "15 Okt 2026",
+     "newDate": "15 Nov 2026",
+     "oldPrice": "KSh 4,700",
+     "price": "KSh 4,940",
+     "tableRows": [
+      [
+       "15 Okt 2026",
+       "KSh 4,700"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 4,940"
+      ]
+     ],
+     "text": "Mwongozo rahisi kwa Mahindi, ukitumia tu historia ya bei iliyohifadhiwa katika Mavuno. 1. Bei ya leo Bei iliyohifadhiwa ni KSh 4,940 kwa gunia la kilo 90 katika Kibuye (Kisumu). Kufikia 15 Nov 2026. 2. Ikilinganishwa na wiki 4 hadi 8 zilizopita Bei ya Mahindi katika Kibuye (Kisumu) Tarehe Bei 15 Okt 2026 KSh 4,700 15 Nov 2026 KSh 4,940 Juu kuliko 15 Okt 2026: imepanda kwa 5.1%. 3. Hii inamaanisha nini Bei zinapanda, unaweza kupata zaidi ukisubiri. Huu ni mwongozo tu kutoka historia ya bei ya Mavuno yenyewe. Hautabiri wakati ujao. Wewe unaamua.",
+     "result": "Juu kuliko 15 Okt 2026: imepanda kwa 5.1%.",
+     "advice": "Bei zinapanda, unaweza kupata zaidi ukisubiri."
+    },
+    "tomato": {
+     "open": true,
+     "direction": "falling",
+     "pct": "5.7",
+     "oldDate": "15 Okt 2026",
+     "newDate": "15 Nov 2026",
+     "oldPrice": "KSh 8,960",
+     "price": "KSh 8,448",
+     "tableRows": [
+      [
+       "15 Okt 2026",
+       "KSh 8,960"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 8,448"
+      ]
+     ],
+     "text": "Mwongozo rahisi kwa Nyanya, ukitumia tu historia ya bei iliyohifadhiwa katika Mavuno. 1. Bei ya leo Bei iliyohifadhiwa ni KSh 8,448 kwa kreti ya kilo 64 katika Kibuye (Kisumu). Kufikia 15 Nov 2026. 2. Ikilinganishwa na wiki 4 hadi 8 zilizopita Bei ya Nyanya katika Kibuye (Kisumu) Tarehe Bei 15 Okt 2026 KSh 8,960 15 Nov 2026 KSh 8,448 Chini kuliko 15 Okt 2026: imeshuka kwa 5.7%. 3. Hii inamaanisha nini Bei zinashuka, kuuza mapema kunaweza kuwa salama zaidi. Huu ni mwongozo tu kutoka historia ya bei ya Mavuno yenyewe. Hautabiri wakati ujao. Wewe unaamua.",
+     "result": "Chini kuliko 15 Okt 2026: imeshuka kwa 5.7%.",
+     "advice": "Bei zinashuka, kuuza mapema kunaweza kuwa salama zaidi."
+    }
+   },
+   "surplus": {},
+   "btnState": {
+    "count": 2,
+    "groups": [
+     {
+      "crop": "maize",
+      "attr": "maize",
+      "text": "Uza sasa au hifadhi?",
+      "aria": "Uza sasa au hifadhi? Angalia bei ya Mahindi",
+      "w": 256,
+      "h": 72,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     },
+     {
+      "crop": "tomato",
+      "attr": "tomato",
+      "text": "Uza sasa au hifadhi?",
+      "aria": "Uza sasa au hifadhi? Angalia bei ya Nyanya",
+      "w": 256,
+      "h": 72,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     }
+    ],
+    "vw": 320
+   },
+   "requests": 4
+  },
+  "ki": {
+   "btn": "Ndĩe rĩu kana ndege?",
+   "panels": {
+    "maize": {
+     "open": true,
+     "direction": "rising",
+     "pct": "5.1",
+     "oldDate": "15 Okt 2026",
+     "newDate": "15 Nov 2026",
+     "oldPrice": "KSh 4,700",
+     "price": "KSh 4,940",
+     "tableRows": [
+      [
+       "15 Okt 2026",
+       "KSh 4,700"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 4,940"
+      ]
+     ],
+     "text": "Ũtaaro mwafũ wa Mbembe, ũkĩhũthĩra mahĩndĩ ma thogora mĩthiru ya Mavuno. 1. Thogora wa ũmũthĩ Thogora mũthiru nĩ KSh 4,940 kwa Kĩondo kĩa kilo 90 kĩndũ-inĩ kĩa Kibuye (Kisumu). Kũrĩa 15 Nov 2026. 2. Kũgererithia na wiki 4 nginya 8 ciarĩa mũthiru Thogora wa Mbembe kĩndũ-inĩ kĩa Kibuye (Kisumu) Mũthenya Thogora 15 Okt 2026 KSh 4,700 15 Nov 2026 KSh 4,940 Ĩrĩ igũrũ gĩkĩro gĩa 15 Okt 2026: ĩgĩtũũka na 5.1%. 3. Ũyũ nĩ ũndũ kĩ? Thogora irĩ gũtũũka, nĩ ũngĩona mangĩ ũrĩkĩrũgĩria. Ũyũ nĩ ũtaaro wa mahĩndĩ ma thogora ma Mavuno o. Ndũragũthaitha ũrĩa ũgũkĩrĩra. Nĩwe ũthamaka.",
+     "result": "Ĩrĩ igũrũ gĩkĩro gĩa 15 Okt 2026: ĩgĩtũũka na 5.1%.",
+     "advice": "Thogora irĩ gũtũũka, nĩ ũngĩona mangĩ ũrĩkĩrũgĩria."
+    },
+    "tomato": {
+     "open": true,
+     "direction": "falling",
+     "pct": "5.7",
+     "oldDate": "15 Okt 2026",
+     "newDate": "15 Nov 2026",
+     "oldPrice": "KSh 8,960",
+     "price": "KSh 8,448",
+     "tableRows": [
+      [
+       "15 Okt 2026",
+       "KSh 8,960"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 8,448"
+      ]
+     ],
+     "text": "Ũtaaro mwafũ wa Nyanya, ũkĩhũthĩra mahĩndĩ ma thogora mĩthiru ya Mavuno. 1. Thogora wa ũmũthĩ Thogora mũthiru nĩ KSh 8,448 kwa 64 kg crate kĩndũ-inĩ kĩa Kibuye (Kisumu). Kũrĩa 15 Nov 2026. 2. Kũgererithia na wiki 4 nginya 8 ciarĩa mũthiru Thogora wa Nyanya kĩndũ-inĩ kĩa Kibuye (Kisumu) Mũthenya Thogora 15 Okt 2026 KSh 8,960 15 Nov 2026 KSh 8,448 Ĩrĩ thĩ gĩkĩro gĩa 15 Okt 2026: ĩgĩgũa na 5.7%. 3. Ũyũ nĩ ũndũ kĩ? Thogora irĩ gũgũa, gũndĩa rĩu nĩ gũkĩrĩte gũthira. Ũyũ nĩ ũtaaro wa mahĩndĩ ma thogora ma Mavuno o. Ndũragũthaitha ũrĩa ũgũkĩrĩra. Nĩwe ũthamaka.",
+     "result": "Ĩrĩ thĩ gĩkĩro gĩa 15 Okt 2026: ĩgĩgũa na 5.7%.",
+     "advice": "Thogora irĩ gũgũa, gũndĩa rĩu nĩ gũkĩrĩte gũthira."
+    }
+   },
+   "surplus": {},
+   "btnState": {
+    "count": 2,
+    "groups": [
+     {
+      "crop": "maize",
+      "attr": "maize",
+      "text": "Ndĩe rĩu kana ndege?",
+      "aria": "Ndĩe rĩu kana ndege? Rora thogora wa Mbembe",
+      "w": 256,
+      "h": 72,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     },
+     {
+      "crop": "tomato",
+      "attr": "tomato",
+      "text": "Ndĩe rĩu kana ndege?",
+      "aria": "Ndĩe rĩu kana ndege? Rora thogora wa Nyanya",
+      "w": 256,
+      "h": 72,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     }
+    ],
+    "vw": 320
+   },
+   "requests": 5
+  },
+  "luo": {
+   "btn": "Ingat sani kata ikan?",
+   "panels": {
+    "maize": {
+     "open": true,
+     "direction": "rising",
+     "pct": "5.1",
+     "oldDate": "15 Okt 2026",
+     "newDate": "15 Nov 2026",
+     "oldPrice": "KSh 4,700",
+     "price": "KSh 4,940",
+     "tableRows": [
+      [
+       "15 Okt 2026",
+       "KSh 4,700"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 4,940"
+      ]
+     ],
+     "text": "Chik ma yot ne Oduma, tiyo mana gi nengo mosek e Mavuno. 1. Nengo mar kawuono Nengo mosek en KSh 4,940 kuom Gunia mar kilo 90 e Kibuye (Kisumu). Chakre 15 Nov 2026. 2. Pimo gi juma 4 nyaka 8 mokalo Nengo mar Oduma e Kibuye (Kisumu) Chieng’ Nengo 15 Okt 2026 KSh 4,700 15 Nov 2026 KSh 4,940 Pole moloyo mar 15 Okt 2026: omedore gi 5.1%. 3. Ma nyiso ang'o Nengo dhiam, nyalo yudo mang’eny ka ichungo. Ma en mana chik moa kuom nengo mokalo mag Mavuno. Ok okony ng’icho ma biro. In e ng’at ma yiero.",
+     "result": "Pole moloyo mar 15 Okt 2026: omedore gi 5.1%.",
+     "advice": "Nengo dhiam, nyalo yudo mang’eny ka ichungo."
+    },
+    "tomato": {
+     "open": true,
+     "direction": "falling",
+     "pct": "5.7",
+     "oldDate": "15 Okt 2026",
+     "newDate": "15 Nov 2026",
+     "oldPrice": "KSh 8,960",
+     "price": "KSh 8,448",
+     "tableRows": [
+      [
+       "15 Okt 2026",
+       "KSh 8,960"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 8,448"
+      ]
+     ],
+     "text": "Chik ma yot ne Nyanya, tiyo mana gi nengo mosek e Mavuno. 1. Nengo mar kawuono Nengo mosek en KSh 8,448 kuom 64 kg crate e Kibuye (Kisumu). Chakre 15 Nov 2026. 2. Pimo gi juma 4 nyaka 8 mokalo Nengo mar Nyanya e Kibuye (Kisumu) Chieng’ Nengo 15 Okt 2026 KSh 8,960 15 Nov 2026 KSh 8,448 Pole matin moloyo mar 15 Okt 2026: odok piny gi 5.7%. 3. Ma nyiso ang'o Nengo dhi piny, ingat mapiyo nyalo bedo ber moloyo. Ma en mana chik moa kuom nengo mokalo mag Mavuno. Ok okony ng’icho ma biro. In e ng’at ma yiero.",
+     "result": "Pole matin moloyo mar 15 Okt 2026: odok piny gi 5.7%.",
+     "advice": "Nengo dhi piny, ingat mapiyo nyalo bedo ber moloyo."
+    }
+   },
+   "surplus": {},
+   "btnState": {
+    "count": 2,
+    "groups": [
+     {
+      "crop": "maize",
+      "attr": "maize",
+      "text": "Ingat sani kata ikan?",
+      "aria": "Ingat sani kata ikan? Ne nengo mar Oduma",
+      "w": 256,
+      "h": 72,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     },
+     {
+      "crop": "tomato",
+      "attr": "tomato",
+      "text": "Ingat sani kata ikan?",
+      "aria": "Ingat sani kata ikan? Ne nengo mar Nyanya",
+      "w": 256,
+      "h": 72,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     }
+    ],
+    "vw": 320
+   },
+   "requests": 5
+  },
+  "kam": {
+   "btn": "Nũũ ndĩe ĩndĩ kana nĩĩke?",
+   "panels": {
+    "maize": {
+     "open": true,
+     "direction": "rising",
+     "pct": "5.1",
+     "oldDate": "15 Okt 2026",
+     "newDate": "15 Nov 2026",
+     "oldPrice": "KSh 4,700",
+     "price": "KSh 4,940",
+     "tableRows": [
+      [
+       "15 Okt 2026",
+       "KSh 4,700"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 4,940"
+      ]
+     ],
+     "text": "Ũtethyo mwafũ wa Mbemba, ũkĩtũmĩa ĩtina ya bei sya Mavuno. 1. Bei ya ũmũnthĩ Bei ĩtĩwe nĩ KSh 4,940 kwa Kyondo kĩa kilo 90 ndunyu-inĩ wa Kibuye (Kisumu). Kuma 15 Nov 2026. 2. Kũlinganisha na wiki 4 ĩtina ya 8 Bei ya Mbemba ndunyu-inĩ wa Kibuye (Kisumu) Mũthenya Bei 15 Okt 2026 KSh 4,700 15 Nov 2026 KSh 4,940 Ĩtũ ĩtina kũlĩ 15 Okt 2026: ĩongelekete na 5.1%. 3. Ũũ ũtonya kĩ? Bei syĩtũlĩla, no ũtĩe ĩngĩ ũkĩtũlĩla. Ũũ nĩ ũtethyo wa ĩtina ya bei sya Mavuno pe. Ndũũsyanĩtye ma ũkũũtu. Nĩwe ũamua.",
+     "result": "Ĩtũ ĩtina kũlĩ 15 Okt 2026: ĩongelekete na 5.1%.",
+     "advice": "Bei syĩtũlĩla, no ũtĩe ĩngĩ ũkĩtũlĩla."
+    },
+    "tomato": {
+     "open": true,
+     "direction": "falling",
+     "pct": "5.7",
+     "oldDate": "15 Okt 2026",
+     "newDate": "15 Nov 2026",
+     "oldPrice": "KSh 8,960",
+     "price": "KSh 8,448",
+     "tableRows": [
+      [
+       "15 Okt 2026",
+       "KSh 8,960"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 8,448"
+      ]
+     ],
+     "text": "Ũtethyo mwafũ wa Inyaanya, ũkĩtũmĩa ĩtina ya bei sya Mavuno. 1. Bei ya ũmũnthĩ Bei ĩtĩwe nĩ KSh 8,448 kwa 64 kg crate ndunyu-inĩ wa Kibuye (Kisumu). Kuma 15 Nov 2026. 2. Kũlinganisha na wiki 4 ĩtina ya 8 Bei ya Inyaanya ndunyu-inĩ wa Kibuye (Kisumu) Mũthenya Bei 15 Okt 2026 KSh 8,960 15 Nov 2026 KSh 8,448 Ĩtũ mũnini kũlĩ 15 Okt 2026: ĩtũlĩte na 5.7%. 3. Ũũ ũtonya kĩ? Bei syĩtũũka, kũsya mapiyo no kũtethye. Ũũ nĩ ũtethyo wa ĩtina ya bei sya Mavuno pe. Ndũũsyanĩtye ma ũkũũtu. Nĩwe ũamua.",
+     "result": "Ĩtũ mũnini kũlĩ 15 Okt 2026: ĩtũlĩte na 5.7%.",
+     "advice": "Bei syĩtũũka, kũsya mapiyo no kũtethye."
+    }
+   },
+   "surplus": {},
+   "btnState": {
+    "count": 2,
+    "groups": [
+     {
+      "crop": "maize",
+      "attr": "maize",
+      "text": "Nũũ ndĩe ĩndĩ kana nĩĩke?",
+      "aria": "Nũũ ndĩe ĩndĩ kana nĩĩke? Tala bei ya Mbemba",
+      "w": 256,
+      "h": 72,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     },
+     {
+      "crop": "tomato",
+      "attr": "tomato",
+      "text": "Nũũ ndĩe ĩndĩ kana nĩĩke?",
+      "aria": "Nũũ ndĩe ĩndĩ kana nĩĩke? Tala bei ya Inyaanya",
+      "w": 256,
+      "h": 72,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     }
+    ],
+    "vw": 320
+   },
+   "requests": 5
+  },
+  "bxk": {
+   "btn": "Kusa rero no khurinda?",
+   "panels": {
+    "maize": {
+     "open": true,
+     "direction": "rising",
+     "pct": "5.1",
+     "oldDate": "15 Okt 2026",
+     "newDate": "15 Nov 2026",
+     "oldPrice": "KSh 4,700",
+     "price": "KSh 4,940",
+     "tableRows": [
+      [
+       "15 Okt 2026",
+       "KSh 4,700"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 4,940"
+      ]
+     ],
+     "text": "Akesa akhafwana aka Kamayindi, kakhukhomba pei shia khale shia Mavuno. 1. Pei ya lelo Pei ya khale ni KSh 4,940 khu Gunia ya kilo 90 mu Kibuye (Kisumu). Okhurula 15 Nov 2026. 2. Khukhwelekhana nende wiki 4 okhula 8 shia khale Pei ya Kamayindi mu Kibuye (Kisumu) Inyanga Pei 15 Okt 2026 KSh 4,700 15 Nov 2026 KSh 4,940 Ili eyulu okhulira 15 Okt 2026: yakhona khu 5.1%. 3. Shino shilangia shina? Pei shiri khwera, no wiire khandi wandu pei ndala. Shino ni amakesa kesa okhurula khu pei shia khale shia Mavuno butswa. Shisalaangilanga ebise indi tawe. Ewe ukhamaanya.",
+     "result": "Ili eyulu okhulira 15 Okt 2026: yakhona khu 5.1%.",
+     "advice": "Pei shiri khwera, no wiire khandi wandu pei ndala."
+    },
+    "tomato": {
+     "open": true,
+     "direction": "falling",
+     "pct": "5.7",
+     "oldDate": "15 Okt 2026",
+     "newDate": "15 Nov 2026",
+     "oldPrice": "KSh 8,960",
+     "price": "KSh 8,448",
+     "tableRows": [
+      [
+       "15 Okt 2026",
+       "KSh 8,960"
+      ],
+      [
+       "15 Nov 2026",
+       "KSh 8,448"
+      ]
+     ],
+     "text": "Akesa akhafwana aka Enyanya, kakhukhomba pei shia khale shia Mavuno. 1. Pei ya lelo Pei ya khale ni KSh 8,448 khu 64 kg crate mu Kibuye (Kisumu). Okhurula 15 Nov 2026. 2. Khukhwelekhana nende wiki 4 okhula 8 shia khale Pei ya Enyanya mu Kibuye (Kisumu) Inyanga Pei 15 Okt 2026 KSh 8,960 15 Nov 2026 KSh 8,448 Ili ehasi okhulira 15 Okt 2026: yakhona khu 5.7%. 3. Shino shilangia shina? Pei shiri khukhwa, khurisia bwekhangu no khuba khwamani. Shino ni amakesa kesa okhurula khu pei shia khale shia Mavuno butswa. Shisalaangilanga ebise indi tawe. Ewe ukhamaanya.",
+     "result": "Ili ehasi okhulira 15 Okt 2026: yakhona khu 5.7%.",
+     "advice": "Pei shiri khukhwa, khurisia bwekhangu no khuba khwamani."
+    }
+   },
+   "surplus": {},
+   "btnState": {
+    "count": 2,
+    "groups": [
+     {
+      "crop": "maize",
+      "attr": "maize",
+      "text": "Kusa rero no khurinda?",
+      "aria": "Kusa rero no khurinda? Lola pei ya Kamayindi",
+      "w": 256,
+      "h": 72,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     },
+     {
+      "crop": "tomato",
+      "attr": "tomato",
+      "text": "Kusa rero no khurinda?",
+      "aria": "Kusa rero no khurinda? Lola pei ya Enyanya",
+      "w": 256,
+      "h": 72,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     }
+    ],
+    "vw": 320
+   },
+   "requests": 5
+  },
+  "so": {
+   "btn": "Hadda iibi mise kaydi?",
+   "panels": {
+    "maize": {
+     "open": true,
+     "direction": "rising",
+     "pct": "5.1",
+     "oldDate": "15 Okt 2026",
+     "newDate": "15 Nof 2026",
+     "oldPrice": "KSh 4,700",
+     "price": "KSh 4,940",
+     "tableRows": [
+      [
+       "15 Okt 2026",
+       "KSh 4,700"
+      ],
+      [
+       "15 Nof 2026",
+       "KSh 4,940"
+      ]
+     ],
+     "text": "Hag fudud oo loogu talagalay Galley, isagoo isticmaalaya oo keliya taariikhda qiimaha ee Mavuno. 1. Qiimaha maanta Qiimaha kaydsan waa KSh 4,940 Kiish 90 kg kasta oo Kibuye (Kisumu) ah. Laga bilaabo 15 Nof 2026. 2. Marka la barbardhigo 4 ilaa 8 toddobaad ka hor Qiimaha Galley ee Kibuye (Kisumu) Taariikhda Qiimaha 15 Okt 2026 KSh 4,700 15 Nof 2026 KSh 4,940 Ka sarreeya 15 Okt 2026: wuu kor u kacay 5.1%. 3. Tani waxay soo jeedinaysaa Qiimaha ayaa kor u kacaya, waad sii sugto oo wax dheeraad ah waad heli kartaa. Kani waa hag ku saleysan oo keliya taariikhda qiimaha Mavuno. Ma saadaaliyo mustaqbalka. Adigaa go'aansanaya.",
+     "result": "Ka sarreeya 15 Okt 2026: wuu kor u kacay 5.1%.",
+     "advice": "Qiimaha ayaa kor u kacaya, waad sii sugto oo wax dheeraad ah waad heli kartaa."
+    },
+    "tomato": {
+     "open": true,
+     "direction": "falling",
+     "pct": "5.7",
+     "oldDate": "15 Okt 2026",
+     "newDate": "15 Nof 2026",
+     "oldPrice": "KSh 8,960",
+     "price": "KSh 8,448",
+     "tableRows": [
+      [
+       "15 Okt 2026",
+       "KSh 8,960"
+      ],
+      [
+       "15 Nof 2026",
+       "KSh 8,448"
+      ]
+     ],
+     "text": "Hag fudud oo loogu talagalay Yaanyo, isagoo isticmaalaya oo keliya taariikhda qiimaha ee Mavuno. 1. Qiimaha maanta Qiimaha kaydsan waa KSh 8,448 64 kg crate kasta oo Kibuye (Kisumu) ah. Laga bilaabo 15 Nof 2026. 2. Marka la barbardhigo 4 ilaa 8 toddobaad ka hor Qiimaha Yaanyo ee Kibuye (Kisumu) Taariikhda Qiimaha 15 Okt 2026 KSh 8,960 15 Nof 2026 KSh 8,448 Ka hooseeya 15 Okt 2026: wuu hoos u dhacay 5.7%. 3. Tani waxay soo jeedinaysaa Qiimaha ayaa hoos u dhacaya, hadda iibintu way ka nabadgelyo badan tahay. Kani waa hag ku saleysan oo keliya taariikhda qiimaha Mavuno. Ma saadaaliyo mustaqbalka. Adigaa go'aansanaya.",
+     "result": "Ka hooseeya 15 Okt 2026: wuu hoos u dhacay 5.7%.",
+     "advice": "Qiimaha ayaa hoos u dhacaya, hadda iibintu way ka nabadgelyo badan tahay."
+    }
+   },
+   "surplus": {},
+   "btnState": {
+    "count": 2,
+    "groups": [
+     {
+      "crop": "maize",
+      "attr": "maize",
+      "text": "Hadda iibi mise kaydi?",
+      "aria": "Hadda iibi mise kaydi? Eeg qiimaha Galley",
+      "w": 256,
+      "h": 72,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     },
+     {
+      "crop": "tomato",
+      "attr": "tomato",
+      "text": "Hadda iibi mise kaydi?",
+      "aria": "Hadda iibi mise kaydi? Eeg qiimaha Yaanyo",
+      "w": 256,
+      "h": 72,
+      "left": 32,
+      "right": 288,
+      "clipped": false
+     }
+    ],
+    "vw": 320
+   },
+   "requests": 5
+  }
+ },
+ "widths": {
+  "768": {
+   "width": 768,
+   "panel": {
+    "open": true,
+    "sheetW": 600,
+    "vw": 768,
+    "text": "A simple guide for Maize, using only the stored price history in Mavuno. 1. Price today The stored price is KSh 4,940 per 90 kg bag at Kibuye (Kisumu). As of 15 Nov 2026. 2. Compared with 4 to 8 weeks"
+   }
+  },
+  "1280": {
+   "width": 1280,
+   "panel": {
+    "open": true,
+    "sheetW": 600,
+    "vw": 1280,
+    "text": "A simple guide for Maize, using only the stored price history in Mavuno. 1. Price today The stored price is KSh 4,940 per 90 kg bag at Kibuye (Kisumu). As of 15 Nov 2026. 2. Compared with 4 to 8 weeks"
+   }
+  }
+ },
+ "network": {}
+}

@@ -1,0 +1,97 @@
+{
+ "round": 15,
+ "checks": 1745,
+ "passed": 1745,
+ "sections": {
+  "general": {
+   "checks": 0,
+   "passed": 0
+  },
+  "html-help-buttons": {
+   "checks": 71,
+   "passed": 71
+  },
+  "html-icon-labels": {
+   "checks": 29,
+   "passed": 29
+  },
+  "strings-en-sw": {
+   "checks": 59,
+   "passed": 59
+  },
+  "strings-drafts": {
+   "checks": 173,
+   "passed": 173
+  },
+  "speech-wiring": {
+   "checks": 15,
+   "passed": 15
+  },
+  "service-worker": {
+   "checks": 5,
+   "passed": 5
+  },
+  "offline-file": {
+   "checks": 16,
+   "passed": 16
+  },
+  "offline-file-command": {
+   "checks": 3,
+   "passed": 3
+  },
+  "docs": {
+   "checks": 33,
+   "passed": 33
+  },
+  "sandbox-speech": {
+   "checks": 87,
+   "passed": 87
+  },
+  "lang-en-320-xlarge": {
+   "checks": 162,
+   "passed": 162
+  },
+  "lang-sw-320-xlarge": {
+   "checks": 162,
+   "passed": 162
+  },
+  "lang-ki-320-xlarge": {
+   "checks": 166,
+   "passed": 166
+  },
+  "lang-luo-320-xlarge": {
+   "checks": 166,
+   "passed": 166
+  },
+  "lang-kam-320-xlarge": {
+   "checks": 166,
+   "passed": 166
+  },
+  "lang-bxk-320-xlarge": {
+   "checks": 166,
+   "passed": 166
+  },
+  "lang-so-320-xlarge": {
+   "checks": 166,
+   "passed": 166
+  },
+  "width-768": {
+   "checks": 50,
+   "passed": 50
+  },
+  "width-1280": {
+   "checks": 50,
+   "passed": 50
+  }
+ },
+ "failures": [],
+ "skipped": [],
+ "info": {
+  "offline": {
+   "bytes": 594539,
+   "sha256": "141d4c0dfd86de5bc0423f7edb2bfdaf01067dca8b0c9a07964d2cf38ed5904f"
+  },
+  "browserSeconds": 38.4
+ },
+ "finishedAt": "2026-12-22T04:16:37.809Z"
+}

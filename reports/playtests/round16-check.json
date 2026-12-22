@@ -1,0 +1,113 @@
+{
+ "round": 16,
+ "checks": 1566,
+ "passed": 1566,
+ "sections": {
+  "general": {
+   "checks": 0,
+   "passed": 0
+  },
+  "html-dialog": {
+   "checks": 13,
+   "passed": 13
+  },
+  "rules-source": {
+   "checks": 27,
+   "passed": 27
+  },
+  "buttons-source": {
+   "checks": 13,
+   "passed": 13
+  },
+  "css": {
+   "checks": 10,
+   "passed": 10
+  },
+  "strings-en-sw": {
+   "checks": 100,
+   "passed": 100
+  },
+  "strings-drafts": {
+   "checks": 403,
+   "passed": 403
+  },
+  "service-worker": {
+   "checks": 5,
+   "passed": 5
+  },
+  "offline-file": {
+   "checks": 25,
+   "passed": 25
+  },
+  "offline-file-command": {
+   "checks": 3,
+   "passed": 3
+  },
+  "docs": {
+   "checks": 38,
+   "passed": 38
+  },
+  "sandbox-rules": {
+   "checks": 20,
+   "passed": 20
+  },
+  "sandbox-snapshot": {
+   "checks": 23,
+   "passed": 23
+  },
+  "sandbox-food": {
+   "checks": 20,
+   "passed": 20
+  },
+  "sandbox-render": {
+   "checks": 94,
+   "passed": 94
+  },
+  "lang-en-320-xlarge": {
+   "checks": 140,
+   "passed": 140
+  },
+  "lang-sw-320-xlarge": {
+   "checks": 98,
+   "passed": 98
+  },
+  "lang-ki-320-xlarge": {
+   "checks": 98,
+   "passed": 98
+  },
+  "lang-luo-320-xlarge": {
+   "checks": 98,
+   "passed": 98
+  },
+  "lang-kam-320-xlarge": {
+   "checks": 98,
+   "passed": 98
+  },
+  "lang-bxk-320-xlarge": {
+   "checks": 98,
+   "passed": 98
+  },
+  "lang-so-320-xlarge": {
+   "checks": 98,
+   "passed": 98
+  },
+  "width-768": {
+   "checks": 22,
+   "passed": 22
+  },
+  "width-1280": {
+   "checks": 22,
+   "passed": 22
+  }
+ },
+ "failures": [],
+ "skipped": [],
+ "info": {
+  "offline": {
+   "bytes": 594539,
+   "sha256": "141d4c0dfd86de5bc0423f7edb2bfdaf01067dca8b0c9a07964d2cf38ed5904f"
+  },
+  "browserSeconds": 20.6
+ },
+ "finishedAt": "2026-12-22T04:17:13.861Z"
+}

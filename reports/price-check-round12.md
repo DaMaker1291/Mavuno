@@ -55,3 +55,12 @@ node scripts/r12-check.js --offline  # structure, row validity, helplines shown 
 ```
 
 On 2026-12-21 the live run checked HDX for all three countries and reported no failures.
+
+## Re-run on 2026-12-22
+
+The live check was run again on 2026-12-22 while finishing Round 15 (no app price data was
+touched). Result: **595/595 checks passed, nothing skipped**. HDX still shows no newer WFP
+price data: the Kenya dataset was last modified 2026-12-13 and the latest price date in the
+source file is still 2026-11-15, matching the snapshot. All 300 snapshot rows (Kenya 76,
+Ethiopia 132, Malawi 92) were traced again with 0 missing and 0 mismatches, and the official
+Kilimo and KALRO helpline pages still show the listed numbers. **Prices unchanged.**

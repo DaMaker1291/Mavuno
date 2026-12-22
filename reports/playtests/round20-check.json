@@ -1,0 +1,1239 @@
+{
+ "round": 20,
+ "mode": "per-language",
+ "languages": {
+  "en": {
+   "checks": 644,
+   "passed": 644,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 10,
+     "passed": 10
+    },
+    "focus-contrast": {
+     "checks": 12,
+     "passed": 12
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 11,
+     "passed": 11
+    },
+    "countdown-source": {
+     "checks": 54,
+     "passed": 54
+    },
+    "countdown-html": {
+     "checks": 36,
+     "passed": 36
+    },
+    "countdown-css": {
+     "checks": 9,
+     "passed": 9
+    },
+    "countdown-strings": {
+     "checks": 260,
+     "passed": 260
+    },
+    "cache-offline": {
+     "checks": 42,
+     "passed": 42
+    },
+    "docs": {
+     "checks": 39,
+     "passed": 39
+    },
+    "sandbox-maths": {
+     "checks": 19,
+     "passed": 19
+    },
+    "sandbox-storage": {
+     "checks": 22,
+     "passed": 22
+    },
+    "sandbox-save": {
+     "checks": 40,
+     "passed": 40
+    },
+    "sandbox-strings": {
+     "checks": 20,
+     "passed": 20
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-dialogs": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-countdown": {
+     "checks": 47,
+     "passed": 47
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 12,
+      "desktop": 4
+     },
+     "screenshotsThisRun": 6,
+     "walkStopsThisRun": 56,
+     "minPairThisRun": {
+      "key": "#ffffff|#0f6b3a|L",
+      "where": [
+       "en home-empty",
+       "en home-one",
+       "en home-two",
+       "w768 home",
+       "w1280 home"
+      ],
+      "fg": "#ffffff",
+      "bg": "#0f6b3a",
+      "ratio": 6.59,
+      "need": 3,
+      "large": true,
+      "samples": [
+       "WhatsApp"
+      ],
+      "count": 10,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en"
+      ],
+      "screens": {
+       "mobile": 12,
+       "desktop": 4
+      },
+      "contrast": {
+       "total": 41,
+       "passing": 41,
+       "failing": 0
+      },
+      "walks": 3,
+      "walkStops": 56,
+      "dialogs": 4,
+      "screenshots": 6
+     }
+    },
+    "offline": {
+     "bytes": 719070,
+     "sha256": "31689838a2bf414defd6afd8bcd8174762e0c899f80f129c7aa8554931fdc734",
+     "cache": "mavuno-v20"
+    },
+    "audit": {
+     "screens": {
+      "mobile": 12,
+      "desktop": 4
+     },
+     "contrast": {
+      "total": 41,
+      "passing": 41,
+      "failing": 0
+     },
+     "walks": 3,
+     "walkStops": 56,
+     "dialogs": 4,
+     "screenshots": 6
+    }
+   },
+   "skipped": []
+  },
+  "sw": {
+   "checks": 644,
+   "passed": 644,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 10,
+     "passed": 10
+    },
+    "focus-contrast": {
+     "checks": 12,
+     "passed": 12
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 11,
+     "passed": 11
+    },
+    "countdown-source": {
+     "checks": 54,
+     "passed": 54
+    },
+    "countdown-html": {
+     "checks": 36,
+     "passed": 36
+    },
+    "countdown-css": {
+     "checks": 9,
+     "passed": 9
+    },
+    "countdown-strings": {
+     "checks": 260,
+     "passed": 260
+    },
+    "cache-offline": {
+     "checks": 42,
+     "passed": 42
+    },
+    "docs": {
+     "checks": 39,
+     "passed": 39
+    },
+    "sandbox-maths": {
+     "checks": 19,
+     "passed": 19
+    },
+    "sandbox-storage": {
+     "checks": 22,
+     "passed": 22
+    },
+    "sandbox-save": {
+     "checks": 40,
+     "passed": 40
+    },
+    "sandbox-strings": {
+     "checks": 20,
+     "passed": 20
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-dialogs": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-countdown": {
+     "checks": 47,
+     "passed": 47
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 12,
+      "desktop": 0
+     },
+     "screenshotsThisRun": 5,
+     "walkStopsThisRun": 56,
+     "minPairThisRun": {
+      "key": "#ffffff|#0f6b3a|L",
+      "where": [
+       "sw home-empty",
+       "sw home-one",
+       "sw home-two"
+      ],
+      "fg": "#ffffff",
+      "bg": "#0f6b3a",
+      "ratio": 6.59,
+      "need": 3,
+      "large": true,
+      "samples": [
+       "WhatsApp"
+      ],
+      "count": 6,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en",
+       "sw"
+      ],
+      "screens": {
+       "mobile": 24,
+       "desktop": 4
+      },
+      "contrast": {
+       "total": 41,
+       "passing": 41,
+       "failing": 0
+      },
+      "walks": 6,
+      "walkStops": 112,
+      "dialogs": 8,
+      "screenshots": 11
+     }
+    },
+    "offline": {
+     "bytes": 719070,
+     "sha256": "31689838a2bf414defd6afd8bcd8174762e0c899f80f129c7aa8554931fdc734",
+     "cache": "mavuno-v20"
+    },
+    "audit": {
+     "screens": {
+      "mobile": 24,
+      "desktop": 4
+     },
+     "contrast": {
+      "total": 41,
+      "passing": 41,
+      "failing": 0
+     },
+     "walks": 6,
+     "walkStops": 112,
+     "dialogs": 8,
+     "screenshots": 11
+    }
+   },
+   "skipped": []
+  },
+  "ki": {
+   "checks": 644,
+   "passed": 644,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 10,
+     "passed": 10
+    },
+    "focus-contrast": {
+     "checks": 12,
+     "passed": 12
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 11,
+     "passed": 11
+    },
+    "countdown-source": {
+     "checks": 54,
+     "passed": 54
+    },
+    "countdown-html": {
+     "checks": 36,
+     "passed": 36
+    },
+    "countdown-css": {
+     "checks": 9,
+     "passed": 9
+    },
+    "countdown-strings": {
+     "checks": 260,
+     "passed": 260
+    },
+    "cache-offline": {
+     "checks": 42,
+     "passed": 42
+    },
+    "docs": {
+     "checks": 39,
+     "passed": 39
+    },
+    "sandbox-maths": {
+     "checks": 19,
+     "passed": 19
+    },
+    "sandbox-storage": {
+     "checks": 22,
+     "passed": 22
+    },
+    "sandbox-save": {
+     "checks": 40,
+     "passed": 40
+    },
+    "sandbox-strings": {
+     "checks": 20,
+     "passed": 20
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-dialogs": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-countdown": {
+     "checks": 47,
+     "passed": 47
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 12,
+      "desktop": 0
+     },
+     "screenshotsThisRun": 5,
+     "walkStopsThisRun": 59,
+     "minPairThisRun": {
+      "key": "#ffffff|#0f6b3a|L",
+      "where": [
+       "ki home-empty",
+       "ki home-one",
+       "ki home-two"
+      ],
+      "fg": "#ffffff",
+      "bg": "#0f6b3a",
+      "ratio": 6.59,
+      "need": 3,
+      "large": true,
+      "samples": [
+       "WhatsApp"
+      ],
+      "count": 6,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en",
+       "sw",
+       "ki"
+      ],
+      "screens": {
+       "mobile": 36,
+       "desktop": 4
+      },
+      "contrast": {
+       "total": 43,
+       "passing": 43,
+       "failing": 0
+      },
+      "walks": 9,
+      "walkStops": 171,
+      "dialogs": 12,
+      "screenshots": 16
+     }
+    },
+    "offline": {
+     "bytes": 719070,
+     "sha256": "31689838a2bf414defd6afd8bcd8174762e0c899f80f129c7aa8554931fdc734",
+     "cache": "mavuno-v20"
+    },
+    "audit": {
+     "screens": {
+      "mobile": 36,
+      "desktop": 4
+     },
+     "contrast": {
+      "total": 43,
+      "passing": 43,
+      "failing": 0
+     },
+     "walks": 9,
+     "walkStops": 171,
+     "dialogs": 12,
+     "screenshots": 16
+    }
+   },
+   "skipped": []
+  },
+  "luo": {
+   "checks": 644,
+   "passed": 644,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 10,
+     "passed": 10
+    },
+    "focus-contrast": {
+     "checks": 12,
+     "passed": 12
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 11,
+     "passed": 11
+    },
+    "countdown-source": {
+     "checks": 54,
+     "passed": 54
+    },
+    "countdown-html": {
+     "checks": 36,
+     "passed": 36
+    },
+    "countdown-css": {
+     "checks": 9,
+     "passed": 9
+    },
+    "countdown-strings": {
+     "checks": 260,
+     "passed": 260
+    },
+    "cache-offline": {
+     "checks": 42,
+     "passed": 42
+    },
+    "docs": {
+     "checks": 39,
+     "passed": 39
+    },
+    "sandbox-maths": {
+     "checks": 19,
+     "passed": 19
+    },
+    "sandbox-storage": {
+     "checks": 22,
+     "passed": 22
+    },
+    "sandbox-save": {
+     "checks": 40,
+     "passed": 40
+    },
+    "sandbox-strings": {
+     "checks": 20,
+     "passed": 20
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-dialogs": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-countdown": {
+     "checks": 47,
+     "passed": 47
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 12,
+      "desktop": 0
+     },
+     "screenshotsThisRun": 5,
+     "walkStopsThisRun": 59,
+     "minPairThisRun": {
+      "key": "#ffffff|#0f6b3a|L",
+      "where": [
+       "luo home-empty",
+       "luo home-one",
+       "luo home-two"
+      ],
+      "fg": "#ffffff",
+      "bg": "#0f6b3a",
+      "ratio": 6.59,
+      "need": 3,
+      "large": true,
+      "samples": [
+       "WhatsApp"
+      ],
+      "count": 6,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en",
+       "sw",
+       "ki",
+       "luo"
+      ],
+      "screens": {
+       "mobile": 48,
+       "desktop": 4
+      },
+      "contrast": {
+       "total": 43,
+       "passing": 43,
+       "failing": 0
+      },
+      "walks": 12,
+      "walkStops": 230,
+      "dialogs": 16,
+      "screenshots": 21
+     }
+    },
+    "offline": {
+     "bytes": 719070,
+     "sha256": "31689838a2bf414defd6afd8bcd8174762e0c899f80f129c7aa8554931fdc734",
+     "cache": "mavuno-v20"
+    },
+    "audit": {
+     "screens": {
+      "mobile": 48,
+      "desktop": 4
+     },
+     "contrast": {
+      "total": 43,
+      "passing": 43,
+      "failing": 0
+     },
+     "walks": 12,
+     "walkStops": 230,
+     "dialogs": 16,
+     "screenshots": 21
+    }
+   },
+   "skipped": []
+  },
+  "kam": {
+   "checks": 644,
+   "passed": 644,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 10,
+     "passed": 10
+    },
+    "focus-contrast": {
+     "checks": 12,
+     "passed": 12
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 11,
+     "passed": 11
+    },
+    "countdown-source": {
+     "checks": 54,
+     "passed": 54
+    },
+    "countdown-html": {
+     "checks": 36,
+     "passed": 36
+    },
+    "countdown-css": {
+     "checks": 9,
+     "passed": 9
+    },
+    "countdown-strings": {
+     "checks": 260,
+     "passed": 260
+    },
+    "cache-offline": {
+     "checks": 42,
+     "passed": 42
+    },
+    "docs": {
+     "checks": 39,
+     "passed": 39
+    },
+    "sandbox-maths": {
+     "checks": 19,
+     "passed": 19
+    },
+    "sandbox-storage": {
+     "checks": 22,
+     "passed": 22
+    },
+    "sandbox-save": {
+     "checks": 40,
+     "passed": 40
+    },
+    "sandbox-strings": {
+     "checks": 20,
+     "passed": 20
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-dialogs": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-countdown": {
+     "checks": 47,
+     "passed": 47
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 12,
+      "desktop": 0
+     },
+     "screenshotsThisRun": 5,
+     "walkStopsThisRun": 59,
+     "minPairThisRun": {
+      "key": "#ffffff|#0f6b3a|L",
+      "where": [
+       "kam home-empty",
+       "kam home-one",
+       "kam home-two"
+      ],
+      "fg": "#ffffff",
+      "bg": "#0f6b3a",
+      "ratio": 6.59,
+      "need": 3,
+      "large": true,
+      "samples": [
+       "WhatsApp"
+      ],
+      "count": 6,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en",
+       "sw",
+       "ki",
+       "luo",
+       "kam"
+      ],
+      "screens": {
+       "mobile": 60,
+       "desktop": 4
+      },
+      "contrast": {
+       "total": 43,
+       "passing": 43,
+       "failing": 0
+      },
+      "walks": 15,
+      "walkStops": 289,
+      "dialogs": 20,
+      "screenshots": 26
+     }
+    },
+    "offline": {
+     "bytes": 719070,
+     "sha256": "31689838a2bf414defd6afd8bcd8174762e0c899f80f129c7aa8554931fdc734",
+     "cache": "mavuno-v20"
+    },
+    "audit": {
+     "screens": {
+      "mobile": 60,
+      "desktop": 4
+     },
+     "contrast": {
+      "total": 43,
+      "passing": 43,
+      "failing": 0
+     },
+     "walks": 15,
+     "walkStops": 289,
+     "dialogs": 20,
+     "screenshots": 26
+    }
+   },
+   "skipped": []
+  },
+  "bxk": {
+   "checks": 644,
+   "passed": 644,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 10,
+     "passed": 10
+    },
+    "focus-contrast": {
+     "checks": 12,
+     "passed": 12
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 11,
+     "passed": 11
+    },
+    "countdown-source": {
+     "checks": 54,
+     "passed": 54
+    },
+    "countdown-html": {
+     "checks": 36,
+     "passed": 36
+    },
+    "countdown-css": {
+     "checks": 9,
+     "passed": 9
+    },
+    "countdown-strings": {
+     "checks": 260,
+     "passed": 260
+    },
+    "cache-offline": {
+     "checks": 42,
+     "passed": 42
+    },
+    "docs": {
+     "checks": 39,
+     "passed": 39
+    },
+    "sandbox-maths": {
+     "checks": 19,
+     "passed": 19
+    },
+    "sandbox-storage": {
+     "checks": 22,
+     "passed": 22
+    },
+    "sandbox-save": {
+     "checks": 40,
+     "passed": 40
+    },
+    "sandbox-strings": {
+     "checks": 20,
+     "passed": 20
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-dialogs": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-countdown": {
+     "checks": 47,
+     "passed": 47
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 12,
+      "desktop": 0
+     },
+     "screenshotsThisRun": 5,
+     "walkStopsThisRun": 59,
+     "minPairThisRun": {
+      "key": "#ffffff|#0f6b3a|L",
+      "where": [
+       "bxk home-empty",
+       "bxk home-one",
+       "bxk home-two"
+      ],
+      "fg": "#ffffff",
+      "bg": "#0f6b3a",
+      "ratio": 6.59,
+      "need": 3,
+      "large": true,
+      "samples": [
+       "WhatsApp"
+      ],
+      "count": 6,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en",
+       "sw",
+       "ki",
+       "luo",
+       "kam",
+       "bxk"
+      ],
+      "screens": {
+       "mobile": 72,
+       "desktop": 4
+      },
+      "contrast": {
+       "total": 43,
+       "passing": 43,
+       "failing": 0
+      },
+      "walks": 18,
+      "walkStops": 348,
+      "dialogs": 24,
+      "screenshots": 31
+     }
+    },
+    "offline": {
+     "bytes": 719070,
+     "sha256": "31689838a2bf414defd6afd8bcd8174762e0c899f80f129c7aa8554931fdc734",
+     "cache": "mavuno-v20"
+    },
+    "audit": {
+     "screens": {
+      "mobile": 72,
+      "desktop": 4
+     },
+     "contrast": {
+      "total": 43,
+      "passing": 43,
+      "failing": 0
+     },
+     "walks": 18,
+     "walkStops": 348,
+     "dialogs": 24,
+     "screenshots": 31
+    }
+   },
+   "skipped": []
+  },
+  "so": {
+   "checks": 644,
+   "passed": 644,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 10,
+     "passed": 10
+    },
+    "focus-contrast": {
+     "checks": 12,
+     "passed": 12
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 11,
+     "passed": 11
+    },
+    "countdown-source": {
+     "checks": 54,
+     "passed": 54
+    },
+    "countdown-html": {
+     "checks": 36,
+     "passed": 36
+    },
+    "countdown-css": {
+     "checks": 9,
+     "passed": 9
+    },
+    "countdown-strings": {
+     "checks": 260,
+     "passed": 260
+    },
+    "cache-offline": {
+     "checks": 42,
+     "passed": 42
+    },
+    "docs": {
+     "checks": 39,
+     "passed": 39
+    },
+    "sandbox-maths": {
+     "checks": 19,
+     "passed": 19
+    },
+    "sandbox-storage": {
+     "checks": 22,
+     "passed": 22
+    },
+    "sandbox-save": {
+     "checks": 40,
+     "passed": 40
+    },
+    "sandbox-strings": {
+     "checks": 20,
+     "passed": 20
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-dialogs": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-countdown": {
+     "checks": 47,
+     "passed": 47
+    }
+   },
+   "info": {
+    "browser": {
+     "screensThisRun": {
+      "mobile": 12,
+      "desktop": 0
+     },
+     "screenshotsThisRun": 5,
+     "walkStopsThisRun": 59,
+     "minPairThisRun": {
+      "key": "#ffffff|#0f6b3a|L",
+      "where": [
+       "so home-empty",
+       "so home-one",
+       "so home-two"
+      ],
+      "fg": "#ffffff",
+      "bg": "#0f6b3a",
+      "ratio": 6.59,
+      "need": 3,
+      "large": true,
+      "samples": [
+       "WhatsApp"
+      ],
+      "count": 6,
+      "pass": true
+     },
+     "errorsThisRun": [],
+     "mergedSoFar": {
+      "runs": [
+       "en",
+       "sw",
+       "ki",
+       "luo",
+       "kam",
+       "bxk",
+       "so"
+      ],
+      "screens": {
+       "mobile": 84,
+       "desktop": 4
+      },
+      "contrast": {
+       "total": 43,
+       "passing": 43,
+       "failing": 0
+      },
+      "walks": 21,
+      "walkStops": 407,
+      "dialogs": 28,
+      "screenshots": 36
+     }
+    },
+    "offline": {
+     "bytes": 719070,
+     "sha256": "31689838a2bf414defd6afd8bcd8174762e0c899f80f129c7aa8554931fdc734",
+     "cache": "mavuno-v20"
+    },
+    "audit": {
+     "screens": {
+      "mobile": 84,
+      "desktop": 4
+     },
+     "contrast": {
+      "total": 43,
+      "passing": 43,
+      "failing": 0
+     },
+     "walks": 21,
+     "walkStops": 407,
+     "dialogs": 28,
+     "screenshots": 36
+    }
+   },
+   "skipped": []
+  }
+ },
+ "sections": {
+  "focus-css": {
+   "checks": 10,
+   "passed": 10
+  },
+  "focus-contrast": {
+   "checks": 12,
+   "passed": 12
+  },
+  "live-html": {
+   "checks": 8,
+   "passed": 8
+  },
+  "app-source": {
+   "checks": 11,
+   "passed": 11
+  },
+  "countdown-source": {
+   "checks": 54,
+   "passed": 54
+  },
+  "countdown-html": {
+   "checks": 36,
+   "passed": 36
+  },
+  "countdown-css": {
+   "checks": 9,
+   "passed": 9
+  },
+  "countdown-strings": {
+   "checks": 260,
+   "passed": 260
+  },
+  "cache-offline": {
+   "checks": 42,
+   "passed": 42
+  },
+  "docs": {
+   "checks": 39,
+   "passed": 39
+  },
+  "sandbox-maths": {
+   "checks": 19,
+   "passed": 19
+  },
+  "sandbox-storage": {
+   "checks": 22,
+   "passed": 22
+  },
+  "sandbox-save": {
+   "checks": 40,
+   "passed": 40
+  },
+  "sandbox-strings": {
+   "checks": 20,
+   "passed": 20
+  },
+  "browser-screens": {
+   "checks": 21,
+   "passed": 21
+  },
+  "browser-contrast": {
+   "checks": 14,
+   "passed": 14
+  },
+  "browser-keyboard": {
+   "checks": 28,
+   "passed": 28
+  },
+  "browser-dialogs": {
+   "checks": 21,
+   "passed": 21
+  },
+  "browser-a11y": {
+   "checks": 21,
+   "passed": 21
+  },
+  "browser-countdown": {
+   "checks": 329,
+   "passed": 329
+  },
+  "merged": {
+   "checks": 11,
+   "passed": 11
+  }
+ },
+ "checks": 1027,
+ "passed": 1027,
+ "failures": [],
+ "skipped": [],
+ "runs": [
+  "en",
+  "sw",
+  "ki",
+  "luo",
+  "kam",
+  "bxk",
+  "so"
+ ],
+ "info": {
+  "languages": [
+   "en",
+   "sw",
+   "ki",
+   "luo",
+   "kam",
+   "bxk",
+   "so"
+  ],
+  "mergedSoFar": {
+   "contrast": {
+    "total": 43,
+    "passing": 43,
+    "failing": 0
+   },
+   "screens": {
+    "mobile": 84,
+    "desktop": 4
+   },
+   "walks": 21,
+   "walkStops": 407,
+   "dialogs": 28,
+   "screenshots": 36
+  }
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "cases": {
+  "del": {
+   "sub": {
+    "deleteOnlyPending": {
+     "before": {
+      "queue": 1,
+      "pending": 1,
+      "prices": 1
+     },
+     "afterDelete": {
+      "queue": 1,
+      "queueStored": 1,
+      "pending": 0,
+      "prices": 0,
+      "pills": 0,
+      "hasPendingField": false,
+      "storedPending": 0
+     },
+     "afterOfflineReload": {
+      "queue": 0,
+      "pending": 0,
+      "queueStored": 0
+     },
+     "afterReconnect": {
+      "toastHidden": true,
+      "toast": "",
+      "skeleton": 0,
+      "pending": 0,
+      "queueStored": 0,
+      "expectedSynced": "Back online. Your saved items are ready."
+     },
+     "afterOnlineReload": {
+      "toastHidden": true,
+      "toast": ""
+     },
+     "logs": []
+    },
+    "deleteTwoOfThree": {
+     "before": {
+      "queue": 3,
+      "pending": 3,
+      "prices": [
+       "Eldoret",
+       "Nakuru"
+      ],
+      "posts": [
+       "Mango"
+      ]
+     },
+     "afterDelete": {
+      "queue": 3,
+      "pending": 1,
+      "prices": [
+       "Eldoret"
+      ],
+      "posts": 0,
+      "pills": 1
+     },
+     "afterReconnect": {
+      "queue": 0,
+      "pending": 0,
+      "prices": 1,
+      "posts": 0,
+      "pills": 0,
+      "toast": "Back online. Your saved items are ready."
+     },
+     "logs": []
+    },
+    "deleteThenReconnectNoReload": {
+     "afterDelete": {
+      "queue": 1,
+      "queueStored": 1,
+      "pending": 0,
+      "prices": 0,
+      "pills": 0
+     },
+     "afterReconnect": {
+      "toastHidden": false,
+      "toast": "Back online. Your saved items are ready.",
+      "syncedKey": "Back online. Your saved items are ready.",
+      "queue": 0,
+      "queueStored": 0,
+      "pending": 0
+     },
+     "logs": []
+    },
+    "deleteOneOfTwoReconnect": {
+     "afterDelete": {
+      "queue": 2,
+      "queueStored": 2,
+      "pending": 1
+     },
+     "afterReconnect": {
+      "toastHidden": false,
+      "toast": "Back online. Your saved items are ready.",
+      "syncedKey": "Back online. Your saved items are ready.",
+      "queue": 0,
+      "queueStored": 0,
+      "pending": 0,
+      "pills": 0
+     },
+     "logs": []
+    }
+   }
+  }
+ },
+ "startedAt": "2026-12-21T22:06:23.734Z",
+ "finishedAt": "2026-12-21T22:06:36.839Z"
+}

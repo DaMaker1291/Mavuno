@@ -1,0 +1,14 @@
+{
+ "base": "http://127.0.0.1:3041/",
+ "checks": 1558,
+ "passed": 1558,
+ "failures": [],
+ "counts": {
+  "ke": 76,
+  "et": 132,
+  "mw": 92,
+  "countryLangPairs": 77,
+  "cache": "mavuno-v23 11",
+  "errors": 0
+ }
+}

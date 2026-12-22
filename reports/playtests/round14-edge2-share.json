@@ -1,0 +1,72 @@
+{
+ "cases": {
+  "share": {
+   "importCheck": {
+    "imported": {
+     "tab": "surplus",
+     "posts": 2,
+     "cards": 2,
+     "sharedPill": true,
+     "pendingPills": 0,
+     "bannerHidden": false,
+     "hashCleared": true,
+     "xss": null,
+     "scriptInCard": false,
+     "details": [
+      {
+       "h3": "Mango",
+       "text": "Mango 3 crates Shared with you Still available Kawangware Posted 21 Dec 2026 0712345678 Call SMS Mark as collected Remove"
+      },
+      {
+       "h3": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz",
+       "text": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruitzzz Forty large wooden crates and ten sacks Shared with you Still available Karioba"
+      }
+     ]
+    },
+    "layout": {
+     "docScrollW": 320,
+     "vw": 320,
+     "bad": []
+    },
+    "logs": []
+   },
+   "markup": {
+    "xss": null,
+    "injected": false,
+    "priceTitle": "<img src=x onerror=\"window.__xss=1\">Farm",
+    "postTitle": "<img src=x onerror=\"window.__xss=2\">Mango",
+    "todo": 4
+   },
+   "layoutAfterMarkup": {
+    "docScrollW": 320,
+    "vw": 320,
+    "bad": []
+   },
+   "markupLogs": [],
+   "manyPosts": {
+    "info": {
+     "posts": 35,
+     "cards": 35,
+     "urlLen": 13830,
+     "err": "",
+     "listQrSvg": false,
+     "listQrWarn": true,
+     "listQrWarnText": "This list is too long for one QR code. Use the link or share the list.",
+     "postShareHidden": true,
+     "postQrSvg": false,
+     "postQrWarn": false,
+     "waHrefLen": 25408,
+     "listTextLen": 22550
+    },
+    "layout": {
+     "docScrollW": 320,
+     "vw": 320,
+     "bad": []
+    },
+    "logs": []
+   }
+  }
+ },
+ "startedAt": "2026-12-21T22:09:57.279Z",
+ "finishedAt": "2026-12-21T22:10:00.018Z"
+}

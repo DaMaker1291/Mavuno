@@ -1,0 +1,1038 @@
+{
+ "round": 17,
+ "mode": "per-language",
+ "languages": {
+  "en": {
+   "checks": 408,
+   "passed": 408,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 12,
+     "passed": 12
+    },
+    "focus-contrast": {
+     "checks": 9,
+     "passed": 9
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 26,
+     "passed": 26
+    },
+    "strings": {
+     "checks": 74,
+     "passed": 74
+    },
+    "cache-offline": {
+     "checks": 31,
+     "passed": 31
+    },
+    "docs": {
+     "checks": 34,
+     "passed": 34
+    },
+    "sandbox-maths": {
+     "checks": 12,
+     "passed": 12
+    },
+    "sandbox-queue": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-read": {
+     "checks": 9,
+     "passed": 9
+    },
+    "sandbox-dialogs": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-strings": {
+     "checks": 22,
+     "passed": 22
+    },
+    "browser-screens": {
+     "checks": 7,
+     "passed": 7
+    },
+    "browser-contrast": {
+     "checks": 98,
+     "passed": 98
+    },
+    "browser-keyboard": {
+     "checks": 13,
+     "passed": 13
+    },
+    "browser-dialogs": {
+     "checks": 9,
+     "passed": 9
+    },
+    "browser-enter-space": {
+     "checks": 12,
+     "passed": 12
+    },
+    "browser-live": {
+     "checks": 7,
+     "passed": 7
+    },
+    "browser-desktop": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-errors": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "lang": "en",
+    "screens": {
+     "mobile": 13,
+     "desktop": 6
+    },
+    "contrastPairsThisRun": 96,
+    "walksThisRun": 15,
+    "walkStopsThisRun": 439,
+    "screenshotsThisRun": 6,
+    "minPairThisRun": {
+     "key": "#ffffff|#0f6b3a|L",
+     "where": [
+      "en home",
+      "en prices",
+      "en sellStore",
+      "en easyRead"
+     ],
+     "fg": "#ffffff",
+     "bg": "#0f6b3a",
+     "ratio": 6.59,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "WhatsApp"
+     ],
+     "count": 20,
+     "pass": true
+    },
+    "mergedSoFar": {
+     "runs": [
+      "en"
+     ],
+     "contrast": {
+      "total": 96,
+      "passing": 96,
+      "failing": 0
+     },
+     "screens": {
+      "mobile": 13,
+      "desktop": 6
+     },
+     "walks": 15,
+     "walkStops": 439,
+     "screenshots": 6
+    },
+    "walksMain": 9,
+    "walksDesktop": 6,
+    "walkStopsMain": 247,
+    "walkStopsDesktop": 192
+   },
+   "skipped": []
+  },
+  "sw": {
+   "checks": 372,
+   "passed": 372,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 12,
+     "passed": 12
+    },
+    "focus-contrast": {
+     "checks": 9,
+     "passed": 9
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 26,
+     "passed": 26
+    },
+    "strings": {
+     "checks": 74,
+     "passed": 74
+    },
+    "cache-offline": {
+     "checks": 31,
+     "passed": 31
+    },
+    "docs": {
+     "checks": 34,
+     "passed": 34
+    },
+    "sandbox-maths": {
+     "checks": 12,
+     "passed": 12
+    },
+    "sandbox-queue": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-read": {
+     "checks": 9,
+     "passed": 9
+    },
+    "sandbox-dialogs": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-strings": {
+     "checks": 22,
+     "passed": 22
+    },
+    "browser-screens": {
+     "checks": 7,
+     "passed": 7
+    },
+    "browser-contrast": {
+     "checks": 84,
+     "passed": 84
+    },
+    "browser-keyboard": {
+     "checks": 13,
+     "passed": 13
+    },
+    "browser-dialogs": {
+     "checks": 9,
+     "passed": 9
+    },
+    "browser-errors": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "lang": "sw",
+    "screens": {
+     "mobile": 13,
+     "desktop": 0
+    },
+    "contrastPairsThisRun": 82,
+    "walksThisRun": 9,
+    "walkStopsThisRun": 247,
+    "screenshotsThisRun": 1,
+    "minPairThisRun": {
+     "key": "#ffffff|#0f6b3a|L",
+     "where": [
+      "sw home",
+      "sw prices",
+      "sw sellStore",
+      "sw easyRead"
+     ],
+     "fg": "#ffffff",
+     "bg": "#0f6b3a",
+     "ratio": 6.59,
+     "need": 3,
+     "large": true,
+     "samples": [
+      "WhatsApp"
+     ],
+     "count": 20,
+     "pass": true
+    },
+    "mergedSoFar": {
+     "runs": [
+      "en",
+      "sw"
+     ],
+     "contrast": {
+      "total": 96,
+      "passing": 96,
+      "failing": 0
+     },
+     "screens": {
+      "mobile": 26,
+      "desktop": 6
+     },
+     "walks": 24,
+     "walkStops": 686,
+     "screenshots": 7
+    },
+    "walksMain": 9,
+    "walksDesktop": 0,
+    "walkStopsMain": 247,
+    "walkStopsDesktop": 0
+   },
+   "skipped": []
+  },
+  "ki": {
+   "checks": 382,
+   "passed": 382,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 12,
+     "passed": 12
+    },
+    "focus-contrast": {
+     "checks": 9,
+     "passed": 9
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 26,
+     "passed": 26
+    },
+    "strings": {
+     "checks": 74,
+     "passed": 74
+    },
+    "cache-offline": {
+     "checks": 31,
+     "passed": 31
+    },
+    "docs": {
+     "checks": 34,
+     "passed": 34
+    },
+    "sandbox-maths": {
+     "checks": 12,
+     "passed": 12
+    },
+    "sandbox-queue": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-read": {
+     "checks": 9,
+     "passed": 9
+    },
+    "sandbox-dialogs": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-strings": {
+     "checks": 22,
+     "passed": 22
+    },
+    "browser-screens": {
+     "checks": 7,
+     "passed": 7
+    },
+    "browser-contrast": {
+     "checks": 89,
+     "passed": 89
+    },
+    "browser-keyboard": {
+     "checks": 13,
+     "passed": 13
+    },
+    "browser-dialogs": {
+     "checks": 14,
+     "passed": 14
+    },
+    "browser-errors": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "lang": "ki",
+    "screens": {
+     "mobile": 14,
+     "desktop": 0
+    },
+    "contrastPairsThisRun": 87,
+    "walksThisRun": 9,
+    "walkStopsThisRun": 251,
+    "screenshotsThisRun": 0,
+    "minPairThisRun": {
+     "key": "#8a5a00|#ffffff|N",
+     "where": [
+      "ki draftModal"
+     ],
+     "fg": "#8a5a00",
+     "bg": "#ffffff",
+     "ratio": 5.93,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "In English"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    "mergedSoFar": {
+     "runs": [
+      "en",
+      "sw",
+      "ki"
+     ],
+     "contrast": {
+      "total": 101,
+      "passing": 101,
+      "failing": 0
+     },
+     "screens": {
+      "mobile": 40,
+      "desktop": 6
+     },
+     "walks": 33,
+     "walkStops": 937,
+     "screenshots": 7
+    },
+    "walksMain": 9,
+    "walksDesktop": 0,
+    "walkStopsMain": 251,
+    "walkStopsDesktop": 0
+   },
+   "skipped": []
+  },
+  "luo": {
+   "checks": 382,
+   "passed": 382,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 12,
+     "passed": 12
+    },
+    "focus-contrast": {
+     "checks": 9,
+     "passed": 9
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 26,
+     "passed": 26
+    },
+    "strings": {
+     "checks": 74,
+     "passed": 74
+    },
+    "cache-offline": {
+     "checks": 31,
+     "passed": 31
+    },
+    "docs": {
+     "checks": 34,
+     "passed": 34
+    },
+    "sandbox-maths": {
+     "checks": 12,
+     "passed": 12
+    },
+    "sandbox-queue": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-read": {
+     "checks": 9,
+     "passed": 9
+    },
+    "sandbox-dialogs": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-strings": {
+     "checks": 22,
+     "passed": 22
+    },
+    "browser-screens": {
+     "checks": 7,
+     "passed": 7
+    },
+    "browser-contrast": {
+     "checks": 89,
+     "passed": 89
+    },
+    "browser-keyboard": {
+     "checks": 13,
+     "passed": 13
+    },
+    "browser-dialogs": {
+     "checks": 14,
+     "passed": 14
+    },
+    "browser-errors": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "lang": "luo",
+    "screens": {
+     "mobile": 14,
+     "desktop": 0
+    },
+    "contrastPairsThisRun": 87,
+    "walksThisRun": 9,
+    "walkStopsThisRun": 251,
+    "screenshotsThisRun": 0,
+    "minPairThisRun": {
+     "key": "#8a5a00|#ffffff|N",
+     "where": [
+      "luo draftModal"
+     ],
+     "fg": "#8a5a00",
+     "bg": "#ffffff",
+     "ratio": 5.93,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "In English"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    "mergedSoFar": {
+     "runs": [
+      "en",
+      "sw",
+      "ki",
+      "luo"
+     ],
+     "contrast": {
+      "total": 101,
+      "passing": 101,
+      "failing": 0
+     },
+     "screens": {
+      "mobile": 54,
+      "desktop": 6
+     },
+     "walks": 42,
+     "walkStops": 1188,
+     "screenshots": 7
+    },
+    "walksMain": 9,
+    "walksDesktop": 0,
+    "walkStopsMain": 251,
+    "walkStopsDesktop": 0
+   },
+   "skipped": []
+  },
+  "kam": {
+   "checks": 382,
+   "passed": 382,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 12,
+     "passed": 12
+    },
+    "focus-contrast": {
+     "checks": 9,
+     "passed": 9
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 26,
+     "passed": 26
+    },
+    "strings": {
+     "checks": 74,
+     "passed": 74
+    },
+    "cache-offline": {
+     "checks": 31,
+     "passed": 31
+    },
+    "docs": {
+     "checks": 34,
+     "passed": 34
+    },
+    "sandbox-maths": {
+     "checks": 12,
+     "passed": 12
+    },
+    "sandbox-queue": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-read": {
+     "checks": 9,
+     "passed": 9
+    },
+    "sandbox-dialogs": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-strings": {
+     "checks": 22,
+     "passed": 22
+    },
+    "browser-screens": {
+     "checks": 7,
+     "passed": 7
+    },
+    "browser-contrast": {
+     "checks": 89,
+     "passed": 89
+    },
+    "browser-keyboard": {
+     "checks": 13,
+     "passed": 13
+    },
+    "browser-dialogs": {
+     "checks": 14,
+     "passed": 14
+    },
+    "browser-errors": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "lang": "kam",
+    "screens": {
+     "mobile": 14,
+     "desktop": 0
+    },
+    "contrastPairsThisRun": 87,
+    "walksThisRun": 9,
+    "walkStopsThisRun": 251,
+    "screenshotsThisRun": 0,
+    "minPairThisRun": {
+     "key": "#8a5a00|#ffffff|N",
+     "where": [
+      "kam draftModal"
+     ],
+     "fg": "#8a5a00",
+     "bg": "#ffffff",
+     "ratio": 5.93,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "In English"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    "mergedSoFar": {
+     "runs": [
+      "en",
+      "sw",
+      "ki",
+      "luo",
+      "kam"
+     ],
+     "contrast": {
+      "total": 101,
+      "passing": 101,
+      "failing": 0
+     },
+     "screens": {
+      "mobile": 68,
+      "desktop": 6
+     },
+     "walks": 51,
+     "walkStops": 1439,
+     "screenshots": 7
+    },
+    "walksMain": 9,
+    "walksDesktop": 0,
+    "walkStopsMain": 251,
+    "walkStopsDesktop": 0
+   },
+   "skipped": []
+  },
+  "bxk": {
+   "checks": 382,
+   "passed": 382,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 12,
+     "passed": 12
+    },
+    "focus-contrast": {
+     "checks": 9,
+     "passed": 9
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 26,
+     "passed": 26
+    },
+    "strings": {
+     "checks": 74,
+     "passed": 74
+    },
+    "cache-offline": {
+     "checks": 31,
+     "passed": 31
+    },
+    "docs": {
+     "checks": 34,
+     "passed": 34
+    },
+    "sandbox-maths": {
+     "checks": 12,
+     "passed": 12
+    },
+    "sandbox-queue": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-read": {
+     "checks": 9,
+     "passed": 9
+    },
+    "sandbox-dialogs": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-strings": {
+     "checks": 22,
+     "passed": 22
+    },
+    "browser-screens": {
+     "checks": 7,
+     "passed": 7
+    },
+    "browser-contrast": {
+     "checks": 89,
+     "passed": 89
+    },
+    "browser-keyboard": {
+     "checks": 13,
+     "passed": 13
+    },
+    "browser-dialogs": {
+     "checks": 14,
+     "passed": 14
+    },
+    "browser-errors": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "lang": "bxk",
+    "screens": {
+     "mobile": 14,
+     "desktop": 0
+    },
+    "contrastPairsThisRun": 87,
+    "walksThisRun": 9,
+    "walkStopsThisRun": 251,
+    "screenshotsThisRun": 0,
+    "minPairThisRun": {
+     "key": "#8a5a00|#ffffff|N",
+     "where": [
+      "bxk draftModal"
+     ],
+     "fg": "#8a5a00",
+     "bg": "#ffffff",
+     "ratio": 5.93,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "In English"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    "mergedSoFar": {
+     "runs": [
+      "en",
+      "sw",
+      "ki",
+      "luo",
+      "kam",
+      "bxk"
+     ],
+     "contrast": {
+      "total": 101,
+      "passing": 101,
+      "failing": 0
+     },
+     "screens": {
+      "mobile": 82,
+      "desktop": 6
+     },
+     "walks": 60,
+     "walkStops": 1690,
+     "screenshots": 7
+    },
+    "walksMain": 9,
+    "walksDesktop": 0,
+    "walkStopsMain": 251,
+    "walkStopsDesktop": 0
+   },
+   "skipped": []
+  },
+  "so": {
+   "checks": 382,
+   "passed": 382,
+   "failures": [],
+   "sections": {
+    "focus-css": {
+     "checks": 12,
+     "passed": 12
+    },
+    "focus-contrast": {
+     "checks": 9,
+     "passed": 9
+    },
+    "live-html": {
+     "checks": 8,
+     "passed": 8
+    },
+    "app-source": {
+     "checks": 26,
+     "passed": 26
+    },
+    "strings": {
+     "checks": 74,
+     "passed": 74
+    },
+    "cache-offline": {
+     "checks": 31,
+     "passed": 31
+    },
+    "docs": {
+     "checks": 34,
+     "passed": 34
+    },
+    "sandbox-maths": {
+     "checks": 12,
+     "passed": 12
+    },
+    "sandbox-queue": {
+     "checks": 10,
+     "passed": 10
+    },
+    "sandbox-read": {
+     "checks": 9,
+     "passed": 9
+    },
+    "sandbox-dialogs": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-strings": {
+     "checks": 22,
+     "passed": 22
+    },
+    "browser-screens": {
+     "checks": 7,
+     "passed": 7
+    },
+    "browser-contrast": {
+     "checks": 89,
+     "passed": 89
+    },
+    "browser-keyboard": {
+     "checks": 13,
+     "passed": 13
+    },
+    "browser-dialogs": {
+     "checks": 14,
+     "passed": 14
+    },
+    "browser-errors": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {
+    "lang": "so",
+    "screens": {
+     "mobile": 14,
+     "desktop": 0
+    },
+    "contrastPairsThisRun": 87,
+    "walksThisRun": 9,
+    "walkStopsThisRun": 251,
+    "screenshotsThisRun": 1,
+    "minPairThisRun": {
+     "key": "#8a5a00|#ffffff|N",
+     "where": [
+      "so draftModal"
+     ],
+     "fg": "#8a5a00",
+     "bg": "#ffffff",
+     "ratio": 5.93,
+     "need": 4.5,
+     "large": false,
+     "samples": [
+      "In English"
+     ],
+     "count": 1,
+     "pass": true
+    },
+    "mergedSoFar": {
+     "runs": [
+      "en",
+      "sw",
+      "ki",
+      "luo",
+      "kam",
+      "bxk",
+      "so"
+     ],
+     "contrast": {
+      "total": 101,
+      "passing": 101,
+      "failing": 0
+     },
+     "screens": {
+      "mobile": 96,
+      "desktop": 6
+     },
+     "walks": 69,
+     "walkStops": 1941,
+     "screenshots": 8
+    },
+    "walksMain": 9,
+    "walksDesktop": 0,
+    "walkStopsMain": 251,
+    "walkStopsDesktop": 0
+   },
+   "skipped": []
+  }
+ },
+ "sections": {
+  "focus-css": {
+   "checks": 12,
+   "passed": 12
+  },
+  "focus-contrast": {
+   "checks": 9,
+   "passed": 9
+  },
+  "live-html": {
+   "checks": 8,
+   "passed": 8
+  },
+  "app-source": {
+   "checks": 26,
+   "passed": 26
+  },
+  "strings": {
+   "checks": 74,
+   "passed": 74
+  },
+  "cache-offline": {
+   "checks": 31,
+   "passed": 31
+  },
+  "docs": {
+   "checks": 34,
+   "passed": 34
+  },
+  "sandbox-maths": {
+   "checks": 12,
+   "passed": 12
+  },
+  "sandbox-queue": {
+   "checks": 10,
+   "passed": 10
+  },
+  "sandbox-read": {
+   "checks": 9,
+   "passed": 9
+  },
+  "sandbox-dialogs": {
+   "checks": 11,
+   "passed": 11
+  },
+  "sandbox-strings": {
+   "checks": 22,
+   "passed": 22
+  },
+  "browser-screens": {
+   "checks": 49,
+   "passed": 49
+  },
+  "browser-contrast": {
+   "checks": 627,
+   "passed": 627
+  },
+  "browser-keyboard": {
+   "checks": 91,
+   "passed": 91
+  },
+  "browser-dialogs": {
+   "checks": 88,
+   "passed": 88
+  },
+  "browser-enter-space": {
+   "checks": 12,
+   "passed": 12
+  },
+  "browser-live": {
+   "checks": 7,
+   "passed": 7
+  },
+  "browser-desktop": {
+   "checks": 3,
+   "passed": 3
+  },
+  "browser-errors": {
+   "checks": 7,
+   "passed": 7
+  },
+  "merged": {
+   "checks": 12,
+   "passed": 12
+  }
+ },
+ "checks": 1154,
+ "passed": 1154,
+ "failures": [],
+ "skipped": [],
+ "runs": [
+  "en",
+  "sw",
+  "ki",
+  "luo",
+  "kam",
+  "bxk",
+  "so"
+ ],
+ "info": {
+  "languages": [
+   "en",
+   "sw",
+   "ki",
+   "luo",
+   "kam",
+   "bxk",
+   "so"
+  ],
+  "mergedSoFar": {
+   "contrast": {
+    "total": 101,
+    "passing": 101,
+    "failing": 0
+   },
+   "screens": {
+    "mobile": 96,
+    "desktop": 6
+   },
+   "walks": 69,
+   "walkStops": 1941,
+   "screenshots": 8,
+   "pairs": 101
+  }
+ }
+}

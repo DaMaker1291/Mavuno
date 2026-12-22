@@ -1,0 +1,2250 @@
+{
+ "generatedAt": "2026-12-22T04:15:59.391Z",
+ "viewport": 320,
+ "textSize": "xlarge",
+ "note": "Speech is a mock engine injected before app load; no audio is played.",
+ "languages": {
+  "en": {
+   "words": {
+    "btn": "Hear this page",
+    "stop": "Stop reading",
+    "aria": "Hear this page aloud",
+    "text": "Text",
+    "close": "Close",
+    "readClose": "Close",
+    "sizeAria": "Text size: Largest. Tap to change"
+   },
+   "topbar": {
+    "vw": 320,
+    "docW": 320,
+    "innerW": 304,
+    "brand": {
+     "l": 8,
+     "r": 78,
+     "w": 70,
+     "h": 21
+    },
+    "actions": {
+     "l": 86,
+     "r": 312,
+     "w": 226,
+     "h": 48
+    },
+    "lang": {
+     "l": 159,
+     "r": 238,
+     "w": 79,
+     "h": 48
+    },
+    "size": {
+     "l": 243,
+     "r": 312,
+     "w": 69,
+     "h": 48
+    },
+    "cur": {
+     "l": 169,
+     "r": 228,
+     "w": 59,
+     "h": 14
+    },
+    "curClipped": false,
+    "curText": "English",
+    "langText": "English",
+    "brandText": "Mavuno"
+   },
+   "views": {
+    "home": {
+     "button": {
+      "count": 1,
+      "dataView": "home",
+      "text": "Hear this page",
+      "aria": "Hear this page aloud",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Hear this page",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Today: check your price, harvest and spare food.",
+      "voice": "en-KE",
+      "rate": 0.9,
+      "stopWord": "Stop reading",
+      "stoppedOnSecondTap": true,
+      "restored": "Hear this page",
+      "stoppedOnLeave": true
+     }
+    },
+    "guide": {
+     "button": {
+      "count": 1,
+      "dataView": "guide",
+      "text": "Hear this page",
+      "aria": "Hear this page aloud",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Hear this page",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Here you learn to dry and store maize and tomatoes.",
+      "voice": "en-KE",
+      "rate": 0.9,
+      "stopWord": "Stop reading",
+      "stoppedOnSecondTap": true,
+      "restored": "Hear this page",
+      "stoppedOnLeave": true
+     }
+    },
+    "prices": {
+     "button": {
+      "count": 1,
+      "dataView": "prices",
+      "text": "Hear this page",
+      "aria": "Hear this page aloud",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Hear this page",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Here you save the price you were offered and see WFP market prices.",
+      "voice": "en-KE",
+      "rate": 0.9,
+      "stopWord": "Stop reading",
+      "stoppedOnSecondTap": true,
+      "restored": "Hear this page",
+      "stoppedOnLeave": true
+     }
+    },
+    "surplus": {
+     "button": {
+      "count": 1,
+      "dataView": "surplus",
+      "text": "Hear this page",
+      "aria": "Hear this page aloud",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Hear this page",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Here you post spare food so a school, charity or neighbour can call you.",
+      "voice": "en-KE",
+      "rate": 0.9,
+      "stopWord": "Stop reading",
+      "stoppedOnSecondTap": true,
+      "restored": "Hear this page",
+      "stoppedOnLeave": true
+     }
+    },
+    "harvest": {
+     "button": {
+      "count": 1,
+      "dataView": "harvest",
+      "text": "Hear this page",
+      "aria": "Hear this page aloud",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Hear this page",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Here you record what you harvested and how you stored it.",
+      "voice": "en-KE",
+      "rate": 0.9,
+      "stopWord": "Stop reading",
+      "stoppedOnSecondTap": true,
+      "restored": "Hear this page",
+      "stoppedOnLeave": true
+     }
+    },
+    "save": {
+     "button": {
+      "count": 1,
+      "dataView": "save",
+      "text": "Hear this page",
+      "aria": "Hear this page aloud",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Hear this page",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Here are two ways to keep Mavuno on your phone.",
+      "voice": "en-KE",
+      "rate": 0.9,
+      "stopWord": "Stop reading",
+      "stoppedOnSecondTap": true,
+      "restored": "Hear this page",
+      "stoppedOnLeave": true
+     }
+    },
+    "about": {
+     "button": {
+      "count": 1,
+      "dataView": "about",
+      "text": "Hear this page",
+      "aria": "Hear this page aloud",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Hear this page",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Here you choose your country and market, and see where the advice comes from.",
+      "voice": "en-KE",
+      "rate": 0.9,
+      "stopWord": "Stop reading",
+      "stoppedOnSecondTap": true,
+      "restored": "Hear this page",
+      "stoppedOnLeave": true
+     }
+    }
+   },
+   "draftModal": null,
+   "langPicker": {
+    "text": "Close",
+    "labelText": "Close",
+    "aria": "Close",
+    "svg": true,
+    "h": 48,
+    "w": 118,
+    "right": 306,
+    "left": 188,
+    "vw": 320,
+    "clipped": false
+   },
+   "fallback": {
+    "open": true,
+    "note": "No English voice was found on this phone. Read the easy text below.",
+    "items": [
+     "Today: check your price, harvest and spare food.",
+     "Tap Record today's price after you ask two traders.",
+     "Tap My harvest record to see drying and storage steps."
+    ],
+    "closeText": "Close",
+    "closeLabel": "Close",
+    "closeAria": "Close",
+    "closeH": 48,
+    "closeRight": 304,
+    "vw": 320,
+    "closeClipped": false,
+    "spoken": 0,
+    "speaking": false,
+    "btnText": "Hear this page"
+   },
+   "textSize": {
+    "size": "xlarge",
+    "font": 19,
+    "ts": 1.3,
+    "stateSize": "xlarge",
+    "leadFont": 24.7,
+    "text": "Text",
+    "glyph": "Aa",
+    "aria": "Text size: Largest. Tap to change",
+    "w": 69,
+    "h": 48,
+    "right": 312,
+    "left": 243,
+    "clipped": false,
+    "labelVisible": true,
+    "glyphVisible": true
+   },
+   "idle": {
+    "spoken": 0,
+    "cancelled": 7
+   },
+   "fullPlayback": {
+    "lines": 3,
+    "ok": true
+   }
+  },
+  "sw": {
+   "words": {
+    "btn": "Sikiliza ukurasa huu",
+    "stop": "Simamisha kusoma",
+    "aria": "Sikiliza ukurasa huu kwa sauti",
+    "text": "Maandishi",
+    "close": "Funga",
+    "readClose": "Funga",
+    "sizeAria": "Ukubwa wa maandishi: Kubwa zaidi. Gusa kubadilisha"
+   },
+   "topbar": {
+    "vw": 320,
+    "docW": 320,
+    "innerW": 304,
+    "brand": {
+     "l": 8,
+     "r": 78,
+     "w": 70,
+     "h": 21
+    },
+    "actions": {
+     "l": 86,
+     "r": 312,
+     "w": 226,
+     "h": 48
+    },
+    "lang": {
+     "l": 103,
+     "r": 199,
+     "w": 96,
+     "h": 48
+    },
+    "size": {
+     "l": 204,
+     "r": 312,
+     "w": 108,
+     "h": 48
+    },
+    "cur": {
+     "l": 113,
+     "r": 189,
+     "w": 76,
+     "h": 14
+    },
+    "curClipped": false,
+    "curText": "Kiswahili",
+    "langText": "Kiswahili",
+    "brandText": "Mavuno"
+   },
+   "views": {
+    "home": {
+     "button": {
+      "count": 1,
+      "dataView": "home",
+      "text": "Sikiliza ukurasa huu",
+      "aria": "Sikiliza ukurasa huu kwa sauti",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Sikiliza ukurasa huu",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Leo: angalia bei yako, mavuno na chakula cha ziada.",
+      "voice": "sw-KE",
+      "rate": 0.9,
+      "stopWord": "Simamisha kusoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Sikiliza ukurasa huu",
+      "stoppedOnLeave": true
+     }
+    },
+    "guide": {
+     "button": {
+      "count": 1,
+      "dataView": "guide",
+      "text": "Sikiliza ukurasa huu",
+      "aria": "Sikiliza ukurasa huu kwa sauti",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Sikiliza ukurasa huu",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Hapa unajifunza kukausha na kuhifadhi mahindi na nyanya.",
+      "voice": "sw-KE",
+      "rate": 0.9,
+      "stopWord": "Simamisha kusoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Sikiliza ukurasa huu",
+      "stoppedOnLeave": true
+     }
+    },
+    "prices": {
+     "button": {
+      "count": 1,
+      "dataView": "prices",
+      "text": "Sikiliza ukurasa huu",
+      "aria": "Sikiliza ukurasa huu kwa sauti",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Sikiliza ukurasa huu",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Hapa unahifadhi bei uliyopewa na kuona bei za soko za WFP.",
+      "voice": "sw-KE",
+      "rate": 0.9,
+      "stopWord": "Simamisha kusoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Sikiliza ukurasa huu",
+      "stoppedOnLeave": true
+     }
+    },
+    "surplus": {
+     "button": {
+      "count": 1,
+      "dataView": "surplus",
+      "text": "Sikiliza ukurasa huu",
+      "aria": "Sikiliza ukurasa huu kwa sauti",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Sikiliza ukurasa huu",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Hapa unatangaza chakula cha ziada ili shule, shirika au jirani akuite.",
+      "voice": "sw-KE",
+      "rate": 0.9,
+      "stopWord": "Simamisha kusoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Sikiliza ukurasa huu",
+      "stoppedOnLeave": true
+     }
+    },
+    "harvest": {
+     "button": {
+      "count": 1,
+      "dataView": "harvest",
+      "text": "Sikiliza ukurasa huu",
+      "aria": "Sikiliza ukurasa huu kwa sauti",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Sikiliza ukurasa huu",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Hapa unaandika ulichovuna na jinsi ulivyohifadhi.",
+      "voice": "sw-KE",
+      "rate": 0.9,
+      "stopWord": "Simamisha kusoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Sikiliza ukurasa huu",
+      "stoppedOnLeave": true
+     }
+    },
+    "save": {
+     "button": {
+      "count": 1,
+      "dataView": "save",
+      "text": "Sikiliza ukurasa huu",
+      "aria": "Sikiliza ukurasa huu kwa sauti",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Sikiliza ukurasa huu",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Hapa kuna njia mbili za kuweka Mavuno kwenye simu yako.",
+      "voice": "sw-KE",
+      "rate": 0.9,
+      "stopWord": "Simamisha kusoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Sikiliza ukurasa huu",
+      "stoppedOnLeave": true
+     }
+    },
+    "about": {
+     "button": {
+      "count": 1,
+      "dataView": "about",
+      "text": "Sikiliza ukurasa huu",
+      "aria": "Sikiliza ukurasa huu kwa sauti",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Sikiliza ukurasa huu",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Hapa unachagua nchi yako na soko, na kuona ushauri unatoka wapi.",
+      "voice": "sw-KE",
+      "rate": 0.9,
+      "stopWord": "Simamisha kusoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Sikiliza ukurasa huu",
+      "stoppedOnLeave": true
+     }
+    }
+   },
+   "draftModal": null,
+   "langPicker": {
+    "text": "Funga",
+    "labelText": "Funga",
+    "aria": "Funga",
+    "svg": true,
+    "h": 48,
+    "w": 118,
+    "right": 306,
+    "left": 188,
+    "vw": 320,
+    "clipped": false
+   },
+   "fallback": {
+    "open": true,
+    "note": "Sauti ya Kiswahili haipatikani kwenye simu hii. Soma maandishi rahisi hapa chini.",
+    "items": [
+     "Leo: angalia bei yako, mavuno na chakula cha ziada.",
+     "Baada ya kuuliza wafanyabiashara wawili, gusa Andika bei ya leo.",
+     "Gusa Rekodi ya mavuno yangu kuona hatua za kukausha na kuhifadhi."
+    ],
+    "closeText": "Funga",
+    "closeLabel": "Funga",
+    "closeAria": "Funga",
+    "closeH": 48,
+    "closeRight": 304,
+    "vw": 320,
+    "closeClipped": false,
+    "spoken": 0,
+    "speaking": false,
+    "btnText": "Sikiliza ukurasa huu"
+   },
+   "textSize": {
+    "size": "xlarge",
+    "font": 19,
+    "ts": 1.3,
+    "stateSize": "xlarge",
+    "leadFont": 24.7,
+    "text": "Maandishi",
+    "glyph": "Aa",
+    "aria": "Ukubwa wa maandishi: Kubwa zaidi. Gusa kubadilisha",
+    "w": 108,
+    "h": 48,
+    "right": 312,
+    "left": 204,
+    "clipped": false,
+    "labelVisible": true,
+    "glyphVisible": true
+   },
+   "idle": {
+    "spoken": 0,
+    "cancelled": 7
+   },
+   "fullPlayback": {
+    "lines": 3,
+    "ok": true
+   }
+  },
+  "ki": {
+   "words": {
+    "btn": "Thikĩrĩria ukurasa ũyũ",
+    "stop": "Tiga gũthoma",
+    "aria": "Thikĩrĩria ukurasa ũyũ na mũgambo",
+    "text": "Maandĩko",
+    "close": "Funga",
+    "readClose": "Close",
+    "sizeAria": "Ũnene wa maandĩko: Mũnene mũno. Gusa kũhĩndũra"
+   },
+   "topbar": {
+    "vw": 320,
+    "docW": 320,
+    "innerW": 304,
+    "brand": {
+     "l": 8,
+     "r": 78,
+     "w": 70,
+     "h": 21
+    },
+    "actions": {
+     "l": 86,
+     "r": 312,
+     "w": 226,
+     "h": 48
+    },
+    "lang": {
+     "l": 136,
+     "r": 206,
+     "w": 70,
+     "h": 48
+    },
+    "size": {
+     "l": 211,
+     "r": 312,
+     "w": 101,
+     "h": 48
+    },
+    "cur": {
+     "l": 146,
+     "r": 196,
+     "w": 50,
+     "h": 14
+    },
+    "curClipped": false,
+    "curText": "Gĩkũyũ",
+    "langText": "Gĩkũyũ",
+    "brandText": "Mavuno"
+   },
+   "views": {
+    "home": {
+     "button": {
+      "count": 1,
+      "dataView": "home",
+      "text": "Thikĩrĩria ukurasa ũyũ",
+      "aria": "Thikĩrĩria ukurasa ũyũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩrĩria ukurasa ũyũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Ũmũthĩ: rora thogora waku, mavuno na irio ciigĩrĩire.",
+      "voice": "ki-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga gũthoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩrĩria ukurasa ũyũ",
+      "stoppedOnLeave": true
+     }
+    },
+    "guide": {
+     "button": {
+      "count": 1,
+      "dataView": "guide",
+      "text": "Thikĩrĩria ukurasa ũyũ",
+      "aria": "Thikĩrĩria ukurasa ũyũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩrĩria ukurasa ũyũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Hapa ũrĩkũrathĩma kũuma na kũiga mbembe na nyanya.",
+      "voice": "ki-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga gũthoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩrĩria ukurasa ũyũ",
+      "stoppedOnLeave": true
+     }
+    },
+    "prices": {
+     "button": {
+      "count": 1,
+      "dataView": "prices",
+      "text": "Thikĩrĩria ukurasa ũyũ",
+      "aria": "Thikĩrĩria ukurasa ũyũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩrĩria ukurasa ũyũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Hapa ũrĩkũiga thogora ũrĩa wakũheire na kuona thogora cia soko cia WFP.",
+      "voice": "ki-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga gũthoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩrĩria ukurasa ũyũ",
+      "stoppedOnLeave": true
+     }
+    },
+    "surplus": {
+     "button": {
+      "count": 1,
+      "dataView": "surplus",
+      "text": "Thikĩrĩria ukurasa ũyũ",
+      "aria": "Thikĩrĩria ukurasa ũyũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩrĩria ukurasa ũyũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Hapa ũrĩkũandĩka irio ciigĩrĩire nĩguo shule, kĩũngũ kana jirani akũhũrĩre.",
+      "voice": "ki-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga gũthoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩrĩria ukurasa ũyũ",
+      "stoppedOnLeave": true
+     }
+    },
+    "harvest": {
+     "button": {
+      "count": 1,
+      "dataView": "harvest",
+      "text": "Thikĩrĩria ukurasa ũyũ",
+      "aria": "Thikĩrĩria ukurasa ũyũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩrĩria ukurasa ũyũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Hapa ũrĩkũandĩka ũrĩa wavunire na ũrĩa ũigire.",
+      "voice": "ki-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga gũthoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩrĩria ukurasa ũyũ",
+      "stoppedOnLeave": true
+     }
+    },
+    "save": {
+     "button": {
+      "count": 1,
+      "dataView": "save",
+      "text": "Thikĩrĩria ukurasa ũyũ",
+      "aria": "Thikĩrĩria ukurasa ũyũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩrĩria ukurasa ũyũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Hapa nĩ njĩra igĩrĩ cia kũiga Mavuno thimũ-inĩ yaku.",
+      "voice": "ki-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga gũthoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩrĩria ukurasa ũyũ",
+      "stoppedOnLeave": true
+     }
+    },
+    "about": {
+     "button": {
+      "count": 1,
+      "dataView": "about",
+      "text": "Thikĩrĩria ukurasa ũyũ",
+      "aria": "Thikĩrĩria ukurasa ũyũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩrĩria ukurasa ũyũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Hapa ũrĩkũchagua bũrũri waku na soko, na kuona kũrĩa ũtaaro watoka.",
+      "voice": "ki-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga gũthoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩrĩria ukurasa ũyũ",
+      "stoppedOnLeave": true
+     }
+    }
+   },
+   "draftModal": {
+    "text": "Funga",
+    "aria": "Funga",
+    "labelText": "Funga",
+    "h": 48,
+    "w": 104,
+    "right": 306,
+    "vw": 320,
+    "clipped": false,
+    "svg": true
+   },
+   "langPicker": {
+    "text": "Funga",
+    "labelText": "Funga",
+    "aria": "Funga",
+    "svg": true,
+    "h": 48,
+    "w": 118,
+    "right": 306,
+    "left": 188,
+    "vw": 320,
+    "clipped": false
+   },
+   "fallback": {
+    "open": true,
+    "note": "No Gĩkũyũ voice was found on this phone. Read the easy text below.",
+    "items": [
+     "Ũmũthĩ: rora thogora waku, mavuno na irio ciigĩrĩire.",
+     "Thutha wa kũũria andũ a mbiĩ ithĩrĩ, gusa Andĩka thogora wa ũmũthĩ.",
+     "Gusa Mũtaratara wa mavuno makwa kuona hatua cia kũuma na kũiga."
+    ],
+    "closeText": "Close",
+    "closeLabel": "Close",
+    "closeAria": "Close",
+    "closeH": 48,
+    "closeRight": 304,
+    "vw": 320,
+    "closeClipped": false,
+    "spoken": 0,
+    "speaking": false,
+    "btnText": "Thikĩrĩria ukurasa ũyũ"
+   },
+   "textSize": {
+    "size": "xlarge",
+    "font": 19,
+    "ts": 1.3,
+    "stateSize": "xlarge",
+    "leadFont": 24.7,
+    "text": "Maandĩko",
+    "glyph": "Aa",
+    "aria": "Ũnene wa maandĩko: Mũnene mũno. Gusa kũhĩndũra",
+    "w": 101,
+    "h": 48,
+    "right": 312,
+    "left": 211,
+    "clipped": false,
+    "labelVisible": true,
+    "glyphVisible": true
+   },
+   "idle": {
+    "spoken": 0,
+    "cancelled": 7
+   },
+   "fullPlayback": {
+    "lines": 3,
+    "ok": true
+   }
+  },
+  "luo": {
+   "words": {
+    "btn": "Winj ukurasa ma",
+    "stop": "Twe kwano",
+    "aria": "Winj ukurasa ma gi dwol",
+    "text": "Ndiko",
+    "close": "Lor",
+    "readClose": "Close",
+    "sizeAria": "Kido mar ndiko: Duong’ moloyo. Molo mondo ilok"
+   },
+   "topbar": {
+    "vw": 320,
+    "docW": 320,
+    "innerW": 304,
+    "brand": {
+     "l": 8,
+     "r": 78,
+     "w": 70,
+     "h": 21
+    },
+    "actions": {
+     "l": 86,
+     "r": 312,
+     "w": 226,
+     "h": 48
+    },
+    "lang": {
+     "l": 159,
+     "r": 230,
+     "w": 70,
+     "h": 48
+    },
+    "size": {
+     "l": 235,
+     "r": 312,
+     "w": 77,
+     "h": 48
+    },
+    "cur": {
+     "l": 169,
+     "r": 220,
+     "w": 50,
+     "h": 14
+    },
+    "curClipped": false,
+    "curText": "Dholuo",
+    "langText": "Dholuo",
+    "brandText": "Mavuno"
+   },
+   "views": {
+    "home": {
+     "button": {
+      "count": 1,
+      "dataView": "home",
+      "text": "Winj ukurasa ma",
+      "aria": "Winj ukurasa ma gi dwol",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Winj ukurasa ma",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Kawuono: ne nengo mari, ikayo mari kod chiemo mokalo.",
+      "voice": "luo-KE",
+      "rate": 0.9,
+      "stopWord": "Twe kwano",
+      "stoppedOnSecondTap": true,
+      "restored": "Winj ukurasa ma",
+      "stoppedOnLeave": true
+     }
+    },
+    "guide": {
+     "button": {
+      "count": 1,
+      "dataView": "guide",
+      "text": "Winj ukurasa ma",
+      "aria": "Winj ukurasa ma gi dwol",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Winj ukurasa ma",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Kae inyalo puonjore chodo kod kano oduma gi nyanya.",
+      "voice": "luo-KE",
+      "rate": 0.9,
+      "stopWord": "Twe kwano",
+      "stoppedOnSecondTap": true,
+      "restored": "Winj ukurasa ma",
+      "stoppedOnLeave": true
+     }
+    },
+    "prices": {
+     "button": {
+      "count": 1,
+      "dataView": "prices",
+      "text": "Winj ukurasa ma",
+      "aria": "Winj ukurasa ma gi dwol",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Winj ukurasa ma",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Kae in ika nengo misek kendo ine nengo mag soko mag WFP.",
+      "voice": "luo-KE",
+      "rate": 0.9,
+      "stopWord": "Twe kwano",
+      "stoppedOnSecondTap": true,
+      "restored": "Winj ukurasa ma",
+      "stoppedOnLeave": true
+     }
+    },
+    "surplus": {
+     "button": {
+      "count": 1,
+      "dataView": "surplus",
+      "text": "Winj ukurasa ma",
+      "aria": "Winj ukurasa ma gi dwol",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Winj ukurasa ma",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Kae indiko chiemo mokalo mondo skul, charity kata jirani oluong.",
+      "voice": "luo-KE",
+      "rate": 0.9,
+      "stopWord": "Twe kwano",
+      "stoppedOnSecondTap": true,
+      "restored": "Winj ukurasa ma",
+      "stoppedOnLeave": true
+     }
+    },
+    "harvest": {
+     "button": {
+      "count": 1,
+      "dataView": "harvest",
+      "text": "Winj ukurasa ma",
+      "aria": "Winj ukurasa ma gi dwol",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Winj ukurasa ma",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Kae indiko gima ikayo kod kaka ikan.",
+      "voice": "luo-KE",
+      "rate": 0.9,
+      "stopWord": "Twe kwano",
+      "stoppedOnSecondTap": true,
+      "restored": "Winj ukurasa ma",
+      "stoppedOnLeave": true
+     }
+    },
+    "save": {
+     "button": {
+      "count": 1,
+      "dataView": "save",
+      "text": "Winj ukurasa ma",
+      "aria": "Winj ukurasa ma gi dwol",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Winj ukurasa ma",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Kae nitie yore ariyo mar kano Mavuno e simu mari.",
+      "voice": "luo-KE",
+      "rate": 0.9,
+      "stopWord": "Twe kwano",
+      "stoppedOnSecondTap": true,
+      "restored": "Winj ukurasa ma",
+      "stoppedOnLeave": true
+     }
+    },
+    "about": {
+     "button": {
+      "count": 1,
+      "dataView": "about",
+      "text": "Winj ukurasa ma",
+      "aria": "Winj ukurasa ma gi dwol",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Winj ukurasa ma",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Kae iyiero piny mari gi soko, kendo ine kuma pwonjo oa.",
+      "voice": "luo-KE",
+      "rate": 0.9,
+      "stopWord": "Twe kwano",
+      "stoppedOnSecondTap": true,
+      "restored": "Winj ukurasa ma",
+      "stoppedOnLeave": true
+     }
+    }
+   },
+   "draftModal": {
+    "text": "Lor",
+    "aria": "Lor",
+    "labelText": "Lor",
+    "h": 48,
+    "w": 85,
+    "right": 306,
+    "vw": 320,
+    "clipped": false,
+    "svg": true
+   },
+   "langPicker": {
+    "text": "Lor",
+    "labelText": "Lor",
+    "aria": "Lor",
+    "svg": true,
+    "h": 48,
+    "w": 93,
+    "right": 306,
+    "left": 213,
+    "vw": 320,
+    "clipped": false
+   },
+   "fallback": {
+    "open": true,
+    "note": "No Dholuo voice was found on this phone. Read the easy text below.",
+    "items": [
+     "Kawuono: ne nengo mari, ikayo mari kod chiemo mokalo.",
+     "Bang' penjo jo-ohala ariyo, diy Ndik nengo mar kawuono.",
+     "Diy Rekod mar mavuno chana mondo ine tije mar chodo kod kano."
+    ],
+    "closeText": "Close",
+    "closeLabel": "Close",
+    "closeAria": "Close",
+    "closeH": 48,
+    "closeRight": 304,
+    "vw": 320,
+    "closeClipped": false,
+    "spoken": 0,
+    "speaking": false,
+    "btnText": "Winj ukurasa ma"
+   },
+   "textSize": {
+    "size": "xlarge",
+    "font": 19,
+    "ts": 1.3,
+    "stateSize": "xlarge",
+    "leadFont": 24.7,
+    "text": "Ndiko",
+    "glyph": "Aa",
+    "aria": "Kido mar ndiko: Duong’ moloyo. Molo mondo ilok",
+    "w": 77,
+    "h": 48,
+    "right": 312,
+    "left": 235,
+    "clipped": false,
+    "labelVisible": true,
+    "glyphVisible": true
+   },
+   "idle": {
+    "spoken": 0,
+    "cancelled": 7
+   },
+   "fullPlayback": {
+    "lines": 3,
+    "ok": true
+   }
+  },
+  "kam": {
+   "words": {
+    "btn": "Thikĩlĩsya ukurasa ũũ",
+    "stop": "Tiga kũsoma",
+    "aria": "Thikĩlĩsya ukurasa ũũ na mũgambo",
+    "text": "Maandĩko",
+    "close": "Funga",
+    "readClose": "Close",
+    "sizeAria": "Ũnene wa maandĩko: Mũnene mũno. Nyeta kũhĩndũla"
+   },
+   "topbar": {
+    "vw": 320,
+    "docW": 320,
+    "innerW": 304,
+    "brand": {
+     "l": 8,
+     "r": 78,
+     "w": 70,
+     "h": 21
+    },
+    "actions": {
+     "l": 86,
+     "r": 312,
+     "w": 226,
+     "h": 48
+    },
+    "lang": {
+     "l": 128,
+     "r": 206,
+     "w": 79,
+     "h": 48
+    },
+    "size": {
+     "l": 211,
+     "r": 312,
+     "w": 101,
+     "h": 48
+    },
+    "cur": {
+     "l": 138,
+     "r": 196,
+     "w": 59,
+     "h": 14
+    },
+    "curClipped": false,
+    "curText": "Kikamba",
+    "langText": "Kikamba",
+    "brandText": "Mavuno"
+   },
+   "views": {
+    "home": {
+     "button": {
+      "count": 1,
+      "dataView": "home",
+      "text": "Thikĩlĩsya ukurasa ũũ",
+      "aria": "Thikĩlĩsya ukurasa ũũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩlĩsya ukurasa ũũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Ũmũnthĩ: tala bei syaku, mavuno na lĩu sya kĩtheu.",
+      "voice": "kam-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga kũsoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩlĩsya ukurasa ũũ",
+      "stoppedOnLeave": true
+     }
+    },
+    "guide": {
+     "button": {
+      "count": 1,
+      "dataView": "guide",
+      "text": "Thikĩlĩsya ukurasa ũũ",
+      "aria": "Thikĩlĩsya ukurasa ũũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩlĩsya ukurasa ũũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Ava ũkũmanyĩsya kũuma na kũĩka mbemba na inyaanya.",
+      "voice": "kam-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga kũsoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩlĩsya ukurasa ũũ",
+      "stoppedOnLeave": true
+     }
+    },
+    "prices": {
+     "button": {
+      "count": 1,
+      "dataView": "prices",
+      "text": "Thikĩlĩsya ukurasa ũũ",
+      "aria": "Thikĩlĩsya ukurasa ũũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩlĩsya ukurasa ũũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Ava ũkũĩka bei ĩla wakũnengie na kuona bei sya ndunyu sya WFP.",
+      "voice": "kam-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga kũsoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩlĩsya ukurasa ũũ",
+      "stoppedOnLeave": true
+     }
+    },
+    "surplus": {
+     "button": {
+      "count": 1,
+      "dataView": "surplus",
+      "text": "Thikĩlĩsya ukurasa ũũ",
+      "aria": "Thikĩlĩsya ukurasa ũũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩlĩsya ukurasa ũũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Ava ũkũandĩka lĩu ila syĩtheu nĩguo shule, kĩũngũ kana jirani akũĩte.",
+      "voice": "kam-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga kũsoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩlĩsya ukurasa ũũ",
+      "stoppedOnLeave": true
+     }
+    },
+    "harvest": {
+     "button": {
+      "count": 1,
+      "dataView": "harvest",
+      "text": "Thikĩlĩsya ukurasa ũũ",
+      "aria": "Thikĩlĩsya ukurasa ũũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩlĩsya ukurasa ũũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Ava ũkũandĩka ĩla wavuna na ũndũ wa kũĩka.",
+      "voice": "kam-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga kũsoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩlĩsya ukurasa ũũ",
+      "stoppedOnLeave": true
+     }
+    },
+    "save": {
+     "button": {
+      "count": 1,
+      "dataView": "save",
+      "text": "Thikĩlĩsya ukurasa ũũ",
+      "aria": "Thikĩlĩsya ukurasa ũũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩlĩsya ukurasa ũũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Ava nĩ njĩra igĩlĩ sya kũĩka Mavuno simu-inĩ yaku.",
+      "voice": "kam-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga kũsoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩlĩsya ukurasa ũũ",
+      "stoppedOnLeave": true
+     }
+    },
+    "about": {
+     "button": {
+      "count": 1,
+      "dataView": "about",
+      "text": "Thikĩlĩsya ukurasa ũũ",
+      "aria": "Thikĩlĩsya ukurasa ũũ na mũgambo",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Thikĩlĩsya ukurasa ũũ",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Ava ũkũchagua nchi yaku na ndunyu, na kuona kũla ũtaaro watoka.",
+      "voice": "kam-KE",
+      "rate": 0.9,
+      "stopWord": "Tiga kũsoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Thikĩlĩsya ukurasa ũũ",
+      "stoppedOnLeave": true
+     }
+    }
+   },
+   "draftModal": {
+    "text": "Funga",
+    "aria": "Funga",
+    "labelText": "Funga",
+    "h": 48,
+    "w": 104,
+    "right": 306,
+    "vw": 320,
+    "clipped": false,
+    "svg": true
+   },
+   "langPicker": {
+    "text": "Funga",
+    "labelText": "Funga",
+    "aria": "Funga",
+    "svg": true,
+    "h": 48,
+    "w": 118,
+    "right": 306,
+    "left": 188,
+    "vw": 320,
+    "clipped": false
+   },
+   "fallback": {
+    "open": true,
+    "note": "No Kikamba voice was found on this phone. Read the easy text below.",
+    "items": [
+     "Ũmũnthĩ: tala bei syaku, mavuno na lĩu sya kĩtheu.",
+     "Ĩtina wa kũkũlya andũ a mbee elĩ, nyeta Andĩka bei ya ũmũnthĩ.",
+     "Nyeta Maandĩko ma mavuno makwa kuona matalaa ma kũuma na kũĩka."
+    ],
+    "closeText": "Close",
+    "closeLabel": "Close",
+    "closeAria": "Close",
+    "closeH": 48,
+    "closeRight": 304,
+    "vw": 320,
+    "closeClipped": false,
+    "spoken": 0,
+    "speaking": false,
+    "btnText": "Thikĩlĩsya ukurasa ũũ"
+   },
+   "textSize": {
+    "size": "xlarge",
+    "font": 19,
+    "ts": 1.3,
+    "stateSize": "xlarge",
+    "leadFont": 24.7,
+    "text": "Maandĩko",
+    "glyph": "Aa",
+    "aria": "Ũnene wa maandĩko: Mũnene mũno. Nyeta kũhĩndũla",
+    "w": 101,
+    "h": 48,
+    "right": 312,
+    "left": 211,
+    "clipped": false,
+    "labelVisible": true,
+    "glyphVisible": true
+   },
+   "idle": {
+    "spoken": 0,
+    "cancelled": 7
+   },
+   "fullPlayback": {
+    "lines": 3,
+    "ok": true
+   }
+  },
+  "bxk": {
+   "words": {
+    "btn": "Wulila ukurasa uno",
+    "stop": "Lekha khwasoma",
+    "aria": "Wulila ukurasa uno khu lusango",
+    "text": "Biandikwe",
+    "close": "Funga",
+    "readClose": "Close",
+    "sizeAria": "Bunene bwa biandikwe: Bikhongo muno. Nyeta khukalukha"
+   },
+   "topbar": {
+    "vw": 320,
+    "docW": 320,
+    "innerW": 304,
+    "brand": {
+     "l": 8,
+     "r": 78,
+     "w": 70,
+     "h": 21
+    },
+    "actions": {
+     "l": 86,
+     "r": 312,
+     "w": 226,
+     "h": 48
+    },
+    "lang": {
+     "l": 111,
+     "r": 199,
+     "w": 87,
+     "h": 48
+    },
+    "size": {
+     "l": 204,
+     "r": 312,
+     "w": 108,
+     "h": 48
+    },
+    "cur": {
+     "l": 121,
+     "r": 189,
+     "w": 67,
+     "h": 14
+    },
+    "curClipped": false,
+    "curText": "Lubukusu",
+    "langText": "Lubukusu",
+    "brandText": "Mavuno"
+   },
+   "views": {
+    "home": {
+     "button": {
+      "count": 1,
+      "dataView": "home",
+      "text": "Wulila ukurasa uno",
+      "aria": "Wulila ukurasa uno khu lusango",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Wulila ukurasa uno",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Lelo: lola pei yao, ebikhweya nende khulia khuli khubakana.",
+      "voice": "bxk-KE",
+      "rate": 0.9,
+      "stopWord": "Lekha khwasoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Wulila ukurasa uno",
+      "stoppedOnLeave": true
+     }
+    },
+    "guide": {
+     "button": {
+      "count": 1,
+      "dataView": "guide",
+      "text": "Wulila ukurasa uno",
+      "aria": "Wulila ukurasa uno khu lusango",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Wulila ukurasa uno",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Aha wekhayila khukoma nende khurinda kamayindi nende enyanya.",
+      "voice": "bxk-KE",
+      "rate": 0.9,
+      "stopWord": "Lekha khwasoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Wulila ukurasa uno",
+      "stoppedOnLeave": true
+     }
+    },
+    "prices": {
+     "button": {
+      "count": 1,
+      "dataView": "prices",
+      "text": "Wulila ukurasa uno",
+      "aria": "Wulila ukurasa uno khu lusango",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Wulila ukurasa uno",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Aha urindanga pei shia uhewe nende khulola pei sha esoko sha WFP.",
+      "voice": "bxk-KE",
+      "rate": 0.9,
+      "stopWord": "Lekha khwasoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Wulila ukurasa uno",
+      "stoppedOnLeave": true
+     }
+    },
+    "surplus": {
+     "button": {
+      "count": 1,
+      "dataView": "surplus",
+      "text": "Wulila ukurasa uno",
+      "aria": "Wulila ukurasa uno khu lusango",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Wulila ukurasa uno",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Aha wandikanga khulia khuli khubakana nende shule, charity no jirani akhuyete.",
+      "voice": "bxk-KE",
+      "rate": 0.9,
+      "stopWord": "Lekha khwasoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Wulila ukurasa uno",
+      "stoppedOnLeave": true
+     }
+    },
+    "harvest": {
+     "button": {
+      "count": 1,
+      "dataView": "harvest",
+      "text": "Wulila ukurasa uno",
+      "aria": "Wulila ukurasa uno khu lusango",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Wulila ukurasa uno",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Aha wandikanga shia weya nende shia ukhola khurinda.",
+      "voice": "bxk-KE",
+      "rate": 0.9,
+      "stopWord": "Lekha khwasoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Wulila ukurasa uno",
+      "stoppedOnLeave": true
+     }
+    },
+    "save": {
+     "button": {
+      "count": 1,
+      "dataView": "save",
+      "text": "Wulila ukurasa uno",
+      "aria": "Wulila ukurasa uno khu lusango",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Wulila ukurasa uno",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Aha khali injira shibili shia khurinda Mavuno khu simu yao.",
+      "voice": "bxk-KE",
+      "rate": 0.9,
+      "stopWord": "Lekha khwasoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Wulila ukurasa uno",
+      "stoppedOnLeave": true
+     }
+    },
+    "about": {
+     "button": {
+      "count": 1,
+      "dataView": "about",
+      "text": "Wulila ukurasa uno",
+      "aria": "Wulila ukurasa uno khu lusango",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 83,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Wulila ukurasa uno",
+      "labelClipped": false,
+      "labelH": 59
+     },
+     "speech": {
+      "firstLine": "Aha ulondanga liloba lyao nende esoko, khandi ulola shia kamayila karura.",
+      "voice": "bxk-KE",
+      "rate": 0.9,
+      "stopWord": "Lekha khwasoma",
+      "stoppedOnSecondTap": true,
+      "restored": "Wulila ukurasa uno",
+      "stoppedOnLeave": true
+     }
+    }
+   },
+   "draftModal": {
+    "text": "Funga",
+    "aria": "Funga",
+    "labelText": "Funga",
+    "h": 48,
+    "w": 104,
+    "right": 306,
+    "vw": 320,
+    "clipped": false,
+    "svg": true
+   },
+   "langPicker": {
+    "text": "Funga",
+    "labelText": "Funga",
+    "aria": "Funga",
+    "svg": true,
+    "h": 48,
+    "w": 118,
+    "right": 306,
+    "left": 188,
+    "vw": 320,
+    "clipped": false
+   },
+   "fallback": {
+    "open": true,
+    "note": "No Lubukusu voice was found on this phone. Read the easy text below.",
+    "items": [
+     "Lelo: lola pei yao, ebikhweya nende khulia khuli khubakana.",
+     "Nibamalile khureba abalimi babili, nyeta Andika pei ya lelo.",
+     "Nyeta Ebiandikwe bia khweya shakho khulola injira shia khukoma nende khurinda."
+    ],
+    "closeText": "Close",
+    "closeLabel": "Close",
+    "closeAria": "Close",
+    "closeH": 48,
+    "closeRight": 304,
+    "vw": 320,
+    "closeClipped": false,
+    "spoken": 0,
+    "speaking": false,
+    "btnText": "Wulila ukurasa uno"
+   },
+   "textSize": {
+    "size": "xlarge",
+    "font": 19,
+    "ts": 1.3,
+    "stateSize": "xlarge",
+    "leadFont": 24.7,
+    "text": "Biandikwe",
+    "glyph": "Aa",
+    "aria": "Bunene bwa biandikwe: Bikhongo muno. Nyeta khukalukha",
+    "w": 108,
+    "h": 48,
+    "right": 312,
+    "left": 204,
+    "clipped": false,
+    "labelVisible": true,
+    "glyphVisible": true
+   },
+   "idle": {
+    "spoken": 0,
+    "cancelled": 7
+   },
+   "fullPlayback": {
+    "lines": 3,
+    "ok": true
+   }
+  },
+  "so": {
+   "words": {
+    "btn": "Maqal boggan",
+    "stop": "Jooji akhriska",
+    "aria": "Maqal boggan cod ahaan",
+    "text": "Qoraal",
+    "close": "Xir",
+    "readClose": "Close",
+    "sizeAria": "Cabbirka qoraalka: Aad u weyn. Taabo si aad u beddesho"
+   },
+   "topbar": {
+    "vw": 320,
+    "docW": 320,
+    "innerW": 304,
+    "brand": {
+     "l": 8,
+     "r": 78,
+     "w": 70,
+     "h": 21
+    },
+    "actions": {
+     "l": 86,
+     "r": 312,
+     "w": 226,
+     "h": 48
+    },
+    "lang": {
+     "l": 135,
+     "r": 222,
+     "w": 87,
+     "h": 48
+    },
+    "size": {
+     "l": 227,
+     "r": 312,
+     "w": 85,
+     "h": 48
+    },
+    "cur": {
+     "l": 145,
+     "r": 212,
+     "w": 67,
+     "h": 14
+    },
+    "curClipped": false,
+    "curText": "Soomaali",
+    "langText": "Soomaali",
+    "brandText": "Mavuno"
+   },
+   "views": {
+    "home": {
+     "button": {
+      "count": 1,
+      "dataView": "home",
+      "text": "Maqal boggan",
+      "aria": "Maqal boggan cod ahaan",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Maqal boggan",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Maanta: hubi qiimahaaga, dalaggayga iyo cunto dheeraadka ah.",
+      "voice": "so-SO",
+      "rate": 0.9,
+      "stopWord": "Jooji akhriska",
+      "stoppedOnSecondTap": true,
+      "restored": "Maqal boggan",
+      "stoppedOnLeave": true
+     }
+    },
+    "guide": {
+     "button": {
+      "count": 1,
+      "dataView": "guide",
+      "text": "Maqal boggan",
+      "aria": "Maqal boggan cod ahaan",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Maqal boggan",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Halkan waxaad ku barataa sida loo qallajiyo oo loo kaydiyo galley iyo yaanyo.",
+      "voice": "so-SO",
+      "rate": 0.9,
+      "stopWord": "Jooji akhriska",
+      "stoppedOnSecondTap": true,
+      "restored": "Maqal boggan",
+      "stoppedOnLeave": true
+     }
+    },
+    "prices": {
+     "button": {
+      "count": 1,
+      "dataView": "prices",
+      "text": "Maqal boggan",
+      "aria": "Maqal boggan cod ahaan",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Maqal boggan",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Halkan waxaad kaydinaysaa qiimaha laguu soo bandhigay oo aad aragtaa qiimaha suuqyada WFP.",
+      "voice": "so-SO",
+      "rate": 0.9,
+      "stopWord": "Jooji akhriska",
+      "stoppedOnSecondTap": true,
+      "restored": "Maqal boggan",
+      "stoppedOnLeave": true
+     }
+    },
+    "surplus": {
+     "button": {
+      "count": 1,
+      "dataView": "surplus",
+      "text": "Maqal boggan",
+      "aria": "Maqal boggan cod ahaan",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Maqal boggan",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Halkan waxaad dhejinaysaa cunto dheeraad ah si dugsi, hay'ad ama deris uu ku soo waco.",
+      "voice": "so-SO",
+      "rate": 0.9,
+      "stopWord": "Jooji akhriska",
+      "stoppedOnSecondTap": true,
+      "restored": "Maqal boggan",
+      "stoppedOnLeave": true
+     }
+    },
+    "harvest": {
+     "button": {
+      "count": 1,
+      "dataView": "harvest",
+      "text": "Maqal boggan",
+      "aria": "Maqal boggan cod ahaan",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Maqal boggan",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Halkan waxaad qoraysaa wixii aad goosatay iyo sida aad u kaydisay.",
+      "voice": "so-SO",
+      "rate": 0.9,
+      "stopWord": "Jooji akhriska",
+      "stoppedOnSecondTap": true,
+      "restored": "Maqal boggan",
+      "stoppedOnLeave": true
+     }
+    },
+    "save": {
+     "button": {
+      "count": 1,
+      "dataView": "save",
+      "text": "Maqal boggan",
+      "aria": "Maqal boggan cod ahaan",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Maqal boggan",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Halkan waxaa ku qoran laba siyaabood oo Mavuno taleefankaaga ku hayso.",
+      "voice": "so-SO",
+      "rate": 0.9,
+      "stopWord": "Jooji akhriska",
+      "stoppedOnSecondTap": true,
+      "restored": "Maqal boggan",
+      "stoppedOnLeave": true
+     }
+    },
+    "about": {
+     "button": {
+      "count": 1,
+      "dataView": "about",
+      "text": "Maqal boggan",
+      "aria": "Maqal boggan cod ahaan",
+      "pressed": "false",
+      "cls": false,
+      "svg": true,
+      "svgHidden": true,
+      "w": 292,
+      "h": 53,
+      "left": 14,
+      "right": 306,
+      "visible": true,
+      "labelText": "Maqal boggan",
+      "labelClipped": false,
+      "labelH": 29
+     },
+     "speech": {
+      "firstLine": "Halkan waxaad dooranaysaa dalkaaga iyo suuqaaga, oo aad aragtaa halka taladu ka timid.",
+      "voice": "so-SO",
+      "rate": 0.9,
+      "stopWord": "Jooji akhriska",
+      "stoppedOnSecondTap": true,
+      "restored": "Maqal boggan",
+      "stoppedOnLeave": true
+     }
+    }
+   },
+   "draftModal": {
+    "text": "Xir",
+    "aria": "Xir",
+    "labelText": "Xir",
+    "h": 48,
+    "w": 85,
+    "right": 306,
+    "vw": 320,
+    "clipped": false,
+    "svg": true
+   },
+   "langPicker": {
+    "text": "Xir",
+    "labelText": "Xir",
+    "aria": "Xir",
+    "svg": true,
+    "h": 48,
+    "w": 93,
+    "right": 306,
+    "left": 213,
+    "vw": 320,
+    "clipped": false
+   },
+   "fallback": {
+    "open": true,
+    "note": "No Soomaali voice was found on this phone. Read the easy text below.",
+    "items": [
+     "Maanta: hubi qiimahaaga, dalaggayga iyo cunto dheeraadka ah.",
+     "Ka dib marka aad waydiiyo laba ganacsato, taabo Qor qiimaha maanta.",
+     "Taabo Diiwaanka dalaggayga si aad u aragto tallaabooyinka qallajinta iyo kaydinta."
+    ],
+    "closeText": "Close",
+    "closeLabel": "Close",
+    "closeAria": "Close",
+    "closeH": 48,
+    "closeRight": 304,
+    "vw": 320,
+    "closeClipped": false,
+    "spoken": 0,
+    "speaking": false,
+    "btnText": "Maqal boggan"
+   },
+   "textSize": {
+    "size": "xlarge",
+    "font": 19,
+    "ts": 1.3,
+    "stateSize": "xlarge",
+    "leadFont": 24.7,
+    "text": "Qoraal",
+    "glyph": "Aa",
+    "aria": "Cabbirka qoraalka: Aad u weyn. Taabo si aad u beddesho",
+    "w": 85,
+    "h": 48,
+    "right": 312,
+    "left": 227,
+    "clipped": false,
+    "labelVisible": true,
+    "glyphVisible": true
+   },
+   "idle": {
+    "spoken": 0,
+    "cancelled": 7
+   },
+   "fullPlayback": {
+    "lines": 3,
+    "ok": true
+   }
+  }
+ },
+ "widths": {
+  "768": {
+   "checked": true
+  },
+  "1280": {
+   "checked": true
+  }
+ }
+}

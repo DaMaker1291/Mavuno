@@ -1,0 +1,71 @@
+{
+ "cases": {
+  "xlarge": {
+   "xlarge-en": {
+    "sizes": [
+     "normal",
+     "large",
+     "xlarge"
+    ],
+    "steps": {
+     "home": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bad": []
+     },
+     "pricesLong": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bad": []
+     },
+     "surplusLong": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bad": []
+     },
+     "about": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bad": []
+     }
+    },
+    "logs": []
+   },
+   "xlarge-so": {
+    "sizes": [
+     "normal",
+     "large",
+     "xlarge"
+    ],
+    "steps": {
+     "home": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bad": []
+     },
+     "pricesLong": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bad": []
+     },
+     "surplusLong": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bad": []
+     },
+     "about": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bad": []
+     }
+    },
+    "logs": []
+   }
+  },
+  "share": {
+   "error": "page.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#surplusFood')\n    - locator resolved to <input name=\"food\" type=\"text\" maxlength=\"60\" id=\"surplusFood\" autocomplete=\"off\" data-i18n-ph=\"surplus.foodPh\" placeholder=\"For example: tomatoes\" aria-describedby=\"surplusFoodError\"/>\n    - fill(\"<img src=x onerror=\"window.__xss=2\">Mango\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    60 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at caseShare (/mnt/archil/workspace/project/scripts/tmp-r14-edge.js:354:16)\n    "
+  }
+ },
+ "startedAt": "2026-12-21T22:09:01.181Z",
+ "finishedAt": "2026-12-21T22:09:38.621Z"
+}

@@ -1,0 +1,826 @@
+{
+ "round": 23,
+ "mode": "per-language",
+ "languages": {
+  "en": {
+   "checks": 2260,
+   "passed": 2260,
+   "failures": [],
+   "sections": {
+    "buyers-source": {
+     "checks": 139,
+     "passed": 139
+    },
+    "buyers-markup": {
+     "checks": 95,
+     "passed": 95
+    },
+    "buyers-css": {
+     "checks": 20,
+     "passed": 20
+    },
+    "buyers-strings": {
+     "checks": 1658,
+     "passed": 1658
+    },
+    "buyers-drafts": {
+     "checks": 82,
+     "passed": 82
+    },
+    "offline-build": {
+     "checks": 15,
+     "passed": 15
+    },
+    "docs": {
+     "checks": 59,
+     "passed": 59
+    },
+    "sandbox-add": {
+     "checks": 15,
+     "passed": 15
+    },
+    "sandbox-validation": {
+     "checks": 25,
+     "passed": 25
+    },
+    "sandbox-clean": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-rows": {
+     "checks": 17,
+     "passed": 17
+    },
+    "sandbox-edit": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-delete": {
+     "checks": 18,
+     "passed": 18
+    },
+    "sandbox-storage": {
+     "checks": 6,
+     "passed": 6
+    },
+    "sandbox-sales": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-backup": {
+     "checks": 36,
+     "passed": 36
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-buyers": {
+     "checks": 8,
+     "passed": 8
+    },
+    "browser-desktop": {
+     "checks": 12,
+     "passed": 12
+    }
+   },
+   "info": {},
+   "skipped": []
+  },
+  "sw": {
+   "checks": 2249,
+   "passed": 2249,
+   "failures": [],
+   "sections": {
+    "buyers-source": {
+     "checks": 139,
+     "passed": 139
+    },
+    "buyers-markup": {
+     "checks": 95,
+     "passed": 95
+    },
+    "buyers-css": {
+     "checks": 20,
+     "passed": 20
+    },
+    "buyers-strings": {
+     "checks": 1658,
+     "passed": 1658
+    },
+    "buyers-drafts": {
+     "checks": 82,
+     "passed": 82
+    },
+    "offline-build": {
+     "checks": 15,
+     "passed": 15
+    },
+    "docs": {
+     "checks": 59,
+     "passed": 59
+    },
+    "sandbox-add": {
+     "checks": 15,
+     "passed": 15
+    },
+    "sandbox-validation": {
+     "checks": 25,
+     "passed": 25
+    },
+    "sandbox-clean": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-rows": {
+     "checks": 17,
+     "passed": 17
+    },
+    "sandbox-edit": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-delete": {
+     "checks": 18,
+     "passed": 18
+    },
+    "sandbox-storage": {
+     "checks": 6,
+     "passed": 6
+    },
+    "sandbox-sales": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-backup": {
+     "checks": 36,
+     "passed": 36
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-buyers": {
+     "checks": 8,
+     "passed": 8
+    },
+    "browser-desktop": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {},
+   "skipped": []
+  },
+  "ki": {
+   "checks": 2249,
+   "passed": 2249,
+   "failures": [],
+   "sections": {
+    "buyers-source": {
+     "checks": 139,
+     "passed": 139
+    },
+    "buyers-markup": {
+     "checks": 95,
+     "passed": 95
+    },
+    "buyers-css": {
+     "checks": 20,
+     "passed": 20
+    },
+    "buyers-strings": {
+     "checks": 1658,
+     "passed": 1658
+    },
+    "buyers-drafts": {
+     "checks": 82,
+     "passed": 82
+    },
+    "offline-build": {
+     "checks": 15,
+     "passed": 15
+    },
+    "docs": {
+     "checks": 59,
+     "passed": 59
+    },
+    "sandbox-add": {
+     "checks": 15,
+     "passed": 15
+    },
+    "sandbox-validation": {
+     "checks": 25,
+     "passed": 25
+    },
+    "sandbox-clean": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-rows": {
+     "checks": 17,
+     "passed": 17
+    },
+    "sandbox-edit": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-delete": {
+     "checks": 18,
+     "passed": 18
+    },
+    "sandbox-storage": {
+     "checks": 6,
+     "passed": 6
+    },
+    "sandbox-sales": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-backup": {
+     "checks": 36,
+     "passed": 36
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-buyers": {
+     "checks": 8,
+     "passed": 8
+    },
+    "browser-desktop": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {},
+   "skipped": []
+  },
+  "luo": {
+   "checks": 2249,
+   "passed": 2249,
+   "failures": [],
+   "sections": {
+    "buyers-source": {
+     "checks": 139,
+     "passed": 139
+    },
+    "buyers-markup": {
+     "checks": 95,
+     "passed": 95
+    },
+    "buyers-css": {
+     "checks": 20,
+     "passed": 20
+    },
+    "buyers-strings": {
+     "checks": 1658,
+     "passed": 1658
+    },
+    "buyers-drafts": {
+     "checks": 82,
+     "passed": 82
+    },
+    "offline-build": {
+     "checks": 15,
+     "passed": 15
+    },
+    "docs": {
+     "checks": 59,
+     "passed": 59
+    },
+    "sandbox-add": {
+     "checks": 15,
+     "passed": 15
+    },
+    "sandbox-validation": {
+     "checks": 25,
+     "passed": 25
+    },
+    "sandbox-clean": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-rows": {
+     "checks": 17,
+     "passed": 17
+    },
+    "sandbox-edit": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-delete": {
+     "checks": 18,
+     "passed": 18
+    },
+    "sandbox-storage": {
+     "checks": 6,
+     "passed": 6
+    },
+    "sandbox-sales": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-backup": {
+     "checks": 36,
+     "passed": 36
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-buyers": {
+     "checks": 8,
+     "passed": 8
+    },
+    "browser-desktop": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {},
+   "skipped": []
+  },
+  "kam": {
+   "checks": 2249,
+   "passed": 2249,
+   "failures": [],
+   "sections": {
+    "buyers-source": {
+     "checks": 139,
+     "passed": 139
+    },
+    "buyers-markup": {
+     "checks": 95,
+     "passed": 95
+    },
+    "buyers-css": {
+     "checks": 20,
+     "passed": 20
+    },
+    "buyers-strings": {
+     "checks": 1658,
+     "passed": 1658
+    },
+    "buyers-drafts": {
+     "checks": 82,
+     "passed": 82
+    },
+    "offline-build": {
+     "checks": 15,
+     "passed": 15
+    },
+    "docs": {
+     "checks": 59,
+     "passed": 59
+    },
+    "sandbox-add": {
+     "checks": 15,
+     "passed": 15
+    },
+    "sandbox-validation": {
+     "checks": 25,
+     "passed": 25
+    },
+    "sandbox-clean": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-rows": {
+     "checks": 17,
+     "passed": 17
+    },
+    "sandbox-edit": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-delete": {
+     "checks": 18,
+     "passed": 18
+    },
+    "sandbox-storage": {
+     "checks": 6,
+     "passed": 6
+    },
+    "sandbox-sales": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-backup": {
+     "checks": 36,
+     "passed": 36
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-buyers": {
+     "checks": 8,
+     "passed": 8
+    },
+    "browser-desktop": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {},
+   "skipped": []
+  },
+  "bxk": {
+   "checks": 2249,
+   "passed": 2249,
+   "failures": [],
+   "sections": {
+    "buyers-source": {
+     "checks": 139,
+     "passed": 139
+    },
+    "buyers-markup": {
+     "checks": 95,
+     "passed": 95
+    },
+    "buyers-css": {
+     "checks": 20,
+     "passed": 20
+    },
+    "buyers-strings": {
+     "checks": 1658,
+     "passed": 1658
+    },
+    "buyers-drafts": {
+     "checks": 82,
+     "passed": 82
+    },
+    "offline-build": {
+     "checks": 15,
+     "passed": 15
+    },
+    "docs": {
+     "checks": 59,
+     "passed": 59
+    },
+    "sandbox-add": {
+     "checks": 15,
+     "passed": 15
+    },
+    "sandbox-validation": {
+     "checks": 25,
+     "passed": 25
+    },
+    "sandbox-clean": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-rows": {
+     "checks": 17,
+     "passed": 17
+    },
+    "sandbox-edit": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-delete": {
+     "checks": 18,
+     "passed": 18
+    },
+    "sandbox-storage": {
+     "checks": 6,
+     "passed": 6
+    },
+    "sandbox-sales": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-backup": {
+     "checks": 36,
+     "passed": 36
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-buyers": {
+     "checks": 8,
+     "passed": 8
+    },
+    "browser-desktop": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {},
+   "skipped": []
+  },
+  "so": {
+   "checks": 2249,
+   "passed": 2249,
+   "failures": [],
+   "sections": {
+    "buyers-source": {
+     "checks": 139,
+     "passed": 139
+    },
+    "buyers-markup": {
+     "checks": 95,
+     "passed": 95
+    },
+    "buyers-css": {
+     "checks": 20,
+     "passed": 20
+    },
+    "buyers-strings": {
+     "checks": 1658,
+     "passed": 1658
+    },
+    "buyers-drafts": {
+     "checks": 82,
+     "passed": 82
+    },
+    "offline-build": {
+     "checks": 15,
+     "passed": 15
+    },
+    "docs": {
+     "checks": 59,
+     "passed": 59
+    },
+    "sandbox-add": {
+     "checks": 15,
+     "passed": 15
+    },
+    "sandbox-validation": {
+     "checks": 25,
+     "passed": 25
+    },
+    "sandbox-clean": {
+     "checks": 11,
+     "passed": 11
+    },
+    "sandbox-rows": {
+     "checks": 17,
+     "passed": 17
+    },
+    "sandbox-edit": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-delete": {
+     "checks": 18,
+     "passed": 18
+    },
+    "sandbox-storage": {
+     "checks": 6,
+     "passed": 6
+    },
+    "sandbox-sales": {
+     "checks": 16,
+     "passed": 16
+    },
+    "sandbox-backup": {
+     "checks": 36,
+     "passed": 36
+    },
+    "browser-screens": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-contrast": {
+     "checks": 2,
+     "passed": 2
+    },
+    "browser-keyboard": {
+     "checks": 4,
+     "passed": 4
+    },
+    "browser-a11y": {
+     "checks": 3,
+     "passed": 3
+    },
+    "browser-buyers": {
+     "checks": 8,
+     "passed": 8
+    },
+    "browser-desktop": {
+     "checks": 1,
+     "passed": 1
+    }
+   },
+   "info": {},
+   "skipped": []
+  }
+ },
+ "sections": {
+  "buyers-source": {
+   "checks": 139,
+   "passed": 139
+  },
+  "buyers-markup": {
+   "checks": 95,
+   "passed": 95
+  },
+  "buyers-css": {
+   "checks": 20,
+   "passed": 20
+  },
+  "buyers-strings": {
+   "checks": 1658,
+   "passed": 1658
+  },
+  "buyers-drafts": {
+   "checks": 82,
+   "passed": 82
+  },
+  "offline-build": {
+   "checks": 15,
+   "passed": 15
+  },
+  "docs": {
+   "checks": 59,
+   "passed": 59
+  },
+  "sandbox-add": {
+   "checks": 15,
+   "passed": 15
+  },
+  "sandbox-validation": {
+   "checks": 25,
+   "passed": 25
+  },
+  "sandbox-clean": {
+   "checks": 11,
+   "passed": 11
+  },
+  "sandbox-rows": {
+   "checks": 17,
+   "passed": 17
+  },
+  "sandbox-edit": {
+   "checks": 16,
+   "passed": 16
+  },
+  "sandbox-delete": {
+   "checks": 18,
+   "passed": 18
+  },
+  "sandbox-storage": {
+   "checks": 6,
+   "passed": 6
+  },
+  "sandbox-sales": {
+   "checks": 16,
+   "passed": 16
+  },
+  "sandbox-backup": {
+   "checks": 36,
+   "passed": 36
+  },
+  "browser-screens": {
+   "checks": 21,
+   "passed": 21
+  },
+  "browser-contrast": {
+   "checks": 14,
+   "passed": 14
+  },
+  "browser-keyboard": {
+   "checks": 28,
+   "passed": 28
+  },
+  "browser-a11y": {
+   "checks": 21,
+   "passed": 21
+  },
+  "browser-buyers": {
+   "checks": 56,
+   "passed": 56
+  },
+  "browser-desktop": {
+   "checks": 18,
+   "passed": 18
+  },
+  "merged": {
+   "checks": 10,
+   "passed": 10
+  }
+ },
+ "checks": 2396,
+ "passed": 2396,
+ "failures": [],
+ "skipped": [],
+ "runs": [
+  "en",
+  "sw",
+  "ki",
+  "luo",
+  "kam",
+  "bxk",
+  "so"
+ ],
+ "info": {
+  "languages": [
+   "en",
+   "sw",
+   "ki",
+   "luo",
+   "kam",
+   "bxk",
+   "so"
+  ],
+  "mergedSoFar": {
+   "contrast": {
+    "total": 29,
+    "passing": 29,
+    "failing": 0
+   },
+   "screens": {
+    "mobile": 42,
+    "desktop": 3
+   },
+   "walks": 14,
+   "walkStops": 423,
+   "screenshots": 22,
+   "langsWithBuyers": [
+    "sw",
+    "ki",
+    "luo",
+    "kam",
+    "bxk",
+    "so",
+    "en"
+   ]
+  }
+ }
+}

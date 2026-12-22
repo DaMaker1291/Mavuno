@@ -4,17 +4,17 @@ Both files are free and work with no internet. This folder is included in the we
 
 | File | Size | What it is | How to use it |
 |---|---:|---|---|
-| `mavuno-offline.html` | 540,068 bytes | One file with the whole app inside (HTML, CSS, JS, verified WFP price series for Kenya, Ethiopia and Malawi, and icons). No internet or server needed. | Send it to a phone (WhatsApp, Bluetooth, USB, SD card). Open it from the phone's **Files** app and choose Chrome or another browser. Works straight from the file. |
+| `mavuno-offline.html` | 808,242 bytes | One file with the whole app inside (HTML, CSS, JS, verified WFP price series for Kenya, Ethiopia and Malawi, and icons). No internet or server needed. | Send it to a phone (WhatsApp, Bluetooth, USB, SD card). Open it from the phone's **Files** app and choose Chrome or another browser. Works straight from the file. |
 | `Mavuno.apk` | 164,745 bytes | Real Android app (debug-signed) that wraps the same one-file app in a WebView. Package `com.mavuno.app`, **version 1.3 (versionCode 4)**, Android 5.0+ (API 21–34). **No permissions**, not even internet. | Copy it to an Android phone, tap it, and allow “Install unknown apps” for the app you used to open it. It installs as **Mavuno**. |
 
-## Checksums (final build, Round 13)
+## Checksums (final build, Round 23)
 
 ```text
-SHA-256  mavuno-offline.html  4612837f85bfa8e98e595227fa97c56db572abc9ae709553c6ba3b08f612e73f
+SHA-256  mavuno-offline.html  0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b
 SHA-256  Mavuno.apk            fabbf6dd9d697d5fe8139798606be68dbf5dbefc72956443465555a03eb8c912
 ```
 
-`Mavuno.apk` was **not rebuilt for Round 9, 10, 11, 12 or 13**. It still embeds the Round 8 copy of `mavuno-offline.html` (SHA-256 `9a045cad82aa58ad1271e77d97f45799c135bf29ff0c93ed337ffacbab0d5624`, 482,531 bytes). Round 9 changes (read-aloud, easy text, price sharing, simpler home), Round 10 (draft-language notice and reviewer list), Round 11 (install tip, offline queue, faster first load) and Round 13 (fixed offline label styling) are in the web app and in the one-file HTML only. Rebuild the APK with `scripts/build_apk.sh` (needs a JDK and Android SDK 34) to refresh it. The APK is signed with the Android debug key (v1, v2 and v3 signature schemes verified). Each APK rebuild creates a new debug key, so the APK checksum changes on every rebuild.
+`Mavuno.apk` was **not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23**. It still embeds the Round 8 copy of `mavuno-offline.html` (SHA-256 `9a045cad82aa58ad1271e77d97f45799c135bf29ff0c93ed337ffacbab0d5624`, 482,531 bytes). Round 9 changes (read-aloud, easy text, price sharing, simpler home), Round 10 (draft-language notice and reviewer list), Round 11 (install tip, offline queue, faster first load), Round 13 (fixed offline label styling), Round 14 (stale queue entry fix, dead `#netPill` lookup removed) and Round 15 ("Hear this page" help buttons and visible icon labels) and Round 16 (the "Sell now or store?" guide on Prices and Surplus), Round 17 (the keyboard and screen-reader audit), Round 18 (the "My sales" log), Round 19 ("Share prices"), Round 20 ("Days to harvest" — the harvest countdown), Round 21 ("Your farm today" — the daily summary card on Home) and Round 22 ("Back up my data" / "Restore my data") are in the web app and in the one-file HTML only. Rebuild the APK with `scripts/build_apk.sh` (needs a JDK and Android SDK 34) to refresh it. The APK is signed with the Android debug key (v1, v2 and v3 signature schemes verified). Each APK rebuild creates a new debug key, so the APK checksum changes on every rebuild.
 
 ## What changed in Round 9 (21 December 2026)
 
@@ -223,6 +223,548 @@ Kenya shows sources 1–10. All other countries show only the four global FAO so
 - Ethiopia: Ministry of Agriculture, https://www.moa.gov.et/contact-us (+251 11 646 21 99, info@moa.gov.et).
 - Malawi: Ministry of Agriculture, https://www.agriculture.gov.mw/contacts (+265 (0) 1 789 033, +265 (0) 988 558 115, agriculture@agriculture.gov.mw).
 
+## Round 23 (22 December 2026): "My buyers"
+
+Inside the Sales screen, above the sales summary, there is now a **My buyers** card for keeping a
+farmer's regular buyers on the phone:
+
+- **Add a buyer:** name (required, up to 60 characters), phone (optional; only digits, spaces, `+`
+  and `-`, up to 20 characters), crop (optional: maize or tomato) and a short note (optional, up to
+  120 characters). Buyers are saved on this phone only (`mavuno.v1.buyers`), work offline, make
+  no network calls and ask for no new permissions. Bad input shows a clear inline message and
+  saves nothing; a second buyer with the same name (ignoring case and spacing) is refused.
+- **Buyer list:** sorted alphabetically by name. Each row has labelled **Call** and **Text**
+  buttons (at least **48 px** tall) that are real `tel:` and `sms:` links built from the saved
+  number. A buyer with no phone shows **"No phone number saved"** instead, and the app never
+  invents a number or contact.
+- **Edit and delete:** each row has Edit and Delete buttons. Delete opens a confirmation sheet
+  with **"Keep buyer"** focused first; Escape, Close and Keep buyer close it and return focus to
+  the button that opened it. Deleting the last buyer brings back the empty state.
+- **Sales screen:** the card shows the buyer count, and the "Record a sale" form has an optional
+  buyer picker (No buyer by default; never required). A sale that has a buyer includes the name
+  in the shared sales-log text; older sales are unchanged.
+- **Backup and restore:** "Back up my data" now writes **version 3** with a `buyers` list, and
+  "Restore my data" reads versions 1, 2 and 3. A backup without buyers restores cleanly with no
+  buyers. Merge and Replace both handle buyers.
+- **Words:** **47 new** `buyers.*` strings plus `sales.colBuyer` and `sales.shareLineBuyer` in
+  English and Kiswahili, checked, with `backup.lead` and `sales.shareNote` updated. The Gĩkũyũ,
+  Dholuo, Kikamba, Lubukusu and Soomaali texts are **drafts** that still need a native speaker's review —
+  see `reports/draft-review-round23.md`.
+- **Accessibility:** real headings and labels, aria-labels, **48 px** targets, Enter and Space on
+  custom buttons, focus trapped in each sheet, a polite live region announcing **"Buyer saved"**
+  and **"Buyer deleted"**, body-text **contrast** at least 4.5:1, no horizontal overflow; checked
+  at **320** px with **x-largest** text in all **seven languages**, plus English at 768, 1280 and
+  1440 px. Real keyboard use (Tab, Enter and Space), **screen reader** roles and names (from
+  Chromium's accessibility tree) and real Tab walks were exercised. Escape closes the edit and
+  delete sheets and returns focus.
+- **Files changed:** `app.js` (buyer store, validation, list, sheets, sale buyer picker, backup
+  version 3), `index.html` (My buyers card in Sales, `#saleBuyer`, `#buyerEdit` and `#buyerDelete`
+  sheets, `#buyerStatus` live region), `styles.css` (Round 23 buyer styles), `lang-packs.js`
+  (five draft packs and `DRAFT_REVIEW_ROUND23`), `sw.js` (cache **`mavuno-v23`**, same 11
+  app-shell files), `download/README.md`, `EXPORT.md`, and the earlier check scripts r8–r22 updated
+  to expect `mavuno-v23` and the new offline build.
+- **Rebuilt:** `download/mavuno-offline.html` = **808,242 bytes**, SHA-256
+  `0c0999bc6514b62087fa969557a0837baa6cba88d93c6c034ac7a84b7ace375b`. `prices-snapshot.js` and
+  `download/Mavuno.apk` are unchanged; the APK was not rebuilt for Round 23.
+- **Checks:** `node scripts/r23-check.js` (flags `--no-browser`, `--lang=<code>`, `--out`,
+  `--audit`, `--contrast`, `--shots`, `--port`). Static checks cover the buyer source rules, the
+  Sales markup and sheets, CSS sizes and contrast, the strings in seven languages, the draft
+  manifest and review doc, cache `mavuno-v23`, the offline build and these docs. The Node sandbox
+  covers add, validation, duplicate refusal, phone rules, alphabetical order, rows with and
+  without a phone, edit, delete, focus return, storage failure writing nothing, sales with and
+  without a buyer, backup version 3, restore of version 1 and 2 backups, merge and replace. The
+  real-browser half runs Chromium in all seven languages at 320 px with x-largest text plus English
+  at 768, 1280 and 1440 px: it adds buyers with and without a phone, checks `tel:`/`sms:` links,
+  refuses bad input, records a sale with and without a buyer, edits and deletes with Escape, Close
+  and Keep buyer, checks the live region, and measures contrast, roles, focus and overflow.
+- **Count:** r23 2,396/2,396 across the seven languages (`en`, `sw`, `ki`, `luo`, `kam`, `bxk`,
+  `so`): 2,228 static and sandbox checks plus 168 real-browser and merged checks. The browser runs
+  audited 42 mobile screens (6 per language at 320x740 with x-largest text) and 3 English desktop
+  screens (768, 1280 and 1440 px), measured 29 contrast pairs with 0 failing, walked 14 real Tab
+  walks with 423 focused stops, found 0 focus-ring, tab-order, heading, image-name, label,
+  button-name or overflow failures, saw 0 page errors, and saved 22 screenshots. Evidence is in
+  `reports/playtests/round23/round23-check.json`, `reports/playtests/round23/round23-audit.json`,
+  `reports/playtests/round23/r23-contrast.json` and the 22 JPEG screenshots in
+  `reports/playtests/round23/`.
+- **Not verified:** the five draft-language texts need a native speaker; nothing was checked on a
+  real phone with a real screen reader; the OS `tel:`/`sms:` hand-off, share sheet and file picker
+  were not exercised headlessly; the APK was not rebuilt; WFP prices were not re-fetched (snapshot
+  date 15 November 2026).
+
+## Round 22 (22 December 2026): "Back up my data" and "Restore my data"
+
+The backup card moved from the harvest screen to the **About** screen (just above the draft
+notice). It lets a farmer keep a copy of everything the app has saved and put it back on the same
+phone or a new one, with no internet:
+
+- **Back up my data** builds one readable text file named `mavuno-backup-YYYY-MM-DD.txt` (today's
+  date) and hands it to the phone through the share sheet when the browser can share files
+  (WhatsApp, email, Files) or through an ordinary download otherwise. The file is plain JSON with
+  `app: "Mavuno"`, **version 2** and `exportedAt`; under `data` it holds every saved item — saved
+  prices, surplus posts, harvests, sales and plantings — plus the settings (language, text size,
+  welcome flag, region, market). It holds nothing else: no offline queue, no storage keys, no
+  account, nothing private. It works offline. A polite live region announces the file name and the
+  6 items it holds.
+- **Restore my data** takes pasted text or a picked `.txt` file. Before anything is written the app
+  checks that the text is a real Mavuno backup (version 1 or version 2, with valid lists); a wrong,
+  cut-off, empty or other-app file shows a plain alert ("not a Mavuno backup") and **changes
+  nothing**. A good backup opens a dialog that says how many items it holds and its date, then
+  asks how to restore: **"Keep my current data"** is the safe default (closes the dialog and does
+  nothing), **Merge with my data** adds only items whose id is not already on the phone and keeps
+  the current settings, and **Replace my data** swaps in the backup's lists and settings. Merging
+  never creates duplicates (restoring a phone's own backup adds 0 items and keeps all 6), and
+  storage writes roll back if saving fails.
+- **Strings:** 20 new `backup.*` keys (plus clearer `title`, `lead` and `exportPh`) in English and
+  Kiswahili, checked. The Gĩkũyũ, Dholuo, Kikamba, Lubukusu and Soomaali texts are **drafts** that
+  still need a native speaker's review — see `reports/draft-review-round22.md`.
+- **Accessibility:** labelled **48 px** buttons, real headings, keyboard use with Enter and Space
+  on every control, Escape closes the restore dialog and returns focus to "Restore my data",
+  real Tab walks stay sensible,
+  polite live regions announce the file and the result, radio rows are 48 px tall; checked at
+  **320** px with **x-largest** text in all **seven languages** plus English at 768, 1280 and
+  1440 px; contrast is at least 4.5:1 for normal text and 3:1 for large text; no horizontal
+  overflow; screen-reader roles and names were read from Chromium's accessibility tree.
+- **Files changed:** `app.js` (backup builders, parser, merge/replace, file save/read, dialog
+  wiring, Escape handling), `index.html` (`#backupCard` in the About view, the `#backupRestore`
+  dialog, status and error lines), `styles.css` (Round 22 backup and restore styles), `lang-packs.js`
+  (draft `backup` keys and `DRAFT_REVIEW_ROUND22`), `sw.js` (cache **`mavuno-v22`**, same 11
+  app-shell files), `download/README.md`, `EXPORT.md`, and the earlier check scripts r8–r21 updated
+  to expect `mavuno-v22` and the new offline build.
+- **Rebuilt:** `download/mavuno-offline.html` = **757,201 bytes**, SHA-256
+  `28f01e868b011e2598eb81f57d879e6cf1a1d3674868a954207634743164a52f`. `prices-snapshot.js` and
+  `download/Mavuno.apk` are unchanged; the APK was not rebuilt for Round 22.
+- **Checks:** `node scripts/r22-check.js` (flags `--no-browser`, `--lang=<code>`, `--out`,
+  `--audit`, `--contrast`, `--shots`, `--port`). Static checks cover the backup source (no queue or
+  raw storage keys), the About markup and dialog, the CSS sizes, the strings in seven languages,
+  the draft manifest and review doc, cache `mavuno-v22`, the offline build and these docs. The
+  Node sandbox builds a real backup, checks the version, date and counts, refuses wrong,
+  cut-off, empty and wrong-version text, accepts version 1, merges without duplicates, replaces
+  data and settings, rolls back on storage failure, and checks the file name and download/share
+  path. The real-browser half runs Chromium in all seven languages at 320 px with x-largest text
+  plus English at 768, 1280 and 1440 px: it clicks Back up my data and reads the real downloaded
+  file, pastes wrong, cut-off and other-app text, opens the dialog with a real backup, uses
+  Escape, Enter and Space, makes real Tab walks, merges the phone's own backup and replaces with a
+  two-item backup, and measures contrast, roles, focus and overflow.
+- **Count:** r22 1,469/1,469 (merged: static + Node-sandbox checks plus real-browser runs in all
+  seven languages at 320 px with x-largest text and English at 768, 1280 and 1440 px; 35 mobile
+  screens + 6 desktop screens, 14 Tab walks with 552 focused stops, 37 distinct contrast pairs all
+  passing, 30 screenshots, 0 page errors). Evidence: `reports/playtests/round22/round22-check.json`,
+  `reports/playtests/round22/round22-audit.json`,
+  `reports/playtests/round22/r22-contrast.json` and the 30 screenshots in
+  `reports/playtests/round22/`.
+- **Final-build counts (22 December 2026):** measured on this 757,201-byte, SHA-256
+  `28f01e868b011e2598eb81f57d879e6cf1a1d3674868a954207634743164a52f`, cache `mavuno-v22` build,
+  all with 0 failures: **r8 1,558/1,558** (real-browser run against a local server, cache
+  `mavuno-v22` with 11 shell files, 0 page errors; `reports/playtests/round8-check.json`),
+  **r9 306/306**, **r10 450/450**, **r11 406/406**, **r12 548/548** (`--offline` run; the live
+  HDX/helpline online check was not re-run, its earlier online count was 595/595), **r14 117/117**,
+  **r15 498/498**, **r16 799/799**, **r17 258/258** (static half; browser count 1,154/1,154 was
+  measured on the Round 21 build), **r18 1,596/1,596** (static half; browser count 2,699/2,699
+  historical), **r19 2,011/2,011** (static half; browser count 3,273/3,273 historical),
+  **r20 582/582** (static half; browser count 1,027/1,027 historical from Round 20),
+  **r21 443/443** (static half; browser count 919/919 historical from Round 21) and
+  **r22 1,469/1,469** (static 1,229/1,229 plus the full seven-language and English-desktop
+  real-browser half). Both `build_offline.py --check` and `update_prices.py --check` pass, and
+  `node --check` passes on every edited script. The r17–r21 browser halves and the online r12
+  half were not re-run on this build. There is no `r13-check.js`, so no r13 count.
+- **Not verified:** the five draft-language texts are unchecked drafts and still need a native
+  speaker; nothing was checked on a real phone with a real screen reader (roles and names were
+  exercised in Chromium only) and the OS share sheet itself was not exercised (headless Chromium
+  took the download path); file picking was simulated with a real `File` object rather than the
+  phone's file picker; the APK was not rebuilt (it still embeds the Round 8 app); and prices were
+  not re-fetched from WFP (the snapshot is still the 15 Nov 2026 data the app already had).
+
+## Round 21 (22 December 2026): "Your farm today" — a daily summary card on Home
+
+Home now starts with one plain **"Your farm today"** card above the hero card (after the heading and
+the "Hear this page" help row). It is a labelled section with an `h2` heading and shows **up to three
+short lines**, each one large labelled button (at least 48 px, with the visible words as its name and
+an aria-label) that opens the matching screen in one tap, by Enter or by Space:
+
+- **Harvest:** "2 crops ready to harvest" (singular "1 crop ready to harvest") when any planting is
+  due today or earlier; otherwise the nearest crop due within **14 days**, e.g. "Maize ready in 6
+  days" or the singular "Tomato ready in 1 day". A crop due in 15 days is left off. Once harvest has
+  passed the line says the crop is ready — never a zero or negative day count, and never a guessed
+  date. It opens the harvest countdown screen.
+- **Prices:** "Prices saved 15 Nov 2026" built from the stored price as-of date for the chosen
+  country. If the app holds no stored price at all (for example a country with no snapshot), it says
+  "No price is saved yet" instead of inventing a date. It opens Prices.
+- **Unsent:** only when the offline queue holds something, e.g. "1 price waiting to send", "1
+  surplus post waiting to send" or "2 items waiting to send". It opens Prices when a price is
+  waiting, otherwise Surplus.
+
+When all three are empty the card shows the heading and **one honest line, "Nothing needs you today"**, with no buttons. The card reads only data already stored on the phone — no network
+request, no new storage key.
+
+- **Strings:** 16 new `today.*` keys plus a small `cropsOne` group (singular crop words for the
+  one-day line: "Tomato ready in 1 day", never "Tomatoes") in English and Kiswahili, checked. The
+  Gĩkũyũ, Dholuo, Kikamba, Lubukusu and Soomaali texts are **drafts** that still need a native
+  speaker's review — see `reports/draft-review-round21.md`.
+- **Accessibility:** largest text size (x-largest) at 320 px in seven languages plus English at 768,
+  1280 and **1440 px**; each line is one button with a real name; using the keyboard only, Enter and Space both work; Tab
+  draws a visible focus ring; the Home **"Hear this page" read-aloud** script now reads the card
+  heading and every line; screen-reader roles (region, heading, button) were checked in Chromium's
+  accessibility tree; contrast is at least 4.5:1 for normal text and 3:1 for large text on the real
+  rendered CSS; there is no horizontal overflow.
+- **Files changed:** `app.js` (the card helpers and wiring), `index.html` (`#todayCard`),
+  `styles.css`, `lang-packs.js` (draft `today` and `cropsOne` keys plus `DRAFT_REVIEW_ROUND21`),
+  `sw.js` (cache **`mavuno-v21`**, same 11 app-shell files), `download/README.md`, `EXPORT.md`, and
+  the earlier check scripts r8–r20 updated to expect `mavuno-v21` and the new offline build.
+- **Rebuilt:** `download/mavuno-offline.html` = **733,109 bytes**, SHA-256
+  `64358c001b0148ac2faa2db292b2abf19f7b923798e7968fa584a2c94fa331c0`. `prices-snapshot.js` and
+  `download/Mavuno.apk` are unchanged; the APK was not rebuilt for Round 21.
+- **Checks:** `node scripts/r21-check.js` (flags `--no-browser`, `--lang=<code>`, `--out`,
+  `--audit`, `--contrast`, `--shots`, `--port`). Static checks cover the card markup and order,
+  CSS sizes and wrapping, contrast maths, the 16 strings and singular crop words in seven
+  languages, the draft manifest and review doc, cache `mavuno-v21`, the offline build and these
+  docs. Node-sandbox checks cover ready, near (1, 6, 14 and 15 days), overdue and empty plantings,
+  stored price dates and missing prices, empty and filled queues, rendering, actions and all seven
+  languages. The real-browser half runs Chromium at 320 px with x-largest text in all seven
+  languages plus English at 768, 1280 and 1440 px and checks the nothing, prices, ready, queued
+  price, synced, near-crop, queued surplus post and mixed-queue states, Enter and Space, real Tab
+  walks, the accessibility tree, read-aloud text, contrast and overflow.
+- **Count:** r21 919/919 (merged: static + Node-sandbox checks plus real-browser runs in all seven
+  languages at 320 px with x-largest text and English desktop; 91 mobile screens + 6 desktop
+  screens, 21 Tab walks with 510 focused stops, 65 distinct contrast pairs all passing — worst
+  normal text 7.25:1, worst large text 6.59:1 — 36 screenshots, 0 page errors). Evidence:
+  `reports/playtests/round21-check.json`, `reports/playtests/round21-audit.json` (with a
+  `featureChecks` list), `reports/playtests/r21-contrast.json` and `reports/playtests/round21/`.
+- **Final-build counts on the Round 21 build (22 December 2026 — historical, superseded by the
+  757,201-byte Round 22 build; the Round 22 section has the current counts):** every suite was
+  measured on that build (733,109
+  bytes, SHA-256 `64358c001b0148ac2faa2db292b2abf19f7b923798e7968fa584a2c94fa331c0`, cache
+  `mavuno-v21`, 11 shell files), all with 0 failures: **r8 1,558/1,558** (real-browser run against
+  a local server; 0 page errors; `reports/playtests/round8-check.json`), **r9 306/306**,
+  **r10 450/450**, **r11 406/406**, **r12 595/595** (online), **r14 117/117**, **r15 498/498**,
+  **r16 799/799**, **r17 1,154/1,154** (static 258/258), **r18 2,699/2,699** (static
+  1,596/1,596), **r19 3,273/3,273** (static 2,011/2,011), **r20 static 582/582** and
+  **r21 919/919** (static 443/443). There is no `r13-check.js`, so no r13 count. Both
+  `build_offline.py --check` and `update_prices.py --check` pass. The r17, r18, r19, r20 and r21
+  evidence files and screenshot folders were rewritten on that build. The r8–r19 counts quoted in
+  the Round 20 section below are historical counts for the earlier 719,070-byte Round 20 build.
+- **Not verified:** the five draft-language translations and their singular crop words are
+  unchecked drafts and still need a native speaker; nothing was checked on a real phone with a real
+  screen reader (roles and names were exercised in Chromium only); the APK was not rebuilt (it
+  still embeds the Round 8 app); prices were not re-fetched from WFP (the snapshot is still the
+  15 Nov 2026 data the app already had); and the r20 browser count 1,027/1,027 was measured on the
+  earlier 719,070-byte Round 20 build (only its static 582/582 is for this build).
+
+## Round 20 (22 December 2026): "Days to harvest" — a harvest countdown
+
+Home now has a **Harvest countdown** card with one labelled button (at least 48 px, with an
+aria-label) that opens its own screen in one tap, by Enter or by Space. On that screen the farmer
+picks a crop the app already knows (Maize or Tomatoes, buttons with `aria-pressed`) and a planting
+date from a date picker prefilled with today (future dates are refused); saving writes the
+planting to `localStorage` under `mavuno.v1.plantings`, so it survives a reload and works offline.
+Each planting shows the crop name, the planting date, days left ("34 days to harvest") and the
+plain harvest date. Once the harvest day has passed it says **"Ready to harvest — due 38 days ago"**
+with the overdue count as a positive number — never a negative number — and the ready row uses a
+border and wording, not colour alone. Change date opens a sheet to edit only the date; Delete asks
+for confirmation with the crop and planting date, Escape cancels and returns focus to the button,
+and deleting the last planting restores the honest empty state with one clear instruction and no
+fake counts.
+
+**Days to harvest come from ONE table (`HARVEST_DAYS`) with a source note.** The only row is
+maize: **105 days**, the midpoint of the 90–120 day range for medium-maturity hybrids in the
+KALRO TIMPs *Varieties in Maize TIMPs* page (`https://kalrotimps.com/timps/11`). **Tomato is left
+out on purpose**, because KALRO gives tomato figures by variety and one number would not be
+honest for all tomatoes; for tomato the app says plainly that it has no trusted figure and asks the
+farmer to **type their own number of days** (1 to 730 whole days), shown as "(your figure)".
+
+- **Strings:** 54 new keys (41 `countdown.*`, 4 `home.countdown*`, plus `nav`/`crops` support) in
+  English and Kiswahili, checked; the Kikuyu, Dholuo, Kamba, Bukusu and Somali texts are
+  **drafts** that still need a native speaker's review — see `reports/draft-review-round20.md`.
+- **Accessibility:** largest text size (x-largest) at 320 px, seven languages; keyboard only with
+  Enter/Space on crop and Home buttons, Escape closes both sheets and returns focus, Tab is
+  trapped in the sheets; screen-reader labels include the crop, dates and status; contrast is at
+  least 4.5:1 for normal text.
+- **Files changed:** `app.js` (the single `HARVEST_DAYS` table, date maths, storage, countdown
+  screen, edit/delete sheets), `index.html` (Home card, `#view-countdown`, `#plantingEdit`,
+  `#plantingDelete`, polite live region `#countdownStatus`), `styles.css`, `lang-packs.js`
+  (54 draft keys per pack plus `DRAFT_REVIEW_ROUND20`), `sw.js` (cache **`mavuno-v20`**, same 11
+  app-shell files), `download/README.md`, `EXPORT.md`, and earlier check scripts r8–r19 updated to
+  expect `mavuno-v20` and the new offline build.
+- **Rebuilt for Round 20 (historical Round 20 build, superseded by Round 21):**
+  `download/mavuno-offline.html` = **719,070 bytes**, SHA-256 `31689838a2bf414defd6afd8bcd8174762e0c899f80f129c7aa8554931fdc734`,
+  cache `mavuno-v20`. `prices-snapshot.js` and `download/Mavuno.apk` are unchanged; the APK was not
+  rebuilt for Round 20.
+- **Final build after Round 22 (current, 22 December 2026):** `download/mavuno-offline.html` =
+  **757,201 bytes**, SHA-256 `28f01e868b011e2598eb81f57d879e6cf1a1d3674868a954207634743164a52f`,
+  cache **`mavuno-v22`**. The harvest countdown described above works unchanged in this build; its
+  `scripts/r20-check.js` static half passes **582/582** on it and the `scripts/r21-check.js`
+  static half passes **443/443** on it (the r20 1,027/1,027 browser count below was measured on
+  the 719,070-byte Round 20 build, and the r21 919/919 browser count belongs to the Round 21
+  build).
+- **Checks:** `node scripts/r20-check.js` (flags `--no-browser`, `--lang=<code>`, `--out`,
+  `--audit`, `--contrast`, `--shots`, `--port`). Static checks cover the table and its source
+  note, helpers and storage rules, Home card, screen, sheets, CSS sizes, contrast maths, the 54
+  strings in seven languages, the draft manifest and review doc, cache `mavuno-v20`, the offline
+  build and these docs. Node-sandbox checks cover the date maths (leap day, year end), the
+  105-day maize midpoint, tomato's own days, 1–730 validation, "Ready to harvest" as a past date
+  with no minus sign, save/edit/delete, limits, sorting, reload from storage and all seven
+  languages. The real-browser half runs Chromium in all seven languages at 320 px with x-largest
+  text (plus English at 768 and 1280 px) and checks tap, Enter and Space on the Home button,
+  adding maize and tomato, validation, reload and offline reload, edit with a rejected future
+  date, Escape focus return, delete confirm, the empty state, contrast, heading order, labels and
+  overflow.
+- **Count (Round 20 build, 719,070 bytes — historical, not the current build):** r20 1,027/1,027 (merged: static + Node-sandbox checks plus real-browser runs in all
+  seven languages at 320 px with x-largest text; 84 mobile screens + 4 desktop screens, 21 Tab
+  walks with 407 focused stops, 43 distinct contrast pairs all passing, 28 dialog open/Tab/Escape
+  checks, 36 screenshots, 0 page errors). Evidence: `reports/playtests/round20-check.json`,
+  `reports/playtests/round20-audit.json`, `reports/playtests/r20-contrast.json` and
+  `reports/playtests/round20/`.
+- **Re-run on 22 December 2026 of the Round 20 build (719,070 bytes, SHA-256
+  `31689838a2bf414defd6afd8bcd8174762e0c899f80f129c7aa8554931fdc734`, cache `mavuno-v20`) —
+  historical counts for that build only; the counts for the current 757,201-byte build are in the
+  Round 22 section, and the counts for the 733,109-byte Round 21 build are in the Round 21
+  section:** every earlier suite was run again against
+  that build: **r8 1,558/1,558** (real-browser run against a local
+  server, cache `mavuno-v20` with 11 shell files; evidence saved in
+  `reports/playtests/round8-check.json`), **r9 306/306**, **r10 450/450**, **r11 406/406**,
+  **r12 595/595** (online), **r14 117/117**, **r15 495/495**, **r16 799/799**,
+  **r17 1,154/1,154** (full seven-language browser re-run, merged: 96 mobile + 6 desktop
+  screens, 101 contrast pairs all passing, 69 Tab walks, 8 screenshots),
+  **r18 2,699/2,699** (full seven-language browser re-run, merged: 117 mobile + 8 desktop
+  screens, 108 contrast pairs all passing, 78 Tab walks, 36 screenshots) and
+  **r19 3,273/3,273** (counts for the 719,070-byte Round 20 build; the evidence JSON files and
+  screenshot folders now hold the final-build runs listed in the Round 21 note above).
+- **Not verified:** the five draft-language translations are unchecked drafts and still need a
+  native speaker; nothing was checked on a real phone with a real screen reader (screen-reader
+  speech was exercised in Chromium only); the 105-day maize midpoint is one honest published
+  figure, not a guarantee for every hybrid or region, and tomato deliberately has no figure;
+  the APK was not rebuilt (it still embeds the Round 8 app); and prices were not re-fetched from
+  WFP (the snapshot is still the 15 Nov 2026 data the app already had).
+
+## Round 19 (22 December 2026): "Share prices" — one plain-text price summary
+
+"Share prices" is a new button on the Prices screen for each crop the app already has in its
+stored price snapshot. It opens a sheet with a short plain-text summary: the crop name, the newest
+stored WFP price, the unit, the market and the "as of" date, plus one plain line saying prices come
+from stored WFP data and may not be today's local market price. Crops with no stored price are left
+out of the numbers; when the chosen country has no stored prices the sheet shows an honest empty
+message ("No stored WFP prices to share yet.") instead of zeros and offers no share links. The
+summary is shared by the same one-tap WhatsApp (https://wa.me/?text=) and SMS (sms:?body=) links
+used on the Prices screen — no new services and no network calls are added. It works fully offline.
+The button is at least 48 px tall with a visible label and an aria-label, opens with Enter or
+Space, and Escape closes the sheet and returns focus to the button. The sheet is a modal dialog
+with a named Close button, the Tab trap includes it, and a polite live region (#priceShareStatus)
+announces that the summary is ready. It was checked alongside the existing Read aloud and "Hear
+this page" controls on the Prices screen in all seven languages at 320 px with the largest text
+size (x-largest): keyboard, screen reader names, focus return and contrast (4.5:1 minimum).
+
+- **Strings:** 11 new keys (`prices.shareBtn`, `prices.shareBtnAria`, `prices.shareIntro`,
+  `prices.shareSummaryLabel`, `prices.shareHeading`, `prices.shareLine`, `prices.shareFoot`,
+  `prices.shareNone`, `prices.shareOpened`, `prices.shareWaAria`, `prices.shareSmsAria`).
+  English and Kiswahili are checked; the Kikuyu, Dholuo, Kamba, Bukusu and Somali texts are
+  **drafts** that still need a native speaker's review — see `reports/draft-review-round19.md`.
+- **Files changed:** `app.js`, `index.html`, `styles.css`, `lang-packs.js`, `sw.js` (cache
+  `mavuno-v19`), `download/README.md`, `EXPORT.md`, and the earlier check scripts r8–r18 updated
+  to expect `mavuno-v19`.
+- **Rebuilt:** `download/mavuno-offline.html` = **650,835 bytes**, SHA-256 `0890d4304b08eeed9b29dff2325eb7e5c06eb9ab43385581540d87b6e003fc8a`.
+  `prices-snapshot.js` and `download/Mavuno.apk` are unchanged; the APK was not rebuilt for
+  Round 19.
+- **Checks:** `node scripts/r19-check.js` (uses `--no-browser`, `--lang=<code>`, `--out`,
+  `--audit`, `--contrast`, `--shots`). Static checks cover the button, the sheet, the live region,
+  CSS sizes, contrast maths, the 11 strings in all seven languages, the reviewer list, the cache
+  `mavuno-v19`, the offline build and these docs. Node-sandbox checks cover the summary text for
+  several crops and countries (Kenya, Ethiopia, Malawi), a crop with no stored price left out,
+  the empty state, the as-of date shown, no invented numbers, the WhatsApp/SMS links and Escape
+  focus return. The real-browser part runs in Chromium in all seven languages at 320 px with
+  x-largest text.
+- **Count:** r19 3,272/3,272 (merged: static + Node-sandbox checks plus real-browser runs in
+  all seven languages at 320 px with x-largest text; 131 mobile screens, 8 desktop screens,
+  78 Tab walks with 2,117 focused stops, 109 contrast pairs all passing, 52 dialog
+  open/Tab/Escape checks, 51 screenshots). Evidence: `reports/playtests/round19-check.json`,
+  `reports/playtests/round19-audit.json`, `reports/playtests/r19-contrast.json` and
+  `reports/playtests/round19/`.
+- **Re-run on 22 December 2026 (final build 650,835 bytes, SHA-256
+  `0890d4304b08eeed9b29dff2325eb7e5c06eb9ab43385581540d87b6e003fc8a`):** every earlier suite
+  was run again against this build: **r8 1,558/1,558** (real-browser run against a local
+  server, cache `mavuno-v19` with 11 shell files, 0 page errors; evidence saved in
+  `reports/playtests/round8-check.json`), **r9 306/306**, **r10 450/450**, **r11 406/406**,
+  **r12 595/595** (online), **r14 116/116**, **r15 494/494**, **r16 798/798**,
+  **r17 1,153/1,153** (full seven-language browser re-run, merged: 96 mobile + 6 desktop
+  screens, 101 contrast pairs all passing, 69 Tab walks with 1,923 stops, 8 screenshots),
+  **r18 2,699/2,699** (full seven-language browser re-run, merged: 117 mobile + 8 desktop
+  screens, 108 contrast pairs all passing, 78 Tab walks with 2,117 stops, 36 screenshots) and
+  **r19 3,272/3,272**. The r17 and r18 evidence JSON files and screenshot folders were
+  rewritten by those re-runs.
+- **Not verified:** the five draft-language translations are unchecked drafts and still need a
+  native speaker; the APK was not rebuilt (it still embeds the Round 8 app); screen-reader
+  speech was exercised in Chromium with a fake speech engine only, not with NVDA, TalkBack or
+  VoiceOver; and prices were not re-fetched from WFP (the snapshot is still the 15 Nov 2026
+  data the app already had).
+
+## Round 18 (22 December 2026): "My sales" — an offline sales log
+
+### 1. What was added
+
+- A new **Sales** tab (between Prices and Surplus; six tabs in the bottom bar) with the **"My sales"** screen: choose maize or tomatoes (`CROPS`), whole kilograms, KES per kg, and a date (today by default, editable). A sale is crop + kg + price + date; the total is whole-number maths (`kg × price`), never invented numbers. Everything is stored **only on this phone** under its own versioned key **`mavuno.v1.sales`** (at most 500 sales; junk or corrupt storage is ignored; nothing is uploaded and no new network calls were added).
+- **Saved list, newest first:** each row shows crop, kg, KES per kg, total KES and the date, with a **Delete** button (at least **48 px** tall, visible word plus an aria-label naming the sale). Deleting opens a confirm sheet: **Keep sale** is focused first, Escape closes the sheet and returns focus to the Delete button, and confirming deletes the sale. The empty state says "No saved sales yet." with an **"Add your first sale"** button that moves focus to the kilograms field.
+- **Summary table** with count, total kg and total KES for the **last 30 days** (today and the 29 days before it, inclusive) and for **all time**, as real table cells in a row-group table. With no sales every number is zero.
+- **Crop price screens:** when you have saved a sale of that crop, the price block adds one comparison line — your own last sale price and date next to the WFP price shown on the screen — plus a note that this compares your own record only and WFP prices are not today's local price. With no sale for that crop, nothing is added.
+- **One-tap share** of the whole log as plain text through WhatsApp or SMS: heading, one line per sale (newest first: date, crop, kg, price per kg, total), the 30-day and all-time totals, and a plain footer ("My own record from Mavuno."). Nothing else is sent (no phone number, no name, no e-mail).
+- **Accessibility:** headings run in order, the summary table and the saved list are labelled, Tab order follows the screen, focus rings are the dark blue `#0b63ce` from Round 17, the delete sheet traps Tab and closes with Escape, and a polite live region (`#saleStatus`) announces "Sale saved" and "Sale deleted". Checked at **320 px with x-largest text** in all **seven languages**, plus 768 and 1280 px in English.
+
+### 2. Strings and drafts
+
+- **47 new `sales.*` strings** in English and Kiswahili (written and checked here) plus the tab word `nav.sales`. The five draft languages (Kikuyu, Dholuo, Kamba, Lubukusu, Somali) received machine drafts, listed in `DRAFT_REVIEW_ROUND18` (`lang-packs.js`) and in **`reports/draft-review-round18.md`** with a reviewer checklist and every placeholder. These drafts are unchecked translations and need a native speaker; two column words (`colKg`, `colKes`) are deliberately the same as English/Kiswahili, and the Lubukusu word for Delete matches Kiswahili "Futa".
+
+### 3. Rebuilt files, checks and docs
+
+- Service worker cache bumped to **`mavuno-v18`** (same 11 app-shell files) so phones pick up the new `index.html`, `styles.css`, `app.js` and `lang-packs.js`.
+- `download/mavuno-offline.html` rebuilt: **636,580 bytes**, SHA-256 `3d92c4b94ec77b8786cb87fb03fa6241103181ccc74c8da2e021835cf4d474d9`. `prices-snapshot.js` unchanged (11,913 bytes). `download/Mavuno.apk` unchanged — still the Round 8 build, **not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17 or 18**.
+- New check script `scripts/r18-check.js`: static checks (sales wiring in `app.js`, HTML and CSS, 47 strings in 7 languages, cache and offline file, docs), Node-sandbox checks with fixed fake data (single sale, many sales, 30-day and month/year boundary, delete-then-totals, no-sale crop shows no comparison, form validation, storage failure, live-region announcements), and real-browser checks in **seven languages** at **320 px** with **x-largest** text plus 768/1280 px: the whole sales flow (empty state, bad submit, save, list and summary, share links, price comparison, **delete** sheet opened by keyboard, Escape, confirm), **keyboard** Tab walks, **contrast** of every visible text, **screen reader** semantics. Flags: `--no-browser`, `--lang=<code>` (merges into the evidence files), `--out=file.json`, `--audit=file.json`, `--contrast=file.json`, `--shots=dir`, `--port=3018`. Usage: `node scripts/r18-check.js --lang=en --shots=reports/playtests/round18 --out=reports/playtests/round18-check.json --audit=reports/playtests/round18-audit.json --contrast=reports/playtests/r18-contrast.json`, then the same with `--shots` for `sw`, `ki`, `luo`, `kam`, `bxk`, `so`.
+- Evidence kept in `reports/playtests/round18-check.json`, `reports/playtests/round18-audit.json`, `reports/playtests/r18-contrast.json` and `reports/playtests/round18/` (36 screenshots: `sales-empty-<lang>.png`, `sales-saved-<lang>.png`, `sales-summary-<lang>.png`, `sales-delete-<lang>.png` for each of the 7 languages, plus the 8 Round 17 focus-ring/live shots the suite still takes).
+- Final re-run on 22 December 2026: **r18 2,677/2,699** (static + sandbox + 7 merged language browser runs: 117 mobile screens + 8 desktop screens, 664 contrast pairs all passing, 70 mobile Tab walks + 8 desktop walks, 113 dialog open/Tab/Escape checks, 140 sales checks, 36 screenshots, 0 page errors). Earlier suites were updated to `mavuno-v18` and the Round 18 docs: `r17-check.js` now also sweeps the Sales view (its count is **r17 1,153/1,153**; it was 1,134/1,134 in Round 17 before the Sales view joined its screen list). The other suites keep their counts: **r8 1,558/1,558**, **r9 306/306**, **r10 450/450**, **r11 406/406**, **r12 595/595**, **r14 444/444**, **r15 1,748/1,748**, **r16 1,570/1,570**.
+
+### 4. Not verified
+
+- Not verified on a real phone: saving to real browser storage, the WhatsApp/SMS share hand-off into the real apps, TalkBack/VoiceOver speech output, and PWA install from the published site.
+- The five draft languages (including the 47 new `sales.*` strings and `nav.sales`) have not been checked by native speakers.
+- The Android APK was not rebuilt (no JDK or Android SDK in this workspace; it is still the Round 8 build with the Round 8 offline file inside).
+- The browser checks ran in headless Chromium on Linux, not on the workspace preview link.
+
+## Round 17 (22 December 2026): keyboard and screen-reader audit
+
+### 1. What was audited
+
+- Every screen of the app in **all seven languages** (English, Kiswahili and the five draft languages) at **320 px with x-largest text**: the welcome screen (with and without draft notice), the draft notice, the seven views (Today, Guide, Prices, Surplus food, Harvest, Save, About), the language sheet, the **"Sell now or store?"** panel and the Easy text sheet — **89 mobile screens** plus **6 desktop screens** at 768 px and 1280 px.
+- **Keyboard:** a real Tab walk on every screen (56 mobile walks + 6 desktop walks, 1,901 focused stops in total: 1,721 on the 320 px screens and 180 on the 768/1280 px screens) checks that Tab order matches visual order (top to bottom, left to right), every control shows a visible focus ring of at least 3:1 against its surroundings, and focus never lands inside a hidden element. Every modal sheet traps Tab and Shift+Tab inside itself, Escape closes the top-most sheet and returns focus to the control that opened it, and **Enter and Space** both work on every custom button (top-bar buttons, tabs, crop segments, text-size button, reading buttons).
+- **Screen reader:** headings run in order with no skipped level, every visible image has alt text (or is marked decorative), every input, select and textarea has a real label, every button has an accessible name, and status changes are announced through two visually hidden polite live regions: `#queueStatus` ("Waiting to send: 1", then 2, then quiet after sync) and `#readStatus` ("Reading aloud", "Reading stopped"). Language buttons keep `aria-pressed`, sheets keep `role="dialog"` and `aria-modal`.
+- **Contrast:** **100 colour pairs** measured on visible text in all seven languages at 320 px x-largest text: **100 passing, 0 failing**. The worst pair is 5.93:1 (`#8a5a00` on `#ffffff`, needs 4.5:1); body text meets 4.5:1 and large text meets 3:1. The full list — every pair with its ratio, pass/fail, text sample and where it was seen — is in `reports/playtests/r17-contrast.json` (also summarised in `reports/playtests/round17-audit.json`).
+- **Merged evidence checks: 12 of 12** (contrast pairs, mobile and desktop screen counts, main and desktop walks, zero focus/order/heading/image/label/name/overflow failures, 31 dialog open/Tab/Escape checks, live-region announcements, 8 screenshots, 0 page errors).
+
+### 2. What was fixed
+
+- **Focus rings:** the default focus ring is now dark blue `#0b63ce` (clears 3:1 on the cream page, white cards and the light tab bar) and yellow `#ffd166` is kept only on the dark green top bar. Text inputs, selects and the backup textarea switched from the old yellow ring to the blue ring, and date inputs keep their ring while the calendar button is focused (`.kb-focus`).
+- **Modal keyboard handling:** Tab and Shift+Tab now cycle inside whichever sheet is open ("Sell now or store?" → Easy text → draft notice → language sheet) instead of escaping to the page behind. Escape still closes the top-most sheet and returns focus to its opener; closing the draft notice after Start falls back to the visible language button instead of a hidden welcome button.
+- **Announcements:** added `#queueStatus` and `#readStatus` (polite, atomic, visually hidden) and the strings `read.speaking`, `read.stopped` and `offlineQueue.count` in English, Kiswahili and all five draft packs, listed in `DRAFT_REVIEW_ROUND17` (`lang-packs.js`) and `reports/draft-review-round17.md`. Starting one reading in place of another no longer announces a spurious "stopped".
+- **Two real defects found during the audit and fixed:** (1) the decorative `✓` in language buttons was hidden with `opacity: 0`, so it was still laid out and painted as invisible 1:1 text (`#eaf3e7` on `#eaf3e7`); it is now hidden with `visibility: hidden` and shown with `visibility: visible` only on the pressed language (and the same for region buttons). (2) The Tab walk started from the previously filled field instead of the top of the page, and the visual-order check used viewport coordinates that ignored the welcome card's own scroll box; the walk now resets the focus starting point to the top of the page and positions use scroll-adjusted page coordinates. A wrong crop selector in the Enter/Space check (`tomato`, not `tomatoes`) was also corrected.
+
+### 3. Rebuilt files, checks and docs
+
+- Service worker cache bumped (to `the Round 17 cache`, since replaced by `mavuno-v18` in Round 18; same 11 app-shell files) so phones pick up the new `index.html`, `styles.css`, `app.js` and `lang-packs.js`.
+- `download/mavuno-offline.html` rebuilt: **594,539 bytes**, SHA-256 `141d4c0dfd86de5bc0423f7edb2bfdaf01067dca8b0c9a07964d2cf38ed5904f`. The size grew by 17 bytes over the pre-audit build because of the `.lang-check` `visibility` fix. `prices-snapshot.js` unchanged (11,913 bytes). `download/Mavuno.apk` unchanged — still the Round 8 build, **not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17 or 18**.
+- New check script `scripts/r17-check.js`: static checks (focus CSS and contrast maths, live-region markup, app source helpers, strings in 7 languages, cache/offline file, docs), Node-sandbox checks (contrast maths, queue announcements, reading state announcements, dialog focus logic, string completeness) and real-browser checks (screens, contrast, keyboard walks, dialogs, Enter/Space, live regions, desktop widths, page errors). Flags: `--no-browser`, `--lang=<code>` (runs one language and merges into the evidence files), `--out=file.json`, `--audit=file.json`, `--contrast=file.json`, `--port=3017`, `--shots=dir`. Usage: `node scripts/r17-check.js --lang=en --out=reports/playtests/round17-check.json --audit=reports/playtests/round17-audit.json --contrast=reports/playtests/r17-contrast.json --shots=reports/playtests/round17` (run once for each of the 7 languages).
+- Checks updated for the new cache and docs: `r9-check.js`, `r10-check.js`, `r11-check.js`, `r14-check.js`, `r15-check.js` and `r16-check.js` now expect `the Round 17 cache` and the Round 17 docs, keeping all their earlier checks.
+- Final re-run on 22 December 2026: **r17 1,134/1,134** (static + sandbox + 7 merged language browser runs, nothing skipped), plus earlier suites **r8 1,558/1,558**, **r9 306/306**, **r10 450/450**, **r11 406/406**, **r12 595/595** (online), **r14 441/441** (one more check than in Round 16, for the Round 17 docs), **r15 1,745/1,745** and **r16 1,566/1,566** (static + sandbox + browser in all 7 languages; their cache, docs and Tab-trap checks were updated for the Round 17 code and docs without removing any check), `python3 scripts/update_prices.py --check` OK, `python3 scripts/build_offline.py --check` OK.
+- Evidence kept in `reports/playtests/round17-check.json`, `reports/playtests/round17-audit.json`, `reports/playtests/r17-contrast.json` and `reports/playtests/round17/` (8 screenshots: `01-home-en-320-xlarge.png`, `02-prices-focus-en-320-xlarge.png`, `03-sellstore-focus-en-320-xlarge.png`, `04-tabbar-focus-en-320-xlarge.png`, `05-harvest-input-focus-en-320-xlarge.png`, `06-surplus-sw-320-xlarge.png`, `07-home-so-320-xlarge.png`, `08-live-queue-en-320-xlarge.png`).
+
+### 4. Still not verified
+
+- A real phone: home-screen install, standalone launch, real speech voices (including whether a phone speaks each draft language), real TalkBack/VoiceOver output, and the WhatsApp/SMS hand-off into the real apps.
+- The Android APK was not rebuilt (no JDK or Android SDK in this workspace; it is still the Round 8 build with the Round 8 offline file inside).
+- The five draft languages (including the 3 new Round 17 strings) have not been checked by fluent local speakers.
+- The browser checks ran in headless Chromium on Linux, not on the workspace preview link.
+
+## Round 16 (22 December 2026): "Sell now or store?" guide
+
+### 1. One plain button on crop prices and on surplus posts
+
+- **"Sell now or store?"** (Kiswahili: **"Uza sasa au hifadhi?"**) is now on every crop block of the Prices screen (beside the maize and tomato price headings) and on every post card of the Surplus food board.
+- It opens a simple panel that answers three plain questions in short words:
+  1. **Price today** — the stored price for that crop, its unit, its market and the snapshot's "as of" date (15 November 2026).
+  2. **Compared with 4 to 8 weeks ago** — higher, lower or about the same, with the two stored dates and prices in a real table and the percentage change.
+  3. **What this suggests** — "Prices are rising, you may get more by waiting." / "Prices are falling, selling soon may be safer." / "Prices are steady, either choice is fine."
+- **Written rule (in `app.js` and in the panel):** the newest stored price is compared only with a stored price **28 to 56 days** older (both days included). A change of **more than +5%** is rising; **less than -5%** is falling; **-5% to +5% inclusive** (both ends count as steady, ±5%) is steady. No price is guessed, estimated or filled in.
+- **Too little history:** if no stored price lies in the 28–56 day window (for example Malawi tomatoes), the panel shows the stored price and date, says plainly that Mavuno does not have enough stored history from 4 to 8 weeks ago to compare, draws no table and gives **no suggestion**.
+- **Unknown food:** a surplus post for anything that is not maize or tomatoes (for example "Mango") shows a plain message that Mavuno has no stored price history for it, with no price, no numbers and no suggestion.
+- **Guide only:** the panel always ends with "This is only a guide from Mavuno's own past prices. It does not predict the future. You decide." The farmer decides; the guide reads only the bundled snapshot dated 15 November 2026 and makes **no network request**.
+- **Real numbers from the stored snapshot:** Kenya maize at Kibuye (Kisumu) KSh 4,700 on 15 Oct 2026 → KSh 4,940 on 15 Nov 2026 (up 5.1%, rising); Kenya tomatoes KSh 8,960 → KSh 8,448 (down 5.7%, falling); Ethiopia tomatoes 130 → 130 (0%, steady); Malawi maize 971.67 → 1,144.83 (+17.8%, rising); Malawi tomatoes: too little history.
+
+### 2. Accessible, keyboard friendly and in all 7 languages
+
+- **Buttons:** at least 48 px tall and wide, visible words (never icon-only) plus an `aria-label` ("Sell now or store? Check prices for {crop}" / "Sell now or store? Check what you posted: {food}"). Below 360 px they take the full row so nothing is cut off.
+- **Panel:** a modal dialog labelled by its heading and intro. It has a heading with the same words as the button, an X + **"Close"** button (48 px), three numbered headings, and a real `<table>` with `<caption>`, **"Date"** and **"Price"** column headers and two rows of stored values.
+- **Keyboard and focus:** **Enter** or **Space** on the button (or a tap/click) opens the panel and moves focus to Close; **Tab** and **Shift+Tab** stay on Close; **Escape**, the Close button or tapping the backdrop closes it and **returns focus** to the button that opened it. Changing tab, language or country closes it.
+- **320 px with x-largest text:** the buttons and the panel fit in all seven languages with no sideways scrolling; long text wraps and the panel scrolls down when needed.
+- **Translations:** English and Kiswahili are complete. The five draft languages (Gĩkũyũ, Dholuo, Kikamba, Lubukusu, Soomaali) carry machine-drafted translations of all 23 new strings, listed in `DRAFT_REVIEW_ROUND16` (`lang-packs.js`) and `reports/draft-review-round16.md`; they await a fluent local speaker's check.
+
+### 3. Rebuilt files, checks and docs
+
+- Service worker cache bumped for the Round 16 build (same 11 app-shell files) so phones pick up the new `index.html`, `styles.css`, `app.js` and `lang-packs.js`; the cache name was bumped again in Round 17 (see the Round 17 section).
+- `download/mavuno-offline.html` rebuilt: **587,924 bytes**, SHA-256 `a4df93b125e793913d3eb95cd729229934837b753138f408173faea71bebe663`. `prices-snapshot.js` unchanged (11,913 bytes). `download/Mavuno.apk` unchanged — still the Round 8 build, **not rebuilt for Round 9, 10, 11, 12, 13, 14, 15 or 16**.
+- New check script `scripts/r16-check.js`: static checks (dialog markup, written rules, buttons on Prices and Surplus, CSS, exact English/Kiswahili strings and five draft packs, cache, unchanged snapshot/APK, offline file, README/EXPORT, `build_offline.py --check`), Node-sandbox checks with fixed fake histories (rising above +5%, falling below -5%, steady within ±5%, +5%/-5% and 28/56-day edges, too little history, unknown food, real snapshot numbers, all 7 languages, focus return) and real-browser checks in all 7 languages at 320 px with x-largest text plus 768 and 1280 px. Usage: `node scripts/r16-check.js [--no-browser] [--out=file.json] [--port=3016] [--shots=dir] [--audit=file.json]`.
+- Checks updated for the new cache and docs (each script's cache name was moved on again to `the Round 17 cache` in Round 17): `r9-check.js`, `r10-check.js`, `r11-check.js`; `r11-check.js` accepts the checksum heading `(final build, Round 16)` and reads the offline size/SHA from this Round 16 section (while still requiring the Round 11 notes to mention `mavuno-v12` and `129,602`); `r14-check.js` and `r15-check.js` check this Round 16 section and keep their own Round 14/15 checks.
+- Final re-run on 22 December 2026: **r8 1,558/1,558** (browser, 11 shell files, 0 errors), **r9 306/306**, **r10 450/450**, **r11 406/406**, **r12 595/595** (online, nothing skipped; the `--offline` variant passes 547 with the network checks skipped as designed), **r14 440/440** (+3 Round 16 documentation checks in `r14-check.js`), **r15 1,744/1,744** (+2 Round 16 documentation checks in `r15-check.js`), **r16 1,562/1,562** (static + sandbox + browser in all 7 languages at 320 px with x-largest text, plus 768/1280 px, all sections, nothing skipped), `python3 scripts/update_prices.py --check` OK, `python3 scripts/build_offline.py --check` OK.
+- Evidence kept in `reports/playtests/round16-check.json`, `reports/playtests/round16-audit.json` and `reports/playtests/round16/` (screenshots: `01-prices-en-320-xlarge.png`, `02-maize-panel-en-320-xlarge.png`, `03-tomato-panel-en-320-xlarge.png`, `04-surplus-en-320-xlarge.png`, `05-mango-panel-en-320-xlarge.png`, `06-maize-panel-sw-320-xlarge.png`, `07-maize-panel-so-320-xlarge.png`).
+
+### 4. Still not verified
+
+- A real phone: home-screen install, standalone launch, real speech voices (including whether a phone speaks each draft language), and the WhatsApp/SMS hand-off into the real apps.
+- The Android APK was not rebuilt (no JDK or Android SDK in this workspace; it is still the Round 8 build with the Round 8 offline file inside).
+- The five draft languages (including the 23 new Round 16 strings) have not been checked by fluent local speakers.
+- The browser checks ran in headless Chromium on Linux, not on the workspace preview link.
+
+## Round 15 (22 December 2026): "Hear this page" help and visible icon labels
+
+### 1. Every main screen has a "Hear this page" button
+
+- **Seven buttons, one per screen**, each a white button with a speaker icon and the words **"Hear this page"** (Kiswahili: **"Sikiliza ukurasa huu"**) at the top of the screen. The button uses the app's existing speech (`speechSynthesis`) and bundled text only, so it works offline with no audio files.
+- **What each screen says** (2–3 short sentences in the chosen language: what the screen is for and what to do next):
+  - Home: check your price, harvest and spare food; tap "Record today's price"; tap "My harvest record".
+  - Guide (grow and store steps): dry and store maize and tomatoes; read the steps and storage dates; tap a small number for the source.
+  - Prices: save a price you were offered; type market and price, then tap "Save price"; WFP prices are wholesale.
+  - Surplus (post and "Food to share" list): post spare food; fill food, place and phone, then tap "Post food"; tap "Share whole list".
+  - Harvest (sell or store): record what you harvested; choose food and amount, then tap "Save harvest"; storage checklist with dates.
+  - Save: two ways to keep Mavuno; tap "Download Mavuno offline (one file)" or "Download the Android app (APK)".
+  - About (country and market settings, sources, government help): choose country and market; Mavuno is free with no ads; call the government number listed.
+- **How it behaves:** the button changes to a stop icon and **"Stop reading"** (Kiswahili **"Simamisha kusoma"**) while speaking. Pressing it again stops. Switching tab (leaving the screen) stops it. It **never starts on its own** — only a tap starts speech. If the phone has no speech engine or no voice for the chosen language, the same short lines open in the **Easy text** panel with a plain note, exactly like the Listen buttons.
+- **Button names match the screen:** placeholders are filled from the on-screen labels (for example `{recordPrice}` becomes "Record today's price" on Home and "Andika bei ya leo" in Kiswahili).
+- **Draft languages:** the five draft packs also carry `pageHelp` scripts and the short "Text" label; they use a matching phone voice when one exists (`ki`, `luo`, `kam`, `bxk`, `so`), otherwise the Easy text panel. All new draft strings are listed in `DRAFT_REVIEW_ROUND15` (`lang-packs.js`) and `reports/draft-review-round15.md` — they are machine drafts awaiting a local speaker's check.
+- **Screen names in the brief:** home → Home; prices → Prices; sell or harvest → Harvest ("Sell now or store?"); surplus → Surplus (form + "Food to share" list); list → Guide (the step list); settings → About (country and market); help → About (government contacts) and Save ("How to save this app").
+- The existing **Listen** buttons on Home, the month card, the guides and WFP prices are unchanged and still English/Kiswahili only; "Hear this page" is a separate button (`data-page-help`, no `data-read`).
+
+### 2. Icon buttons now show a word
+
+- **Text size** (top bar): shows **"Aa"** plus **"Text"** (Kiswahili **"Maandishi"**; draft labels in each pack) instead of only "Aa". `aria-label` still says "Text size: …, Tap to change" and updates with the size.
+- **Close buttons** (language picker, draft-language notice, Easy text panel): show the X icon plus **"Close"** (Kiswahili **"Funga"**), keep `aria-label="Close"`, and stay at least 48 px tall.
+- All other icon buttons already had visible words and an `aria-label` (tabs, Listen/Stop, share, copy, call, SMS, delete, remove, collected toggle, `[1]` source markers, language picker, QR code).
+- At **320 px width with x-largest text** the top bar fits without overflow in all seven languages: below 360 px the decorative brand mark and the globe icon step aside, so the full language name and the "Aa Text" button sit side by side with nothing cut off or scrolled sideways.
+
+### 3. Rebuilt files, checks and docs
+
+- Service worker cache bumped from `mavuno-v14` to **`mavuno-v15`** (same 11 app-shell files) so phones pick up the new `index.html`, `styles.css`, `app.js` and `lang-packs.js`.
+- `download/mavuno-offline.html` rebuilt: **562,157 bytes**, SHA-256 `d6506c53d43dee64b009fce4f3f3cd5cff5a376ede767c41c596e7c18a24fea8`. `prices-snapshot.js` unchanged (11,913 bytes). `download/Mavuno.apk` unchanged — still the Round 8 build, **not rebuilt for Round 15**.
+- New check script `scripts/r15-check.js`: static checks (7 buttons, speaker icon, exact words, 2–4 sentences, 7 languages, labels and aria-labels, never auto-start), Node-sandbox speech checks (tap speaks, tap again stops, leaving cancels, no voice opens Easy text, draft-language voice), README/EXPORT/cache checks, `build_offline.py --check`, and real-browser checks in all 7 languages at 320 px with x-largest text plus 768/1280 px. Usage: `node scripts/r15-check.js [--no-browser] [--out=file.json] [--port=3015]`.
+- Checks updated for the new cache and docs: `r9-check.js`, `r10-check.js`, `r11-check.js`, `r14-check.js` expect `mavuno-v15`; `r11-check.js` accepts the checksum heading `(final build, Round 15)` and reads the offline size/SHA from this Round 15 section (still requiring the Round 11 notes to mention `mavuno-v12` and `129,602`); `r14-check.js` checks this Round 15 section and keeps its Round 14 checks.
+- Final re-run on 22 December 2026: **r8 1,558/1,558** (browser, cache `mavuno-v15`, 11 shell files, 0 errors), **r9 306/306**, **r10 450/450**, **r11 406/406**, **r12 595/595** (online, nothing skipped; the `--offline` variant passes 547 with the network checks skipped as designed), **r14 437/437** (all sections, nothing skipped), **r15 1,742/1,742** (static + sandbox + browser in all 7 languages at 320 px with x-largest text, plus 768/1280 px, all sections, nothing skipped), `python3 scripts/update_prices.py --check` OK, `python3 scripts/build_offline.py --check` OK.
+- Evidence kept in `reports/playtests/round15-*.json`, `reports/playtests/round15/` (screenshots), and `reports/playtests/round15-check.json`.
+
+### 4. Still not verified
+
+- A real phone: home-screen install, standalone launch, real speech voices (including whether a phone speaks each draft language), and the WhatsApp/SMS hand-off into the real apps.
+- The Android APK was not rebuilt (no JDK or Android SDK in this workspace; it is still the Round 8 build with the Round 8 offline file inside).
+- The five draft languages (including the new Round 15 help scripts) have not been checked by fluent local speakers.
+- The browser checks ran in headless Chromium on Linux, not on the workspace preview link.
+
+## Round 14 (21 December 2026): bug hunt and robustness pass
+
+### 1. Two real bugs found and fixed
+
+- **Stale offline queue entry after deleting or removing a pending item.** When a price or spare-food post was saved offline and then deleted before reconnecting, its queue entry stayed in `mavuno.v1.queue`. After reconnecting, Mavuno could show "Back online. Your saved items are ready." with nothing actually waiting, and with two pending items the queue count stayed one too high. Fix in `app.js`: a new `removeQueued(kind, refId)` helper is called when a pending price is deleted and when a pending surplus post is removed. `syncQueue()` now also clears any leftover queue silently when nothing is pending, returns `false` and shows no "ready" message. Deleting an item does not lose other pending items: with two pending prices, deleting one still sends the other on reconnect. Before/after browser records: `reports/playtests/round14-edge-del-before.json` and `reports/playtests/round14-edge-del-after.json`.
+- **Dead `#netPill` lookup removed.** `updateNetUI()` was looking up an element (`#netPill`) that does not exist in `index.html`; it now only updates the offline banner (`#netBanner`). No `netPill` references remain in `app.js`, `index.html` or `styles.css`.
+
+### 2. Staleness check for the offline file
+
+- `python3 scripts/build_offline.py --check` compares `download/mavuno-offline.html` with what the current source files would generate, prints `OK: … is up to date (… bytes, SHA-256 …)` and exits 0 when fresh, or prints `STALE: …` with sizes and hashes and exits 1 when anything drifted (or the file is missing). A normal run still rebuilds the file and prints its size and SHA-256.
+
+### 3. Rebuilt files and checks
+
+- Service worker cache bumped from `mavuno-v13` to **`mavuno-v14`** (same 11 app-shell files) so phones that installed Mavuno earlier pick up the fixed `app.js`.
+- `download/mavuno-offline.html` rebuilt because `app.js` changed: **540,734 bytes**, SHA-256 `2f74080e01cb60d749d39a1704cc8b634a22ab26cb490fe806e0e130adb3cd76`. `download/Mavuno.apk` is unchanged (still the Round 8 build, 164,745 bytes). `prices-snapshot.js` unchanged.
+- New check script `scripts/r14-check.js`: static and Node-sandbox checks for both bug fixes, `--check` drift proof in a temp copy, README/EXPORT/cache checks, plus real-browser checks (skipped cleanly when Playwright is absent) for all 7 languages at 320 px, 768 px and desktop, an unknown market (no suggestion matches), 60-character food and market names, Mango (no price in the snapshot), first load with the network already offline, offline save → offline reload → reconnect, deleting a pending item offline, the one-file download from `file://`, a country with no data (Uganda), x-large text, and importing a shared list with markup characters. Usage: `node scripts/r14-check.js [--no-browser] [--out=file.json] [--port=3014]`.
+- Check scripts updated: `r9-check.js`, `r10-check.js` and `r11-check.js` now expect cache `mavuno-v14`; `r11-check.js` accepts the checksum heading `(final build, Round 14)` and reads the current offline size and SHA-256 from this Round 14 section while still requiring the Round 11 notes to mention `mavuno-v12` and `129,602`.
+- Edge probes run in headless Chromium, all with 0 console/page errors and no overflow: x-large text at 320 px (English, Somali); a shared list imported from a link (markup shown as text, a 35-entry list warns it is too long for one QR code); the offline file opened from `file://` in Somali (pending label, pending item and queue survive reload, reconnect message); a country with no snapshot data (Uganda: own prices show "USh 2,500", harvest saves). Records: `reports/playtests/round14-*.json`.
+- Final re-run on 21 December 2026: **r8 1,558/1,558** (browser, cache `mavuno-v14`, 11 shell files), **r9 306/306**, **r10 450/450**, **r11 406/406**, **r12 595/595** (online, nothing skipped), **r14 431/431** (all sections, nothing skipped), and `python3 scripts/update_prices.py --check` printed OK; `python3 scripts/build_offline.py --check` printed OK.
+
+### 4. Still not verified
+
+- A real phone: home-screen install, standalone launch, real speech voices, and the WhatsApp/SMS hand-off into the real apps.
+- The Android APK was not rebuilt (no JDK or Android SDK in this workspace; it is still the Round 8 build with the Round 8 offline file inside).
+- The five draft languages have not been checked by fluent local speakers.
+
 ## Round 13 (21 December 2026): last audit before export
 
 ### 1. Price script now writes all three countries
@@ -326,7 +868,7 @@ In the same headless Chromium: loaded once online (service worker `mavuno-v12` c
 
 ## Rebuild the Android APK
 
-The APK is **not rebuilt for Round 11**; `download/Mavuno.apk` is still the Round 8 build. To rebuild it on a machine with the Android tools:
+The APK is **not rebuilt for Round 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 or 23**; `download/Mavuno.apk` is still the Round 8 build. To rebuild it on a machine with the Android tools:
 
 1. Install **JDK 17**, Android SDK platform **android-34**, **build-tools 34.0.0** and **platform-tools**. Set `JAVA_HOME` and `ANDROID_HOME`.
 2. Rebuild the offline HTML first: `python3 scripts/build_offline.py`
@@ -347,6 +889,7 @@ python3 scripts/update_prices.py
 # 2. One-file offline app (Python 3 only). Inlines prices-snapshot.js, app.js and lang-packs.js
 #    (lang-packs.js holds the five draft-language packs, so it must sit next to app.js)
 python3 scripts/build_offline.py
+#    Check without writing (exit 1 when the offline file is stale):  python3 scripts/build_offline.py --check
 
 # 3. Android debug APK (needs JDK 17+, Android SDK platform 34, build-tools 34.0.0, platform-tools)
 #    Run step 2 first: the APK bundles download/mavuno-offline.html.
@@ -357,6 +900,10 @@ node scripts/r9-check.js                     # dependency-free Round 9 checks (s
 node scripts/r10-check.js                    # Round 10 checks (draft notice, draft bar, About notice, reviewer list, cache, offline hash, WFP data)
 node scripts/r11-check.js                    # Round 11 checks (PWA manifest/icons, service worker shell, lazy lang-packs.js, install tip, offline queue, APK notes, offline file under 600 KB)
 node scripts/r12-check.js                    # Round 12 checks (snapshot dates and every price row; live HDX trace and helpline pages when online; --offline skips the network part)
+node scripts/r14-check.js                    # Round 14 checks (bug fixes, offline --check, docs; browser part needs Playwright in .test-tools, --no-browser skips it)
+node scripts/r15-check.js                    # Round 15 checks ("Hear this page" buttons, icon labels, 320 px x-large text; browser part needs Playwright in .test-tools, --no-browser skips it)
+node scripts/r16-check.js                    # Round 16 checks ("Sell now or store?" guide from stored prices only, 7 languages, 320 px x-large text; browser part needs Playwright in .test-tools, --no-browser skips it)
+node scripts/r17-check.js                    # Round 17 checks (keyboard, screen reader and contrast audit in 7 languages, 320 px x-largest text; --lang=en runs one language; browser part needs Playwright in .test-tools, --no-browser skips it)
 python3 scripts/update_prices.py --check     # Round 13: confirms prices-snapshot.js matches what the script generates from HDX (online; uses the recorded retrieved date)
 source .test-tools/env.sh && node scripts/r8-check.js http://localhost:3000/   # Round 8 browser checks (Playwright etc. in .test-tools)
 

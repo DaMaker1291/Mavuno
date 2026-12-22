@@ -1,0 +1,1195 @@
+{
+ "mode": "ui",
+ "widths": [
+  320
+ ],
+ "langs": [
+  "en",
+  "sw",
+  "ki",
+  "luo",
+  "kam",
+  "bxk",
+  "so"
+ ],
+ "runs": [
+  {
+   "lang": "en",
+   "width": 320,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Date</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Date</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-long-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Date</label>"
+      }
+     ]
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": [
+      {
+       "type": "small-targets",
+       "detail": "[{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[9]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"}]",
+       "n": 33
+      }
+     ]
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Price saved on this phone.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market en",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Price saved on this phone.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Park",
+     "titleRect": [
+      31,
+      72,
+      199,
+      210
+     ],
+     "pillRect": [
+      207,
+      50,
+      289,
+      75
+     ],
+     "overlap": false,
+     "shareText": "My price: Maize, KSh 5,400 per 90 kg bag at Kariobangi South Market Stage Seven Next To The Big Bus Park (21 Dec 2026). Sent from Mavuno."
+    },
+    "mangoPost": {
+     "status": "Food posted on this phone.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 372,
+     "listText": "Food to share on Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nOpen the list: http://127.0.0.1:3014/#list=W3siaSI6InMtODkwYTY2NGQtYzczNC00NzhlLTlkNjEtNTQ3NmU3ZTQwYjI5IiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODkyNzc2NjR9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Food posted on this phone.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 571,
+     "foodLen": 57,
+     "shareTextLen": 825,
+     "foodEscaped": true,
+     "cardW": 292,
+     "titleRect": [
+      31,
+      857,
+      289,
+      977
+     ],
+     "titleScrollW": 258,
+     "titleClientW": 258,
+     "badgeRect": [
+      31,
+      983,
+      289,
+      1041
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruit"
+    },
+    "listLinks": {
+     "waLen": 998,
+     "smsLen": 988,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "sw",
+   "width": 320,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Tarehe</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Tarehe</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-long-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Tarehe</label>"
+      }
+     ]
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": [
+      {
+       "type": "small-targets",
+       "detail": "[{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[9]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"}]",
+       "n": 33
+      }
+     ]
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Bei imehifadhiwa kwenye simu hii.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market sw",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Bei imehifadhiwa kwenye simu hii.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Park",
+     "titleRect": [
+      31,
+      43,
+      191,
+      236
+     ],
+     "pillRect": [
+      199,
+      21,
+      289,
+      46
+     ],
+     "overlap": false,
+     "shareText": "Bei yangu: Mahindi, KSh 5,400 kwa gunia la kilo 90 huko Kariobangi South Market Stage Seven Next To The Big Bus Park (21 Des 2026). Imetumwa kutoka Mavuno."
+    },
+    "mangoPost": {
+     "status": "Chakula kimetangazwa kwenye simu hii.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 383,
+     "listText": "Chakula cha kushiriki kwenye Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nFungua orodha: http://127.0.0.1:3014/#list=W3siaSI6InMtNzk3YzY0YjctYjczYy00YWFjLTk0ZGEtNDM0NzlmZmYyYWEwIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODkyODE2OTh9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Chakula kimetangazwa kwenye simu hii.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 571,
+     "foodLen": 57,
+     "shareTextLen": 836,
+     "foodEscaped": true,
+     "cardW": 292,
+     "titleRect": [
+      31,
+      909,
+      289,
+      1029
+     ],
+     "titleScrollW": 258,
+     "titleClientW": 258,
+     "badgeRect": [
+      31,
+      1035,
+      289,
+      1093
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruit"
+    },
+    "listLinks": {
+     "waLen": 1008,
+     "smsLen": 998,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "ki",
+   "width": 320,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Tarĩki</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Tarĩki</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-long-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Tarĩki</label>"
+      }
+     ]
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": [
+      {
+       "type": "small-targets",
+       "detail": "[{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[9]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"}]",
+       "n": 33
+      }
+     ]
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Thogora nĩ ũigĩtĩre thimũ-inĩ ĩĩ.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market ki",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Thogora nĩ ũigĩtĩre thimũ-inĩ ĩĩ.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Park",
+     "titleRect": [
+      31,
+      41,
+      160,
+      261
+     ],
+     "pillRect": [
+      168,
+      19,
+      289,
+      44
+     ],
+     "overlap": false,
+     "shareText": "Thogora wakwa: Mbembe, KSh 5,400 kwa kĩondo kĩa kilo 90 ndunyu-inĩ ya Kariobangi South Market Stage Seven Next To The Big Bus Park (21 Des 2026). Ũtũmĩtwo kuuma Mavuno."
+    },
+    "mangoPost": {
+     "status": "Irio ciandĩkĩtĩre thimũ-inĩ ĩĩ.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 411,
+     "listText": "Irio cia kũgawana kũrĩ Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nFungura mũtaratara: http://127.0.0.1:3014/#list=W3siaSI6InMtZThiZmFlNmQtOGRkMy00NjcxLWE4NjUtMGU0ZDBkZmYzOTE2IiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODkyODU3NDh9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Irio ciandĩkĩtĩre thimũ-inĩ ĩĩ.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 571,
+     "foodLen": 57,
+     "shareTextLen": 836,
+     "foodEscaped": true,
+     "cardW": 292,
+     "titleRect": [
+      31,
+      911,
+      289,
+      1031
+     ],
+     "titleScrollW": 258,
+     "titleClientW": 258,
+     "badgeRect": [
+      31,
+      1037,
+      289,
+      1095
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruit"
+    },
+    "listLinks": {
+     "waLen": 1027,
+     "smsLen": 1017,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "luo",
+   "width": 320,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Odiechieng</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Odiechieng</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-long-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Odiechieng</label>"
+      }
+     ]
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": [
+      {
+       "type": "small-targets",
+       "detail": "[{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[9]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"}]",
+       "n": 33
+      }
+     ]
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Nengo okane e simu ma.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market luo",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Nengo okane e simu ma.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Park",
+     "titleRect": [
+      31,
+      54,
+      183,
+      247
+     ],
+     "pillRect": [
+      191,
+      33,
+      289,
+      58
+     ],
+     "overlap": false,
+     "shareText": "Nengo mara: Oduma, KSh 5,400 kuom gunia mar kilo 90 e Kariobangi South Market Stage Seven Next To The Big Bus Park (21 Des 2026). Oor kuom Mavuno."
+    },
+    "mangoPost": {
+     "status": "Chiemo ondiki e simu ma.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 366,
+     "listText": "Chiemo mar pogo e Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nFung list: http://127.0.0.1:3014/#list=W3siaSI6InMtNWY5ZDRiNWMtYTlhYy00NDJhLWIzMGQtNTk3MGI4NmQ4MDQwIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODkyODk3NjR9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Chiemo ondiki e simu ma.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 571,
+     "foodLen": 57,
+     "shareTextLen": 821,
+     "foodEscaped": true,
+     "cardW": 292,
+     "titleRect": [
+      31,
+      833,
+      289,
+      953
+     ],
+     "titleScrollW": 258,
+     "titleClientW": 258,
+     "badgeRect": [
+      31,
+      959,
+      289,
+      1017
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruit"
+    },
+    "listLinks": {
+     "waLen": 993,
+     "smsLen": 983,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "kam",
+   "width": 320,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Tarĩki</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Tarĩki</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-long-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Tarĩki</label>"
+      }
+     ]
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": [
+      {
+       "type": "small-targets",
+       "detail": "[{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[9]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"}]",
+       "n": 33
+      }
+     ]
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Bei nĩĩĩkĩtwe simu-inĩ ĩĩ.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market kam",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Bei nĩĩĩkĩtwe simu-inĩ ĩĩ.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Park",
+     "titleRect": [
+      31,
+      54,
+      191,
+      247
+     ],
+     "pillRect": [
+      199,
+      33,
+      289,
+      57
+     ],
+     "overlap": false,
+     "shareText": "Bei yakwa: Mbemba, KSh 5,400 kwa kyondo kĩa kilo 90 ndunyu-inĩ ya Kariobangi South Market Stage Seven Next To The Big Bus Park (21 Des 2026). Ĩtũmĩtwe kuuma Mavuno."
+    },
+    "mangoPost": {
+     "status": "Lĩu nĩsyandĩkĩtwe simu-inĩ ĩĩ.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 403,
+     "listText": "Lĩu sya kũgawana Mavuno-inĩ (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nŨlũla odosha: http://127.0.0.1:3014/#list=W3siaSI6InMtZGExZDkyNDAtNTQ5OC00ZDc4LTk4NDctYzU0MDhiZDE3ZGJmIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODkyOTM3OTh9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Lĩu nĩsyandĩkĩtwe simu-inĩ ĩĩ.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 571,
+     "foodLen": 57,
+     "shareTextLen": 828,
+     "foodEscaped": true,
+     "cardW": 292,
+     "titleRect": [
+      31,
+      869,
+      289,
+      989
+     ],
+     "titleScrollW": 258,
+     "titleClientW": 258,
+     "badgeRect": [
+      31,
+      995,
+      289,
+      1053
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruit"
+    },
+    "listLinks": {
+     "waLen": 1022,
+     "smsLen": 1012,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "bxk",
+   "width": 320,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Tariki</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Tariki</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-long-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Tariki</label>"
+      }
+     ]
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": [
+      {
+       "type": "small-targets",
+       "detail": "[{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[9]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"}]",
+       "n": 33
+      }
+     ]
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Pei shiirindwe khu simu ino.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market bxk",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Pei shiirindwe khu simu ino.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Park",
+     "titleRect": [
+      31,
+      43,
+      183,
+      236
+     ],
+     "pillRect": [
+      191,
+      21,
+      289,
+      46
+     ],
+     "overlap": false,
+     "shareText": "Pei shakho: Kamayindi, KSh 5,400 khu gunia ya kilo 90 khu Kariobangi South Market Stage Seven Next To The Big Bus Park (21 Des 2026). Khoerwa khukhwama Mavuno."
+    },
+    "mangoPost": {
+     "status": "Khulia khwiandikwe khu simu ino.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 382,
+     "listText": "Khulia khwa khukabana khu Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nYula orodha: http://127.0.0.1:3014/#list=W3siaSI6InMtY2Q4OGM4MzUtMDc1MS00MzI4LWE0MDktNWU3NGI2NDg2YTVkIiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODkyOTc3NjN9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Khulia khwiandikwe khu simu ino.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 571,
+     "foodLen": 57,
+     "shareTextLen": 835,
+     "foodEscaped": true,
+     "cardW": 292,
+     "titleRect": [
+      31,
+      909,
+      289,
+      1029
+     ],
+     "titleScrollW": 258,
+     "titleClientW": 258,
+     "badgeRect": [
+      31,
+      1035,
+      289,
+      1093
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruit"
+    },
+    "listLinks": {
+     "waLen": 1003,
+     "smsLen": 993,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  },
+  {
+   "lang": "so",
+   "width": 320,
+   "steps": [
+    {
+     "step": "welcome",
+     "issues": []
+    },
+    {
+     "step": "home",
+     "issues": []
+    },
+    {
+     "step": "prices-empty",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Taariikhda</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-unknown-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Taariikhda</label>"
+      }
+     ]
+    },
+    {
+     "step": "prices-long-market",
+     "issues": [
+      {
+       "type": "empty-text",
+       "detail": "label",
+       "html": "<label for=\"priceDate\" data-i18n=\"prices.dateLabel\">Taariikhda</label>"
+      }
+     ]
+    },
+    {
+     "step": "surplus-empty",
+     "issues": []
+    },
+    {
+     "step": "surplus-mango",
+     "issues": []
+    },
+    {
+     "step": "surplus-long-name",
+     "issues": []
+    },
+    {
+     "step": "home-after-posts",
+     "issues": []
+    },
+    {
+     "step": "save",
+     "issues": []
+    },
+    {
+     "step": "about",
+     "issues": []
+    },
+    {
+     "step": "guide",
+     "issues": [
+      {
+       "type": "small-targets",
+       "detail": "[{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[9]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[1]\"},{\"el\":\"button.cite\",\"w\":40,\"h\":38,\"text\":\"[2]\"}]",
+       "n": 33
+      }
+     ]
+    },
+    {
+     "step": "harvest",
+     "issues": []
+    },
+    {
+     "step": "surplus-list-after-share",
+     "issues": []
+    }
+   ],
+   "facts": {
+    "unknownMarketSuggestions": {
+     "total": 18,
+     "matching": 0
+    },
+    "unknownMarketSave": {
+     "status": "Qiimaha waa la kaydiyay taleefankan.",
+     "statusHidden": false,
+     "cards": 1,
+     "cardTitle": "Zzznowhere Market so",
+     "formError": "",
+     "formErrorHidden": true
+    },
+    "longMarket": {
+     "cards": 2,
+     "status": "Qiimaha waa la kaydiyay taleefankan.",
+     "title": "Kariobangi South Market Stage Seven Next To The Big Bus Park",
+     "titleRect": [
+      31,
+      66,
+      183,
+      259
+     ],
+     "pillRect": [
+      191,
+      45,
+      289,
+      70
+     ],
+     "overlap": false,
+     "shareText": "Qiimahayga: Galley, KSh 5,400 kiish 90 kg suuqa Kariobangi South Market Stage Seven Next To The Big Bus Park (21 Dis 2026). Waxaa laga soo diray Mavuno."
+    },
+    "mangoPost": {
+     "status": "Cuntada waa la dhejiyay taleefankan.",
+     "cards": 1,
+     "title": "Mango",
+     "qrSvg": true,
+     "qrWarn": false,
+     "postShareHidden": false,
+     "waHrefLen": 375,
+     "listText": "Cunto la wadaago Mavuno (Kenya):\n\n1. Mango — 3 crates\nKawangware\n0712345678\n\nFur liiska: http://127.0.0.1:3014/#list=W3siaSI6InMtMjhmZWYwMTAtZjI4My00MWQ3LWJkMzctZWNlN2ZkMWMyNjg0IiwiZiI6Ik1hbmdvIiwicSI6IjMgY3JhdGVzIiwicCI6Ikthd2FuZ3dhcmUiLCJuIjoiMDcxMjM0NTY3OCIsInQiOjE3OTc4ODkzMDE2OTd9XQ",
+     "cardsAfter": 1
+    },
+    "longPost": {
+     "cards": 2,
+     "status": "Cuntada waa la dhejiyay taleefankan.",
+     "qrSvg": true,
+     "qrWarn": false,
+     "qrWarnText": "",
+     "urlLen": 571,
+     "foodLen": 57,
+     "shareTextLen": 830,
+     "foodEscaped": true,
+     "cardW": 292,
+     "titleRect": [
+      31,
+      892,
+      289,
+      1012
+     ],
+     "titleScrollW": 258,
+     "titleClientW": 258,
+     "badgeRect": [
+      31,
+      1018,
+      289,
+      1076
+     ],
+     "overlap": false,
+     "titleText": "PomegranateAvocadoMangoPassionFruitTreeTomatoAndMoreFruit"
+    },
+    "listLinks": {
+     "waLen": 991,
+     "smsLen": 981,
+     "listQr": true
+    }
+   },
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": []
+   }
+  }
+ ],
+ "startedAt": "2026-12-21T21:41:15.320Z",
+ "finishedAt": "2026-12-21T21:41:43.825Z"
+}
