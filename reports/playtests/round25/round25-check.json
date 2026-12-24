@@ -1,0 +1,106 @@
+{
+ "round": 25,
+ "checks": 340,
+ "passed": 340,
+ "sections": {
+  "static-snapshot": {
+   "checks": 2,
+   "passed": 2
+  },
+  "static-country-data": {
+   "checks": 10,
+   "passed": 10
+  },
+  "static-html": {
+   "checks": 8,
+   "passed": 8
+  },
+  "static-css": {
+   "checks": 3,
+   "passed": 3
+  },
+  "static-strings": {
+   "checks": 66,
+   "passed": 66
+  },
+  "sandbox-country-data": {
+   "checks": 14,
+   "passed": 14
+  },
+  "sandbox-ethiopia": {
+   "checks": 22,
+   "passed": 22
+  },
+  "sandbox-missing-crop": {
+   "checks": 5,
+   "passed": 5
+  },
+  "sandbox-malawi": {
+   "checks": 9,
+   "passed": 9
+  },
+  "sandbox-kenya-unchanged": {
+   "checks": 13,
+   "passed": 13
+  },
+  "sandbox-country-save": {
+   "checks": 5,
+   "passed": 5
+  },
+  "sandbox-country-restore": {
+   "checks": 10,
+   "passed": 10
+  },
+  "browser-flow": {
+   "checks": 125,
+   "passed": 125
+  },
+  "browser-a11y": {
+   "checks": 35,
+   "passed": 35
+  },
+  "browser-desktop": {
+   "checks": 6,
+   "passed": 6
+  },
+  "browser-contrast": {
+   "checks": 2,
+   "passed": 2
+  },
+  "browser-merged": {
+   "checks": 5,
+   "passed": 5
+  }
+ },
+ "failures": [],
+ "skipped": [],
+ "info": {
+  "browser": {
+   "base": "http://127.0.0.1:3024/",
+   "preview": {
+    "url": "http://127.0.0.1:3024/",
+    "status": "error: fetch failed"
+   },
+   "languages": [
+    "en",
+    "sw",
+    "ki",
+    "luo",
+    "kam",
+    "bxk",
+    "so"
+   ],
+   "screens": {
+    "mobile": 63,
+    "desktop": 3
+   },
+   "contrast": {
+    "total": 77,
+    "passing": 77,
+    "failing": 0
+   },
+   "screenshots": 57,
+   "langSteps": 125
+  }
+ }
+}

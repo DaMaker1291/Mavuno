@@ -4632,3 +4632,81 @@ a.buyer-action {
     flex-basis: 100%;
   }
 }
+
+/* ---------- Round 25: country chooser and no-data states ---------- */
+.field-label {
+  display: block;
+  margin: 0 0 6px;
+  padding: 0;
+  color: #1c2f23;
+  font-size: calc(18px * var(--ts));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.country-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.country-current {
+  color: #1c2f23;
+  font-size: calc(19px * var(--ts));
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.country-row .btn {
+  min-height: 48px;
+  flex: 0 1 auto;
+}
+
+#countrySheet .icon-btn {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.country-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.country-grid .lang-choice {
+  width: 100%;
+  min-height: 52px;
+  justify-content: space-between;
+  text-align: left;
+  font-size: calc(17px * var(--ts));
+}
+
+.country-grid .region-pill {
+  flex: 0 1 auto;
+  order: 0;
+  font-size: calc(12px * var(--ts));
+}
+
+.ref-snapshot {
+  margin: 0 0 8px;
+  color: #14385a;
+  font-size: calc(15.5px * var(--ts));
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.countdown-nodata {
+  margin: 0 0 14px;
+}
+
+.countdown-nodata p {
+  margin: 0 0 8px;
+}
+
+.countdown-nodata p:last-child {
+  margin-bottom: 0;
+}

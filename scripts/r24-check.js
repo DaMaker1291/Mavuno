@@ -39,9 +39,9 @@ const SNAPSHOT_BYTES = 11913;
 const SNAPSHOT_SHA = '4807df7207fa7e9dff192745e674498e38e797618a149692577b50467b6fb1fc';
 const APK_SHA = 'f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c';
 const APK_BYTES = 238449;
-const CACHE = 'mavuno-v24';
-const OFFLINE_BYTES = 866802;
-const OFFLINE_SHA = '5803deda1aaa38d2875fc18b0c62241def219f6132dfa0262903a6a318a92ac5';
+const CACHE = 'mavuno-v25';
+const OFFLINE_BYTES = 882442;
+const OFFLINE_SHA = 'c2d6bde2b05584f476de6ade4cd3727707ac9b3536bea2c9394c617a9aa9e22b';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const COST_KEYS = ['title', 'lead', 'homeTitle', 'homeText', 'homeOpen', 'homeOpenAria', 'homeEmpty', 'homeSummary', 'backHome', 'summaryTitle', 'period30', 'periodAll', 'totalLine', 'noneRecent', 'countOne', 'countMany', 'formTitle', 'cropLabel', 'typeLabel', 'type.seed', 'type.fertiliser', 'type.labour', 'type.transport', 'type.other', 'amountLabel', 'amountPh', 'dateLabel', 'save', 'saved', 'deleted', 'errCrop', 'errType', 'errAmount', 'errDate', 'listTitle', 'listNote', 'emptyTitle', 'emptyBody', 'addFirst', 'colAmount', 'colCrop', 'colType', 'colDate', 'delete', 'deleteAria', 'confirmTitle', 'confirmBody', 'confirmNo', 'confirmYes', 'profitTitle', 'profitNote', 'profitLine', 'profitPeriod', 'profitPeriodOne', 'profitMissingSale', 'profitMissingCost', 'profitMissingBoth'];
 const NEW_KEYS = COST_KEYS.map(function (k) { return 'costs.' + k; }).concat(['pageHelp.costs']);
@@ -258,7 +258,7 @@ function staticChecks() {
     ok(offline.indexOf(w) !== -1, 'the offline app must contain the English words "' + w + '"');
   });
   ok(offline.indexOf('mavuno.v1.costs') !== -1 && offline.indexOf('version: 4') !== -1, 'the offline app must contain the costs store key and backup version 4');
-  ok(/CACHE_NAME\s*=\s*['"]mavuno-v24['"]/.test(fs.readFileSync('sw.js', 'utf8')), 'sw.js must carry cache mavuno-v24 (the one-file offline HTML has no service worker of its own; it carries the app code itself)');
+  ok(new RegExp("CACHE_NAME\\s*=\\s*['\"]" + CACHE + "['\"]").test(fs.readFileSync('sw.js', 'utf8')), 'sw.js must carry cache ' + CACHE + ' (the one-file offline HTML has no service worker of its own; it carries the app code itself)');
   ok(!/src="(?:app|lang-packs)\.js"|href="styles\.css"/.test(offline), 'the offline file must stay self-contained');
   const chk1 = spawnSync('python3', ['scripts/build_offline.py', '--check'], { encoding: 'utf8', timeout: 30000 });
   ok(chk1.status === 0, 'python3 scripts/build_offline.py --check must pass (' + String(chk1.stdout || chk1.stderr || '').trim().slice(0, 160) + ')');
@@ -272,7 +272,7 @@ function staticChecks() {
   ok(/## Round 24 \(22 December 2026\):/.test(readme), 'README must have a "## Round 24 (22 December 2026):" section');
   const r24sec = docSection(readme, 'Round 24');
   [['My costs', 'My costs'], ['Cost saved', 'Cost saved'], ['Cost deleted', 'Cost deleted'], ['Keep cost', 'Keep cost'], ['No costs recorded yet', 'the empty-state words'],
-    ['mavuno.v1.costs', 'the costs store key'], ['Last 30 days', 'Last 30 days'], ['All time', 'All time'], ['mavuno-v24', 'cache mavuno-v24'], ['866,802', 'offline size'], [OFFLINE_SHA, 'offline SHA-256'],
+    ['mavuno.v1.costs', 'the costs store key'], ['Last 30 days', 'Last 30 days'], ['All time', 'All time'], ['mavuno-v24', 'cache mavuno-v24'], ['866,802', 'offline size'], ['5803deda1aaa38d2875fc18b0c62241def219f6132dfa0262903a6a318a92ac5', 'the Round 24 offline SHA-256'],
     ['r24-check.js', 'the check script'], ['--no-browser', '--no-browser'], ['--lang', '--lang'], ['--out', '--out'], ['draft-review-round24.md', 'the draft review doc'], ['Not verified', 'an honest not-verified list'],
     ['320', '320 px'], ['seven languages', 'seven languages'], ['x-largest', 'x-largest text'], ['48 px', '48 px targets'], ['contrast', 'contrast'], ['keyboard', 'keyboard'], ['screen reader', 'screen reader'],
     ['Escape', 'Escape'], ['Enter', 'Enter'], ['Space', 'Space'], ['draft', 'draft languages'], ['57 new', 'the 57 new strings'], ['version 4', 'backup version 4'], ['backup', 'backup'], ['offline', 'offline use'],
@@ -281,23 +281,53 @@ function staticChecks() {
     ok(r24sec.indexOf(pair[0]) !== -1, 'README Round 24 section must mention ' + pair[1] + ' ("' + pair[0] + '")');
   });
   ok(/r24 \d[\d,]*\/\d[\d,]*/.test(r24sec), 'README Round 24 section must quote the r24 check count as "r24 N/N"');
-  ok(readme.indexOf('| `mavuno-offline.html` | 866,802 bytes |') !== -1, 'the README file table must show mavuno-offline.html at 866,802 bytes');
+  ok(readme.indexOf('| `mavuno-offline.html` | 882,442 bytes |') !== -1, 'the README file table must show mavuno-offline.html at 882,442 bytes');
   ok(readme.indexOf('| `Mavuno.apk` | 238,449 bytes |') !== -1, 'the README file table must show Mavuno.apk at 238,449 bytes');
-  ok(readme.indexOf('## Checksums (final build, Round 24)') !== -1, 'the README checksum heading must be "## Checksums (final build, Round 24)"');
+  ok(readme.indexOf('## Checksums (final build, Round 25)') !== -1, 'the README checksum heading must be "## Checksums (final build, Round 25)"');
   ok(readme.indexOf('SHA-256  mavuno-offline.html  ' + OFFLINE_SHA) !== -1, 'the README checksum block must list the new offline SHA-256');
-  ok(/not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 or 24/.test(readme), 'the APK note must say not rebuilt for Round 9 ... 22, 23 or 24');
+  ok(/not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 or 25/.test(readme), 'the APK note must say not rebuilt for Round 9 ... 23, 24 or 25');
   ok(readme.indexOf('SHA-256  Mavuno.apk            ' + APK_SHA) !== -1, 'the README checksum block must list the new APK SHA-256');
-  ok(exportMd.indexOf('Rounds 9–24') !== -1 || exportMd.indexOf('Rounds 9-24') !== -1, 'EXPORT.md must cover Rounds 9–24');
+  ok(exportMd.indexOf('Rounds 9–25') !== -1 || exportMd.indexOf('Rounds 9-25') !== -1, 'EXPORT.md must cover Rounds 9–25');
   ok(exportMd.indexOf('Round 24') !== -1 && exportMd.indexOf('scripts/r24-check.js') !== -1 && exportMd.indexOf('reports/draft-review-round24.md') !== -1, 'EXPORT.md must list the Round 24 script and draft review');
-  ok(exportMd.indexOf('round24') !== -1, 'EXPORT.md must mention the round24 evidence folder/files');
-  ok(exportMd.indexOf('866,802') !== -1 && exportMd.indexOf(OFFLINE_SHA) !== -1 && exportMd.indexOf(CACHE) !== -1, 'EXPORT.md must quote the new offline size, SHA-256 and cache name');
+  ok(exportMd.indexOf('Round 25') !== -1 && exportMd.indexOf('scripts/r25-check.js') !== -1 && exportMd.indexOf('reports/draft-review-round25.md') !== -1, 'EXPORT.md must list the Round 25 script and draft review');
+  ok(exportMd.indexOf('round24') !== -1 && exportMd.indexOf('round25') !== -1, 'EXPORT.md must mention the round24 and round25 evidence folders/files');
+  ok(exportMd.indexOf('882,442') !== -1 && exportMd.indexOf(OFFLINE_SHA) !== -1 && exportMd.indexOf(CACHE) !== -1, 'EXPORT.md must quote the new offline size, SHA-256 and cache name');
   ok(exportMd.indexOf('PENDING') === -1, 'EXPORT.md must have no PENDING placeholders');
   const finalTbl = exportMd.slice(exportMd.indexOf('Final counts for this build'));
   ok(finalTbl.length > 0, 'EXPORT.md must hold the "Final counts for this build" table');
-  ['r8', 'r9', 'r10', 'r11', 'r12', 'r14', 'r15', 'r16', 'r17', 'r18', 'r19', 'r20', 'r21', 'r22', 'r23', 'r24'].forEach(function (n) {
+  ['r8', 'r9', 'r10', 'r11', 'r12', 'r14', 'r15', 'r16', 'r17', 'r18', 'r19', 'r20', 'r21', 'r22', 'r23', 'r24', 'r25'].forEach(function (n) {
     ok(new RegExp('\\|\\s*' + n + '\\s*\\|').test(finalTbl), 'the EXPORT final counts table must have a row for ' + n);
   });
   ok(/r24-check\.js/.test(finalTbl) && finalTbl.indexOf('r24') !== -1, 'the EXPORT final counts table must describe r24');
+  ok(/r25-check\.js/.test(finalTbl) && finalTbl.indexOf('r25') !== -1, 'the EXPORT final counts table must describe r25');
+  /* ---------------- Round 25 docs and evidence ---------------- */
+  ok(/## Round 25 \(23 December 2026\):/.test(readme), 'README must have a "## Round 25 (23 December 2026):" section');
+  const r25sec = docSection(readme, 'Round 25');
+  ['Kenya', 'Ethiopia', 'Malawi', 'mavuno.v1.country', 'No verified', '15 November 2026', 'mavuno-v25', '882,442', OFFLINE_SHA,
+    'r25-check.js', 'draft-review-round25.md', 'Not verified', '320', 'seven languages', 'x-largest', '48 px', 'contrast', 'keyboard',
+    'screen reader', 'Escape', 'Tab', 'Change country', 'live region', 'backup', 'region.change', 'region.snapshotLine', 'r25 340/340'
+  ].forEach(function (w) {
+    ok(r25sec.indexOf(w) !== -1, 'README Round 25 section must mention "' + w + '"');
+  });
+  ok(fs.existsSync('reports/draft-review-round25.md'), 'reports/draft-review-round25.md must exist');
+  const review25 = fs.existsSync('reports/draft-review-round25.md') ? fs.readFileSync('reports/draft-review-round25.md', 'utf8') : '';
+  ok(review25.length > 1500, 'reports/draft-review-round25.md must be a full reviewer list');
+  ['region.change', 'region.noDataHarvestTitle', 'region.noDataHarvest', 'region.snapshotLine', 'region.noDataCrop'].forEach(function (key) {
+    ok(review25.indexOf('`' + key + '`') !== -1, 'reports/draft-review-round25.md must list ' + key);
+  });
+  ['Kikuyu', 'Dholuo', 'Kamba', 'Bukusu', 'Somali', 'English', 'Kiswahili'].forEach(function (n) {
+    ok(review25.indexOf(n) !== -1, 'reports/draft-review-round25.md must mention ' + n);
+  });
+  ['`ki`', '`luo`', '`kam`', '`bxk`', '`so`'].forEach(function (c) { ok(review25.indexOf(c) !== -1, 'reports/draft-review-round25.md must mention the code ' + c); });
+  ok(/native speaker/i.test(review25) && /\{country\}/.test(review25) && /\{crop\}/.test(review25) && /\{source\}/.test(review25) && /\{dataset\}/.test(review25) && /\{date\}/.test(review25), 'the Round 25 draft review must ask for a native speaker and list the placeholders');
+  const evDir = 'reports/playtests/round25';
+  ok(fs.existsSync(evDir + '/round25-check.json') && fs.existsSync(evDir + '/round25-audit.json') && fs.existsSync(evDir + '/r25-contrast.json'), 'Round 25 evidence must include round25-check.json, round25-audit.json and r25-contrast.json');
+  const evShots = fs.existsSync(evDir) ? fs.readdirSync(evDir).filter(function (f) { return /\.(jpg|png)$/i.test(f); }).length : 0;
+  ok(evShots === 57, 'Round 25 evidence must hold 57 screenshots (8 per language plus 1 desktop), got ' + evShots);
+  let evCheck = null; try { evCheck = JSON.parse(fs.readFileSync(evDir + '/round25-check.json', 'utf8')); } catch (e) { evCheck = null; }
+  ok(!!evCheck && evCheck.round === 25 && evCheck.checks > 0 && evCheck.passed === evCheck.checks && Array.isArray(evCheck.failures) && evCheck.failures.length === 0, 'round25-check.json must record a full pass with 0 failures');
+  let evAudit = null; try { evAudit = JSON.parse(fs.readFileSync(evDir + '/round25-audit.json', 'utf8')); } catch (e) { evAudit = null; }
+  ok(!!evAudit && evAudit.round === 25 && ['en', 'sw', 'ki', 'luo', 'kam', 'bxk', 'so'].every(function (l) { return evAudit.languages && evAudit.languages[l] && evAudit.languages[l].errors.length === 0 && evAudit.languages[l].steps.every(function (s) { return s.ok; }); }), 'round25-audit.json must hold passing, error-free flows for all seven languages');
 }
 module.exports = { staticChecks: staticChecks, helpers: { LANGS: LANGS, DRAFT: DRAFT, COST_KEYS: COST_KEYS, NEW_KEYS: NEW_KEYS, COST_FNS: COST_FNS, COST_IDS: COST_IDS, COST_TYPES: COST_TYPES, sha256: sha256, parseStrings: parseStrings, loadPacks: loadPacks, lookup: lookup, STR: STR, PACK_CTX: PACK_CTX, packFor: packFor, tOf: tOf, fill: fill, placeholderNames: placeholderNames, fmtCount: fmtCount, pad2: pad2, isoOf: isoOf, addDays: addDays, todayISO: todayISO, section: section, ok: ok, out: out, argv: argv, MIME: MIME } };
 'use strict';

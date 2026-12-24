@@ -57,7 +57,7 @@
       <p id="welcomeError" class="welcome-error" role="alert" hidden></p>
       <p class="welcome-choose" data-i18n="region.selectLabel">Choose your country</p>
       <div id="welcomeRegions" class="lang-grid region-grid" role="group" data-i18n-aria="region.selectLabel" aria-label="Choose your country"></div>
-      <p class="welcome-note region-note" id="welcomeRegionNote"></p>
+      <p class="welcome-note region-note" id="welcomeRegionNote" role="status" aria-live="polite"></p>
       <div class="field welcome-market">
         <label for="welcomeMarket" data-i18n="region.market">Your market (optional)</label>
         <input id="welcomeMarket" type="text" list="welcomeMarketList" maxlength="60" autocomplete="off" data-i18n-ph="region.marketPh" placeholder="For example: your local market">
@@ -626,6 +626,8 @@
       </h1>
       <p class="lead" data-i18n="countdown.lead">Know how many days are left until harvest.</p>
 
+      <div id="countdownNoData" class="card empty countdown-nodata" hidden></div>
+
       <form id="plantingForm" class="card form-card" novalidate>
         <h2>
           <span class="h2-icon" aria-hidden="true">
@@ -666,10 +668,10 @@
       </form>
 
       <h2 class="list-title" id="countdownListTitle" tabindex="-1" data-i18n="countdown.listTitle">My plantings</h2>
-      <p class="help list-note" data-i18n="countdown.listNote">Soonest harvest first. Saved only on this phone.</p>
+      <p class="help list-note" id="countdownListNote" data-i18n="countdown.listNote">Soonest harvest first. Saved only on this phone.</p>
       <div id="countdownList" class="card-list"></div>
 
-      <section class="card countdown-source-card" aria-labelledby="countdownSourceTitle">
+      <section id="countdownSourcesCard" class="card countdown-source-card" aria-labelledby="countdownSourceTitle">
         <h2 id="countdownSourceTitle" data-i18n="countdown.sourceTitle">Where the days come from</h2>
         <p class="help" data-i18n="countdown.sourceIntro">Only crops with a published figure are in this table. Other crops are left out so Mavuno does not guess.</p>
         <ul id="countdownSources" class="countdown-source-list"></ul>
@@ -975,9 +977,12 @@
           <span data-i18n="region.aboutTitle">Country and market</span>
         </h2>
         <p class="about-text" data-i18n="region.aboutLead">Prices, rain seasons, contacts, currency and units follow your country. Verified local data is shown only where we checked an official source.</p>
-        <div class="field">
-          <label for="regionSelect" data-i18n="region.country">Country</label>
-          <select id="regionSelect"></select>
+        <div class="field country-field">
+          <span class="field-label" data-i18n="region.country">Country</span>
+          <div class="country-row">
+            <strong id="countryCurrent" class="country-current">Kenya</strong>
+            <button type="button" id="countryOpen" class="btn btn-secondary btn-small" aria-haspopup="dialog" aria-controls="countrySheet" aria-expanded="false" data-i18n="region.change">Change country</button>
+          </div>
         </div>
         <div class="field">
           <label for="regionMarket" data-i18n="region.market">Your market (optional)</label>
@@ -1143,6 +1148,20 @@
       </div>
       <div id="langList" class="lang-grid" role="group" data-i18n-aria="langGroup" aria-label="Choose language"></div>
       <p class="modal-note" data-i18n="langPicker.draftNote">Gĩkũyũ, Dholuo, Kikamba, Lubukusu and Soomaali are draft translations awaiting a local speaker review.</p>
+    </div>
+  </div>
+
+  <div id="countrySheet" class="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="countrySheetTitle" aria-describedby="countrySheetNote">
+      <div class="modal-head">
+        <h2 id="countrySheetTitle" data-i18n="region.selectLabel">Choose your country</h2>
+        <button type="button" id="countryClose" class="icon-btn icon-btn-with-label" aria-label="Close" data-i18n-aria="common.close">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          <span class="icon-btn-label" data-i18n="common.close">Close</span>
+        </button>
+      </div>
+      <div id="countryList" class="lang-grid country-grid" role="group" data-i18n-aria="region.selectLabel" aria-label="Choose your country"></div>
+      <p class="modal-note" id="countrySheetNote" data-i18n="region.aboutLead">Prices, rain seasons, contacts, currency and units follow your country. Verified local data is shown only where we checked an official source.</p>
     </div>
   </div>
 
@@ -1384,6 +1403,7 @@
   <div id="buyerStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
   <div id="priceShareStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
   <div id="countdownStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="countryStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <noscript>

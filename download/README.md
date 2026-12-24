@@ -4,17 +4,17 @@ Both files are free and work with no internet. This folder is included in the we
 
 | File | Size | What it is | How to use it |
 |---|---:|---|---|
-| `mavuno-offline.html` | 866,802 bytes | One file with the whole app inside (HTML, CSS, JS, verified WFP price series for Kenya, Ethiopia and Malawi, and icons). No internet or server needed. | Send it to a phone (WhatsApp, Bluetooth, USB, SD card). Open it from the phone's **Files** app and choose Chrome or another browser. Works straight from the file. |
+| `mavuno-offline.html` | 882,442 bytes | One file with the whole app inside (HTML, CSS, JS, verified WFP price series for Kenya, Ethiopia and Malawi, and icons). No internet or server needed. | Send it to a phone (WhatsApp, Bluetooth, USB, SD card). Open it from the phone's **Files** app and choose Chrome or another browser. Works straight from the file. |
 | `Mavuno.apk` | 238,449 bytes | Real Android app (debug-signed) that wraps the same one-file app in a WebView. Package `com.mavuno.app`, **version 1.3 (versionCode 4)**, Android 5.0+ (API 21–34). **No permissions**, not even internet. | Copy it to an Android phone, tap it, and allow “Install unknown apps” for the app you used to open it. It installs as **Mavuno**. |
 
-## Checksums (final build, Round 24)
+## Checksums (final build, Round 25)
 
 ```text
-SHA-256  mavuno-offline.html  5803deda1aaa38d2875fc18b0c62241def219f6132dfa0262903a6a318a92ac5
+SHA-256  mavuno-offline.html  c2d6bde2b05584f476de6ade4cd3727707ac9b3536bea2c9394c617a9aa9e22b
 SHA-256  Mavuno.apk            f03ccbd3738a16ea4f2b6b726593f32682a6bc32208ff5741cf10b1786f8a59c
 ```
 
-`Mavuno.apk` was **not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 or 24**. It still embeds the Round 8 copy of `mavuno-offline.html` (SHA-256 `9a045cad82aa58ad1271e77d97f45799c135bf29ff0c93ed337ffacbab0d5624`, 482,531 bytes). Round 9 changes (read-aloud, easy text, price sharing, simpler home), Round 10 (draft-language notice and reviewer list), Round 11 (install tip, offline queue, faster first load), Round 13 (fixed offline label styling), Round 14 (stale queue entry fix, dead `#netPill` lookup removed) and Round 15 ("Hear this page" help buttons and visible icon labels) and Round 16 (the "Sell now or store?" guide on Prices and Surplus), Round 17 (the keyboard and screen-reader audit), Round 18 (the "My sales" log), Round 19 ("Share prices"), Round 20 ("Days to harvest" — the harvest countdown), Round 21 ("Your farm today" — the daily summary card on Home) and Round 22 ("Back up my data" / "Restore my data"), Round 23 ("My buyers") and Round 24 ("My costs" - cost recording and the profit line) are in the web app and in the one-file HTML only. Round 24 text says the APK embeds the 238,449-byte version 1.3 build as shipped outside this workspace. Rebuild the APK with `scripts/build_apk.sh` (needs a JDK and Android SDK 34) to refresh it. The APK is signed with the Android debug key (v1, v2 and v3 signature schemes verified). Each APK rebuild creates a new debug key, so the APK checksum changes on every rebuild.
+`Mavuno.apk` was **not rebuilt for Round 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 or 25**. It still embeds the Round 8 copy of `mavuno-offline.html` (SHA-256 `9a045cad82aa58ad1271e77d97f45799c135bf29ff0c93ed337ffacbab0d5624`, 482,531 bytes). Round 9 changes (read-aloud, easy text, price sharing, simpler home), Round 10 (draft-language notice and reviewer list), Round 11 (install tip, offline queue, faster first load), Round 13 (fixed offline label styling), Round 14 (stale queue entry fix, dead `#netPill` lookup removed) and Round 15 ("Hear this page" help buttons and visible icon labels) and Round 16 (the "Sell now or store?" guide on Prices and Surplus), Round 17 (the keyboard and screen-reader audit), Round 18 (the "My sales" log), Round 19 ("Share prices"), Round 20 ("Days to harvest" — the harvest countdown), Round 21 ("Your farm today" — the daily summary card on Home) and Round 22 ("Back up my data" / "Restore my data"), Round 23 ("My buyers"), Round 24 ("My costs" - cost recording and the profit line) and Round 25 (country choice for Kenya, Ethiopia and Malawi with honest no-data states) are in the web app and in the one-file HTML only. Round 24 text says the APK embeds the 238,449-byte version 1.3 build as shipped outside this workspace. Rebuild the APK with `scripts/build_apk.sh` (needs a JDK and Android SDK 34) to refresh it. The APK is signed with the Android debug key (v1, v2 and v3 signature schemes verified). Each APK rebuild creates a new debug key, so the APK checksum changes on every rebuild.
 
 ## What changed in Round 9 (21 December 2026)
 
@@ -222,6 +222,107 @@ Kenya shows sources 1–10. All other countries show only the four global FAO so
 - Kenya: Ministry of Agriculture and Livestock Development, https://kilimo.go.ke/contact-us (0800 724 891, info@kilimo.go.ke); KALRO, https://kalro.org/contact-us (0800 721 741, 0111010100, info@kalro.org).
 - Ethiopia: Ministry of Agriculture, https://www.moa.gov.et/contact-us (+251 11 646 21 99, info@moa.gov.et).
 - Malawi: Ministry of Agriculture, https://www.agriculture.gov.mw/contacts (+265 (0) 1 789 033, +265 (0) 988 558 115, agriculture@agriculture.gov.mw).
+
+## Round 25 (23 December 2026): country choice and honest no-data states
+
+Mavuno now asks which country you are in and only shows data that was checked for that
+country:
+
+- **Country chooser:** the first-run welcome screen has a **Choose your country** group with
+  three choices only — **Kenya**, **Ethiopia** and **Malawi** — each at least **48 px** tall,
+  with a polite live note beside it. The choice is saved at once in
+  **`mavuno.v1.country`** (and kept in step with the older `mavuno.v1.region` key), so an
+  older phone that only has `mavuno.v1.region` still restores its country. Kenya is the
+  default when nothing is saved.
+- **Change country later:** the About screen shows the current country and a **Change
+  country** button that opens a modal sheet with the same three choices. Focus moves to the
+  current choice, **Tab** stays inside the sheet, **Escape**, Close and choosing a country
+  close it and return focus to the button that opened it, and a polite live region announces
+  the saved country. Anything saved as `ug`, `tz` and the other countries Mavuno does not
+  cover falls back to Kenya and is never shown as a choice.
+- **Prices follow the country:** the Prices screen shows only the crops and markets that have
+  rows in that country's own verified **WFP** snapshot, in that country's own currency (KSh,
+  Br, MK). A crop with no rows gets the plain line "No verified price data for {crop} in
+  {country} yet." and is not offered in the price form.
+- **Source and "as of" date:** each country's price card, its About price note and the month
+  card carry the snapshot source, dataset name and **"as of"** date (WFP snapshot dated
+  15 November 2026).
+- **No verified data, said plainly:** Ethiopia and Malawi have no checked rain-season
+  calendar and no checked days-to-harvest figures, so their season calendar, month card,
+  Home countdown line and Harvest **Days to harvest** screen say "No verified data" in plain
+  words. No Kenyan rules, dates, prices, phone numbers or the 105-day maize figure are shown
+  for them. Plantings already saved on the phone stay in storage and show again if Kenya is
+  chosen.
+- **Helplines and currency follow the country:** About lists only that country's government
+  contacts and sources, and amounts use that country's currency and units.
+- **Backup and restore:** a new backup writes the chosen country as `settings.country` (and
+  `settings.region`, backup version 4 unchanged). Restoring brings the country back in both
+  Replace and Merge (Merge keeps the phone's current country). A backup made before Round 25,
+  with no `settings.country`, still restores its `settings.region`; an old backup naming a
+  country Mavuno no longer offers is ignored.
+- **Words:** **5 new** `region.*` strings (`region.change`, `region.noDataHarvestTitle`,
+  `region.noDataHarvest`, `region.snapshotLine`, `region.noDataCrop`) in English and
+  Kiswahili. The Gikuyu, Dholuo, Kikamba, Lubukusu and Soomaali texts are **draft**
+  translations that still need a native speaker's review - see
+  `reports/draft-review-round25.md` and `DRAFT_REVIEW_ROUND25` in `lang-packs.js`.
+- **Accessibility:** **48 px** targets, visible labels, focus trapped in the country sheet,
+  real **keyboard** use (Tab containment in the sheet, focus returned through **Escape**),
+  polite live regions on the welcome
+  note, the country sheet and the saved announcement, and **Hear this page** covering the
+  chooser, the general-FAO note for Ethiopia and Malawi, the snapshot source line and the
+  no-data states; body-text **contrast** at least 4.5:1 (3:1 large) and no horizontal
+  overflow at **320** px with **x-largest** text in **seven languages**, plus English at
+  1280 px.
+- **Files changed:** `app.js` (country store and key sync, regions trimmed to Kenya,
+  Ethiopia and Malawi, no-data price/season/countdown branches, About country sheet, backup
+  country), `index.html` (welcome country group and live note, About country card,
+  `#countrySheet`, countdown no-data card, `#countryStatus`), `styles.css` (Round 25 country
+  and no-data styles), `lang-packs.js` (five draft packs and `DRAFT_REVIEW_ROUND25`),
+  `sw.js` (cache **`mavuno-v25`**, same 11 app-shell files), `scripts/r25-check.js`,
+  `download/README.md`, `EXPORT.md`. The earlier suites r8-r23 still expect the older builds
+  where noted below and were not re-run.
+- **Rebuilt:** `download/mavuno-offline.html` = **882,442 bytes**, SHA-256
+  `c2d6bde2b05584f476de6ade4cd3727707ac9b3536bea2c9394c617a9aa9e22b`.
+  `download/Mavuno.apk` is unchanged (version 1.3 build, 238,449 bytes); it was not rebuilt
+  for Round 25.
+- **Checks:** `node scripts/r25-check.js` accepts `--out`, `--lang=<codes>`, `--audit`,
+  `--contrast`, `--shots`, `--port`, `--base`, `--no-browser` and `--report-only`. It runs
+  static checks (snapshot bytes and SHA-256 unchanged, only the three countries, no
+  Ethiopia/Malawi calendar or season map, country sheet markup, 48 px CSS, the five new
+  strings in seven languages with matching placeholders, the draft manifest), Node-sandbox
+  rule tests (each country shows only its own prices and contacts; Ethiopia and Malawi show
+  the no-data states with no Kenya values; a missing crop shows its no-data line; Kenya's
+  prices, calendar, month card, countdown and read-aloud scripts are unchanged; country saved
+  and announced; restore prefers `mavuno.v1.country`, falls back to `mavuno.v1.region`, then
+  Kenya; new backups carry the country, old backups without it still restore, Merge keeps
+  the current country, `ug` is ignored), and a real-browser pass in Chromium that walks the
+  welcome country chooser, the Ethiopia no-data screens, the About **Change country** sheet
+  (Tab, Escape focus return, live region), Malawi's screens, backup/restore and Kenya's
+  full experience in all **seven languages** at 320x740 with **x-largest** text plus English
+  at 1280 px. The workspace preview URL (`https://damaker1291-mavuno-sand.freecode.build/`)
+  answered **401** (owner sign-in required) to the Linux sandbox, so the browser pass ran
+  against the same workspace build served locally at `http://127.0.0.1:3024/`.
+- **Count:** r25 340/340 (0 failures): static + Node-sandbox 167/167 plus real-browser and
+  merged checks 173/173 across all seven languages. The static-only run is
+  `node scripts/r25-check.js --no-browser` = 167/167. Evidence:
+  `reports/playtests/round25/round25-check.json`, `reports/playtests/round25/round25-audit.json`,
+  `reports/playtests/round25/r25-contrast.json`, and 57 JPEG screenshots in
+  `reports/playtests/round25/` (8 per language: welcome with Ethiopia picked, Ethiopia Home,
+  Prices, Countdown, About, the open country sheet, Malawi Home and Malawi Countdown, plus
+  `desktop-sheet.jpg`): 125 flow steps, 63 mobile screens at 320 px with largest text and 3
+  desktop screens, 77 distinct **contrast** pairs (0 failing), 0 page errors.
+- **Earlier suite re-run:** `scripts/r24-check.js` was moved to the Round 25 cache, offline
+  size/SHA and docs values (Round 25 docs, draft review and evidence checks were added; no
+  Round 24 check was removed) and re-run in full on this build: **r24 775/775** (491 static +
+  sandbox, 284 browser/merged), 0 failures. Its re-run browser audit is
+  `reports/playtests/round25/r24-recheck-audit.json`. The r8–r23 suites were not re-run.
+- **Not verified:** the five draft-language texts for the 5 new strings need a native
+  speaker; the browser pass used headless Chromium against a local copy of the build (the
+  preview URL answered 401 to the Linux sandbox), so nothing was checked on a real phone,
+  with a real screen reader or with real speech voices; the Ethiopia and Malawi rain seasons
+  and days to harvest are honestly absent and no official source was found for them; the
+  earlier suites r8-r23 were not moved to the Round 25 build in this session and were not
+  re-run here; the APK was not rebuilt or tested here; WFP snapshot date 15 November 2026.
 
 ## Round 24 (22 December 2026): "My costs" and the profit line
 

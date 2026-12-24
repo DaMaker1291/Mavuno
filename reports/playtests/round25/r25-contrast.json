@@ -1,0 +1,1067 @@
+{
+ "round": 25,
+ "date": "2026-12-23",
+ "method": "Every visible text node in headless Chromium on the Round 25 screens at 320x740 with largest text in every language (welcome country chooser, Ethiopia Home/guide/Prices/Countdown, About country sheet, Malawi Home/Prices/Countdown, Kenya countdown), plus English at 1280 px. Foreground is the computed text colour (opacity and alpha blended). Background is every background layer behind it, worst case kept. Same CSS colours repeat across languages, so distinct pairs are counted once.",
+ "total": 77,
+ "passing": 77,
+ "failing": 0,
+ "pairs": [
+  {
+   "fg": "#ffffff",
+   "bg": "#0f6b3a",
+   "ratio": 6.59,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "WhatsApp"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0a6a38",
+   "bg": "#ffffff",
+   "ratio": 6.71,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "3 months: up 6.3% from Br 8,",
+    "12 months: up 77.1% from Br ",
+    "3 months: up 36% from MK 841"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#d9ead9",
+   "bg": "#14532d",
+   "ratio": 7.25,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Maize & tomatoes · Ethiopia"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#3f5245",
+   "bg": "#f3efe4",
+   "ratio": 7.3,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "No verified days to harvest ",
+    "No price saved on this phone",
+    "Hakuna siku za kuvuna zilizo"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#3f5245",
+   "bg": "#f6f1e4",
+   "ratio": 7.44,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Verified local data",
+    "Free. Works offline. No logi",
+    "Only prices you saved on thi"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#9f2a12",
+   "bg": "#ffffff",
+   "ratio": 7.46,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "3 months: down 6.6% from Br ",
+    "3 months: down 14.3% from Br",
+    "12 months: down 2.7% from MK"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#ffffff",
+   "bg": "#17603a",
+   "ratio": 7.58,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "English",
+    "Ethiopia",
+    "1"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#ffffff",
+   "bg": "#17603a",
+   "ratio": 7.58,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Start using Mavuno",
+    "Record today's price",
+    "Maize"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#17603a",
+   "bg": "#ffffff",
+   "ratio": 7.58,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Maize",
+    "Tomatoes",
+    "Mahindi"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#17603a",
+   "bg": "#ffffff",
+   "ratio": 7.58,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Change date (optional)",
+    "Badilisha tarehe (si lazima)",
+    "Hĩndũra tarĩki (si lazima)"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0c5a34",
+   "bg": "#f3f8f0",
+   "ratio": 7.71,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "info@moa.gov.et",
+    "Open official page"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#6b4200",
+   "bg": "#fff1d6",
+   "ratio": 7.82,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Draft",
+    "Rasimu",
+    "Draft language. It may conta"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#3f5245",
+   "bg": "#fff7e2",
+   "ratio": 7.85,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Saved only on this phone. Wo",
+    "Huhifadhiwa kwenye simu hii ",
+    "Nĩ ũigĩtĩre thimũ-inĩ ĩĩ tu."
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0c5a34",
+   "bg": "#f6f9fd",
+   "ratio": 7.87,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Open WFP dataset on HDX",
+    "↗",
+    "Fungua data ya WFP kwenye HD"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#14532d",
+   "bg": "#e3f3e8",
+   "ratio": 7.92,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Verified local data",
+    "Data ya ndani iliyothibitish",
+    "Data ya haũ ĩrĩ kũhonoka"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#3f5245",
+   "bg": "#f6f9fd",
+   "ratio": 7.94,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Source: WFP via HDX (CC BY-I",
+    "Chanzo: WFP kupitia HDX (CC ",
+    "Kĩrĩa gĩrutĩtwo: WFP kũrĩa H"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#3f5245",
+   "bg": "#fbfaf5",
+   "ratio": 8.02,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Keep a backup file of your b",
+    "Paste a backup below or pick"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#35483b",
+   "bg": "#efeadd",
+   "ratio": 8.16,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Simple steps for maize and t",
+    "Hatua rahisi kwa mahindi na ",
+    "Hatua cia mbembe na nyanya. "
+   ],
+   "where": []
+  },
+  {
+   "fg": "#6b4200",
+   "bg": "#fff7e2",
+   "ratio": 8.17,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Start here",
+    "Remember",
+    "Anza hapa"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#38516b",
+   "bg": "#ffffff",
+   "ratio": 8.21,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Afar",
+    "Central Region",
+    "Southern Region"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#6b4200",
+   "bg": "#fff8e6",
+   "ratio": 8.24,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Add Mavuno to your home scre",
+    "Ongeza Mavuno kwenye skrini ",
+    "Ongerera Mavuno kũrĩ skrini "
+   ],
+   "where": []
+  },
+  {
+   "fg": "#3f5245",
+   "bg": "#fffdf6",
+   "ratio": 8.24,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Source: World Food Programme",
+    "Chanzo: World Food Programme",
+    "Kĩrui: World Food Programme "
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0c5a34",
+   "bg": "#ffffff",
+   "ratio": 8.31,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Open WFP dataset on HDX",
+    "↗"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#3f5245",
+   "bg": "#ffffff",
+   "ratio": 8.39,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Advice from FAO. See About.",
+    "Where this advice comes from",
+    "15 Nov 2026"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#6b4200",
+   "bg": "#fffdf6",
+   "ratio": 8.58,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "This month in Ethiopia",
+    "This month in Malawi",
+    "Mwezi huu nchini Ethiopia"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#fff8ea",
+   "bg": "#14532d",
+   "ratio": 8.62,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Mavuno"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#6b4200",
+   "bg": "#ffffff",
+   "ratio": 8.73,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Rasimu",
+    "Ranyisi",
+    "Hordhac"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#14532d",
+   "bg": "#ffffff",
+   "ratio": 9.11,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Verified local data",
+    "Data ya ndani iliyothibitish",
+    "Data ya haũ ĩrĩ kũhonoka"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#33473a",
+   "bg": "#f3f8f0",
+   "ratio": 9.27,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Abaala · 15 Nov 2026",
+    "Chimbiya · 15 Nov 2026",
+    "Source: KALRO TIMPs, Varieti"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#33473a",
+   "bg": "#f3f8f0",
+   "ratio": 9.27,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "3 months: up 6.3% · 12 month",
+    "3 months: up 30% · 12 months",
+    "3 months: up 36% · 12 months"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#2f4236",
+   "bg": "#eaf3e7",
+   "ratio": 9.46,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "In your browser menu, tap Ad",
+    "Kwenye menyu ya kivinjari, g",
+    "Menyu-inĩ ya kivinjari, gusa"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#2f4236",
+   "bg": "#f6f1e4",
+   "ratio": 9.53,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Check your price, harvest an",
+    "Save a price you were offere",
+    "Know how many days are left "
+   ],
+   "where": []
+  },
+  {
+   "fg": "#35483b",
+   "bg": "#fffdf7",
+   "ratio": 9.64,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Harvest",
+    "Prices",
+    "Home"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#5a3600",
+   "bg": "#fff4dd",
+   "ratio": 9.8,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "The backup text contains you"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#35483b",
+   "bg": "#ffffff",
+   "ratio": 9.81,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "No prices yet.",
+    "No verified days to harvest ",
+    "No plantings saved yet"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#35483b",
+   "bg": "#ffffff",
+   "ratio": 9.81,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Add the first price above. I",
+    "Mavuno has no verified days-",
+    "Tap Maize or Tomatoes above,"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#33473a",
+   "bg": "#ffffff",
+   "ratio": 9.99,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Maize uses 105 days to harve",
+    "Mahindi hutumia siku 105 had",
+    "Mbembe ĩhũthagĩra mĩthenya 1"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#2e4235",
+   "bg": "#f3f8f0",
+   "ratio": 10.01,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "About Br 85 per kg (estimate",
+    "About Br 130 per kg (estimat",
+    "About MK 1,144.83 per kg (es"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#fff8ea",
+   "bg": "#104425",
+   "ratio": 10.58,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "English",
+    "Aa",
+    "Kiswahili"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#2b3d4e",
+   "bg": "#f6f9fd",
+   "ratio": 10.58,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "WFP market prices. Dated, no",
+    "Bei za soko za WFP. Zina tar",
+    "Thogora cia soko cia WFP. Nĩ"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0f3d24",
+   "bg": "#eaf3e7",
+   "ratio": 10.78,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Home",
+    "Prices",
+    "Nyumbani"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#2e4235",
+   "bg": "#ffffff",
+   "ratio": 10.79,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "About Br 85 per kg (estimate",
+    "About Br 75 per kg (estimate",
+    "About MK 1,144.83 per kg (es"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0f3d24",
+   "bg": "#f3f8f0",
+   "ratio": 11.38,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "How long to dry maize?",
+    "How long can tomatoes keep?",
+    "Siku ngapi kukausha mahindi?"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#14385a",
+   "bg": "#f6f9fd",
+   "ratio": 11.41,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "WFP data date: 15 Nov 2026",
+    "Source: World Food Programme",
+    "Tarehe ya data ya WFP: 15 No"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#1f3727",
+   "bg": "#eff5ea",
+   "ratio": 11.58,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Mavuno does not know this we",
+    "This general storage guide u",
+    "Mavuno haijui hali ya hewa y"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#ffffff",
+   "bg": "#14385a",
+   "ratio": 12.05,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Not today's price",
+    "Si bei ya leo",
+    "Ti thogora wa ũmũthĩ"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#14385a",
+   "bg": "#ffffff",
+   "ratio": 12.05,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Abaala",
+    "Show monthly prices (22)",
+    "Chimbiya"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0f3d24",
+   "bg": "#ffffff",
+   "ratio": 12.26,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Hear this page",
+    "Not now",
+    "Listen"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#3d2a05",
+   "bg": "#fff1d6",
+   "ratio": 12.28,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Rũthiomi rũũ nĩ rasimu: ciug",
+    "Dhok ma en ranyisi: weche mo",
+    "Ndeto ĩĩ nĩ rasimu: nthimo i"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#3d2a05",
+   "bg": "#fff1d6",
+   "ratio": 12.28,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Prices, rain seasons, contac"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0b2e1b",
+   "bg": "#e2efe0",
+   "ratio": 12.43,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "[4]",
+    "[5]"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#26382c",
+   "bg": "#ffffff",
+   "ratio": 12.47,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Moulds can grow on wet or da",
+    "Tomatoes spoil fast. Handle ",
+    "Ukungu unaweza kuota kwenye "
+   ],
+   "where": []
+  },
+  {
+   "fg": "#3d2a05",
+   "bg": "#fff4dd",
+   "ratio": 12.56,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Mavuno does not know today's",
+    "Mavuno haijui bei ya leo sok",
+    "Mavuno ndĩĩmenya thogora wa "
+   ],
+   "where": []
+  },
+  {
+   "fg": "#3d2a05",
+   "bg": "#fff4dd",
+   "ratio": 12.56,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Language status"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#1c2f23",
+   "bg": "#f6f1e4",
+   "ratio": 12.58,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Your market (optional)",
+    "Soko lako (hiari)",
+    "Ndunyu yaku (ũngĩhota)"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0b2e1b",
+   "bg": "#eaf3e7",
+   "ratio": 13,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Install Mavuno on your phone",
+    "Sakinisha Mavuno kwenye simu",
+    "Weka Mavuno kũrĩ thimũ yaku"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0b2e1b",
+   "bg": "#f6f1e4",
+   "ratio": 13.11,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Mavuno",
+    "Welcome to Mavuno",
+    "Today"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0b2e1b",
+   "bg": "#f6f1e4",
+   "ratio": 13.11,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Choose your language",
+    "Choose your country",
+    "Chagua lugha yako"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#1c2f23",
+   "bg": "#fbfaf5",
+   "ratio": 13.58,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Your backup text",
+    "Paste backup text"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#1c2f23",
+   "bg": "#f9fbf6",
+   "ratio": 13.62,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "No verified local data yet f",
+    "Hakuna data ya ndani iliyoth",
+    "Gũtirĩ data ya haũ ĩrĩ kũhon"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0b2e1b",
+   "bg": "#f3f8f0",
+   "ratio": 13.72,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Prices saved 15 Nov 2026",
+    "Maize",
+    "Maize: 105 days"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0b2e1b",
+   "bg": "#fff7e2",
+   "ratio": 13.83,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Today's price",
+    "Bei ya leo",
+    "Thogora wa ũmũthĩ"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#1c2f23",
+   "bg": "#fffdf6",
+   "ratio": 13.94,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "No verified local data yet f",
+    "Hakuna data ya ndani iliyoth",
+    "Gũtirĩ data ya haũ ĩrĩ kũhon"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0b2e1b",
+   "bg": "#f6f9fd",
+   "ratio": 14,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "WFP market prices",
+    "Bei za soko za WFP",
+    "Thogora cia soko cia WFP"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0b2e1b",
+   "bg": "#fbfaf5",
+   "ratio": 14.14,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Back up and restore my data"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#1c2f23",
+   "bg": "#ffffff",
+   "ratio": 14.19,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Kiswahili",
+    "Gĩkũyũ",
+    "English"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0b2e1b",
+   "bg": "#f9fbf6",
+   "ratio": 14.19,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Rain seasons in Ethiopia (fo",
+    "Misimu ya mvua nchini Ethiop",
+    "Ihinda cia mbura kũrĩ Ethiop"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#1c2f23",
+   "bg": "#ffffff",
+   "ratio": 14.19,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Choose food",
+    "Tomatoes",
+    "Crop"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0b2e1b",
+   "bg": "#fffdf6",
+   "ratio": 14.52,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Dec 2026",
+    "Des 2026",
+    "Dis 2026"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#0b2e1b",
+   "bg": "#ffffff",
+   "ratio": 14.78,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Your farm today",
+    "Harvest countdown",
+    "Maize: dry it well, then sto"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#18241d",
+   "bg": "#f3f8f0",
+   "ratio": 14.89,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Drying time changes with the",
+    "FAO gives this for 13 to 15°",
+    "Muda wa kukausha hubadilika "
+   ],
+   "where": []
+  },
+  {
+   "fg": "#18241d",
+   "bg": "#fff7e2",
+   "ratio": 15.02,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Ask two traders what they of",
+    "Uliza wafanyabiashara wawili",
+    "Ũũrie arĩa kũhũrũra thogora "
+   ],
+   "where": []
+  },
+  {
+   "fg": "#18241d",
+   "bg": "#fff7e2",
+   "ratio": 15.02,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Aflatoxin cannot be seen or ",
+    "Handle crates gently. Do not",
+    "Aflatoxin haiwezi kuonekana "
+   ],
+   "where": []
+  },
+  {
+   "fg": "#18241d",
+   "bg": "#fff8e6",
+   "ratio": 15.14,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Keep Mavuno on your phone. I",
+    "Weka Mavuno kwenye simu yako",
+    "Iga Mavuno thimu-ini yaku. Ĩ"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#18241d",
+   "bg": "#fbfaf5",
+   "ratio": 15.35,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Restore my data"
+   ],
+   "where": []
+  },
+  {
+   "fg": "#18241d",
+   "bg": "#ffffff",
+   "ratio": 16.04,
+   "need": 4.5,
+   "large": false,
+   "pass": true,
+   "samples": [
+    "Dry and store maize and toma",
+    "Write down market prices and",
+    "Record the day you planted. "
+   ],
+   "where": []
+  },
+  {
+   "fg": "#18241d",
+   "bg": "#ffffff",
+   "ratio": 16.04,
+   "need": 3,
+   "large": true,
+   "pass": true,
+   "samples": [
+    "Harvest when it is mature",
+    "Harvest when the maize is ma",
+    "Br 8,500"
+   ],
+   "where": []
+  }
+ ]
+}
